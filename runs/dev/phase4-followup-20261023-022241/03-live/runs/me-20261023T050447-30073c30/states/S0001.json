@@ -1,0 +1,308 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "21736c6e2bea3adc",
+ "fingerprint": "21736c6e2bea3adc",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "21736c6e2bea3adc"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_tick",
+   "text": "Tick",
+   "label": "Tick",
+   "desc": "",
+   "bounds": [
+    0,
+    507,
+    1080,
+    639
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "b9989e82e7"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_dialog",
+   "text": "Show dialog",
+   "label": "Show dialog",
+   "desc": "",
+   "bounds": [
+    0,
+    639,
+    1080,
+    771
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "fd30ad5bfc"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_sheet",
+   "text": "Show bottom sheet",
+   "label": "Show bottom sheet",
+   "desc": "",
+   "bounds": [
+    0,
+    771,
+    1080,
+    903
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "0d3c772aea"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "me.fixture.statelab:id/list",
+   "text": "",
+   "label": "Item 01 Item 02 Item 03 Item 04 Item 05 Item 06 Item 07 Item 08 Item 09 Item 10 Item 11 Item 12 Item 13",
+   "desc": "",
+   "bounds": [
+    0,
+    903,
+    1080,
+    2028
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "3d2521397d"
+  }
+ ],
+ "captures": [
+  "C0001"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "0280943612f96794",
+  "l2": "7080a4768527dc03",
+  "l3": "2af60d6421773041",
+  "content_outside": "f8050040ef6c8d16",
+  "viewport": "8d85420fc2dddfff",
+  "order": "1cbe3809eb887798",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "8562134b930a876f",
+   "containers": 1,
+   "viewport_items": 13
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|me.fixture.statelab:id/list|0",
+   "axis": null,
+   "stop": "failure",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "maestro run failed: Failed to run flow: Parsing Failed at /tmp/maestro-flow3629172913203145569.yaml:7:1",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 7,
+  "observations": 7,
+  "changed_observations": 6,
+  "first": {
+   "t": "2026-10-23T05:05:21-0400",
+   "values": {
+    "TextView#counter_seconds": "Seconds: 16"
+   }
+  },
+  "last": {
+   "t": "2026-10-23T05:06:03-0400",
+   "values": {
+    "TextView#counter_seconds": "Seconds: 57"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-10-23T05:05:21-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 16"
+    }
+   },
+   {
+    "t": "2026-10-23T05:05:31-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 25"
+    }
+   },
+   {
+    "t": "2026-10-23T05:05:37-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 32"
+    }
+   },
+   {
+    "t": "2026-10-23T05:05:47-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 40"
+    }
+   },
+   {
+    "t": "2026-10-23T05:05:53-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 48"
+    }
+   },
+   {
+    "t": "2026-10-23T05:06:03-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 57"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "83389bb90c77dc4d",
+   "label": "Tick",
+   "ref": null,
+   "status": "unknown_delivery",
+   "attempts": 1,
+   "outcome": "failed",
+   "reason": "the action may or may not have been delivered; not repeated",
+   "aid": "A0001",
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "83389bb90c77dc4d",
+    "class": "android.widget.Button",
+    "resource_id": "me.fixture.statelab:id/btn_tick",
+    "text": "Tick",
+    "label": "Tick",
+    "desc": "",
+    "bounds": [
+     0,
+     507,
+     1080,
+     639
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "ef68465155d445db",
+   "label": "Show dialog",
+   "ref": null,
+   "status": "unknown_delivery",
+   "attempts": 1,
+   "outcome": "failed",
+   "reason": "the action may or may not have been delivered; not repeated",
+   "aid": "A0002",
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "ef68465155d445db",
+    "class": "android.widget.Button",
+    "resource_id": "me.fixture.statelab:id/btn_dialog",
+    "text": "Show dialog",
+    "label": "Show dialog",
+    "desc": "",
+    "bounds": [
+     0,
+     639,
+     1080,
+     771
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "322131f3e6b500e7",
+   "label": "Show bottom sheet",
+   "ref": null,
+   "status": "unknown_delivery",
+   "attempts": 1,
+   "outcome": "failed",
+   "reason": "the action may or may not have been delivered; not repeated",
+   "aid": "A0003",
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "322131f3e6b500e7",
+    "class": "android.widget.Button",
+    "resource_id": "me.fixture.statelab:id/btn_sheet",
+    "text": "Show bottom sheet",
+    "label": "Show bottom sheet",
+    "desc": "",
+    "bounds": [
+     0,
+     771,
+     1080,
+     903
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

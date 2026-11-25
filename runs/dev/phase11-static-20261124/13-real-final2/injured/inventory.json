@@ -1,0 +1,4041 @@
+{
+ "assets": [
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 109,
+   "entry": "assets/flutter_assets/AssetManifest.json",
+   "role": "asset",
+   "status": "ok",
+   "text": true
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 208,
+   "entry": "assets/flutter_assets/FontManifest.json",
+   "role": "asset",
+   "status": "ok",
+   "text": true
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 763307,
+   "entry": "assets/flutter_assets/NOTICES",
+   "role": "asset",
+   "status": "ok",
+   "text": true
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 919472,
+   "entry": "assets/flutter_assets/fonts/MaterialIcons-Regular.otf",
+   "role": "asset",
+   "status": "media_not_scanned",
+   "text": false
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 93644,
+   "entry": "assets/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+   "role": "asset",
+   "status": "media_not_scanned",
+   "text": false
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 2008649,
+   "entry": "assets/me\u0149u",
+   "magic": "7f454c4602010100",
+   "role": "asset",
+   "status": "binary_strings_scanned",
+   "strings_scanned": 6856,
+   "text": false
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 2097453,
+   "entry": "assets/narnia.arm64",
+   "magic": "7f454c4602010100",
+   "role": "asset",
+   "status": "binary_strings_scanned",
+   "strings_scanned": 6791,
+   "text": false
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 2012745,
+   "entry": "assets/narnia.x86_64",
+   "magic": "7f454c4602010100",
+   "role": "asset",
+   "status": "binary_strings_scanned",
+   "strings_scanned": 6865,
+   "text": false
+  },
+  {
+   "apk": "InjuredAndroid.apk",
+   "bytes": 8,
+   "entry": "assets/test",
+   "role": "asset",
+   "status": "ok",
+   "text": true
+  }
+ ],
+ "bundles": [
+  {
+   "apk": "InjuredAndroid.apk",
+   "app_code_files": [
+    "lib/arm64-v8a/libapp.so",
+    "lib/armeabi-v7a/libapp.so",
+    "lib/x86_64/libapp.so"
+   ],
+   "assets_by_scan_status": {
+    "media_not_scanned": 2,
+    "ok": 3
+   },
+   "assets_dir": "assets/flutter_assets/",
+   "build_mode_hint": "release or profile (AOT libapp.so)",
+   "detection_basis": "file names",
+   "engine_files": [
+    "lib/arm64-v8a/libflutter.so",
+    "lib/armeabi-v7a/libflutter.so",
+    "lib/x86_64/libflutter.so"
+   ],
+   "evidence_entries": [
+    "assets/flutter_assets/AssetManifest.json",
+    "assets/flutter_assets/FontManifest.json",
+    "assets/flutter_assets/NOTICES",
+    "assets/flutter_assets/fonts/MaterialIcons-Regular.otf",
+    "assets/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+    "lib/arm64-v8a/libapp.so",
+    "lib/arm64-v8a/libflutter.so",
+    "lib/armeabi-v7a/libapp.so",
+    "lib/armeabi-v7a/libflutter.so",
+    "lib/x86_64/libapp.so",
+    "lib/x86_64/libflutter.so"
+   ],
+   "format": "flutter",
+   "scan_status_by_file": {
+    "lib/arm64-v8a/libapp.so": "ok",
+    "lib/arm64-v8a/libflutter.so": "ok",
+    "lib/armeabi-v7a/libapp.so": "ok",
+    "lib/armeabi-v7a/libflutter.so": "ok",
+    "lib/x86_64/libapp.so": "ok",
+    "lib/x86_64/libflutter.so": "ok"
+   },
+   "supported_extraction": "JSON, JS, CSS and text files under flutter_assets are scanned for URLs; libapp.so (the Dart AOT snapshot) and libflutter.so are string-scanned only (printable ASCII runs, URLs and strict path or pattern shapes): Dart code, symbols, compressed (NOTICES.Z) and two-byte strings are not decoded; a debug build's kernel_blob.bin is not parsed."
+  }
+ ],
+ "counts": {
+  "apk_files": 1,
+  "assets": 9,
+  "bundles": [
+   "flutter"
+  ],
+  "complete_scan": true,
+  "components": 35,
+  "config_keys": 16,
+  "declared_hosts": 3,
+  "dex_analysed": 1,
+  "dex_files": 1,
+  "exact_path_strings": 0,
+  "exact_urls": 50,
+  "host_candidates": 4,
+  "inferred_endpoint_patterns": 0,
+  "ip_candidates": 0,
+  "libraries_by_confidence": {
+   "corroborated": 9,
+   "prefix_only": 2,
+   "version_file_only": 1
+  },
+  "libraries_identified": 12,
+  "native_libraries": 12,
+  "permissions": 5
+ },
+ "coverage": {
+  "base_present": true,
+  "files_analyzed": [
+   "InjuredAndroid.apk"
+  ],
+  "installed_coverage": "unknown until compared with a runtime inventory",
+  "note": "a base APK only: split APKs of the installed application, if any, were not supplied and are not covered",
+  "splits_analyzed": []
+ },
+ "created": "2026-11-24T04:27:08-0500",
+ "dex": [
+  {
+   "apk": "InjuredAndroid.apk",
+   "classes_total": 3798,
+   "cross_check": {
+    "count_equal": true,
+    "mismatches": 0,
+    "printable_compared": 21872,
+    "status": "ok",
+    "strings_baksmali": 21985,
+    "strings_reported": 21985,
+    "tool": "dexdump"
+   },
+   "dex_version": "035",
+   "entry": "classes.dex",
+   "reason": null,
+   "status": "ok",
+   "strings_total": 21985,
+   "truncated": {}
+  }
+ ],
+ "evidence_states": [
+  "static_and_runtime",
+  "static_only",
+  "runtime_only",
+  "not_comparable"
+ ],
+ "identity": {
+  "base_apk_sha256": "b6b8d2dbd7a428b7754e6e537ba5790c35a73253533454e0768dbf1520a7ed15",
+  "files": [
+   {
+    "bytes": 24725001,
+    "name": "InjuredAndroid.apk",
+    "package": "b3nac.injuredandroid",
+    "sha256": "b6b8d2dbd7a428b7754e6e537ba5790c35a73253533454e0768dbf1520a7ed15",
+    "split": null,
+    "version_code": 17,
+    "zip_ok": true
+   }
+  ],
+  "launchable_activity": "b3nac.injuredandroid.MainActivity",
+  "min_sdk": 21,
+  "package": "b3nac.injuredandroid",
+  "signer_counts": [
+   1
+  ],
+  "signer_sha256": [
+   "df392dad8fc6acc1338df3e45833050fdc0a29124f3917d2425a89f2d0229a7b"
+  ],
+  "signer_state": [
+   "verified"
+  ],
+  "signing_schemes_verified": [
+   "v1",
+   "v2"
+  ],
+  "target_sdk": 29,
+  "version_code": 17,
+  "version_name": "1.0.9"
+ },
+ "label": "injured",
+ "libraries": {
+  "by_confidence": {
+   "corroborated": 9,
+   "prefix_only": 2,
+   "version_file_only": 1
+  },
+  "identified": [
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 354,
+      "groups": [
+       "androidx/appcompat/app",
+       "androidx/appcompat/view/menu",
+       "androidx/appcompat/widget",
+       "androidx/core/app",
+       "androidx/core/content",
+       "androidx/core/content/d",
+       "androidx/core/graphics/drawable",
+       "androidx/core/widget"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.appcompat_appcompat-resources.version",
+        "version": "1.1.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.appcompat_appcompat.version",
+        "version": "1.1.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.core_core-ktx.version",
+        "version": "1.6.0-rc01"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.core_core.version",
+        "version": "1.6.0-rc01"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "AndroidX Core / AppCompat",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 87,
+      "groups": [
+       "androidx/activity",
+       "androidx/fragment/app"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.activity_activity-ktx.version",
+        "version": "1.1.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.activity_activity.version",
+        "version": "1.1.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.fragment_fragment-ktx.version",
+        "version": "1.2.4"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.fragment_fragment.version",
+        "version": "1.2.4"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "AndroidX Activity / Fragment",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 48,
+      "groups": [
+       "androidx/lifecycle"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version",
+        "version": "2.2.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+        "version": "2.2.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.lifecycle_lifecycle-livedata.version",
+        "version": "2.0.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version",
+        "version": "2.2.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+        "version": "2.2.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version",
+        "version": "2.2.0"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "AndroidX Lifecycle",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 65,
+      "groups": [
+       "androidx/navigation",
+       "androidx/navigation/fragment",
+       "androidx/navigation/v"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.navigation_navigation-common-ktx.version",
+        "version": "2.3.5"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.navigation_navigation-common.version",
+        "version": "2.3.5"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.navigation_navigation-fragment-ktx.version",
+        "version": "2.3.5"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.navigation_navigation-fragment.version",
+        "version": "2.3.5"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.navigation_navigation-runtime-ktx.version",
+        "version": "2.3.5"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.navigation_navigation-runtime.version",
+        "version": "2.3.5"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "AndroidX Navigation",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "evidence from the APK, not a verified dependency",
+    "confidence": "version_file_only",
+    "evidence": [
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/androidx.security_security-crypto.version",
+        "version": "1.1.0-alpha01"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "AndroidX Security Crypto (EncryptedSharedPreferences)",
+    "note": "use of Keystore-backed storage is not shown by the library's presence",
+    "storage_name_patterns": [
+     "androidx_security_crypto"
+    ]
+   },
+   {
+    "caveat": "evidence from the APK, not a verified dependency",
+    "confidence": "prefix_only",
+    "evidence": [
+     {
+      "classes": 8,
+      "groups": [
+       "kotlinx/coroutines",
+       "kotlinx/coroutines/android"
+      ],
+      "kind": "class_prefix"
+     }
+    ],
+    "name": "Kotlinx coroutines",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "evidence from the APK, not a verified dependency",
+    "confidence": "prefix_only",
+    "evidence": [
+     {
+      "classes": 33,
+      "groups": [
+       "com/google/firebase/components",
+       "com/google/firebase/provider"
+      ],
+      "kind": "class_prefix"
+     }
+    ],
+    "name": "Firebase core / components",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 177,
+      "groups": [
+       "com/google/android/gms"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "play-services-base.properties",
+        "version": "17.1.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "play-services-basement.properties",
+        "version": "17.0.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "play-services-tasks.properties",
+        "version": "17.0.0"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "Google Play services (gms, all components)",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 258,
+      "groups": [
+       "com/google/android/material"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "META-INF/com.google.android.material_material.version",
+        "version": "1.1.0"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "Material Components",
+    "note": null,
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 224,
+      "groups": [
+       "io/flutter/embedding/android",
+       "io/flutter/embedding/engine",
+       "io/flutter/plugin/editing",
+       "io/flutter/plugin/platform",
+       "io/flutter/plugins",
+       "io/flutter/plugins/a",
+       "io/flutter/view"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       "libflutter.so"
+      ],
+      "kind": "native_library"
+     }
+    ],
+    "name": "Flutter engine",
+    "note": "Dart code is compiled to native code and only string-scanned",
+    "storage_name_patterns": []
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 157,
+      "groups": [
+       "com/google/firebase/auth"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "firebase-auth-interop.properties",
+        "version": "19.0.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "firebase-auth.properties",
+        "version": "19.2.0"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "Firebase Authentication",
+    "note": null,
+    "storage_name_patterns": [
+     "firebaseauth",
+     "firebase_auth"
+    ]
+   },
+   {
+    "caveat": "two kinds of evidence agree; still not a verified dependency list",
+    "confidence": "corroborated",
+    "evidence": [
+     {
+      "classes": 327,
+      "groups": [
+       "com/google/firebase/database",
+       "com/google/firebase/firestore"
+      ],
+      "kind": "class_prefix"
+     },
+     {
+      "files": [
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "firebase-database-collection.properties",
+        "version": "17.0.0"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "firebase-database.properties",
+        "version": "19.2.1"
+       },
+       {
+        "apk": "InjuredAndroid.apk",
+        "entry": "firebase-firestore.properties",
+        "version": "21.4.0"
+       }
+      ],
+      "kind": "version_file"
+     }
+    ],
+    "name": "Firebase Realtime Database / Firestore",
+    "note": null,
+    "storage_name_patterns": [
+     "firestore",
+     "firebase_database"
+    ]
+   }
+  ],
+  "obfuscation_hint": {
+   "classes_in_short_name_groups": 1243,
+   "defined_classes": 3798,
+   "note": "a high share suggests shrinking or renaming; names may then say little"
+  },
+  "signature_source": "static-library-signatures.generic.json",
+  "unmatched_native_libraries": [
+   {
+    "abi": "arm64-v8a",
+    "file": "libapp.so"
+   },
+   {
+    "abi": "arm64-v8a",
+    "file": "libencrypt.so"
+   },
+   {
+    "abi": "arm64-v8a",
+    "file": "libnative-lib.so"
+   },
+   {
+    "abi": "armeabi-v7a",
+    "file": "libapp.so"
+   },
+   {
+    "abi": "armeabi-v7a",
+    "file": "libencrypt.so"
+   },
+   {
+    "abi": "armeabi-v7a",
+    "file": "libnative-lib.so"
+   },
+   {
+    "abi": "x86_64",
+    "file": "libapp.so"
+   },
+   {
+    "abi": "x86_64",
+    "file": "libencrypt.so"
+   },
+   {
+    "abi": "x86_64",
+    "file": "libnative-lib.so"
+   }
+  ],
+  "unmatched_package_groups_top": [
+   {
+    "classes": 827,
+    "group": "com/google/crypto/tink"
+   },
+   {
+    "classes": 166,
+    "group": "b/c/a/a"
+   },
+   {
+    "classes": 109,
+    "group": "androidx/recyclerview/widget"
+   },
+   {
+    "classes": 92,
+    "group": "b/c/a/b"
+   },
+   {
+    "classes": 76,
+    "group": "a/p"
+   },
+   {
+    "classes": 75,
+    "group": "b3nac/injuredandroid"
+   },
+   {
+    "classes": 59,
+    "group": "a/g/k"
+   },
+   {
+    "classes": 34,
+    "group": "b/a/a"
+   },
+   {
+    "classes": 33,
+    "group": "c/a/c/a"
+   },
+   {
+    "classes": 27,
+    "group": "d/o"
+   },
+   {
+    "classes": 24,
+    "group": "a/e/a/j"
+   },
+   {
+    "classes": 23,
+    "group": "d/s/c"
+   },
+   {
+    "classes": 23,
+    "group": "d/w"
+   },
+   {
+    "classes": 22,
+    "group": "a/g/h"
+   },
+   {
+    "classes": 21,
+    "group": "a/q/a/a"
+   },
+   {
+    "classes": 20,
+    "group": "a/g/k/b0"
+   },
+   {
+    "classes": 19,
+    "group": "b/a/a/v"
+   },
+   {
+    "classes": 17,
+    "group": "a/g/d"
+   },
+   {
+    "classes": 16,
+    "group": "a/g/i"
+   },
+   {
+    "classes": 16,
+    "group": "d/s/d"
+   },
+   {
+    "classes": 15,
+    "group": "a/a/l/a"
+   },
+   {
+    "classes": 15,
+    "group": "a/d"
+   },
+   {
+    "classes": 14,
+    "group": "a/a/n"
+   },
+   {
+    "classes": 14,
+    "group": "androidx/constraintlayout/widget"
+   },
+   {
+    "classes": 14,
+    "group": "b/c/c"
+   }
+  ],
+  "unmatched_version_files": [
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.annotation_annotation-experimental.version",
+    "id": "androidx.annotation_annotation-experimental",
+    "location": "meta_inf",
+    "version": "1.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.arch.core_core-runtime.version",
+    "id": "androidx.arch.core_core-runtime",
+    "location": "meta_inf",
+    "version": "2.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.cardview_cardview.version",
+    "id": "androidx.cardview_cardview",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.coordinatorlayout_coordinatorlayout.version",
+    "id": "androidx.coordinatorlayout_coordinatorlayout",
+    "location": "meta_inf",
+    "version": "1.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.cursoradapter_cursoradapter.version",
+    "id": "androidx.cursoradapter_cursoradapter",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.customview_customview.version",
+    "id": "androidx.customview_customview",
+    "location": "meta_inf",
+    "version": "1.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.drawerlayout_drawerlayout.version",
+    "id": "androidx.drawerlayout_drawerlayout",
+    "location": "meta_inf",
+    "version": "1.1.1"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.interpolator_interpolator.version",
+    "id": "androidx.interpolator_interpolator",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.loader_loader.version",
+    "id": "androidx.loader_loader",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version",
+    "id": "androidx.localbroadcastmanager_localbroadcastmanager",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.recyclerview_recyclerview.version",
+    "id": "androidx.recyclerview_recyclerview",
+    "location": "meta_inf",
+    "version": "1.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.savedstate_savedstate.version",
+    "id": "androidx.savedstate_savedstate",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.transition_transition.version",
+    "id": "androidx.transition_transition",
+    "location": "meta_inf",
+    "version": "1.3.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.vectordrawable_vectordrawable-animated.version",
+    "id": "androidx.vectordrawable_vectordrawable-animated",
+    "location": "meta_inf",
+    "version": "1.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.vectordrawable_vectordrawable.version",
+    "id": "androidx.vectordrawable_vectordrawable",
+    "location": "meta_inf",
+    "version": "1.1.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+    "id": "androidx.versionedparcelable_versionedparcelable",
+    "location": "meta_inf",
+    "version": "1.1.1"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.viewpager2_viewpager2.version",
+    "id": "androidx.viewpager2_viewpager2",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "META-INF/androidx.viewpager_viewpager.version",
+    "id": "androidx.viewpager_viewpager",
+    "location": "meta_inf",
+    "version": "1.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "build-data.properties",
+    "id": "build-data",
+    "location": "archive_root",
+    "version": null
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "firebase-common.properties",
+    "id": "firebase-common",
+    "location": "archive_root",
+    "version": "19.3.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "firebase-components.properties",
+    "id": "firebase-components",
+    "location": "archive_root",
+    "version": "16.0.0"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "entry": "protolite-well-known-types.properties",
+    "id": "protolite-well-known-types",
+    "location": "archive_root",
+    "version": "17.0.0"
+   }
+  ],
+  "unmatched_version_files_total": 22
+ },
+ "limitations": [
+  "Static presence is not runtime use: an item found in the APK may be unused, conditional or unreachable, and an item not found may be built at run time, hidden by obfuscation, packed or loaded from elsewhere. `static_only` never means unused; `runtime_only` never means absent from the app.",
+  "A URL string found in the APK is an exact observed string, not an API and not a request that was made; an inferred endpoint pattern is a guess from the shape of a string; host-like and IP-like strings are heuristic candidates (a dotted name or four numbers may not be an address).",
+  "A package prefix that matches the external signature file is a candidate; it becomes `corroborated` only with a second kind of evidence (a version file or a native library), and even then it is evidence, not a verified dependency list.",
+  "Obfuscation and shrinking hide names; reflection, dynamic code loading, strings assembled at run time, encrypted or packed assets and native code are not resolved; native libraries and bundles (Hermes, Flutter) are only string-scanned.",
+  "The manifest analysed is the one in the supplied APK files; components registered at run time are not enumerated; resources are what aapt2 exposes (default configuration for values).",
+  "Only the supplied files are analysed: base-APK analysis is not the whole installed application when splits exist, and the comparison states which installed APK paths had no supplied file.",
+  "bundle format flutter detected (file names): JSON, JS, CSS and text files under flutter_assets are scanned for URLs; libapp.so (the Dart AOT snapshot) and libflutter.so are string-scanned only (printable ASCII runs, URLs and strict path or pattern shapes): Dart code, symbols, compressed (NOTICES.Z) and two-byte strings are not decoded; a debug build's kernel_blob.bin is not parsed.",
+  "resource value types counted but not decoded: anim, animator, attr, bool, color, dimen, drawable, id, integer, interpolator, layout, menu, mipmap, plurals, style; string values are decoded in every configuration",
+  "binary assets are string-scanned only (printable runs); compressed or encrypted assets are not decoded",
+  "images, fonts and media assets are not scanned"
+ ],
+ "manifest": {
+  "application": {
+   "label": "@0x7f0f0024",
+   "networkSecurityConfig": "@0x7f120001"
+  },
+  "application_flags_extra": {
+   "appComponentFactory": "androidx.core.app.CoreComponentFactory",
+   "networkSecurityConfig": "@0x7f120001",
+   "supportsRtl": true
+  },
+  "compile_sdk": 29,
+  "components": [
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagEighteenActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "8d79f0fddb4c9d2d",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:26:activity"
+    }
+   },
+   {
+    "authorities": "b3nac.injuredandroid.fileprovider",
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "explicit",
+    "grant_uri_permissions": true,
+    "intent_filters": [],
+    "kind": "provider",
+    "name": "androidx.core.content.FileProvider",
+    "path_permissions": 0,
+    "permission": null,
+    "read_permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "ab169b8fa2ef8935",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:32:provider"
+    },
+    "write_permission": null
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagSeventeenActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "5c9fa5af8ebd11f1",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:42:activity"
+    }
+   },
+   {
+    "deep_link_schemes": [
+     "http",
+     "https"
+    ],
+    "enabled": true,
+    "entry_point": "deep_link",
+    "exported": true,
+    "exported_basis": "implied_by_intent_filter",
+    "intent_filters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "data": [
+       {
+        "host": "b3nac.com",
+        "pathPattern": "/.*/",
+        "scheme": "http"
+       },
+       {
+        "host": "b3nac.com",
+        "pathPattern": "/.*/",
+        "scheme": "https"
+       }
+      ]
+     }
+    ],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.CSPBypassActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "635797249a3d9441",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:46:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.AssemblyActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "fa1ab13725be6d11",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:66:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "io.flutter.embedding.android.FlutterActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "49f3cfae371c2bb0",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:70:activity"
+    }
+   },
+   {
+    "deep_link_schemes": [
+     "flag13"
+    ],
+    "enabled": true,
+    "entry_point": "deep_link",
+    "exported": true,
+    "exported_basis": "implied_by_intent_filter",
+    "intent_filters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "data": [
+       {
+        "host": "rce",
+        "scheme": "flag13"
+       }
+      ]
+     }
+    ],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.RCEActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "3d03750c05e01381",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:76:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.SettingsActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "5741eb96875264b3",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:91:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.ExportedProtectedIntent",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "ba89dade5a1b8124",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:92:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.QXV0aA",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "f0d926bba1ab1e1b",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:97:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagTwelveProtectedActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "587e3dd2865a8a61",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:100:activity"
+    }
+   },
+   {
+    "deep_link_schemes": [
+     "flag11",
+     "https"
+    ],
+    "enabled": true,
+    "entry_point": "deep_link",
+    "exported": true,
+    "exported_basis": "implied_by_intent_filter",
+    "intent_filters": [
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "data": [
+       {
+        "scheme": "flag11"
+       }
+      ]
+     },
+     {
+      "actions": [
+       "android.intent.action.VIEW"
+      ],
+      "categories": [
+       "android.intent.category.DEFAULT",
+       "android.intent.category.BROWSABLE"
+      ],
+      "data": [
+       {
+        "scheme": "https"
+       }
+      ]
+     }
+    ],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.DeepLinkActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "8206bbf512e8cc31",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:104:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagTenUnicodeActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "b1a552c74bc6327d",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:124:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagOneLoginActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "1691ce10cd743995",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:128:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagNineFirebaseActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "77c115c02b3af482",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:132:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagEightLoginActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "2622b238c2b37982",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:136:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagSevenSqliteActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "0591819cc2cfb20e",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:140:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagsOverview",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "c411d456dcd1d608",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:144:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagSixLoginActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "5657e72d51d27b01",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:148:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": "launcher",
+    "exported": true,
+    "exported_basis": "implied_by_intent_filter",
+    "intent_filters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ],
+      "data": []
+     }
+    ],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.MainActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "2f87c759ebfa8f98",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:152:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.XSSTextActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "45009e3976725a5e",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:159:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.DisplayPostXSS",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "075a8f06e3047499",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:160:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagOneSuccess",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "e9acf9a947947494",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:161:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.b25lActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "0b293072e49e7f35",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:162:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagTwoActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "370c567bcfaf095b",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:165:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagThreeActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "261865b13473aad4",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:169:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagFourActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "220b44b061019247",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:173:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "receiver",
+    "name": "b3nac.injuredandroid.FlagFiveReceiver",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "f78c83d73734a1e9",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:178:receiver"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.FlagFiveActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "a6afca66801e0b05",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:182:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.TestBroadcastReceiver",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "bda49178042025aa",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:186:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "b3nac.injuredandroid.ContactActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "349ecdd4cbf0f8a4",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:191:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": true,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "com.google.firebase.auth.internal.FederatedSignInActivity",
+    "permission": "com.google.firebase.auth.api.gms.permission.LAUNCH_FEDERATED_SIGN_IN",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "b7137f805cebd19f",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:192:activity"
+    }
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "service",
+    "name": "com.google.firebase.components.ComponentDiscoveryService",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "601401450dfedf46",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:200:service"
+    }
+   },
+   {
+    "authorities": "b3nac.injuredandroid.firebaseinitprovider",
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "explicit",
+    "grant_uri_permissions": false,
+    "intent_filters": [],
+    "kind": "provider",
+    "name": "com.google.firebase.provider.FirebaseInitProvider",
+    "path_permissions": 0,
+    "permission": null,
+    "read_permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "35cedf686a41acf8",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:226:provider"
+    },
+    "write_permission": null
+   },
+   {
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "explicit",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "com.google.android.gms.common.api.GoogleApiActivity",
+    "permission": null,
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "5fbb4a06aab642b6",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:232:activity"
+    }
+   }
+  ],
+  "declared_permissions": [],
+  "meta_data": [
+   {
+    "name": "android.support.FILE_PROVIDER_PATHS",
+    "owner": "androidx.core.content.FileProvider",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "805fa9b6f6746086",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:37:meta-data"
+    },
+    "value_length": 11,
+    "value_shape": "other_text"
+   },
+   {
+    "name": "com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar",
+    "owner": "com.google.firebase.components.ComponentDiscoveryService",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "8212fa6953dbfdd5",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:204:meta-data"
+    },
+    "value_length": 49,
+    "value_masked": true,
+    "value_shape": "other_text"
+   },
+   {
+    "name": "com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar",
+    "owner": "com.google.firebase.components.ComponentDiscoveryService",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "b952ed11f14c42c3",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:207:meta-data"
+    },
+    "value_length": 49,
+    "value_shape": "other_text"
+   },
+   {
+    "name": "com.google.firebase.components:com.google.firebase.database.DatabaseRegistrar",
+    "owner": "com.google.firebase.components.ComponentDiscoveryService",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "21e6a4fdcf6b3049",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:210:meta-data"
+    },
+    "value_length": 49,
+    "value_shape": "other_text"
+   },
+   {
+    "name": "flutterProjectType",
+    "owner": "application",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "93100b9fb2bba300",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:215:meta-data"
+    },
+    "value_length": 6,
+    "value_shape": "short_word"
+   },
+   {
+    "name": "flutterEmbedding",
+    "owner": "application",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "0028b94e7f2a2ddb",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:222:meta-data"
+    },
+    "value": 2,
+    "value_shape": "boolean_or_number"
+   },
+   {
+    "name": "com.google.android.gms.version",
+    "owner": "application",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "a9676946af39752e",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:237:meta-data"
+    },
+    "value_length": 11,
+    "value_shape": "other_text"
+   }
+  ],
+  "parsed": true,
+  "source_apk": "InjuredAndroid.apk",
+  "split_manifests": [],
+  "uses_features": [],
+  "uses_libraries": [],
+  "uses_permissions": [
+   {
+    "name": "android.permission.ACCESS_NETWORK_STATE",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "97c3ff10122d7c56",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:12:uses-permission"
+    }
+   },
+   {
+    "name": "android.permission.INTERNET",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "b6564ef7e72bf868",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:13:uses-permission"
+    }
+   },
+   {
+    "name": "android.permission.READ_EXTERNAL_STORAGE",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "57fa297b7822f681",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:16:uses-permission"
+    }
+   },
+   {
+    "name": "android.permission.READ_PHONE_STATE",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "e03a9bb9ad10c47b",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:15:uses-permission"
+    }
+   },
+   {
+    "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "52dda3c63c80fab4",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:14:uses-permission"
+    }
+   }
+  ]
+ },
+ "native_libraries": [
+  {
+   "abi": "arm64-v8a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/arm64-v8a/libapp.so",
+   "file": "libapp.so",
+   "size": 5297072
+  },
+  {
+   "abi": "arm64-v8a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/arm64-v8a/libencrypt.so",
+   "file": "libencrypt.so",
+   "size": 206904
+  },
+  {
+   "abi": "arm64-v8a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/arm64-v8a/libflutter.so",
+   "file": "libflutter.so",
+   "size": 8803216
+  },
+  {
+   "abi": "arm64-v8a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/arm64-v8a/libnative-lib.so",
+   "file": "libnative-lib.so",
+   "size": 206904
+  },
+  {
+   "abi": "armeabi-v7a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/armeabi-v7a/libapp.so",
+   "file": "libapp.so",
+   "size": 5517920
+  },
+  {
+   "abi": "armeabi-v7a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/armeabi-v7a/libencrypt.so",
+   "file": "libencrypt.so",
+   "size": 104036
+  },
+  {
+   "abi": "armeabi-v7a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/armeabi-v7a/libflutter.so",
+   "file": "libflutter.so",
+   "size": 6227056
+  },
+  {
+   "abi": "armeabi-v7a",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/armeabi-v7a/libnative-lib.so",
+   "file": "libnative-lib.so",
+   "size": 104036
+  },
+  {
+   "abi": "x86_64",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/x86_64/libapp.so",
+   "file": "libapp.so",
+   "size": 5321648
+  },
+  {
+   "abi": "x86_64",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/x86_64/libencrypt.so",
+   "file": "libencrypt.so",
+   "size": 227656
+  },
+  {
+   "abi": "x86_64",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/x86_64/libflutter.so",
+   "file": "libflutter.so",
+   "size": 9773144
+  },
+  {
+   "abi": "x86_64",
+   "apk": "InjuredAndroid.apk",
+   "entry": "lib/x86_64/libnative-lib.so",
+   "file": "libnative-lib.so",
+   "size": 227656
+  }
+ ],
+ "network_security_config": [
+  {
+   "apk": "InjuredAndroid.apk",
+   "base_cleartext_permitted": true,
+   "config": "default",
+   "domain_configs": [],
+   "entry": "res/xml/network_security_config.xml",
+   "pin_sets": 0,
+   "resource_name": "network_security_config",
+   "trust_anchor_sources": []
+  }
+ ],
+ "network_security_reference": {
+  "decoded_entries": [
+   "res/xml/network_security_config.xml"
+  ],
+  "manifest_value": "<resource reference>",
+  "note": "the manifest points at this resource; configuration variants (for example a version-specific file) are listed in decoded_entries with their configuration",
+  "resource": "xml/network_security_config",
+  "state": "resolved_and_decoded"
+ },
+ "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+ "references": {
+  "config_keys": [
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "AWS_SECRET",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "e3b0c44298fc1c14",
+     "kind": "resource",
+     "locator": "string/AWS_SECRET"
+    },
+    "value_length": 0,
+    "value_shape": "other_text"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "default_web_client_id",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "d8a1fd597b6e2047",
+     "kind": "resource",
+     "locator": "string/default_web_client_id"
+    },
+    "value_length": 72,
+    "value_shape": "other_text"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "enter_password",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "7014aff13517c407",
+     "kind": "resource",
+     "locator": "string/enter_password"
+    },
+    "value_length": 14,
+    "value_shape": "text_with_spaces"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "firebase_database_url",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "af3c7c068eb02e4f",
+     "kind": "resource",
+     "locator": "string/firebase_database_url"
+    },
+    "value_length": 37,
+    "value_shape": "url_shape"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "gcm_defaultSenderId",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "4c4c821b71a9af91",
+     "kind": "resource",
+     "locator": "string/gcm_defaultSenderId"
+    },
+    "value_length": 12,
+    "value_shape": "numeric_shape"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "google_api_key",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "59b745233ac87a18",
+     "kind": "resource",
+     "locator": "string/google_api_key"
+    },
+    "value_length": 39,
+    "value_shape": "google_api_key_shape"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "google_app_id",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "9ad14d43852c978e",
+     "kind": "resource",
+     "locator": "string/google_app_id"
+    },
+    "value_length": 45,
+    "value_shape": "colon_id_shape"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "google_crash_reporting_api_key",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "59b745233ac87a18",
+     "kind": "resource",
+     "locator": "string/google_crash_reporting_api_key"
+    },
+    "value_length": 39,
+    "value_shape": "google_api_key_shape"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "google_storage_bucket",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "d932069acfbc0ea2",
+     "kind": "resource",
+     "locator": "string/google_storage_bucket"
+    },
+    "value_length": 26,
+    "value_shape": "other_text"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "password_toggle_content_description",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "6aeaa6a53d09dcad",
+     "kind": "resource",
+     "locator": "string/password_toggle_content_description"
+    },
+    "value_length": 13,
+    "value_shape": "text_with_spaces"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "path_password_eye",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "efe6e4a613d85626",
+     "kind": "resource",
+     "locator": "string/path_password_eye"
+    },
+    "value_length": 233,
+    "value_shape": "text_with_spaces"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "path_password_eye_mask_strike_through",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "71a4f1ec1266e085",
+     "kind": "resource",
+     "locator": "string/path_password_eye_mask_strike_through"
+    },
+    "value_length": 78,
+    "value_shape": "text_with_spaces"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "path_password_eye_mask_visible",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "85408c86a68bef5c",
+     "kind": "resource",
+     "locator": "string/path_password_eye_mask_visible"
+    },
+    "value_length": 74,
+    "value_shape": "text_with_spaces"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "path_password_strike_through",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "52f794d24ee91ddf",
+     "kind": "resource",
+     "locator": "string/path_password_strike_through"
+    },
+    "value_length": 23,
+    "value_shape": "text_with_spaces"
+   },
+   {
+    "config": "default",
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "project_id",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "415e89aee3d9433f",
+     "kind": "resource",
+     "locator": "string/project_id"
+    },
+    "value_length": 14,
+    "value_shape": "other_text"
+   },
+   {
+    "evidence": "exact_declared",
+    "kind": "config_key",
+    "name": "com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "8212fa6953dbfdd5",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:204:meta-data"
+    },
+    "source": "manifest meta-data",
+    "value_length": 49,
+    "value_shape": "other_text"
+   }
+  ],
+  "declared_hosts": [
+   {
+    "evidence": "exact_declared",
+    "host": "b3nac.com",
+    "kind": "declared_host",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "635797249a3d9441",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:46:activity"
+    },
+    "scheme": "http",
+    "source": "intent filter of activity"
+   },
+   {
+    "evidence": "exact_declared",
+    "host": "b3nac.com",
+    "kind": "declared_host",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "635797249a3d9441",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:46:activity"
+    },
+    "scheme": "https",
+    "source": "intent filter of activity"
+   },
+   {
+    "evidence": "exact_declared",
+    "host": "rce",
+    "kind": "declared_host",
+    "ref": {
+     "apk": "InjuredAndroid.apk",
+     "digest": "3d03750c05e01381",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:76:activity"
+    },
+    "scheme": "flag13",
+    "source": "intent filter of activity"
+   }
+  ],
+  "definitions": {
+   "config_keys": "resource names that look like keys, ids or endpoints; the value is never output, only its shape and length",
+   "exact_path_strings": "path-like strings starting with a slash (exact observed text, masked, OS paths excluded); the host and the role are not known, so they are not endpoints without further evidence",
+   "exact_urls": "complete URL strings found in the APK (exact observed text, masked); not APIs and not requests that were made",
+   "heuristic_host_candidates": "dotted names with a common top-level label; may be class names or text",
+   "heuristic_ip_candidates": "four dotted numbers; may be version strings",
+   "inferred_endpoint_patterns": "strings shaped like path templates (placeholders or a version segment); inferred, low confidence"
+  },
+  "entries_by_source_class": {
+   "exact_path_strings": {},
+   "exact_urls": {
+    "dex": 9,
+    "license_notice_asset": 31,
+    "native": 12,
+    "resource": 1
+   },
+   "heuristic_host_candidates": {
+    "dex": 4
+   },
+   "heuristic_ip_candidates": {},
+   "inferred_endpoint_patterns": {}
+  },
+  "exact_path_strings": [],
+  "exact_urls": [
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 78
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.openssl.org",
+    "kind": "url",
+    "occurrences": 78,
+    "path": "/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "5e4c345c2bc9c1f1",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:1709"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "be08cd855d02e782",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:1723"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "5e4c345c2bc9c1f1",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:1757"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "be08cd855d02e782",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:1771"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "5e4c345c2bc9c1f1",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:1805"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1,
+     "native:libflutter.so": 30
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.unicode.org",
+    "kind": "url",
+    "occurrences": 31,
+    "path": "/copyright.html",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "59c09b36c7fb8b4d",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x797a80"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "59c09b36c7fb8b4d",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x797dd0"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "59c09b36c7fb8b4d",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x7d5fc0"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "59c09b36c7fb8b4d",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x7d95f0"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "59c09b36c7fb8b4d",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x7f0610"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "3bcbb6cfa97f7c0f",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9672"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 10
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "www.openssl.org",
+    "kind": "url",
+    "occurrences": 10,
+    "path": "/source/license.html",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9944ae771da299b7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:3669"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9944ae771da299b7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:3678"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9944ae771da299b7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:3872"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9944ae771da299b7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:3912"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9944ae771da299b7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:4044"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libencrypt.so": 3,
+     "native:libflutter.so": 3,
+     "native:libnative-lib.so": 3
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "android.googlesource.com",
+    "kind": "url",
+    "occurrences": 9,
+    "path": "/toolchain/llvm-project",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "ea5cbf5d20730bae",
+      "entry": "lib/arm64-v8a/libencrypt.so",
+      "kind": "native_string",
+      "locator": "offset:0x32028"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6a400ae885140252",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x864ac8"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "ea5cbf5d20730bae",
+      "entry": "lib/arm64-v8a/libnative-lib.so",
+      "kind": "native_string",
+      "locator": "offset:0x32028"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "ea5cbf5d20730bae",
+      "entry": "lib/armeabi-v7a/libencrypt.so",
+      "kind": "native_string",
+      "locator": "offset:0x19011"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6a400ae885140252",
+      "entry": "lib/armeabi-v7a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x5efde5"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libflutter.so": 6
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 6,
+    "path": "/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9266d2a036586fbd",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xfc9bb"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9266d2a036586fbd",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xfca6f"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9266d2a036586fbd",
+      "entry": "lib/armeabi-v7a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xa60c3"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9266d2a036586fbd",
+      "entry": "lib/armeabi-v7a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xa6177"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9266d2a036586fbd",
+      "entry": "lib/x86_64/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x104b07"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libapp.so": 3
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "api.flutter.dev",
+    "kind": "url",
+    "occurrences": 3,
+    "path": "/flutter/material/Scaffold/of.html",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "b4c00568fdd114b5",
+      "entry": "lib/arm64-v8a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x422a76"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "b4c00568fdd114b5",
+      "entry": "lib/armeabi-v7a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x47bea2"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "b4c00568fdd114b5",
+      "entry": "lib/x86_64/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x427696"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libapp.so": 3
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "b3nac.com",
+    "kind": "url",
+    "occurrences": 3,
+    "path": "",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "a228db0469f75d41",
+      "entry": "lib/arm64-v8a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x421140"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "a228db0469f75d41",
+      "entry": "lib/armeabi-v7a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x47aa44"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "a228db0469f75d41",
+      "entry": "lib/x86_64/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x425d60"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libflutter.so": 3
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "fuchsia.googlesource.com",
+    "kind": "url",
+    "occurrences": 3,
+    "path": "/a/third_party/llvm-project",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "355f488588516665",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x864ba3"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "355f488588516665",
+      "entry": "lib/armeabi-v7a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x5efec0"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "355f488588516665",
+      "entry": "lib/x86_64/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0x95186b"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libflutter.so": 3
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.microsoft.com",
+    "kind": "url",
+    "occurrences": 3,
+    "path": "/en-us/research/wp-content/uploads/{num}/{num}/p1000-loop.pdf",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "cbccc81cc4a628cf",
+      "entry": "lib/arm64-v8a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xf79a2"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "cbccc81cc4a628cf",
+      "entry": "lib/armeabi-v7a/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xa10bc"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "cbccc81cc4a628cf",
+      "entry": "lib/x86_64/libflutter.so",
+      "kind": "native_string",
+      "locator": "offset:0xffc5a"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 3
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.unicode.org",
+    "kind": "url",
+    "occurrences": 3,
+    "path": "/Public/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6fbd9dfa4f23af09",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9648"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "21d430d39ff32756",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9653"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6fbd9dfa4f23af09",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9657"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libapp.so": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "api.flutter.dev",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/flutter/dart-ui/ChannelBuffers-class.html8",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6115e2adbf84e527",
+      "entry": "lib/arm64-v8a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x42db7d"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6115e2adbf84e527",
+      "entry": "lib/x86_64/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x43279d"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libapp.so": 2
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "b3nac.com",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/Epic_Awesomeness",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "2639b1e434ca0af2",
+      "entry": "lib/arm64-v8a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x421050"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "2639b1e434ca0af2",
+      "entry": "lib/x86_64/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x425c70"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/firebase/firebase-android-sdk",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "bbb22fed60781dbd",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[702]"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "4b18be19657b932f",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[1234]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/mit-plv/fiat-crypto/blob/master/AUTHORS",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "88956cebec7acb6d",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:4169"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "88956cebec7acb6d",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:4323"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "result42.com",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "04094106d83b199e",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:14944"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "04094106d83b199e",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:14974"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "source.icu-project.org",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/repos/icu/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "577f1e24785241e9",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9649"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "577f1e24785241e9",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9658"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.opensource.org",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/licenses/bsd-license.php",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "1ba3d6eaad0e4e97",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:14603"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "1ba3d6eaad0e4e97",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:14632"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.unicode.org",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/reports/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6fbd9dfa4f23af09",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9648"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6fbd9dfa4f23af09",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9657"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.unicode.org",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/cldr/data/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "577f1e24785241e9",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9649"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "577f1e24785241e9",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9658"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.unicode.org",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/utility/trac/browser/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "c8857a4ca43882b0",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9650"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "c8857a4ca43882b0",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9659"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 2
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.winimage.com",
+    "kind": "url",
+    "occurrences": 2,
+    "path": "/zLibDll/minizip.html",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "e268626c8a5e1625",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:14941"
+     },
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "e268626c8a5e1625",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:14968"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "native:libapp.so": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "api.flutter.dev",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/flutter/dart-ui/ChannelBuffers-class.html",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "a6f8dd8a2b8d4e42",
+      "entry": "lib/armeabi-v7a/libapp.so",
+      "kind": "native_string",
+      "locator": "offset:0x484819"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "casper.beckman.uiuc.edu",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/~c-tsai4",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "c3d37282be1674c9",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9412"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": true,
+    "host": "cloud.google.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "d3ccd477e93954db",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[3856]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "console.firebase.google.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "c1f32cfaee0ef6c9",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[9836]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "drifty.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "83d3682881b88ce7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:4707"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": true,
+    "host": "firebase.google.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/docs/database/ios/structure-data",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9620d0b5c94aae30",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[3305]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": true,
+    "host": "firebase.google.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/docs/database/android/retrieve-data",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9620d0b5c94aae30",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[3305]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "ftp.sgi.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/graphics/tiff/TIFF6.ps.gz",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "72317efbbca205e2",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11215"
+     }
+    ],
+    "scheme": "ftp",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/flutter/flutter/issues/2897).It",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "58d2a5dd67d73b1b",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[12515]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/veer66/lao-dictionary",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "6d46d9c74b0eec7a",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9186"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/veer66/lao-dictionary/blob/master/Lao-Dictionary.txt",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "693dddc760606723",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9187"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "github.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/veer66/lao-dictionary/blob/master/Lao-Dictionary-LICENSE.txt",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "886c3ad68cf54dc8",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9188"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "resource": 1
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "injuredandroid.firebaseio.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "af3c7c068eb02e4f",
+      "kind": "resource",
+      "locator": "string/firebase_database_url"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "llvm.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "3551e69e9b74e92e",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:10151"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "localhost",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "8605b8ba08c20d42",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[16910]"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "m.do.co",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/c/{id}",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "70fbf83acbf545fa",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[16917]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "mozilla.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/MPL/{num}.0/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "50ef14065ce8b3f0",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11996"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "mozilla.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/MPL/{num}.0/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "e954a029b1362496",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:12348"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "oss.sgi.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/projects/FreeB",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "32f802e82f41574e",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9830"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "plus.google.com",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "3dcaa8890b89daf1",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[16918]"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "rtfm.mit.edu",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/pub/usenet/news.answers/jpeg-faq/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "f0b846214503c287",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11236"
+     }
+    ],
+    "scheme": "ftp",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.ecma-international.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/publications/techreports/E-TR-098.htm",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "866d430626c697f7",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11209"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.faqs.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/faqs/jpeg-faq",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "95953c33a498a17b",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11234"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "www.freetype.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "30c32068b1c796e9",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:6074"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.ijg.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/files/Wallace.JPEG.pdf",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "b6ebc0bacc86404b",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11175"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.ijg.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/files/jfif.ps.gz",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "e62a24f34fc09938",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11211"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.ijg.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/files/jfif.txt.gz",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "9d67370777a7dafd",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11212"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.ijg.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/files/",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "4552b4f4b8b7363f",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:11220"
+     }
+    ],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   },
+   {
+    "by_source": {
+     "license_notice_asset:NOTICES": 1
+    },
+    "evidence": "embedded_in_text",
+    "fragment_dropped": false,
+    "host": "www.unicode.org",
+    "kind": "url",
+    "occurrences": 1,
+    "path": "/copyright.html",
+    "port": null,
+    "query_names": [],
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "b306c2c8420f8618",
+      "entry": "assets/flutter_assets/NOTICES",
+      "kind": "asset_text",
+      "locator": "line:9549"
+     }
+    ],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false
+   }
+  ],
+  "heuristic_host_candidates": [
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "heuristic_candidate",
+    "host": "facebook.com",
+    "kind": "host_candidate",
+    "occurrences": 1,
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "31193328f8e21dfb",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[15158]"
+     }
+    ]
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "heuristic_candidate",
+    "host": "github.com",
+    "kind": "host_candidate",
+    "occurrences": 1,
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "3aeb002460381c6f",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[16717]"
+     }
+    ]
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "heuristic_candidate",
+    "host": "playgames.google.com",
+    "kind": "host_candidate",
+    "occurrences": 1,
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "603d6a0556adf1d9",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[19119]"
+     }
+    ]
+   },
+   {
+    "by_source": {
+     "dex:classes.dex": 1
+    },
+    "evidence": "heuristic_candidate",
+    "host": "twitter.com",
+    "kind": "host_candidate",
+    "occurrences": 1,
+    "refs": [
+     {
+      "apk": "InjuredAndroid.apk",
+      "digest": "3c8b2bbd5af1180d",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[21449]"
+     }
+    ]
+   }
+  ],
+  "heuristic_ip_candidates": [],
+  "inferred_endpoint_patterns": [],
+  "other_uri_strings_not_network": 7,
+  "well_known_namespace_urls_omitted": 27
+ },
+ "resources": {
+  "counts_by_type": {
+   "anim": 42,
+   "animator": 19,
+   "attr": 702,
+   "bool": 4,
+   "color": 208,
+   "dimen": 328,
+   "drawable": 170,
+   "id": 388,
+   "integer": 23,
+   "interpolator": 11,
+   "layout": 142,
+   "menu": 1,
+   "mipmap": 10,
+   "plurals": 1,
+   "string": 203,
+   "style": 674,
+   "xml": 6
+  },
+  "default_string_values": 201,
+  "per_apk": {
+   "InjuredAndroid.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 86,
+    "string_values_by_config_top": [
+     [
+      "default",
+      201
+     ],
+     [
+      "ca",
+      49
+     ],
+     [
+      "da",
+      49
+     ],
+     [
+      "fa",
+      49
+     ],
+     [
+      "ja",
+      49
+     ],
+     [
+      "ka",
+      49
+     ],
+     [
+      "pa",
+      49
+     ],
+     [
+      "ta",
+      49
+     ]
+    ],
+    "string_values_default_config": 201,
+    "string_values_total": 4272
+   }
+  },
+  "value_types_counted_not_decoded": {
+   "anim": 42,
+   "animator": 19,
+   "attr": 702,
+   "bool": 4,
+   "color": 208,
+   "dimen": 328,
+   "drawable": 170,
+   "id": 388,
+   "integer": 23,
+   "interpolator": 11,
+   "layout": 142,
+   "menu": 1,
+   "mipmap": 10,
+   "plurals": 1,
+   "style": 674
+  },
+  "xml_resources": [
+   {
+    "apk": "InjuredAndroid.apk",
+    "config": "default",
+    "decoded": true,
+    "name": "file_paths",
+    "path": "res/xml/file_paths.xml",
+    "root_element": "paths"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "config": "default",
+    "decoded": true,
+    "name": "network_security_config",
+    "path": "res/xml/network_security_config.xml",
+    "root_element": "network-security-config"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "config": "default",
+    "decoded": true,
+    "name": "standalone_badge",
+    "path": "res/xml/standalone_badge.xml",
+    "root_element": "badge"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "config": "default",
+    "decoded": true,
+    "name": "standalone_badge_gravity_bottom_end",
+    "path": "res/xml/standalone_badge_gravity_bottom_end.xml",
+    "root_element": "badge"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "config": "default",
+    "decoded": true,
+    "name": "standalone_badge_gravity_bottom_start",
+    "path": "res/xml/standalone_badge_gravity_bottom_start.xml",
+    "root_element": "badge"
+   },
+   {
+    "apk": "InjuredAndroid.apk",
+    "config": "default",
+    "decoded": true,
+    "name": "standalone_badge_gravity_top_start",
+    "path": "res/xml/standalone_badge_gravity_top_start.xml",
+    "root_element": "badge"
+   }
+  ],
+  "xml_resources_total": 6
+ },
+ "scan_problems": [],
+ "schema": "me.static-analysis/1",
+ "tools": {
+  "available": {
+   "aapt2": true,
+   "apksigner": true,
+   "baksmali": true,
+   "dexdump": true,
+   "strings": true
+  },
+  "versions": {
+   "aapt2": "Android Asset Packaging Tool (aapt) 2.19-debian",
+   "apksigner": "0.9",
+   "baksmali": "baksmali 2.5.2.git2771eae-debian (http://smali.org)"
+  }
+ },
+ "zip": {
+  "InjuredAndroid.apk": {
+   "by_class": {
+    "asset": {
+     "count": 9,
+     "size": 7895595
+    },
+    "dex": {
+     "count": 1,
+     "size": 3706896
+    },
+    "manifest": {
+     "count": 1,
+     "size": 14712
+    },
+    "meta_inf": {
+     "count": 69,
+     "size": 224570
+    },
+    "native_lib": {
+     "count": 12,
+     "size": 42017248
+    },
+    "other": {
+     "count": 20,
+     "size": 25319
+    },
+    "resource_file": {
+     "count": 326,
+     "size": 444382
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 624300
+    },
+    "resource_xml": {
+     "count": 445,
+     "size": 412344
+    }
+   },
+   "entries_total": 884
+  }
+ }
+}

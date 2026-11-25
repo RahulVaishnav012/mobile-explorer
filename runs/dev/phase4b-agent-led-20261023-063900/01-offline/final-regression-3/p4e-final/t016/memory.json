@@ -1,0 +1,310 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "t016",
+ "package": "com.sim.app",
+ "updated": "2026-10-23T07:09:35-0400",
+ "final": false,
+ "order": [
+  "S0001",
+  "S0002"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "2ce7966ccdcd91c2",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "label": "Show sheet",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "c112256fc99f5075",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Show sheet",
+      "label": "Show sheet",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     },
+     "base": "c112256fc99f5075",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "17135f5de198e490",
+     "label": "Tick",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "17135f5de198e490",
+      "class": "android.widget.Button",
+      "resource_id": "id/tick",
+      "text": "Tick",
+      "label": "Tick",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "17135f5de198e490",
+     "abs": null,
+     "seen": 1
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "8dfcd727ccd451a4",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "ref": null,
+     "to_family": "8dfcd727ccd451a4",
+     "from_state": "S0001",
+     "from_family": "2ce7966ccdcd91c2"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "bottom_sheet",
+    "marking": "inferred",
+    "confidence": "weak",
+    "signals": [
+     "partial_window_anchored_at_bottom",
+     "no explicit sheet id"
+    ],
+    "bounds": [
+     0,
+     1500,
+     1080,
+     2160
+    ],
+    "basis": "partial-size sole window: partial_window_anchored_at_bottom, no explicit sheet id"
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "54c2d1585c46f96c",
+     "label": "Close sheet",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "54c2d1585c46f96c",
+      "class": "android.widget.Button",
+      "resource_id": "id/sheet_close",
+      "text": "Close sheet",
+      "label": "Close sheet",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "54c2d1585c46f96c",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "df5a3243b4841103",
+     "label": "Close account",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_dialog_unsupported",
+     "reason": "dialog control is not a clearly understood, non-consequential action",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "df5a3243b4841103",
+      "class": "android.widget.Button",
+      "resource_id": "id/sheet_account",
+      "text": "Close account",
+      "label": "Close account",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "base": "df5a3243b4841103",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": {
+    "supported": true,
+    "reason": "dialog text and actions are understood and local",
+    "texts": [
+     "Fixture bottom sheet"
+    ],
+    "policy_exceptions_used": [
+     "Close sheet"
+    ]
+   },
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  }
+ ],
+ "outcomes": {
+  "new_state": 1
+ },
+ "counters": {
+  "actions_attempted": 1,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "17135f5de198e490",
+   "type": "tap",
+   "label": "Tick",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "54c2d1585c46f96c",
+   "type": "tap",
+   "label": "Close sheet",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "resumed_from": null
+}

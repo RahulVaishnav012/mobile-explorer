@@ -1,0 +1,20 @@
+Real CLI with a host alias that cannot resolve (no-such-host-closure-audit). A refusal that reached the host would exit 69; a refusal before mutation exits 64 and creates no run directory.
+-- missing acknowledgment
+  [reset, no ack] exit=64 code=recovery_acknowledgment_required run-dirs-created=0
+  [clean reinstall, no ack] exit=64 code=recovery_acknowledgment_required run-dirs-created=0
+-- mismatched acknowledgment
+  [reset, ack for the other operation] exit=64 code=recovery_acknowledgment_required run-dirs-created=0
+  [reset, ack for another package] exit=64 code=recovery_acknowledgment_required run-dirs-created=0
+  [reset, free-text ack] exit=64 code=recovery_acknowledgment_required run-dirs-created=0
+  [clean reinstall, ack for reset] exit=64 code=recovery_acknowledgment_required run-dirs-created=0
+-- existing gates still refuse first, even with a matching acknowledgment
+  [protected package] exit=64 code=protected_package run-dirs-created=0
+  [authorization for another package] exit=64 code=authorization_required run-dirs-created=0
+  [no authorization at all] exit=64 code=authorization_required run-dirs-created=0
+-- dry run needs no acknowledgment (reaches the host layer, then fails 69 because the host does not exist)
+  [reset --dry-run, no ack] exit=69 code=runner_unavailable run-dirs-created=1
+-- control: a correct acknowledgment passes the gate and reaches the host layer (69 = unreachable host)
+  [reset, correct ack] exit=69 code=runner_unavailable run-dirs-created=2
+-- refusal text (disclosure and the exact flag):
+  reset cannot be undone from the backup: A verified /data/data backup does NOT preserve Android Keystore keys (for example the AndroidX master key behind EncryptedSharedPreferences), runtime permission grants, the app uid after a reinstall, or process state. Clearing the data or uninstalling the app deletes the app's keystore keys; restoring the backup afterwards restores the files only, so data encrypted with a deleted key is 
+  expected_flag: --acknowledge-recovery-limits reset:b3nac.injuredandroid

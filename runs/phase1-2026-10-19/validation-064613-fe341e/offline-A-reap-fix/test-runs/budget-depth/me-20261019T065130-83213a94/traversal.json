@@ -1,0 +1,102 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0003",
+   "to": "S0004",
+   "outcome": "new_state"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0004",
+   "depth": 1
+  }
+ ],
+ "backtracks": 0,
+ "restores": 3,
+ "max_depth_seen": 1,
+ "skipped": [
+  {
+   "state": "S0002",
+   "element": null,
+   "reason": "max_depth"
+  },
+  {
+   "state": "S0003",
+   "element": null,
+   "reason": "max_depth"
+  },
+  {
+   "state": "S0004",
+   "element": null,
+   "reason": "max_depth"
+  }
+ ],
+ "counts": {
+  "states": 4,
+  "actions_attempted": 3,
+  "outcomes": {
+   "new_state": 3
+  },
+  "backtracks": 0,
+  "restores": 3,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+ },
+ "budget": {
+  "max_depth": 1,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ }
+}

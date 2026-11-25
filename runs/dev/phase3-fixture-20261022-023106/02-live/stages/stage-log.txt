@@ -1,0 +1,58 @@
+2026-10-22T02:33:51-04:00 stage 01-apk-info: me.py apk-info --package me.fixture.statelab --apk-set /home/kali/.me-runs/me-20261022T023500-f1x7ure0/lifecycle/apk
+2026-10-22T02:33:55-04:00 stage 01-apk-info rc=0
+2026-10-22T02:34:15-04:00 stage 02-status-before: me.py status --package me.fixture.statelab
+2026-10-22T02:34:18-04:00 stage 02-status-before rc=0
+2026-10-22T02:34:20-04:00 stage 03-install-dry: me.py install --package me.fixture.statelab --apk-set /home/kali/.me-runs/me-20261022T023500-f1x7ure0/lifecycle/apk --mode fresh --authorize install:me.fixture.statelab --dry-run
+2026-10-22T02:34:25-04:00 stage 03-install-dry rc=0
+2026-10-22T02:34:35-04:00 stage 04-install: me.py install --package me.fixture.statelab --apk-set /home/kali/.me-runs/me-20261022T023500-f1x7ure0/lifecycle/apk --mode fresh --authorize install:me.fixture.statelab
+2026-10-22T02:34:42-04:00 stage 04-install rc=0
+2026-10-22T02:34:44-04:00 stage 05-status-after: me.py status --package me.fixture.statelab
+2026-10-22T02:34:46-04:00 stage 05-status-after rc=0
+2026-10-22T03:05:45-04:00 stage 06-launch: me.py launch --package me.fixture.statelab --authorize launch:me.fixture.statelab
+2026-10-22T03:05:47-04:00 stage 06-launch rc=69
+2026-10-22T03:05:49-04:00 stage 07-observe-basic: me.py observe --package me.fixture.statelab --authorized --step capture --step capture --step capture --step tap:Tick --step tap:Tick --step capture
+2026-10-22T03:05:50-04:00 stage 07-observe-basic rc=69
+2026-10-22T03:13:44-04:00 stage 06-launch: me.py launch --package me.fixture.statelab --authorize launch:me.fixture.statelab
+2026-10-22T03:13:51-04:00 stage 06-launch rc=0
+2026-10-22T03:13:53-04:00 stage 07-observe-basic: me.py observe --package me.fixture.statelab --authorized --step capture --step capture --step capture --step tap:Tick --step tap:Tick --step capture
+2026-10-22T03:14:35-04:00 stage 07-observe-basic rc=70
+2026-10-22T03:14:43-04:00 stage 08-observe-retry: me.py observe --package me.fixture.statelab --authorized --step capture --step capture --step capture
+2026-10-22T03:15:32-04:00 stage 08-observe-retry rc=0
+2026-10-22T03:15:42-04:00 stage 09-dialog: me.py observe --package me.fixture.statelab --authorized --step capture --step tap:Show dialog --step capture --step back --step capture
+2026-10-22T03:16:54-04:00 stage 09-dialog rc=0
+2026-10-22T03:16:56-04:00 stage 10-sheet: me.py observe --package me.fixture.statelab --authorized --step capture --step tap:Show bottom sheet --step capture --step tap:Close sheet --step capture
+2026-10-22T03:18:16-04:00 stage 10-sheet rc=0
+2026-10-22T03:18:18-04:00 stage 11-scroll: me.py observe --package me.fixture.statelab --authorized --step capture --step scroll-down:2 --step capture --step scroll-down:12 --step scroll-up:end --step capture --step scroll-down:end --step scroll-up:end --step capture
+2026-10-22T03:21:27-04:00 stage 11-scroll rc=70
+2026-10-22T03:21:30-04:00 stage 12-ticks: me.py observe --package me.fixture.statelab --authorized --step capture --step tap:Tick --step capture --step tap:Tick --step capture
+2026-10-22T03:22:58-04:00 stage 12-ticks rc=0
+2026-10-22T03:23:29-04:00 stage 13-scroll: me.py observe --package me.fixture.statelab --authorized --step scroll-up:end --step capture --step scroll-down:end --step capture --step scroll-down:3 --step scroll-up:end --step capture --step scroll-down:2 --step scroll-up:2 --step capture
+2026-10-22T03:27:50-04:00 stage 13-scroll rc=70
+2026-10-22T03:40:00-04:00 stage F1-main-counters: me.py observe --package me.fixture.statelab --authorized --step capture --step capture --step tap:Tick --step capture --step tap:Tick --step capture
+2026-10-22T03:41:46-04:00 stage F1-main-counters rc=0
+2026-10-22T03:41:48-04:00 stage F2-dialog: me.py observe --package me.fixture.statelab --authorized --step capture --step tap:Show dialog --step capture --step back --step capture
+2026-10-22T03:43:01-04:00 stage F2-dialog rc=0
+2026-10-22T03:43:03-04:00 stage F3-sheet: me.py observe --package me.fixture.statelab --authorized --step capture --step tap:Show bottom sheet --step capture --step tap:Close sheet --step capture
+2026-10-22T03:45:02-04:00 stage F3-sheet rc=0
+2026-10-22T03:45:44-04:00 stage F4-scroll: me.py observe --package me.fixture.statelab --authorized --step scroll-up:end --step capture --step scroll-down:end --step capture --step scroll-down:3 --step scroll-up:end --step capture --step scroll-down:2 --step scroll-up:2 --step capture
+2026-10-22T03:46:30-04:00 stage F4-scroll rc=70
+2026-10-22T03:47:34-04:00 stage F4b-scroll: me.py observe --package me.fixture.statelab --authorized --step scroll-up:end --step capture --step scroll-down:end --step capture --step scroll-down:3 --step scroll-up:end --step capture --step scroll-down:2 --step scroll-up:2 --step capture
+2026-10-22T03:52:20-04:00 stage F4b-scroll rc=0
+2026-10-22T03:52:36-04:00 stage F5-stop: me.py stop --package me.fixture.statelab --authorize stop:me.fixture.statelab
+2026-10-22T03:52:41-04:00 stage F5-stop rc=0
+2026-10-22T03:52:43-04:00 stage F6-launch: me.py launch --package me.fixture.statelab --authorize launch:me.fixture.statelab
+2026-10-22T03:52:50-04:00 stage F6-launch rc=0
+2026-10-22T03:52:55-04:00 stage F7-observe-after-launch: me.py observe --package me.fixture.statelab --authorized --step capture
+2026-10-22T03:53:24-04:00 stage F7-observe-after-launch rc=0
+2026-10-22T03:53:26-04:00 stage F8-restart: me.py restart --package me.fixture.statelab --authorize restart:me.fixture.statelab
+2026-10-22T03:53:34-04:00 stage F8-restart rc=0
+2026-10-22T03:53:39-04:00 stage F9-observe-after-restart: me.py observe --package me.fixture.statelab --authorized --step capture
+2026-10-22T03:54:10-04:00 stage F9-observe-after-restart rc=0
+2026-10-22T03:57:24-04:00 stage G1-stop: me.py stop --package me.fixture.statelab --authorize stop:me.fixture.statelab
+2026-10-22T03:57:31-04:00 stage G1-stop rc=0
+2026-10-22T03:57:33-04:00 stage G2-injured-compare: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-22T03:57:38-04:00 stage G2-injured-compare rc=0
+2026-10-22T05:08:56-04:00 stage G3-injured-final: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-22T05:09:00-04:00 stage G3-injured-final rc=0
+2026-10-22T05:09:02-04:00 stage G4-fixture-status: me.py status --package me.fixture.statelab
+2026-10-22T05:09:03-04:00 stage G4-fixture-status rc=0

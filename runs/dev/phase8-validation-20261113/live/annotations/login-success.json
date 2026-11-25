@@ -1,0 +1,7 @@
+{"account": {"ref": "acct-fixture-1", "approved": true},
+ "auth_state_before": {"state": "anonymous", "evidence_texts": ["Signed out"]},
+ "auth_state_after": {"state": "authenticated", "evidence_texts": ["Signed in", "Welcome back"]},
+ "expect_texts": ["Signed in", "Welcome back", "Login succeeded"], "expect_absent": ["Signed out"],
+ "preconditions": ["the fixture account exists (registered earlier)", "no session is open (signed out)", "session timeout is the default 600 seconds"],
+ "secret_env": ["ME_FIX_EMAIL", "ME_FIX_PW", "ME_FIX_PW2", "ME_FIX_PW_WRONG", "ME_FIX_RESET_CODE"],
+ "notes": "observation of the UI only: the fixture is a controlled test mechanism, no backend security was verified"}

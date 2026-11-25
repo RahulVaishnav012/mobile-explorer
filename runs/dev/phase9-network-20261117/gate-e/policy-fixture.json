@@ -1,0 +1,28 @@
+{
+ "mode": "proxy",
+ "capture_host": "execution",
+ "proxy": {
+  "confdir": "$HOME/me-engines/mitmproxy-conf",
+  "mitmdump": "$HOME/me-engines/mitmproxy/bin/mitmdump",
+  "port": 18095,
+  "device_endpoint": "127.0.0.1:18095",
+  "ssl_verify_upstream_trusted_ca": "$HOME/me-engines/netlab-server/server-cert.pem",
+  "connection_strategy": "lazy",
+  "upstream_cert": false,
+  "route_upstream": [
+   {"from_host": "netlab.test", "from_port": 18081, "to_host": "127.0.0.1", "to_port": 18081},
+   {"from_host": "netlab.test", "from_port": 18443, "to_host": "127.0.0.1", "to_port": 18443}
+  ]
+ },
+ "https": {"mode": "intercept", "decision": "approved"},
+ "bodies": {"enabled": true, "aggregate_bytes": 67108864},
+ "full_capture": {
+  "enabled": true,
+  "sensitive_authorized": true,
+  "dir": "/home/kali/me-protected-evidence/phase9-gate-e-fixture",
+  "min_free_bytes": 2147483648,
+  "max_total_bytes": 1073741824,
+  "decode": true
+ },
+ "poll_seconds": 5
+}

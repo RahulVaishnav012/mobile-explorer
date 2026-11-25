@@ -1,0 +1,235 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "cf878244870cde7f",
+ "fingerprint": "cf878244870cde7f",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "cf878244870cde7f"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/inbox",
+   "text": "Inbox (1)",
+   "label": "Inbox (1)",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "74850d9c39"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tick",
+   "text": "Tick",
+   "label": "Tick",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "459cd0ce0e"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0005",
+  "C0006"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "9f129185f41d659d",
+  "l2": "2643181fd9de813c",
+  "l3": "b7d8f4d157dfea84",
+  "content_outside": "cc7005657328259b",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "9db29c3c7cbcab7b",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 7,
+  "observations": 7,
+  "changed_observations": 6,
+  "first": {
+   "t": "2026-10-27T08:24:30-0400",
+   "values": {
+    "Button#inbox": "Inbox (2)",
+    "TextView#counter": "Clock 2"
+   }
+  },
+  "last": {
+   "t": "2026-10-27T08:24:30-0400",
+   "values": {
+    "Button#inbox": "Inbox (19)",
+    "TextView#counter": "Ticks 1"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-10-27T08:24:30-0400",
+    "values": {
+     "Button#inbox": "Inbox (2)",
+     "TextView#counter": "Clock 2"
+    }
+   },
+   {
+    "t": "2026-10-27T08:24:30-0400",
+    "values": {
+     "Button#inbox": "Inbox (13)",
+     "TextView#counter": "Clock 13"
+    }
+   },
+   {
+    "t": "2026-10-27T08:24:30-0400",
+    "values": {
+     "Button#inbox": "Inbox (14)",
+     "TextView#counter": "Clock 14"
+    }
+   },
+   {
+    "t": "2026-10-27T08:24:30-0400",
+    "values": {
+     "Button#inbox": "Inbox (17)",
+     "TextView#counter": "Clock 17"
+    }
+   },
+   {
+    "t": "2026-10-27T08:24:30-0400",
+    "values": {
+     "Button#inbox": "Inbox (18)",
+     "TextView#counter": "Clock 18"
+    }
+   },
+   {
+    "t": "2026-10-27T08:24:30-0400",
+    "values": {
+     "Button#inbox": "Inbox (19)",
+     "TextView#counter": "Ticks 1"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "116894d21aeecef7",
+   "label": "Inbox (1)",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "116894d21aeecef7",
+    "class": "android.widget.Button",
+    "resource_id": "id/inbox",
+    "text": "Inbox (1)",
+    "label": "Inbox (1)",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "17135f5de198e490",
+   "label": "Tick",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "local content effect: outside_content",
+   "aid": "A0005",
+   "to": null,
+   "effect": "local_content",
+   "el": {
+    "key": "17135f5de198e490",
+    "class": "android.widget.Button",
+    "resource_id": "id/tick",
+    "text": "Tick",
+    "label": "Tick",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

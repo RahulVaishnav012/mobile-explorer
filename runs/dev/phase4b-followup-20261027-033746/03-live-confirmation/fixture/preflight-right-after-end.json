@@ -1,0 +1,26 @@
+{
+ "kv": {
+  "devices_ready": "emulator-5554,",
+  "target_installed": "1",
+  "foreground": "me.fixture.statelab",
+  "locks": "emulator-5554,",
+  "forwards": "0",
+  "ui2_server_procs": "0",
+  "appium_procs": "2",
+  "mobilecli_procs": "0",
+  "maestro_procs": "0",
+  "owned": "2",
+  "listeners": "1",
+  "fixed_run_dirs": "",
+  "canary": "",
+  "qemu": "54247,"
+ },
+ "ok": false,
+ "blockers": [
+  "device lock(s) present, ownership unproven: emulator-5554,",
+  "an Appium server is running (appium_procs='2')",
+  "run-owned (ME_RUN_ID) processes exist (owned='2')",
+  "ports used by the tests are already listening (listeners='1')",
+  "foreground app is 'me.fixture.statelab': another user/tool may be using the device"
+ ]
+}

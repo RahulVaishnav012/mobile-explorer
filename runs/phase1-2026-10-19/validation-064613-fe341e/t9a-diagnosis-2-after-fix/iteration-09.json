@@ -1,0 +1,705 @@
+{
+ "idx": 9,
+ "run_id": "me-20261019T070151-aceda08a",
+ "engine_error_ok": true,
+ "host_minus_local_s": 1.414,
+ "clock_uncertainty_s": 0.126,
+ "marks_local": {
+  "session_enter": 1792407713.94,
+  "server_ready": 1792407717.413,
+  "body_done": 1792407717.951,
+  "session_exited": 1792407720.728,
+  "owned_probe_done": 1792407721.611
+ },
+ "owned_at_assertion_probe": "0",
+ "runner_events": [
+  {
+   "kind": "daemon_started",
+   "name": "appium",
+   "pid": 280384
+  },
+  {
+   "kind": "tunnel_closed",
+   "pid": 151538
+  },
+  {
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261019T070151-aceda08a found=4 survivors=0 passes=2"
+  },
+  {
+   "kind": "cleanup_hook",
+   "name": "appium_uiautomator2_server",
+   "status": "ok"
+  },
+  {
+   "kind": "forward_removed",
+   "result": "NOT_PRESENT"
+  },
+  {
+   "kind": "lock_release",
+   "result": "RELEASED"
+  }
+ ],
+ "samples": [
+  {
+   "t": 1792407713.046,
+   "lock_owner": null,
+   "procs": []
+  },
+  {
+   "t": 1792407715.595,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": []
+  },
+  {
+   "t": 1792407716.185,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 0
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407716.437,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 0
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407716.463,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 0
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280420,
+     "ppid": 280417,
+     "state": "S",
+     "start": 1792407715.8,
+     "comm": "sleep",
+     "cmd": "sleep 0.5 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407716.968,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 0
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280433,
+     "ppid": 280417,
+     "state": "S",
+     "start": 1792407716.31,
+     "comm": "sleep",
+     "cmd": "sleep 0.5 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407717.462,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 0
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280449,
+     "ppid": 280417,
+     "state": "R",
+     "start": 1792407716.81,
+     "comm": "curl",
+     "cmd": "curl -sf http://127.0.0.1:4733/status ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407717.486,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 0
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280450,
+     "ppid": 280417,
+     "state": "S",
+     "start": 1792407716.82,
+     "comm": "sleep",
+     "cmd": "sleep 0.5 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407717.971,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 1
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407717.997,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 2
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280416,
+     "ppid": 280411,
+     "state": "S",
+     "start": 1792407715.79,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 45 bash -c for i in $(seq 1 40); do curl -sf http://127.0.0.1:4733/status && exit 0; sleep 0.5; done; exit 1 ",
+     "sockets": 0
+    },
+    {
+     "pid": 280417,
+     "ppid": 280416,
+     "state": "R",
+     "start": 1792407715.79,
+     "comm": "bash",
+     "cmd": "",
+     "sockets": null
+    }
+   ]
+  },
+  {
+   "t": 1792407718.022,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 1
+    },
+    {
+     "pid": 280387,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407718.195,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 1
+    },
+    {
+     "pid": 280477,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407717.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407719.494,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "R",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 2
+    },
+    {
+     "pid": 280477,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407717.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407719.521,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 1
+    },
+    {
+     "pid": 280477,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407717.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407720.193,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280384,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407715.52,
+     "comm": "bash",
+     "cmd": "bash -c \nRID=\"$1\"; SER=\"$2\"; MAXS=\"$3\"; CMD=\"$4\"\nbash -c \"$CMD\" &\nchild=$!\nstart=$(date +%s); reason=\"\"\nwhile kill -0 \"$child\" 2>/dev/null; do\n  sleep 2\n  now=$",
+     "sockets": 0
+    },
+    {
+     "pid": 280385,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407715.53,
+     "comm": "node",
+     "cmd": "node /home/kali/me-engines/appium/node_modules/.bin/appium --address 127.0.0.1 --port 4733 --log-level info ",
+     "sockets": 1
+    },
+    {
+     "pid": 280848,
+     "ppid": 280384,
+     "state": "S",
+     "start": 1792407719.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407720.244,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 280848,
+     "ppid": 1,
+     "state": "S",
+     "start": 1792407719.53,
+     "comm": "sleep",
+     "cmd": "sleep 2 ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407720.954,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": []
+  },
+  {
+   "t": 1792407721.888,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": [
+    {
+     "pid": 281583,
+     "ppid": 281578,
+     "state": "S",
+     "start": 1792407721.22,
+     "comm": "timeout",
+     "cmd": "timeout -k 3 25 bash -c /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell am force-stop io.appium.uiautomator2.server </dev/null ",
+     "sockets": 0
+    },
+    {
+     "pid": 281584,
+     "ppid": 281583,
+     "state": "S",
+     "start": 1792407721.22,
+     "comm": "bash",
+     "cmd": "bash -c /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell am force-stop io.appium.uiautomator2.server </dev/null ",
+     "sockets": 0
+    }
+   ]
+  },
+  {
+   "t": 1792407721.916,
+   "lock_owner": "me-20261019T070151-aceda08a",
+   "procs": []
+  },
+  {
+   "t": 1792407722.415,
+   "lock_owner": null,
+   "procs": []
+  },
+  {
+   "t": 1792407727.063,
+   "end": true
+  }
+ ]
+}

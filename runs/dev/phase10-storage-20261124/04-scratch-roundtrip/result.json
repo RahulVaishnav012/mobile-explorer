@@ -1,0 +1,116 @@
+{
+ "checks": [
+  {
+   "name": "root verified by the bounded probe",
+   "ok": true,
+   "detail": "uid=0 verified through `su -c id`"
+  },
+  {
+   "name": "scratch directory name is unused",
+   "ok": true,
+   "detail": "/data/local/tmp/me-scratch-a4a05a0b-1795501678"
+  },
+  {
+   "name": "scratch directory created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "isolated sub-directory created (as root, the identity restore uses)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tar upload (restore route) exit code 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "upload big.bin: device length 1048583 == local 1048583 and sha256 equal",
+   "ok": true,
+   "detail": "local 6df6e80b0f5a device 6df6e80b0f5a"
+  },
+  {
+   "name": "upload crlf.bin: device length 1104 == local 1104 and sha256 equal",
+   "ok": true,
+   "detail": "local 8a46c3f99b06 device 8a46c3f99b06"
+  },
+  {
+   "name": "upload empty.bin: device length 0 == local 0 and sha256 equal",
+   "ok": true,
+   "detail": "local e3b0c44298fc device e3b0c44298fc"
+  },
+  {
+   "name": "tar download stream length equals the device-side stream length",
+   "ok": true,
+   "detail": "host 1053184 device 1053184"
+  },
+  {
+   "name": "tar download members equal the originals (length and sha256)",
+   "ok": true,
+   "detail": {
+    "big.bin": [
+     1048583,
+     "6df6e80b"
+    ],
+    "crlf.bin": [
+     1104,
+     "8a46c3f9"
+    ],
+    "empty.bin": [
+     0,
+     "e3b0c442"
+    ]
+   }
+  },
+  {
+   "name": "plain download big.bin: length and sha256 equal",
+   "ok": true,
+   "detail": "1048583 vs 1048583"
+  },
+  {
+   "name": "plain download crlf.bin: length and sha256 equal",
+   "ok": true,
+   "detail": "1104 vs 1104"
+  },
+  {
+   "name": "plain download empty.bin: length and sha256 equal",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "everything created was removed (directory gone, no me-scratch-* left)",
+   "ok": true,
+   "detail": "GONE 0 "
+  }
+ ],
+ "created": [
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up/big.bin",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up/crlf.bin",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up/empty.bin"
+ ],
+ "removed": [
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up/big.bin",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up/crlf.bin",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up/empty.bin",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678/up",
+  "/data/local/tmp/me-scratch-a4a05a0b-1795501678"
+ ],
+ "started": "2026-11-24T01:27:57-0500",
+ "root": {
+  "state": "ok",
+  "form": "su -c",
+  "detail": "uid=0 verified through `su -c id`"
+ },
+ "negative_control_exec_out_su_c": {
+  "form": "su -c",
+  "length": 1704,
+  "expected": 1104,
+  "equal": false
+ },
+ "finished": "2026-11-24T01:28:34-0500",
+ "scratch_dir": "/data/local/tmp/me-scratch-a4a05a0b-1795501678",
+ "all_ok": true
+}

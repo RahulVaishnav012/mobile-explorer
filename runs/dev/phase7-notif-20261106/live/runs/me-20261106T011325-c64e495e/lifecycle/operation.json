@@ -1,0 +1,221 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "permission-prompt",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "permission": "android.permission.POST_NOTIFICATIONS",
+  "choice": "deny",
+  "seen": "77FGK",
+  "inspection": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011309-58ad43ee"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+  "pids": [
+   7783
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "permission": "android.permission.POST_NOTIFICATIONS",
+  "choice": "deny",
+  "requesting_package": "com.google.samples.apps.nowinandroid.demo.debug",
+  "before": {
+   "state": "denied",
+   "decision": "not_granted_no_decision_recorded",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "appop_mode": "ignore"
+  },
+  "after": {
+   "state": "denied",
+   "decision": "denied_by_user",
+   "flags": [
+    "USER_SET",
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "appop_mode": "ignore"
+  },
+  "state_as_expected": true,
+  "dialog_dismissed": true,
+  "differences": [
+   {
+    "field": "flags",
+    "original": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED"
+    ],
+    "now": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED",
+     "USER_SET"
+    ]
+   }
+  ],
+  "artifact_file": "device/permission-prompt.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   7783
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  },
+  {
+   "step": "permission_state_before",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "prompt_collect_1",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.41
+  },
+  {
+   "step": "prompt_collect_2",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.64
+  },
+  {
+   "step": "prompt_tap",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.27
+  },
+  {
+   "step": "prompt_after",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.92
+  },
+  {
+   "step": "device_state_after_prompt",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.72
+  },
+  {
+   "step": "prompt_png_after",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.75
+  },
+  {
+   "step": "permission_state_final",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  }
+ ],
+ "checks": [
+  {
+   "check": "permission_state_before_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "prompt_collect_1_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "prompt_collect_2_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "prompt_after_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "prompt_dismissed",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "device_state_after_prompt_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "permission_state_final_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "permission_state_is_denied(android.permission.POST_NOTIFICATIONS)",
+   "expected": "denied",
+   "observed": "denied",
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

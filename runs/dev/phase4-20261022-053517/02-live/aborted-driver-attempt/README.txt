@@ -1,0 +1,1 @@
+The first driver attempt reused the loop variable of the link-health helper (lib.sh), so two runs were recorded under one stage name, and was stopped (SIGTERM, clean interruption) after two fixture runs; its run directories are kept in runs/ and are not part of the results.

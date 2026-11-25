@@ -1,0 +1,110 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261023T070848-cb823bbc",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-23T07:08:48-0400",
+ "finished_at": "2026-10-23T07:08:48-0400",
+ "status": "partial",
+ "termination_reason": "completed",
+ "errors": [],
+ "engine": "simulated",
+ "authorized": false,
+ "target": {
+  "package": "com.sim.app",
+  "activity": null
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": null,
+  "settle_seconds": 0.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": null,
+  "sdk_root": null,
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": null,
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase4b-agent-led-20261023-063900/01-offline/final-regression-3/p4a/tmpa1bth49l",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "states": 9,
+  "actions_attempted": 20,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 8,
+   "known_state": 10,
+   "skipped_destructive": 1,
+   "skipped_risky": 1,
+   "skipped_input": 1,
+   "left_app": 1,
+   "failed": 1
+  },
+  "backtracks": 8,
+  "restores": 20,
+  "max_depth_seen": 3,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+  },
+  "strategy": "family",
+  "families": 9,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 1,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 9,
+  "retries": 0,
+  "dead_ends": 2,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 0,
+  "frontier_needs_review": 1,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 20,
+   "back_presses": 9,
+   "replays": 0,
+   "app_exits": 1,
+   "activations": 1,
+   "direct": 9
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3"
+ },
+ "strategy": "family",
+ "exploration_settings": {
+  "auto_scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "policy": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "resume_from": null
+ }
+}

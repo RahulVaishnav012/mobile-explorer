@@ -1,0 +1,47 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0003",
+ "ts": "2026-10-27T08:24:36-0400",
+ "action": {
+  "action_id": "A0003",
+  "type": "tap",
+  "element": {
+   "key": "c8f75c2fda29bd22",
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ]
+  },
+  "from_state": "S0002",
+  "to_state": "S0001"
+ },
+ "from_capture": "C0002",
+ "to_capture": "C0004",
+ "outcome": "known_state",
+ "kind": [
+  "window_dialog_to_main"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

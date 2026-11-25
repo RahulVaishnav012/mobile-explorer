@@ -1,0 +1,108 @@
+# Static analysis `nia` (com.google.samples.apps.nowinandroid.demo.debug 0.1.2 / 8)
+
+**Privacy:** Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.
+
+## Identity and coverage
+- Files: base.apk (5a3ac7e9f650); signer c09c11f02c3f (verified).
+- Coverage: a base APK only: split APKs of the installed application, if any, were not supplied and are not covered.
+- Scan complete: True; problems: 0.
+
+## Manifest
+- 32 components, 8 requested permissions, 24 meta-data entries, target SDK 36.
+- Network-security configuration: 0 file(s).
+
+## Resources and assets
+- Resource entries by type: {"anim": 25, "animator": 6, "attr": 334, "bool": 6, "color": 108, "dimen": 129, "drawable": 144, "id": 244, "integer": 8, "interpolator": 7, "layout": 50, "mipmap": 2, "raw": 5, "string": 244, "style": 368, "xml": 2}; assets: 2; native libraries: 8.
+
+## Libraries (evidence, not a verified dependency list)
+- Identified by the signature file: 25 {"corroborated": 10, "prefix_only": 15}; version files not matched: 44.
+  - AndroidX Core / AppCompat: corroborated (class_prefix, version_file)
+  - AndroidX Activity / Fragment: corroborated (class_prefix, version_file)
+  - AndroidX Lifecycle: corroborated (class_prefix, version_file)
+  - AndroidX Room: corroborated (class_prefix, version_file)
+  - AndroidX WorkManager: corroborated (class_prefix, version_file)
+  - AndroidX DataStore: corroborated (class_prefix, version_file, native_library)
+  - AndroidX Compose UI: corroborated (class_prefix, version_file)
+  - AndroidX Startup / ProfileInstaller: corroborated (class_prefix, version_file)
+  - AndroidX Graphics Path: corroborated (class_prefix, version_file, native_library)
+  - Kotlin standard library: prefix_only (class_prefix)
+  - Kotlinx coroutines: prefix_only (class_prefix)
+  - Kotlinx serialization / datetime: prefix_only (class_prefix)
+  - OkHttp / Okio: prefix_only (class_prefix)
+  - Retrofit: prefix_only (class_prefix)
+  - Coil / Glide / Picasso: prefix_only (class_prefix)
+  - Dagger / Hilt / javax.inject: corroborated (class_prefix, version_file)
+  - Firebase Crashlytics: prefix_only (class_prefix)
+  - Firebase Analytics / Google Analytics: prefix_only (class_prefix)
+  - Firebase Performance: prefix_only (class_prefix)
+  - Firebase Installations / Sessions / Heartbeat: prefix_only (class_prefix)
+  - Firebase Remote Config: prefix_only (class_prefix)
+  - Firebase core / components: prefix_only (class_prefix)
+  - Google Play services (gms, all components): prefix_only (class_prefix)
+  - Google Data Transport: prefix_only (class_prefix)
+  - Protocol Buffers: prefix_only (class_prefix)
+
+## References (exact observed strings versus inferred patterns)
+- Exact URL strings: 229 (not APIs); exact path strings: 1 (host and role unknown); inferred endpoint patterns: 0; host-like candidates: 6; IP-like candidates: 2; declared hosts: 1; configuration keys (values never shown): 6.
+  - https://www.youtube.com/watch (embedded_in_text, x56)
+  - https://medium.com/androiddevelopers/{token} (embedded_in_text, x42)
+  - https://miro.medium.com/max/{num}/{token}.png (embedded_in_text, x28)
+  - https://android-developers.googleblog.com/{num}/{num}/{token}.html (embedded_in_text, x25)
+  - https://blogger.googleusercontent.com/img/a/{token} (embedded_in_text, x21)
+  - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/{token}.svg (exact_string, x19)
+  - https://blogger.googleusercontent.com/img/b/R29vZ2xl/{token}/{token}/{token} (embedded_in_text, x8)
+  - https://adbackstage.libsyn.com/{token} (embedded_in_text, x6)
+  - https://android.googlesource.com/toolchain/llvm-project (embedded_in_text, x4)
+  - https://android.googlesource.com/toolchain/lld (embedded_in_text, x4)
+  - https://android.googlesource.com/toolchain/clang (embedded_in_text, x4)
+  - https://android.googlesource.com/toolchain/llvm (embedded_in_text, x4)
+  - https://blogger.googleusercontent.com/img/b/R29vZ2xl/{token}/{token}/{token}.png (embedded_in_text, x4)
+  - https://blogger.googleusercontent.com/img/b/R29vZ2xl/{token}/{token}/{token}.jpg (embedded_in_text, x4)
+  - https://github.com/Kotlin/llvm-project (embedded_in_text, x4)
+  - http://assets.libsyn.com/show/{num} (embedded_in_text, x3)
+  - https://firebase.google.com/support/privacy/init-options (embedded_in_text, x3)
+  - https://miro.medium.com/max/{num}/{token}.jpeg (embedded_in_text, x3)
+  - https://android-developers.googleblog.com/{num}/{num}/new-android-basics-with-compose-course.html (exact_string, x2)
+  - https://blogger.googleusercontent.com/img/b/R29vZ2xl/{token}/s1600/{token}.png (embedded_in_text, x2)
+  - https://blogger.googleusercontent.com/img/b/R29vZ2xl/{token}/{token}/unnamed_%281%29.png.jpeg (embedded_in_text, x2)
+  - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg (exact_string, x2)
+  - https://goo.gl/NAOOOI (embedded_in_text, x2)
+  - https://ssl-static.libsyn.com/p/assets/{num}/{num}/d/b/{id}/{token}.png (embedded_in_text, x2)
+  - https://www.nowinandroid.apps.samples.google.com/foryou/{linkedNewsResourceId (embedded_in_text, x2)
+  - https://%s/%s/%s (exact_string, x1)
+  - https://1.bp.blogspot.com/-9MiK78CFMLM/YQFurOq9AII/AAAAAAAAQ1A/{token}/{token}/{token}.png (embedded_in_text, x1)
+  - https://1.bp.blogspot.com/-P4S1eEhqouE/YaaFy_bGD1I/AAAAAAAARNA/{token}/s0/image1.png (embedded_in_text, x1)
+  - https://android-developers.googleblog.com/{num}/{num}/android-dev-summit.html (embedded_in_text, x1)
+  - https://android-developers.googleblog.com/{num}/{num}/the-new-google-pixel-watch-is-here.html (embedded_in_text, x1)
+
+## DEX
+- 15 of 15 DEX files analysed.
+  - classes.dex: ok, 108586 strings, independent check: ok
+  - classes10.dex: ok, 1047 strings, independent check: ok
+  - classes11.dex: ok, 7282 strings, independent check: ok
+  - classes12.dex: ok, 123507 strings, independent check: ok
+  - classes13.dex: ok, 78427 strings, independent check: ok
+  - classes14.dex: ok, 54448 strings, independent check: ok
+  - classes15.dex: ok, 21400 strings, independent check: ok
+  - classes2.dex: ok, 11679 strings, independent check: ok
+  - classes3.dex: ok, 2625 strings, independent check: ok
+  - classes4.dex: ok, 42 strings, independent check: ok
+  - classes5.dex: ok, 1270 strings, independent check: ok
+  - classes6.dex: ok, 219 strings, independent check: ok
+  - classes7.dex: ok, 1012 strings, independent check: ok
+  - classes8.dex: ok, 243 strings, independent check: ok
+  - classes9.dex: ok, 29 strings, independent check: ok
+
+## Comparison with runtime evidence
+- Identity: **package_mismatch** (static package and runtime package differ); overall: **not_comparable**; coverage: unknown (the runtime record does not list the installed APK paths).
+- static_only means the APK contains it and this runtime evidence does not show it; it does not mean unused. runtime_only means this runtime evidence shows it and the supplied APK files do not contain it; it does not mean absent from the app (other APKs, other apps, system components, run-time construction). A qualified comparison is only as good as its stated basis.
+- Item states: {}
+  - not_comparable: static package and runtime package differ
+
+## Limitations
+- Static presence is not runtime use: an item found in the APK may be unused, conditional or unreachable, and an item not found may be built at run time, hidden by obfuscation, packed or loaded from elsewhere. `static_only` never means unused; `runtime_only` never means absent from the app.
+- A URL string found in the APK is an exact observed string, not an API and not a request that was made; an inferred endpoint pattern is a guess from the shape of a string; host-like and IP-like strings are heuristic candidates (a dotted name or four numbers may not be an address).
+- A package prefix that matches the external signature file is a candidate; it becomes `corroborated` only with a second kind of evidence (a version file or a native library), and even then it is evidence, not a verified dependency list.
+- Obfuscation and shrinking hide names; reflection, dynamic code loading, strings assembled at run time, encrypted or packed assets and native code are not resolved; native libraries and bundles (Hermes, Flutter) are only string-scanned.
+- The manifest analysed is the one in the supplied APK files; components registered at run time are not enumerated; resources are what aapt2 exposes (default configuration for values).
+- Only the supplied files are analysed: base-APK analysis is not the whole installed application when splits exist, and the comparison states which installed APK paths had no supplied file.

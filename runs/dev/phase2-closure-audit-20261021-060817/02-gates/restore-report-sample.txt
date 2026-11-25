@@ -1,0 +1,66 @@
+OFFLINE: CLI output of `restore` on the fake device after a reset (the fake clears the keystore entry like the real device did)
+{
+ "status": "ok",
+ "file_restoration": {
+  "status": "verified",
+  "basis": "inventory comparison against the verified backup",
+  "differences": 0
+ },
+ "application_state_restoration": {
+  "status": "unverified",
+  "reason": "no functional check of the app reading its restored state was performed by this command",
+  "checked": [
+   "files, modes, mapped owners, mapped SELinux contexts, sha256"
+  ],
+  "not_checked": [
+   "decryption of keystore-bound data",
+   "app behaviour with the restored files",
+   "runtime permission grants"
+  ]
+ },
+ "known_exclusions": [
+  "Android Keystore keys (for example the AndroidX master key behind EncryptedSharedPreferences): they live outside the app data directory and are deleted when data is cleared or the app is uninstalled, so restored encrypted files may be unreadable by the app",
+  "runtime permission grants and app-ops (recorded, not restored)",
+  "the app's uid after an uninstall/reinstall (ownership is re-mapped on restore)",
+  "running process state, notifications, accounts, external-storage data outside /data/data"
+ ],
+ "irreversible_losses": [
+  {
+   "item": "android_keystore_keys",
+   "status": "lost",
+   "observed": true,
+   "at_backup": 1,
+   "now": 0,
+   "detail": "a keystore entry existed when the backup was made and none exists now; data encrypted with it is expected to be unreadable (not tested)"
+  }
+ ],
+ "guarantee": "A successful restore guarantees that the files under /data/data/<package> match the verified backup inventory (paths, types, sizes, modes, mapped owner ids, mapped SELinux contexts, sha256). It does NOT guarantee that the application works with those files: keystore keys, permission grants and process state are not restored."
+}
+
+words 'application state restored' / 'original application state restored' anywhere in the output: False
+{
+ "current_files_match_backup": false,
+ "difference_count": 1,
+ "file_restoration": {
+  "status": "failed",
+  "basis": "inventory comparison against the verified backup",
+  "differences": 1
+ },
+ "application_state_restoration": {
+  "status": "unverified",
+  "reason": "no functional check of the app reading its restored state was performed by this command"
+ },
+ "irreversible_losses": [
+  {
+   "item": "android_keystore_keys",
+   "status": "unknown",
+   "detail": "this backup did not record the keystore state; whether keys were lost is not known from the backup"
+  },
+  {
+   "item": "uid",
+   "status": "remapped",
+   "backup_uid": 10150,
+   "now": 10155
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0009",
+ "ts": "2026-10-23T07:08:53-0400",
+ "action": {
+  "action_id": "A0009",
+  "type": "tap",
+  "element": {
+   "key": "2b700d4a605cfbf8",
+   "class": "android.widget.Button",
+   "resource_id": "id/twin",
+   "text": "Twin two",
+   "label": "Twin two",
+   "desc": "",
+   "bounds": [
+    100,
+    660,
+    980,
+    780
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0004"
+ },
+ "from_capture": "C0009",
+ "to_capture": "C0010",
+ "outcome": "known_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

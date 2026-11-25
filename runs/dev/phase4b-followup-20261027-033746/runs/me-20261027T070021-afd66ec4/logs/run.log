@@ -1,0 +1,20 @@
+2026-10-27T07:02:00-0400 A0002 S0001 -> ineffective
+2026-10-27T07:02:19-0400 A0003 S0001 -> new S0002 depth 1
+2026-10-27T07:03:00-0400 A0010 S0002 -> known S0001
+2026-10-27T07:03:28-0400 A0011 S0002 -> ineffective
+2026-10-27T07:03:48-0400 A0012 S0002 -> new S0003 depth 2
+2026-10-27T07:05:25-0400 A0020 S0003 -> known S0001
+2026-10-27T07:06:25-0400 A0021 S0003 -> known S0002
+2026-10-27T07:06:56-0400 A0022 S0003 -> ineffective
+2026-10-27T07:07:20-0400 A0023 S0003 -> new S0004 depth 3
+2026-10-27T07:08:02-0400 A0025 S0004 -> known S0001
+2026-10-27T07:09:07-0400 A0026 S0004 -> known S0002
+2026-10-27T07:09:38-0400 A0027 S0004 -> known S0003
+2026-10-27T07:10:28-0400 A0028 S0004 -> ineffective
+2026-10-27T07:10:58-0400 A0029 S0004 -> new S0005 depth 4
+2026-10-27T07:11:18-0400 screenshot failed (errors/A0032-failure.png): EngineError: maestro take_screenshot failed: Failed to take screenshot: DeviceCallFailedException: 'takeScreenshot' failed: INTERNAL - UiAutomation not connected!
+  error-type=java.lang.IllegalStateException
+  error-message=UiAutomation not connected!
+2026-10-27T07:11:20-0400 engine failure: maestro inspect_screen failed: Failed to inspect screen: 'viewHierarchy' failed: INTERNAL - UiAutomation not connected!
+  error-type=java.lang.IllegalStateException
+  error-message=UiAutomation not connected!

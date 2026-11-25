@@ -1,0 +1,30 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "device-behavior",
+ "scenario": "network",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-03T05:14:32-0500",
+ "dry_run": true,
+ "not_touched": [
+  "airplane mode",
+  "host networking",
+  "ssh configuration",
+  "unrelated settings"
+ ],
+ "not_restorable_by_tool": [
+  "app state lost when the process stops"
+ ],
+ "original": {
+  "wifi_on": 1,
+  "mobile_data": 0
+ },
+ "planned_commands": [
+  "svc wifi disable",
+  "svc data disable"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5554 shell svc wifi enable"
+ ],
+ "note": "a connection that was originally off stays off; airplane mode is never touched"
+}

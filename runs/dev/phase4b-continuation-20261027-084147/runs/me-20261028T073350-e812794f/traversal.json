@@ -1,0 +1,479 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "5bc55d792cdfe4d9"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  }
+ ],
+ "backtracks": 0,
+ "restores": 2,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "25a36c3aaea43864",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "d6cbe1318a993bbf",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "25f549f8c888abe3",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "3bfc963e38552e18",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "33b3a884764b6c56",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "95dfa43c02bc3f31",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "af6091cc98235106",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "3e8b31be441cab53",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "45173374902913b8",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "fe9153c1230b0a98",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "a65c5b9fb9d423b5",
+   "reason": "skipped_unrestorable"
+  },
+  {
+   "state": "S0001",
+   "element": "9ea0bb613002f25e",
+   "reason": "skipped_unrestorable"
+  },
+  {
+   "state": "S0001",
+   "element": "982ae0c2ddad0dd1",
+   "reason": "skipped_unrestorable"
+  },
+  {
+   "state": "S0001",
+   "element": "f8b6c4eb02f14a3f",
+   "reason": "skipped_unrestorable"
+  },
+  {
+   "state": "S0001",
+   "element": "4b047d72faa6bdb7",
+   "reason": "skipped_unrestorable"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 1,
+  "actions_skipped": 15,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "skipped_destructive": 10,
+   "failed": 1,
+   "skipped_unrestorable": 5
+  },
+  "backtracks": 0,
+  "restores": 2,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "recovery_failed",
+   "detail": "could not return before A0011: {'method': 'replay', 'back_presses': 6, 'ok': False, 'reason': 'the root screen could not be reached'}"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 3,
+  "containers_scanned": 1,
+  "unresolved_coverage": 1,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 1,
+  "retries": 1,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 5,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 2,
+   "back_presses": 8,
+   "replays": 2,
+   "app_exits": 7,
+   "activations": 6
+  }
+ },
+ "termination": {
+  "reason": "recovery_failed",
+  "detail": "could not return before A0011: {'method': 'replay', 'back_presses': 6, 'ok': False, 'reason': 'the root screen could not be reached'}"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "5bc55d792cdfe4d9": {
+   "state": "S0001",
+   "labels": [
+    "android.view.ViewGroup||",
+    "android.widget.ScrollView||"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 3,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": "none",
+   "stop": "screen_changed",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "a gesture changed the screen itself (for example a modal drawer closed); the container is no longer there and nothing found after that gesture is attributed to this screen",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "unresolved_coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": "none",
+   "stop": "screen_changed",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "a gesture changed the screen itself (for example a modal drawer closed); the container is no longer there and nothing found after that gesture is attributed to this screen",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 1,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "a65c5b9fb9d423b5",
+   "type": "tap",
+   "label": "side-menu-item-home",
+   "status": "pending",
+   "reason": "recovery_failed"
+  },
+  {
+   "state": "S0001",
+   "action": "9ea0bb613002f25e",
+   "type": "tap",
+   "label": "side-menu-item-login",
+   "status": "pending",
+   "reason": "recovery_failed"
+  },
+  {
+   "state": "S0001",
+   "action": "982ae0c2ddad0dd1",
+   "type": "tap",
+   "label": "side-menu-item-forms",
+   "status": "pending",
+   "reason": "recovery_failed"
+  },
+  {
+   "state": "S0001",
+   "action": "f8b6c4eb02f14a3f",
+   "type": "tap",
+   "label": "side-menu-item-swipe",
+   "status": "pending",
+   "reason": "recovery_failed"
+  },
+  {
+   "state": "S0001",
+   "action": "4b047d72faa6bdb7",
+   "type": "tap",
+   "label": "side-menu-item-drag",
+   "status": "pending",
+   "reason": "recovery_failed"
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 2,
+  "back_presses": 8,
+  "replays": 2,
+  "app_exits": 7,
+  "activations": 6
+ },
+ "recovery_log": [
+  {
+   "t": "2026-10-28T07:34:32-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": null,
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:34:32-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-28T07:34:34-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": null,
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:34:34-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 1,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-28T07:34:37-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 2,
+   "screen": null,
+   "window": "other_package",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:34:44-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 3,
+   "screen": null,
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:34:44-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 3,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-28T07:34:49-0400",
+   "target": "S0001",
+   "event": "replay_from",
+   "screen": null,
+   "window": "other_package"
+  },
+  {
+   "t": "2026-10-28T07:34:51-0400",
+   "target": "S0001",
+   "event": "replay_look",
+   "i": 0,
+   "screen": null,
+   "window": "other_package"
+  },
+  {
+   "t": "2026-10-28T07:34:53-0400",
+   "target": "S0001",
+   "event": "replay_look",
+   "i": 1,
+   "screen": null,
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T07:34:55-0400",
+   "target": "S0001",
+   "event": "replay_look",
+   "i": 2,
+   "screen": null,
+   "window": "other_package"
+  },
+  {
+   "t": "2026-10-28T07:34:59-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": null,
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:34:59-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-28T07:35:01-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": null,
+   "window": "other_package",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:35:03-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 2,
+   "screen": null,
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:35:03-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 2,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-28T07:35:05-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 3,
+   "screen": null,
+   "window": "other_package",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T07:35:05-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 3,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-28T07:35:07-0400",
+   "target": "S0001",
+   "event": "replay_from",
+   "screen": null,
+   "window": "other_package"
+  },
+  {
+   "t": "2026-10-28T07:35:09-0400",
+   "target": "S0001",
+   "event": "replay_look",
+   "i": 0,
+   "screen": null,
+   "window": "other_package"
+  },
+  {
+   "t": "2026-10-28T07:35:11-0400",
+   "target": "S0001",
+   "event": "replay_look",
+   "i": 1,
+   "screen": null,
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T07:35:13-0400",
+   "target": "S0001",
+   "event": "replay_look",
+   "i": 2,
+   "screen": null,
+   "window": "other_package"
+  }
+ ],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

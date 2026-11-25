@@ -1,0 +1,226 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "645f94b6f7557157",
+ "fingerprint": "645f94b6f7557157",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "645f94b6f7557157"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "Top 1 Top 2 ~ ~",
+   "desc": "",
+   "bounds": [
+    0,
+    100,
+    1080,
+    780
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "3c8693069a"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Top 1",
+   "label": "Top 1",
+   "desc": "",
+   "bounds": [
+    20,
+    120,
+    1060,
+    280
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "b3cdfc4b31"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Top 2",
+   "label": "Top 2",
+   "desc": "",
+   "bounds": [
+    20,
+    280,
+    1060,
+    440
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "ec971dcb5b"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0003",
+  "C0004",
+  "C0006",
+  "C0008"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "ca6f7b646731a404",
+  "l2": "b0b4c6295382522a",
+  "l3": "e209135181bc86c6",
+  "content_outside": "9f67f2f8f3f9f6fd",
+  "viewport": "e3a1a47d73d6cf6e",
+  "order": "96d2c14d966f4481",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "3ada65b3017dd997",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "vertical",
+   "stop": "stalled_discovery",
+   "resolved": true,
+   "viewports": 4,
+   "gestures": 3,
+   "stall_k": 3,
+   "note": "3 consecutive effective gestures revealed no new element; this is a heuristic, not proof that nothing lies further",
+   "back": "up",
+   "fwd": "down"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 30,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "7581402b030af830",
+   "label": "Top 1",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 0,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "7581402b030af830",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Top 1",
+    "label": "Top 1",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "8b59bf6dbee7afb5",
+   "label": "Top 2",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 0,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "8b59bf6dbee7afb5",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Top 2",
+    "label": "Top 2",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

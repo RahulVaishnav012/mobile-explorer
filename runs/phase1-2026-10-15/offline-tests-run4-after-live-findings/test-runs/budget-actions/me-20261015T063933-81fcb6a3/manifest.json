@@ -1,0 +1,55 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261015T063933-81fcb6a3",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-15T06:39:33-0400",
+ "finished_at": "2026-10-15T06:39:33-0400",
+ "status": "partial",
+ "termination_reason": "budget_actions",
+ "errors": [],
+ "engine": "simulated",
+ "authorized": false,
+ "target": {
+  "package": "com.sim.app",
+  "activity": null
+ },
+ "budget": {
+  "max_depth": 6,
+  "max_actions": 3,
+  "max_states": 40,
+  "max_seconds": 300
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": null,
+  "settle_seconds": 0.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": null,
+  "sdk_root": null,
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": null,
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/phase1-2026-10-15/offline-tests-run4-after-live-findings/test-runs/budget-actions",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211
+ },
+ "device": null,
+ "counts": {
+  "states": 4,
+  "actions_attempted": 3,
+  "outcomes": {
+   "new_state": 3,
+   "skipped_budget": 3
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 3,
+  "termination": {
+   "reason": "budget_actions",
+   "detail": "budget {'max_depth': 6, 'max_actions': 3, 'max_states': 40, 'max_seconds': 300}"
+  }
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "9470eaa7360c6e12"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "c8a624e566967f0d",
+   "reason": "skipped_state_change"
+  },
+  {
+   "state": "S0001",
+   "element": "7e3b0829e9866a2d",
+   "reason": "skipped_state_change"
+  },
+  {
+   "state": "S0001",
+   "element": "de71aece3d33484a",
+   "reason": "skipped_state_change"
+  },
+  {
+   "state": "S0001",
+   "element": "1fc7744e8d463619",
+   "reason": "skipped_destructive"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 1,
+  "actions_skipped": 4,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "left_app": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "agent_stop",
+   "detail": "Second camera-switch tap raised the system CAMERA prompt again; ending the session so it can be inspected and answered by the guarded operation",
+   "evidence": [
+    "S0001"
+   ]
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 1,
+  "unresolved_coverage": 1,
+  "coverage_complete": false,
+  "blocked_frontiers": 1,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 1,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 6,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Second camera-switch tap raised the system CAMERA prompt again; ending the session so it can be inspected and answered by the guarded operation",
+  "evidence": [
+   "S0001"
+  ]
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "9470eaa7360c6e12": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Permissions-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 3,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "unresolved_coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "blocked_frontiers": [
+  {
+   "state": "S0001",
+   "where": "after_tap",
+   "window_package": "com.google.android.permissioncontroller",
+   "permission_dialog": true,
+   "action": "A0001",
+   "t": "2026-11-05T06:20:26-0500"
+  }
+ ],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "partial_unresolved_or_blocked",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

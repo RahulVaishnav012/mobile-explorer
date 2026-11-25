@@ -1,0 +1,33 @@
+## A. current files vs the hashes recorded with the FINAL offline runs of the follow-up (runs/dev/phase2-followup-20261021-050020/04-final/sha256-skill-scripts.txt)
+     10 directory
+     14 OK
+     11 read
+sha256sum: engine_appium.py: No such file or directory
+engine_appium.py: FAILED open or read
+sha256sum: me_config.py: No such file or directory
+me_config.py: FAILED open or read
+sha256sum: me_engine.py: No such file or directory
+me_engine.py: FAILED open or read
+sha256sum: me_explorer.py: No such file or directory
+me_explorer.py: FAILED open or read
+sha256sum: me_lifecycle.py: No such file or directory
+me_lifecycle.py: FAILED open or read
+
+## B. runtime files Phase 1 validated live: current vs the Phase 1 closure hashes
+  unchanged  mobile-explorer/scripts/engine_appium.py
+  unchanged  mobile-explorer/scripts/me_config.py
+  unchanged  mobile-explorer/scripts/me_engine.py
+  unchanged  mobile-explorer/scripts/me_explorer.py
+  CHANGED    mobile-explorer/scripts/me.py
+  unchanged  mobile-explorer/scripts/me_runner.py
+  CHANGED    mobile-explorer/scripts/me_run.py
+  unchanged  mobile-explorer/scripts/me_sim.py
+  unchanged  mobile-explorer/scripts/ui_appium.py
+
+## C. code that ran the LIVE destructive stages (snapshot runs/dev/phase2-20261021-033553/code-used-for-live-stages/) vs now
+  me_lifecycle.py live-stage a1f527e60f458d95  now 7840a12562d03aff  DIFFERS (see diff stat)
+  me.py live-stage f851881b9a6eebb5  now 042e5c41540349bb  DIFFERS (see diff stat)
+  me_run.py live-stage 484e68fbfbc10f90  now 484e68fbfbc10f90  same
+
+## D. files modified after the last follow-up test run (04-final phase1 offline console)
+(end list)

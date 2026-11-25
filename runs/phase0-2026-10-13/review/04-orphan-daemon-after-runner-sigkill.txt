@@ -1,0 +1,7 @@
+child exit (SIGKILL = -9): -9 | run me-20261014T082323-4f699749 | output: ['RUN_ID', 'me-20261014T082323-4f699749', 'DAEMON_STARTED']
+t+ 0.8s daemon alive: 1
+t+15.1s daemon alive: 1  (lease 10 s already expired)
+new run lock acquire: ACQUIRED_AFTER_STALE me-20261014T082323-4f699749 runner_test
+t+15.9s orphan daemon STILL alive while a new run holds the device lock: 1
+manual cleanup of MY test daemon: reap of previous run id only -> reap run=me-20261014T082323-4f699749 found=1 survivors=0
+after reap, alive: 0

@@ -1,0 +1,142 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0005",
+ "ts": "2026-10-22T03:59:43-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "b3nac.injuredandroid",
+ "activity": ".FlagTwoActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 3,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "FlagTwoActivity",
+   "desc": "",
+   "bounds": [
+    44,
+    106,
+    437,
+    180
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "8d6586bf3f"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "b3nac.injuredandroid:id/textView8",
+   "text": "There is a way to bypass the main activity and invoke other activities that are exported.",
+   "desc": "",
+   "bounds": [
+    207,
+    868,
+    873,
+    1380
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "5d3d0309c0"
+  },
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "b3nac.injuredandroid:id/fab",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    882,
+    1830,
+    1036,
+    1984
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1b3957f652"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "399880c386af84d6",
+  "l2": "2acccb7525fea0b1",
+  "l3": "b67546b5580e297e",
+  "content_outside": "65322f3dd79a2e22",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "b3nac.injuredandroid",
+   "activity": ".FlagTwoActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "88d122fc996fafdd",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0005.png",
+   "sha256": "f9fe55f15f2a1122bbf43b62630fc5d3a4017423dccd489ba9740145f0647a87",
+   "bytes": 87808
+  },
+  "hierarchy": {
+   "path": "captures/C0005.xml",
+   "sha256": "bde02b9cdd1065611d7988e3b9c40d7fad7b224c9405bfccd22388be7bbb76ed",
+   "bytes": 8032
+  }
+ },
+ "note": null
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "restart",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.wdiodemoapp/.MainActivity",
+  "pids": [
+   7673
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "pids_before": [
+   7673
+  ],
+  "stop": {
+   "pids_before": [
+    7673
+   ],
+   "state": {
+    "installed": true,
+    "apk_paths": [
+     "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+    ],
+    "version_code": 21,
+    "version_name": "2.2.0",
+    "uid": 10150,
+    "first_install": "2026-10-22 11:39:07",
+    "last_update": "2026-10-22 11:39:07",
+    "signatures": "signatures:[51ed3f60]",
+    "system": false,
+    "stopped": true,
+    "granted_permissions": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "pids": [],
+    "data_dir_present": true,
+    "keystore_entries_for_uid": 0,
+    "keystore_status": "none_observed"
+   }
+  },
+  "launch": {
+   "component": "com.wdiodemoapp/.MainActivity",
+   "state": {
+    "installed": true,
+    "apk_paths": [
+     "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+    ],
+    "version_code": 21,
+    "version_name": "2.2.0",
+    "uid": 10150,
+    "first_install": "2026-10-22 11:39:07",
+    "last_update": "2026-10-22 11:39:07",
+    "signatures": "signatures:[51ed3f60]",
+    "system": false,
+    "stopped": false,
+    "granted_permissions": [],
+    "foreground": "com.wdiodemoapp/.MainActivity",
+    "pids": [
+     8565
+    ],
+    "data_dir_present": true,
+    "keystore_entries_for_uid": 0,
+    "keystore_status": "none_observed"
+   }
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.wdiodemoapp/.MainActivity",
+  "pids": [
+   8565
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.67
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.85
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.76
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.86
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.64
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "foreground_is_package",
+   "expected": "com.wdiodemoapp",
+   "observed": "com.wdiodemoapp",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "new_process(pid differs from before)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

@@ -1,0 +1,17 @@
+01:38:01 session me-20261124T013704-ab7d7d6f on the Interests list; no topic followed
+01:38:12 snapshot B0-before-idle app_pid=10601 complete 73 gaps 0
+01:38:12 idle control window starts (no action) for 40 s
+01:39:00 snapshot B1-before-following app_pid=10601 complete 73 gaps 0
+01:39:45 ACTION 1: tap the Compose row (open topic page)
+01:40:21 ACTION 2: tap NOT FOLLOWING (follow Compose)
+01:41:07 follow confirmed visibly (V0005 FOLLOWING); settling 10 s
+01:41:30 snapshot B2-after-follow-confirmed app_pid=10601 complete 73 gaps 0
+01:41:36 ACTION 3: tap FOLLOWING (unfollow Compose)
+01:43:07 unfollow done (V0007 NOT FOLLOWING); back to the Interests list to confirm
+01:44:41 original Interests state confirmed (V0008, V0010: all topics unfollowed, Compose +); settling 10 s
+01:45:02 snapshot B3-after-unfollow-confirmed app_pid=10601 complete 73 gaps 0
+01:45:02 tap For you tab to confirm the onboarding prompt
+01:46:47 agent session ended; force-stop of the app (authorized) to return to the starting state
+stop rc=0
+01:47:04 snapshot B4-final-after-force-stop app_pid= complete 73 gaps 0
+rc=1 10.0.2.2:8080 

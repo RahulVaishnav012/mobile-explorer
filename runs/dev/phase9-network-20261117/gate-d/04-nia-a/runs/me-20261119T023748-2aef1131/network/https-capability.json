@@ -1,0 +1,161 @@
+{
+ "schema": "me.https-capability/1",
+ "stage": "end",
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk": "34",
+  "model": "sdk_gphone64_x86_64",
+  "kind": "emulator",
+  "android_user": "0"
+ },
+ "proxy_ca": {
+  "subject": "CN=mitmproxy, O=mitmproxy",
+  "sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c",
+  "not_after": "Nov 13 12:49:33 2036 GMT",
+  "state": "available",
+  "public_cert_present": true,
+  "private_key_present": true,
+  "origin": "$HOME/me-engines/mitmproxy-conf/mitmproxy-ca-cert.pem"
+ },
+ "capture_tool": {
+  "state": "available",
+  "path": "/home/kali/me-engines/mitmproxy/bin/mitmdump",
+  "version": "Mitmproxy: 12.2.3 Python:    3.13.12 "
+ },
+ "device_proxy": {
+  "requested_endpoint": "127.0.0.1:18090",
+  "journal": "restored",
+  "device_to_proxy": {
+   "state": "verified",
+   "basis": "device-side TCP connect to 127.0.0.1:18090: rc=0"
+  },
+  "route": {
+   "mode": "adb_reverse",
+   "created": [
+    [
+     18090,
+     18090
+    ]
+   ],
+   "resolved": {
+    "18090": 18090
+   },
+   "status": "applied",
+   "device_endpoint": "127.0.0.1:18090"
+  },
+  "route_journal": "restored"
+ },
+ "device_ca": {
+  "state": "not_installed",
+  "basis": "/data/misc/user/0/cacerts-added/c8750f0d.0 does not exist (user 0)"
+ },
+ "device_system_ca": {
+  "state": "not_applied",
+  "namespaces": [
+   {
+    "pid": 359,
+    "certificates": 134,
+    "ca_present": false,
+    "me_mounts": 0
+   },
+   {
+    "pid": 8176,
+    "certificates": 134,
+    "ca_present": false,
+    "me_mounts": 0
+   }
+  ],
+  "originals_missing_in_init": [],
+  "ca_visible_in_init_namespace": false,
+  "permissions": "",
+  "lifetime": "temporary: tmpfs and bind mounts inside the mount namespaces of the zygotes and the named apps; lost when the emulator reboots or the mounts are removed; apps already running when it is applied keep the old view until they restart; reapply after every reboot with `network ca-system apply`",
+  "effective_trust_observed": "not_observed (file and mount evidence only; observe it from an app process)",
+  "raw_excerpt": "@@before\n134\n@@now_init\n134\nca_in_init=0\nns pid=359 name=main certs=134 ca_present=0 me_mounts=0\nns pid=8176 name=roid.demo.debug certs=134 ca_present=0 me_mounts=0\n@@orig_all_present\n@@perm\n"
+ },
+ "provisioning_method": "system",
+ "trust_evidence_kept_apart": [
+  "certificate file and mount evidence (device_ca / device_system_ca)",
+  "effective trust observed from an app process (a decrypted exchange from that app)",
+  "controlled HTTPS capture success (fixture)",
+  "target application capture success (target_app_https)"
+ ],
+ "controlled_https_test": {
+  "state": "not_run",
+  "note": "a fixture or browser success shows the device and that client trust the CA; it never marks the target app as trusting it"
+ },
+ "target_trust_assessment": {
+  "system_ca_trust": "trusted",
+  "user_ca_trust": "not_trusted",
+  "basis": [
+   "no network security config declared: platform default for target SDK 36 (user CAs are not trusted by default); inferred, code-level trust settings are not visible"
+  ],
+  "config_declared": false,
+  "pinning_declared": null,
+  "evidence_kind": "platform_default"
+ },
+ "plan": {
+  "requested": "proxy",
+  "active_mode": "proxy",
+  "https_mode": "intercept",
+  "setup_required": [],
+  "reasons": [
+   "HTTPS interception was forced by the policy although CA installation or target trust is not verified: TLS failures are expected and may break the app's HTTPS connectivity"
+  ]
+ },
+ "provisioning": {
+  "decision": "unknown",
+  "note": "remembered information is a cache; it is re-checked on every run"
+ },
+ "target_app_https": {
+  "state": "tls_failed_for_hosts_the_app_contacts",
+  "decrypted_exchanges": 0,
+  "verified_as_target": 0,
+  "declared_by_request": 0,
+  "tls_failures_for_hosts_the_app_logged": 10,
+  "unattributed_tls_failures": {
+   "count": 3,
+   "hosts": [
+    "?"
+   ],
+   "meaning": "a device-wide proxy also carries other processes (system services outside the patched namespaces do not trust the CA); nothing ties these failures to the target"
+  }
+ },
+ "possible_pinning_or_custom_trust": [
+  {
+   "hosts": [
+    "firebasestorage.googleapis.com"
+   ],
+   "diagnosis": [
+    {
+     "hypothesis": "ca_not_trusted_by_app",
+     "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+     "supported_by": [],
+     "status": "unproven"
+    },
+    {
+     "hypothesis": "certificate_pinning",
+     "note": "the app pins its server certificate or key",
+     "supported_by": [],
+     "status": "unproven"
+    },
+    {
+     "hypothesis": "custom_trust_configuration",
+     "note": "the app uses its own trust store or network security configuration",
+     "supported_by": [],
+     "status": "unproven"
+    }
+   ],
+   "note": "TLS failures alone do not show pinning; the target's declared trust configuration and the CA installation state are the evidence to read first"
+  }
+ ],
+ "possible_proxy_bypass": {
+  "direct_public_connections_seen": [
+   "142.251.126.94:443",
+   "172.217.113.4:443",
+   "172.217.116.4:443"
+  ],
+  "basis": "inferred: the app's sockets reached addresses other than the proxy while the system proxy was configured (this can include emulator infrastructure addresses); apps that ignore the system proxy, QUIC and non-HTTP protocols are not carried by the proxy",
+  "proxy": "127.0.0.1:18090"
+ }
+}

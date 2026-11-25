@@ -1,0 +1,164 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0006",
+ "ts": "2026-10-23T05:14:39-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "maestro"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2160
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2,buttonPanel",
+   "partial_window"
+  ],
+  "bounds": [
+   28,
+   787,
+   1052,
+   1307
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,buttonPanel, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "other_packages": [
+  "com.android.systemui"
+ ],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 4,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/alertTitle",
+   "text": "Fixture dialog",
+   "desc": "",
+   "bounds": [
+    138,
+    881,
+    942,
+    955
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a5aa6967e9"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/message",
+   "text": "A standard dialog.",
+   "desc": "",
+   "bounds": [
+    72,
+    977,
+    1008,
+    1036
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1cb082cbd0"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "desc": "",
+   "bounds": [
+    615,
+    1120,
+    799,
+    1252
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6d2980efd4"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "desc": "",
+   "bounds": [
+    799,
+    1120,
+    975,
+    1252
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c005ead78b"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "2f2e7ca08581ae64",
+  "l2": "fcc933f0589f1be9",
+  "l3": "cf08550a86d8d44a",
+  "content_outside": "94120791ff195156",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "72bcabcaaa84c1b6",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0006.png",
+   "sha256": "8352b8337e68df41c739726e30929cf79c51fd6219481f04cbe8f51928f60c8c",
+   "bytes": 97162
+  },
+  "hierarchy": {
+   "path": "captures/C0006.xml",
+   "sha256": "2607dbb59656868dbeafcad5d2a8ff8ada45dd4d699bb80c4371444fdf9b78ba",
+   "bytes": 25033
+  }
+ },
+ "note": null
+}

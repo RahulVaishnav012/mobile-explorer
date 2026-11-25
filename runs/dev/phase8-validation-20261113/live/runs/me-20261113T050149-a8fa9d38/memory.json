@@ -1,0 +1,1620 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261113T050149-a8fa9d38",
+ "package": "me.fixture.authlab",
+ "updated": "2026-11-13T05:04:44-0500",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004",
+  "S0005",
+  "S0006"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "a083473e026b8e65",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "input",
+     "key": "c5c960c12a5a5354",
+     "label": "Email",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "c5c960c12a5a5354",
+      "class": "android.widget.EditText",
+      "resource_id": "",
+      "text": "Email",
+      "label": "Email",
+      "desc": "input-email",
+      "bounds": [
+       55,
+       320,
+       1025,
+       444
+      ]
+     },
+     "input": {
+      "value": "<redacted>",
+      "secret": true,
+      "secret_ref": "env:ME_FIX_EMAIL",
+      "account": "acct-fixture-1",
+      "rule": "account:email",
+      "flow": "authlab-login",
+      "field_id": "email",
+      "note": "account value by reference; never recorded",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "",
+       "desc": "input-email",
+       "text": "Email",
+       "label": "Email"
+      }
+     },
+     "base": "c5c960c12a5a5354",
+     "abs": null,
+     "seen": 4
+    },
+    {
+     "n": 2,
+     "type": "input",
+     "key": "1cce88a798aadf18",
+     "label": "Password",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1cce88a798aadf18",
+      "class": "android.widget.EditText",
+      "resource_id": "",
+      "text": "Password",
+      "label": "Password",
+      "desc": "input-password",
+      "bounds": [
+       55,
+       444,
+       1025,
+       568
+      ]
+     },
+     "input": {
+      "value": "<redacted>",
+      "secret": true,
+      "secret_ref": "env:ME_FIX_PW",
+      "account": "acct-fixture-1",
+      "rule": "account:password",
+      "flow": "authlab-login",
+      "field_id": "password",
+      "note": "account value by reference; never recorded",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "",
+       "desc": "input-password",
+       "text": "Password",
+       "label": "Password"
+      }
+     },
+     "base": "1cce88a798aadf18",
+     "abs": null,
+     "seen": 4
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Login",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_risky",
+     "reason": "the account policy's submit control needs every credential field typed first",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Login",
+      "label": "Login",
+      "desc": "",
+      "bounds": [
+       55,
+       568,
+       1025,
+       700
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 4
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Sign up",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Sign up",
+      "label": "Sign up",
+      "desc": "",
+      "bounds": [
+       55,
+       700,
+       1025,
+       832
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 4
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Forgot password",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Forgot password",
+      "label": "Forgot password",
+      "desc": "",
+      "bounds": [
+       55,
+       832,
+       1025,
+       964
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 4
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "My bookings",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "local content effect: outside_content",
+     "aid": "A0010",
+     "to": null,
+     "effect": "local_content",
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "My bookings",
+      "label": "My bookings",
+      "desc": "",
+      "bounds": [
+       55,
+       964,
+       1025,
+       1096
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 4
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Settings",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Settings",
+      "label": "Settings",
+      "desc": "",
+      "bounds": [
+       55,
+       1096,
+       1025,
+       1228
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 4
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "841a1a965129693d",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "input",
+     "key": "c5c960c12a5a5354",
+     "ref": null,
+     "to_family": "841a1a965129693d",
+     "from_state": "S0001",
+     "from_family": "a083473e026b8e65"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "c5c960c12a5a5354",
+     "label": "tester.a30ab0ad@example.invalid",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "account field refused: input budget used or secret reference not set in the environment",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "c5c960c12a5a5354",
+      "class": "android.widget.EditText",
+      "resource_id": "",
+      "text": "tester.a30ab0ad@example.invalid",
+      "label": "tester.a30ab0ad@example.invalid",
+      "desc": "input-email",
+      "bounds": [
+       55,
+       320,
+       1025,
+       444
+      ]
+     },
+     "base": "c5c960c12a5a5354",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "input",
+     "key": "1cce88a798aadf18",
+     "label": "Password",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "input_unverified",
+     "reason": "typed '<redacted>'; observed field text '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022P'; keyboard shown",
+     "aid": "A0002",
+     "to": null,
+     "effect": "input",
+     "el": {
+      "key": "1cce88a798aadf18",
+      "class": "android.widget.EditText",
+      "resource_id": "",
+      "text": "Password",
+      "label": "Password",
+      "desc": "input-password",
+      "bounds": [
+       55,
+       444,
+       1025,
+       568
+      ]
+     },
+     "input": {
+      "value": "<redacted>",
+      "secret": true,
+      "secret_ref": "env:ME_FIX_PW",
+      "account": "acct-fixture-1",
+      "rule": "account:password",
+      "flow": "authlab-login",
+      "field_id": "password",
+      "note": "account value by reference; never recorded",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "",
+       "desc": "input-password",
+       "text": "Password",
+       "label": "Password"
+      }
+     },
+     "base": "1cce88a798aadf18",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Login",
+      "label": "Login",
+      "desc": "",
+      "bounds": [
+       55,
+       568,
+       1025,
+       700
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Sign up",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Sign up",
+      "label": "Sign up",
+      "desc": "",
+      "bounds": [
+       55,
+       700,
+       1025,
+       832
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Forgot password",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Forgot password",
+      "label": "Forgot password",
+      "desc": "",
+      "bounds": [
+       55,
+       832,
+       1025,
+       964
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "My bookings",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "My bookings",
+      "label": "My bookings",
+      "desc": "",
+      "bounds": [
+       55,
+       964,
+       1025,
+       1096
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Settings",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Settings",
+      "label": "Settings",
+      "desc": "",
+      "bounds": [
+       55,
+       1096,
+       1025,
+       1228
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 8,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "f1b1050385ab41cb",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0003",
+   "path": [
+    {
+     "type": "input",
+     "key": "c5c960c12a5a5354",
+     "ref": null,
+     "to_family": "841a1a965129693d",
+     "from_state": "S0001",
+     "from_family": "a083473e026b8e65"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "f1b1050385ab41cb",
+     "from_state": "S0002",
+     "from_family": "841a1a965129693d"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "My bookings",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "My bookings",
+      "label": "My bookings",
+      "desc": "",
+      "bounds": [
+       55,
+       373,
+       1025,
+       505
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Logout",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0009",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Logout",
+      "label": "Logout",
+      "desc": "",
+      "bounds": [
+       55,
+       505,
+       1025,
+       637
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Settings",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Settings",
+      "label": "Settings",
+      "desc": "",
+      "bounds": [
+       55,
+       637,
+       1025,
+       769
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 4,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0004": {
+   "id": "S0004",
+   "family": "6dbf0cf61ebfe3a7",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0004",
+   "path": [
+    {
+     "type": "input",
+     "key": "c5c960c12a5a5354",
+     "ref": null,
+     "to_family": "841a1a965129693d",
+     "from_state": "S0001",
+     "from_family": "a083473e026b8e65"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "f1b1050385ab41cb",
+     "from_state": "S0002",
+     "from_family": "841a1a965129693d"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "6dbf0cf61ebfe3a7",
+     "from_state": "S0003",
+     "from_family": "f1b1050385ab41cb"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0004.xml",
+   "screenshot": "screenshots/S0004.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "New booking",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0005",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "New booking",
+      "label": "New booking",
+      "desc": "",
+      "bounds": [
+       55,
+       320,
+       1025,
+       452
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Logout",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Logout",
+      "label": "Logout",
+      "desc": "",
+      "bounds": [
+       55,
+       452,
+       1025,
+       584
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Back",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Back",
+      "label": "Back",
+      "desc": "",
+      "bounds": [
+       55,
+       584,
+       1025,
+       716
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 4,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0005": {
+   "id": "S0005",
+   "family": "ba299ca58c8ab537",
+   "depth": 4,
+   "parent": "S0004",
+   "via_action": "A0005",
+   "path": [
+    {
+     "type": "input",
+     "key": "c5c960c12a5a5354",
+     "ref": null,
+     "to_family": "841a1a965129693d",
+     "from_state": "S0001",
+     "from_family": "a083473e026b8e65"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "f1b1050385ab41cb",
+     "from_state": "S0002",
+     "from_family": "841a1a965129693d"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "6dbf0cf61ebfe3a7",
+     "from_state": "S0003",
+     "from_family": "f1b1050385ab41cb"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "ba299ca58c8ab537",
+     "from_state": "S0004",
+     "from_family": "6dbf0cf61ebfe3a7"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0005.xml",
+   "screenshot": "screenshots/S0005.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Add item: Seat",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "local content effect: outside_content",
+     "aid": "A0006",
+     "to": null,
+     "effect": "local_content",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Add item: Seat",
+      "label": "Add item: Seat",
+      "desc": "",
+      "bounds": [
+       55,
+       320,
+       1025,
+       452
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Confirm booking",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0007",
+     "to": "S0006",
+     "effect": "navigation",
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Confirm booking",
+      "label": "Confirm booking",
+      "desc": "",
+      "bounds": [
+       55,
+       452,
+       1025,
+       584
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Cancel",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Cancel",
+      "label": "Cancel",
+      "desc": "",
+      "bounds": [
+       55,
+       584,
+       1025,
+       716
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 4,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0006": {
+   "id": "S0006",
+   "family": "8f5dc971c11222bf",
+   "depth": 5,
+   "parent": "S0005",
+   "via_action": "A0007",
+   "path": [
+    {
+     "type": "input",
+     "key": "c5c960c12a5a5354",
+     "ref": null,
+     "to_family": "841a1a965129693d",
+     "from_state": "S0001",
+     "from_family": "a083473e026b8e65"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "f1b1050385ab41cb",
+     "from_state": "S0002",
+     "from_family": "841a1a965129693d"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "6dbf0cf61ebfe3a7",
+     "from_state": "S0003",
+     "from_family": "f1b1050385ab41cb"
+    },
+    {
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "ref": null,
+     "to_family": "ba299ca58c8ab537",
+     "from_state": "S0004",
+     "from_family": "6dbf0cf61ebfe3a7"
+    },
+    {
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "ref": null,
+     "to_family": "8f5dc971c11222bf",
+     "from_state": "S0005",
+     "from_family": "ba299ca58c8ab537"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0006.xml",
+   "screenshot": "screenshots/S0006.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "New booking",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "New booking",
+      "label": "New booking",
+      "desc": "",
+      "bounds": [
+       55,
+       373,
+       1025,
+       505
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Logout",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Logout",
+      "label": "Logout",
+      "desc": "",
+      "bounds": [
+       55,
+       505,
+       1025,
+       637
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Back",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0008",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "Back",
+      "label": "Back",
+      "desc": "",
+      "bounds": [
+       55,
+       637,
+       1025,
+       769
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 4,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "input",
+   "key": "c5c960c12a5a5354"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88"
+  },
+  {
+   "from": "S0003",
+   "action": "A0004",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88"
+  },
+  {
+   "from": "S0004",
+   "action": "A0005",
+   "to": "S0005",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88"
+  },
+  {
+   "from": "S0005",
+   "action": "A0007",
+   "to": "S0006",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "1fc7744e8d463619"
+  },
+  {
+   "from": "S0006",
+   "action": "A0008",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d"
+  },
+  {
+   "from": "S0003",
+   "action": "A0009",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "1fc7744e8d463619"
+  }
+ ],
+ "outcomes": {
+  "new_state": 5,
+  "input_unverified": 1,
+  "no_change": 2,
+  "known_state": 2
+ },
+ "counters": {
+  "actions_attempted": 10,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "1cce88a798aadf18",
+   "type": "input",
+   "label": "Password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "1fc7744e8d463619",
+   "type": "tap",
+   "label": "Sign up",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "1fc7744e8d463619",
+   "type": "tap",
+   "label": "Sign up",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "My bookings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0004",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Back",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0004",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0005",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Cancel",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0005",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "New booking",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Login success, gated access, booking workflow, logout and loss of access observed; ending the session",
+  "evidence": [
+   "S0003",
+   "S0004",
+   "S0006",
+   "S0001"
+  ]
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [
+  {
+   "action": "A0001",
+   "state": "S0001",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "desc": "input-email",
+    "text": "Email",
+    "label": "Email"
+   },
+   "rule": "account:email",
+   "value": "<redacted>",
+   "secret": true,
+   "account": "acct-fixture-1",
+   "observed_field_text": "<redacted>",
+   "typed_ok": true,
+   "masked_by_app": false,
+   "note": null,
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-11-13T05:02:28-0500"
+  },
+  {
+   "action": "A0002",
+   "state": "S0002",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "desc": "input-password",
+    "text": "Password",
+    "label": "Password"
+   },
+   "rule": "account:password",
+   "value": "<redacted>",
+   "secret": true,
+   "account": "acct-fixture-1",
+   "observed_field_text": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022P",
+   "typed_ok": false,
+   "masked_by_app": false,
+   "note": null,
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-11-13T05:02:45-0500"
+  }
+ ],
+ "recovery_log": [],
+ "resumed_from": null
+}

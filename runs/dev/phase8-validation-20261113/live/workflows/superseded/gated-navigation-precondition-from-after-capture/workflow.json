@@ -1,0 +1,157 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-bec6a121",
+ "name": "gated navigation",
+ "kind": "navigation_gate",
+ "package": "me.fixture.authlab",
+ "created_at": "2026-11-13T07:09:44-0500",
+ "source": {
+  "run": "me-20261113T050006-2290a7e8",
+  "actions": [
+   "A0004"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "71572e4b132dc3c985db5b131496296d2b3a3ac82318de716c070cf4c0983d1d"
+ },
+ "account": null,
+ "preconditions": {
+  "state": "S0001",
+  "family": "a083473e026b8e65",
+  "activity": ".MainActivity",
+  "visible_texts": [
+   "AuthLab",
+   "Signed out",
+   "Please log in to continue",
+   "message",
+   "Email",
+   "input-email",
+   "Password",
+   "input-password",
+   "Login",
+   "Sign up",
+   "Forgot password",
+   "My bookings",
+   "Settings"
+  ],
+  "auth_state": {
+   "state": "anonymous",
+   "evidence_texts": [
+    "Signed out"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "declared_by_claude": [
+   "signed out"
+  ],
+  "signals": [
+   "login_form",
+   "registration_form",
+   "password_reset",
+   "gate_message"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0004",
+   "type": "tap",
+   "outcome": "no_change",
+   "from_state": "S0001",
+   "to_state": null,
+   "element": {
+    "label": "My bookings",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "75993294c521db64"
+   },
+   "reason": "local content effect: outside_content",
+   "t": "2026-11-13T05:01:27-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "a083473e026b8e65",
+   "to_family": null
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0004",
+   "from": "S0001",
+   "to": null,
+   "outcome": "no_change"
+  }
+ ],
+ "postconditions": {
+  "state": "S0001",
+  "family": "a083473e026b8e65",
+  "expect_texts": [
+   "Please log in to continue",
+   "Signed out"
+  ],
+  "expect_absent": [
+   "AuthLab my bookings"
+  ],
+  "observed_in": "S0001",
+  "observed_capture": "C0006",
+  "auth_state": {
+   "state": "unknown",
+   "support": "none declared"
+  },
+  "signals": [
+   "login_form",
+   "registration_form",
+   "password_reset",
+   "gate_message"
+  ],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [],
+ "source_coverage": {
+  "states_recorded": 2,
+  "candidate_actions": {
+   "explored": 4,
+   "excluded_by_policy_or_safety": 2,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 9,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0001.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0001.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": null,
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 5,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

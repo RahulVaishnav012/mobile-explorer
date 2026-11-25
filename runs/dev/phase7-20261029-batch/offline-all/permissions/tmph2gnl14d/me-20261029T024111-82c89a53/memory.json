@@ -1,0 +1,1184 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261029T024111-82c89a53",
+ "package": "com.sim.app",
+ "updated": "2026-10-29T02:41:12-0400",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004",
+  "S0005"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "49e6af3f35426e31",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "label": "Info dialog",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "c112256fc99f5075",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Info dialog",
+      "label": "Info dialog",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "d0c07e72c2eafd01",
+     "label": "Danger dialog",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0005",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "d0c07e72c2eafd01",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Danger dialog",
+      "label": "Danger dialog",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "fa5467959385d6e0",
+     "label": "Unknown dialog",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0009",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "fa5467959385d6e0",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Unknown dialog",
+      "label": "Unknown dialog",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "190b38af576bda29",
+     "label": "Form dialog",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0013",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "190b38af576bda29",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Form dialog",
+      "label": "Form dialog",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "538d266768ec530c",
+     "label": "Open perms",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "left_app",
+     "reason": "foreground became com.google.android.permissioncontroller (permission dialog; not operated)",
+     "aid": "A0017",
+     "to": null,
+     "effect": "left_app",
+     "el": {
+      "key": "538d266768ec530c",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Open perms",
+      "label": "Open perms",
+      "desc": "",
+      "bounds": [
+       100,
+       660,
+       980,
+       780
+      ]
+     }
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "a078808663f9777c",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "ref": null,
+     "to_family": "a078808663f9777c",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "dialog",
+    "marking": "inferred",
+    "confidence": "strong",
+    "signals": [
+     "alert_panel_ids:alertTitle,button1,button2,message",
+     "partial_window"
+    ],
+    "bounds": [
+     100,
+     700,
+     980,
+     1200
+    ],
+    "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,message, partial_window"
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "56ccc0003fe5855d",
+     "label": "OK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0002",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "56ccc0003fe5855d",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button1",
+      "text": "OK",
+      "label": "OK",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "c8f75c2fda29bd22",
+     "label": "Cancel",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "c8f75c2fda29bd22",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button2",
+      "text": "Cancel",
+      "label": "Cancel",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": {
+    "supported": true,
+    "reason": "dialog text and actions are understood and local",
+    "texts": [
+     "Notice",
+     "Just a note about the app."
+    ],
+    "policy_exceptions_used": null
+   },
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "fc85a80a46a9d265",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0005",
+   "path": [
+    {
+     "type": "tap",
+     "key": "d0c07e72c2eafd01",
+     "ref": null,
+     "to_family": "fc85a80a46a9d265",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "blocked_dialog",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "dialog",
+    "marking": "inferred",
+    "confidence": "strong",
+    "signals": [
+     "alert_panel_ids:alertTitle,button1,button2,message",
+     "partial_window"
+    ],
+    "bounds": [
+     100,
+     700,
+     980,
+     1200
+    ],
+    "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,message, partial_window"
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "56ccc0003fe5855d",
+     "label": "OK",
+     "ref": null,
+     "status": "blocked",
+     "attempts": 0,
+     "outcome": "skipped_dialog_unsupported",
+     "reason": "unsupported or ambiguous dialog: the dialog text suggests a consequential or unclear choice",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "56ccc0003fe5855d",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button1",
+      "text": "OK",
+      "label": "OK",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "c8f75c2fda29bd22",
+     "label": "Cancel",
+     "ref": null,
+     "status": "blocked",
+     "attempts": 0,
+     "outcome": "skipped_dialog_unsupported",
+     "reason": "unsupported or ambiguous dialog: the dialog text suggests a consequential or unclear choice",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "c8f75c2fda29bd22",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button2",
+      "text": "Cancel",
+      "label": "Cancel",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0008",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": {
+    "supported": false,
+    "reason": "the dialog text suggests a consequential or unclear choice",
+    "texts": [
+     "Warning",
+     "Are you sure you want to delete everything? This cannot be undone."
+    ]
+   },
+   "positional_labels": []
+  },
+  "S0004": {
+   "id": "S0004",
+   "family": "59f38d555016f056",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0009",
+   "path": [
+    {
+     "type": "tap",
+     "key": "fa5467959385d6e0",
+     "ref": null,
+     "to_family": "59f38d555016f056",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "blocked_dialog",
+   "hierarchy": "hierarchy/S0004.xml",
+   "screenshot": "screenshots/S0004.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "dialog",
+    "marking": "inferred",
+    "confidence": "strong",
+    "signals": [
+     "alert_panel_ids:alertTitle,button1,button2,message",
+     "partial_window"
+    ],
+    "bounds": [
+     100,
+     700,
+     980,
+     1200
+    ],
+    "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,message, partial_window"
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "56ccc0003fe5855d",
+     "label": "Maybe",
+     "ref": null,
+     "status": "blocked",
+     "attempts": 0,
+     "outcome": "skipped_dialog_unsupported",
+     "reason": "unsupported or ambiguous dialog: no clearly understood, non-consequential action is offered",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "56ccc0003fe5855d",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button1",
+      "text": "Maybe",
+      "label": "Maybe",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "c8f75c2fda29bd22",
+     "label": "Whatever",
+     "ref": null,
+     "status": "blocked",
+     "attempts": 0,
+     "outcome": "skipped_dialog_unsupported",
+     "reason": "unsupported or ambiguous dialog: no clearly understood, non-consequential action is offered",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "c8f75c2fda29bd22",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button2",
+      "text": "Whatever",
+      "label": "Whatever",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0012",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": {
+    "supported": false,
+    "reason": "no clearly understood, non-consequential action is offered",
+    "texts": [
+     "Pick",
+     "Choose how to proceed."
+    ]
+   },
+   "positional_labels": []
+  },
+  "S0005": {
+   "id": "S0005",
+   "family": "6e59e248bd6968de",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0013",
+   "path": [
+    {
+     "type": "tap",
+     "key": "190b38af576bda29",
+     "ref": null,
+     "to_family": "6e59e248bd6968de",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "blocked_dialog",
+   "hierarchy": "hierarchy/S0005.xml",
+   "screenshot": "screenshots/S0005.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "dialog",
+    "marking": "inferred",
+    "confidence": "strong",
+    "signals": [
+     "alert_panel_ids:alertTitle,button1",
+     "partial_window"
+    ],
+    "bounds": [
+     100,
+     700,
+     980,
+     1200
+    ],
+    "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1, partial_window"
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "0f07f0cbdb84d085",
+     "label": "Name",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "text input inside a dialog is not supported",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "0f07f0cbdb84d085",
+      "class": "android.widget.EditText",
+      "resource_id": "id/dlg_name",
+      "text": "",
+      "label": "Name",
+      "desc": "Name",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "56ccc0003fe5855d",
+     "label": "OK",
+     "ref": null,
+     "status": "blocked",
+     "attempts": 0,
+     "outcome": "skipped_dialog_unsupported",
+     "reason": "unsupported or ambiguous dialog: the dialog contains a text field",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "56ccc0003fe5855d",
+      "class": "android.widget.Button",
+      "resource_id": "android:id/button1",
+      "text": "OK",
+      "label": "OK",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0016",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": {
+    "supported": false,
+    "reason": "the dialog contains a text field",
+    "texts": [
+     "Your name"
+    ]
+   },
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "56ccc0003fe5855d"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "c8f75c2fda29bd22"
+  },
+  {
+   "from": "S0002",
+   "action": "A0004",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0005",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "d0c07e72c2eafd01"
+  },
+  {
+   "from": "S0003",
+   "action": "A0008",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0009",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "fa5467959385d6e0"
+  },
+  {
+   "from": "S0004",
+   "action": "A0012",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0013",
+   "to": "S0005",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "190b38af576bda29"
+  },
+  {
+   "from": "S0005",
+   "action": "A0016",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  }
+ ],
+ "outcomes": {
+  "new_state": 4,
+  "known_state": 6,
+  "skipped_dialog_unsupported": 5,
+  "skipped_input": 1,
+  "left_app": 1
+ },
+ "counters": {
+  "actions_attempted": 11,
+  "backtracks": 4,
+  "restores": 11,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0003",
+   "action": "56ccc0003fe5855d",
+   "type": "tap",
+   "label": "OK",
+   "status": "blocked",
+   "reason": "unsupported or ambiguous dialog: the dialog text suggests a consequential or unclear choice"
+  },
+  {
+   "state": "S0003",
+   "action": "c8f75c2fda29bd22",
+   "type": "tap",
+   "label": "Cancel",
+   "status": "blocked",
+   "reason": "unsupported or ambiguous dialog: the dialog text suggests a consequential or unclear choice"
+  },
+  {
+   "state": "S0004",
+   "action": "56ccc0003fe5855d",
+   "type": "tap",
+   "label": "Maybe",
+   "status": "blocked",
+   "reason": "unsupported or ambiguous dialog: no clearly understood, non-consequential action is offered"
+  },
+  {
+   "state": "S0004",
+   "action": "c8f75c2fda29bd22",
+   "type": "tap",
+   "label": "Whatever",
+   "status": "blocked",
+   "reason": "unsupported or ambiguous dialog: no clearly understood, non-consequential action is offered"
+  },
+  {
+   "state": "S0005",
+   "action": "56ccc0003fe5855d",
+   "type": "tap",
+   "label": "OK",
+   "status": "blocked",
+   "reason": "unsupported or ambiguous dialog: the dialog contains a text field"
+  }
+ ],
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [
+  {
+   "state": "S0003",
+   "where": "dialog",
+   "reason": "the dialog text suggests a consequential or unclear choice",
+   "window_kind": "dialog",
+   "texts": [
+    "Warning",
+    "Are you sure you want to delete everything? This cannot be undone."
+   ],
+   "permission_dialog": false,
+   "t": "2026-10-29T02:41:11-0400"
+  },
+  {
+   "state": "S0004",
+   "where": "dialog",
+   "reason": "no clearly understood, non-consequential action is offered",
+   "window_kind": "dialog",
+   "texts": [
+    "Pick",
+    "Choose how to proceed."
+   ],
+   "permission_dialog": false,
+   "t": "2026-10-29T02:41:11-0400"
+  },
+  {
+   "state": "S0005",
+   "where": "dialog",
+   "reason": "the dialog contains a text field",
+   "window_kind": "dialog",
+   "texts": [
+    "Your name"
+   ],
+   "permission_dialog": false,
+   "t": "2026-10-29T02:41:11-0400"
+  },
+  {
+   "state": "S0001",
+   "where": "after_tap",
+   "window_package": "com.google.android.permissioncontroller",
+   "permission_dialog": true,
+   "action": "A0017",
+   "t": "2026-10-29T02:41:12-0400"
+  },
+  {
+   "state": "S0001",
+   "where": "restore",
+   "window_package": "com.google.android.permissioncontroller",
+   "permission_dialog": true,
+   "action": null,
+   "t": "2026-10-29T02:41:12-0400"
+  }
+ ],
+ "inputs": [],
+ "recovery_log": [
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "c112256fc99f",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "dialog"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "c112256fc99f",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "dialog"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "c112256fc99f",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "dialog"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "dialog",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0002"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0001",
+   "key": "d0c07e72c2ea",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "dialog"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0003",
+   "window": "dialog",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0003"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0004",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0004",
+   "event": "step",
+   "frm": "S0001",
+   "key": "fa5467959385",
+   "ok": true,
+   "arrived": "S0004",
+   "window": "dialog"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0004",
+   "window": "dialog",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0004"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0005",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:11-0400",
+   "target": "S0005",
+   "event": "step",
+   "frm": "S0001",
+   "key": "190b38af576b",
+   "ok": true,
+   "arrived": "S0005",
+   "window": "dialog"
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0005",
+   "window": "dialog",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0005"
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": null,
+   "window": "other_package",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": null,
+   "window": "other_package",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 1,
+   "from_screen": null
+  },
+  {
+   "t": "2026-10-29T02:41:12-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 2,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  }
+ ],
+ "resumed_from": null
+}

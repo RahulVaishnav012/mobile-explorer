@@ -1,0 +1,50 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261028T011233-304784fe",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-10-28T01:45:54-0400",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0003",
+ "version": 26,
+ "decisions": 45,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0003|android.widget.ScrollView||0": null,
+  "S0001|android.widget.ScrollView||0": null,
+  "S0002|android.widget.ScrollView||0": null,
+  "S0005|android.widget.ScrollView||0": null,
+  "S0007|android.widget.ScrollView||0": null
+ },
+ "stop": null,
+ "termination": {
+  "reason": "client_end",
+  "detail": "Appium became unreachable (connection reset); end cleanly and resume from the saved memory"
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  }
+ },
+ "policy": {
+  "file": "setup/policies/com.wdiodemoapp.json",
+  "target": "com.wdiodemoapp",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "dialog_actions": null
+ }
+}

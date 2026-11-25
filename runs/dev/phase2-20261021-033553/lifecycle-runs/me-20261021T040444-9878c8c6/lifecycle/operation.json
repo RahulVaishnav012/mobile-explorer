@@ -1,0 +1,203 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "restart",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 1
+ },
+ "result": {
+  "pids_before": [],
+  "stop": {
+   "pids_before": [],
+   "state": {
+    "installed": true,
+    "apk_paths": [
+     "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+    ],
+    "version_code": 17,
+    "version_name": "1.0.9",
+    "uid": 10150,
+    "first_install": "2026-03-18 18:05:24",
+    "last_update": "2026-10-21 13:43:43",
+    "signatures": "signatures:[4b5abae7]",
+    "system": false,
+    "stopped": true,
+    "granted_permissions": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "pids": [],
+    "data_dir_present": true,
+    "keystore_entries_for_uid": 1
+   }
+  },
+  "launch": {
+   "component": "b3nac.injuredandroid/.MainActivity",
+   "state": {
+    "installed": true,
+    "apk_paths": [
+     "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+    ],
+    "version_code": 17,
+    "version_name": "1.0.9",
+    "uid": 10150,
+    "first_install": "2026-03-18 18:05:24",
+    "last_update": "2026-10-21 13:43:43",
+    "signatures": "signatures:[4b5abae7]",
+    "system": false,
+    "stopped": false,
+    "granted_permissions": [],
+    "foreground": "b3nac.injuredandroid/.MainActivity",
+    "pids": [
+     8514
+    ],
+    "data_dir_present": true,
+    "keystore_entries_for_uid": 1
+   }
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "b3nac.injuredandroid/.MainActivity",
+  "pids": [
+   8514
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 1
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.19
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ssh_disconnect",
+   "exit_code": null,
+   "seconds": 27.96
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37,
+   "retry": 1
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.26
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.84
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "foreground_is_package",
+   "expected": "b3nac.injuredandroid",
+   "observed": "b3nac.injuredandroid",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "new_process(pid differs from before)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

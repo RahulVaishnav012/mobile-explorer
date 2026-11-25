@@ -1,0 +1,1077 @@
+{
+ "schema": "me.network.correlation/2",
+ "record": "NW-d2790a1f",
+ "run": "me-20261118T053654-259a91ee",
+ "parameters": {
+  "lookback_s": 10.0,
+  "settle_s": 3.0,
+  "offsets": {
+   "host_clock": 957.744,
+   "capture_host_clock": 957.744,
+   "series": [
+    [
+     1794998225.251,
+     957.865,
+     0.188
+    ],
+    [
+     1794998266.674,
+     956.036,
+     0.159
+    ],
+    [
+     1794998302.963,
+     956.486,
+     0.916
+    ],
+    [
+     1794998341.549,
+     957.973,
+     0.668
+    ],
+    [
+     1794998411.012,
+     957.623,
+     0.181
+    ]
+   ]
+  },
+  "uncertainty_s": 1.416
+ },
+ "actions": [
+  {
+   "action": "A0001",
+   "label": "GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794998294.233,
+    "end": 1794998297.47,
+    "basis": "gesture_start_end"
+   },
+   "links": [
+    {
+     "event": "N0024",
+     "flow_id": "F0001",
+     "class": "directly_correlated",
+     "destination": "netlab.test:18081"
+    },
+    {
+     "event": "N0025",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "127.0.0.1:18081"
+    },
+    {
+     "event": "N0026",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "netlab.test:18081"
+    }
+   ],
+   "note": null
+  },
+  {
+   "action": "A0002",
+   "label": "GET ignoring proxy",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794998320.913,
+    "end": 1794998324.089,
+    "basis": "gesture_start_end"
+   },
+   "links": [
+    {
+     "event": "N0027",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "127.0.0.1:18081"
+    },
+    {
+     "event": "N0028",
+     "flow_id": null,
+     "class": "background",
+     "destination": "www.googleapis.com:443"
+    },
+    {
+     "event": "N0029",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "127.0.0.1:18081"
+    },
+    {
+     "event": "N0030",
+     "flow_id": null,
+     "class": "background",
+     "destination": "remoteprovisioning.googleapis.com:443"
+    },
+    {
+     "event": "N0031",
+     "flow_id": null,
+     "class": "background",
+     "destination": "remoteprovisioning.googleapis.com:443"
+    },
+    {
+     "event": "N0032",
+     "flow_id": null,
+     "class": "background",
+     "destination": "remoteprovisioning.googleapis.com:443"
+    },
+    {
+     "event": "N0033",
+     "flow_id": null,
+     "class": "background",
+     "destination": "remoteprovisioning.googleapis.com:443"
+    },
+    {
+     "event": "N0034",
+     "flow_id": null,
+     "class": "background",
+     "destination": "remoteprovisioning.googleapis.com:443"
+    },
+    {
+     "event": "N0035",
+     "flow_id": null,
+     "class": "background",
+     "destination": "remoteprovisioning.googleapis.com:443"
+    }
+   ],
+   "note": null
+  },
+  {
+   "action": "A0003",
+   "label": "HTTPS GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794998362.801,
+    "end": 1794998366.117,
+    "basis": "gesture_start_end"
+   },
+   "links": [
+    {
+     "event": "N0038",
+     "flow_id": "F0002",
+     "class": "directly_correlated",
+     "destination": "netlab.test:18443"
+    },
+    {
+     "event": "N0039",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "netlab.test:18443"
+    },
+    {
+     "event": "N0040",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "netlab.test:18443"
+    }
+   ],
+   "note": null
+  }
+ ],
+ "chains": [
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0024",
+   "flow_id": "F0001",
+   "endpoint": "GET netlab.test:18081/api/items/42",
+   "status": 200,
+   "class": "directly_correlated",
+   "attribution": "verified"
+  },
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0025",
+   "flow_id": null,
+   "endpoint": "127.0.0.1:18081",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0026",
+   "flow_id": null,
+   "endpoint": "GET netlab.test:18081/api/items/42",
+   "status": 200,
+   "class": "temporally_associated",
+   "attribution": null
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0027",
+   "flow_id": null,
+   "endpoint": "GET 127.0.0.1:18081/api/items/44",
+   "status": 200,
+   "class": "temporally_associated",
+   "attribution": null
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0028",
+   "flow_id": null,
+   "endpoint": "www.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0029",
+   "flow_id": null,
+   "endpoint": "127.0.0.1:18081",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": null
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0030",
+   "flow_id": null,
+   "endpoint": "remoteprovisioning.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0031",
+   "flow_id": null,
+   "endpoint": "remoteprovisioning.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0032",
+   "flow_id": null,
+   "endpoint": "remoteprovisioning.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0033",
+   "flow_id": null,
+   "endpoint": "remoteprovisioning.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0034",
+   "flow_id": null,
+   "endpoint": "remoteprovisioning.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0002",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0035",
+   "flow_id": null,
+   "endpoint": "remoteprovisioning.googleapis.com:443",
+   "status": null,
+   "class": "background",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0003",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0038",
+   "flow_id": "F0002",
+   "endpoint": "GET netlab.test:18443/api/items/43",
+   "status": 200,
+   "class": "directly_correlated",
+   "attribution": "verified"
+  },
+  {
+   "action": "A0003",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0039",
+   "flow_id": null,
+   "endpoint": "netlab.test:18443",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": "inferred"
+  },
+  {
+   "action": "A0003",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0040",
+   "flow_id": null,
+   "endpoint": "GET netlab.test:18443/api/items/43",
+   "status": 200,
+   "class": "temporally_associated",
+   "attribution": null
+  }
+ ],
+ "events": [
+  {
+   "event": "N0001",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794996278.322,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0002",
+   "source": "logcat",
+   "kind": "http_failure",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794996356.337,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0003",
+   "source": "logcat",
+   "kind": "http_failure",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794996632.945,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0004",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997625.484,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0005",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997668.356,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0006",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997921.387,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0007",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997936.619,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0008",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997953.771,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0009",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997968.003,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0010",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997984.086,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0011",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794997997.738,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0012",
+   "source": "logcat",
+   "kind": "http_failure",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794998013.403,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0013",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794998046.448,
+   "actions": [],
+   "class": "before_run_start",
+   "reasons": [
+    "before this run started: it belongs to earlier activity of the app process (logs outlive a run), not to this run"
+   ]
+  },
+  {
+   "event": "N0014",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18080",
+   "time_basis": "host_clock",
+   "me_time": 1794998261.132,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0015",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "www.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998261.93,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0016",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998262.063,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0017",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998262.182,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0018",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998262.418,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0019",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998262.857,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0020",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998263.721,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0021",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998265.425,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0022",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998268.77,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0023",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "android.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998272.41,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0024",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0001",
+   "destination": "netlab.test:18081",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998293.75,
+   "actions": [
+    "A0001"
+   ],
+   "class": "directly_correlated",
+   "reasons": [
+    "the app's own log names the exchange and exactly one action interval fits; this is the strongest class available and still does not prove the action caused it"
+   ]
+  },
+  {
+   "event": "N0025",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18081",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998293.752,
+   "actions": [
+    "A0001"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0026",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794998294.238,
+   "actions": [
+    "A0001"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0027",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "127.0.0.1:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794998320.575,
+   "actions": [
+    "A0002"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0028",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "www.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998321.204,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0029",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18081",
+   "time_basis": "host_clock",
+   "me_time": 1794998321.299,
+   "actions": [
+    "A0002"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0030",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998321.307,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0031",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998321.417,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0032",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998321.621,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0033",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998322.018,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0034",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998322.807,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0035",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998324.367,
+   "actions": [
+    "A0002"
+   ],
+   "class": "background",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "the destination also appears outside action intervals or repeats regularly"
+   ]
+  },
+  {
+   "event": "N0036",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998327.874,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0037",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "android.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998331.036,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0038",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0002",
+   "destination": "netlab.test:18443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998363.585,
+   "actions": [
+    "A0003"
+   ],
+   "class": "directly_correlated",
+   "reasons": [
+    "the app's own log names the exchange and exactly one action interval fits; this is the strongest class available and still does not prove the action caused it"
+   ]
+  },
+  {
+   "event": "N0039",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998363.587,
+   "actions": [
+    "A0003"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0040",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18443",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1794998364.04,
+   "actions": [
+    "A0003"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0041",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "www.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998380.548,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0042",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998380.693,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0043",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998380.814,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0044",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998381.035,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0045",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998381.453,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0046",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998382.274,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  }
+ ],
+ "repeated_or_background": [
+  {
+   "destination": "127.0.0.1:18080",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "www.googleapis.com:443",
+   "occurrences": 3,
+   "outside_action_intervals": 2,
+   "median_interval_s": 59.31,
+   "periodic": true,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "occurrences": 10,
+   "outside_action_intervals": 13,
+   "median_interval_s": 1.7,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "android.googleapis.com:443",
+   "occurrences": 2,
+   "outside_action_intervals": 2,
+   "median_interval_s": 58.63,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "127.0.0.1:18081",
+   "occurrences": 2,
+   "outside_action_intervals": 0,
+   "median_interval_s": 26.82,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  }
+ ],
+ "counts": {
+  "background": 25,
+  "before_run_start": 13,
+  "directly_correlated": 2,
+  "temporally_associated": 6
+ },
+ "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+}

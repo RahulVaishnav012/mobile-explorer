@@ -1,0 +1,102 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0006",
+ "ts": "2026-10-22T05:53:35-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".CB",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 1,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/title",
+   "text": "B",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "529117f785"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "8a28871cc003a414",
+  "l2": "e5ec31ef496bf323",
+  "l3": "d22fd311befc2e8e",
+  "content_outside": "07b749ba122d4e89",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".CB",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "323e48758d643546",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0006.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0006.xml",
+   "sha256": "078dc754090d69e3870f02250172c1599ee2c08dddb3b086728d53b4adaef234",
+   "bytes": 794
+  }
+ },
+ "note": null
+}

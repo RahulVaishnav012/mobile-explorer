@@ -1,0 +1,102 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0007",
+ "ts": "2026-10-22T06:08:24-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Next",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 1,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/title",
+   "text": "Next screen",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ae44ddf139"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "931db2b7b4ba214e",
+  "l2": "a381ec4607f2d725",
+  "l3": "5ef41e097746b311",
+  "content_outside": "c0addd60583cde6c",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Next",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "323e48758d643546",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0007.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0007.xml",
+   "sha256": "8985325dc9ed5a029f1d246e180bb1194104a747fea1755f7d429e5e9544aff5",
+   "bytes": 804
+  }
+ },
+ "note": null
+}

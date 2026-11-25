@@ -1,0 +1,18 @@
+02:00:37 create marker + db (app stopped)
+02:01:25 finding: root-created marker files lack MCS categories in their SELinux label; relabelling the two synthetic files
+02:02:05 system-side probe 1-pre-backup-with-markers: 28 lines
+02:02:21 storage snapshot C1-pre-backup-with-markers: su -c complete entries 11 dbs 1 gaps 0
+02:02:36 backup B1 (with markers)
+02:03:08 RESET (pm clear) with the verified backup /home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup/backup.json
+02:04:27 storage snapshot C2-after-reset: su -c complete entries 2 dbs 0 gaps 0
+02:04:29 system-side probe 2-after-reset: 21 lines
+02:04:40 RESTORE from /home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup/backup.json
+02:05:42 storage snapshot C3-after-restore: su -c complete entries 9 dbs 1 gaps 0
+02:05:45 system-side probe 3-after-restore: 28 lines
+02:06:10 FUNCTIONAL: launch the fixture once
+launch rc=0
+stop rc=0
+02:07:33 storage snapshot C4-after-launch-and-stop: su -c complete entries 11 dbs 1 gaps 0
+02:07:41 CLEANUP: remove only the synthetic marker file and database (+ sidecars)
+02:08:17 storage snapshot C5-final: su -c complete entries 9 dbs 0 gaps 0
+02:08:18 system-side probe 4-final: 26 lines

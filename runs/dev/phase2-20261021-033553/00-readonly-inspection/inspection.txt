@@ -1,0 +1,81 @@
+## pm path (split APKs show as several lines)
+package:/data/app/b3nac.injuredandroid-AQDujytEzNrnECaKZOYiIQ==/base.apk
+## dumpsys package: version/uid/flags/signing/install times
+      Signing KeySets: 34
+    userId=10150
+    codePath=/data/app/b3nac.injuredandroid-AQDujytEzNrnECaKZOYiIQ==
+    primaryCpuAbi=x86_64
+    versionCode=17 minSdk=21 targetSdk=29
+    versionName=1.0.9
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    dataDir=/data/user/0/b3nac.injuredandroid
+    firstInstallTime=2026-03-18 18:05:24
+    lastUpdateTime=2026-03-18 18:05:24
+    signatures=PackageSignatures{951a318 version:2, signatures:[4b5abae7], past signatures:[]}
+    User 0: ceDataInode=131833 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+## requested/granted permissions (names only)
+    requested permissions:
+      android.permission.ACCESS_NETWORK_STATE
+      android.permission.INTERNET
+      android.permission.WRITE_EXTERNAL_STORAGE: restricted=true
+      android.permission.READ_PHONE_STATE
+      android.permission.READ_EXTERNAL_STORAGE: restricted=true
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+    User 0: ceDataInode=131833 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+      gids=[3003]
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+
+## on-device tools
+su: /system/xbin/su
+tar: /system/bin/tar
+sha256sum: /system/bin/sha256sum
+find: /system/bin/find
+stat: /system/bin/stat
+chown: /system/bin/chown
+restorecon: /system/bin/restorecon
+toybox: /system/bin/toybox
+## su identity
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdca
+## data dir (names/sizes only)
+drwx------ 8 u0_a150 u0_a150 4096 2026-10-19 15:35 /data/data/b3nac.injuredandroid
+.
+./app_sslcache
+./cache
+./code_cache
+./databases
+./files
+./shared_prefs
+./shared_prefs/b3nac.injuredandroid.encrypted.xml
+
+64	/data/data/b3nac.injuredandroid
+## external app dirs
+ls: /sdcard/Android/data/b3nac.injuredandroid: No such file or directory
+ls: /sdcard/Android/obb/b3nac.injuredandroid: No such file or directory
+## shared_prefs: is it AndroidX EncryptedSharedPreferences? (marker NAME present, values not shown)
+2
+## keystore files for this uid
+1000_USRPKEY_WifiConfigStore+^xml+^encrypted+]checksum+^data+]integrity+]checker+]key
+10116_USRCERT_c5635988b7157a3a
+10116_USRPKEY_c5635988b7157a3a
+10150_USRPKEY__androidx_security_master_key_
+## existing OLD backup (must stay untouched)
+total 88
+-rw-r--r-- 1 kali kali 86528 Oct 13 16:28 injuredandroid-data-before-clear.tar
+./
+./cache/
+./cache/WebView/
+./cache/WebView/SafeBrowsing/
+./cache/WebView/Crashpad/
+741f33f5bf6a410e6b03974ce1b21e29b3351b7264e60ce1a77a02380042c70f  /home/kali/me-engines/backup/injuredandroid-data-before-clear.tar
+## host free space
+/dev/sda2       442G   74G  347G  18% /

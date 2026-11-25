@@ -1,0 +1,13 @@
+# Phase 10 evidence: privacy status (2026-11-24)
+No snapshot is claimed safe to share. Snapshots hold STRUCTURE (no preference values, database rows or file contents) but paths, file names, preference keys, table and column names can themselves be sensitive. Keyed digests are comparable only inside a series; the series keys are on the execution host (`~/.me-protected/storage-series/`, 0600) and are not in any evidence.
+| Location | Content | Status |
+|---|---|---|
+| `02-live-readonly/superseded-before-name-masking/`, `02-live-readonly/superseded-root-before-binary-fix/` | snapshots with an UNMASKED key name that carried device details | SENSITIVE, outside any shareable export (marker files inside) |
+| `02-live-readonly/me-*/storage/snapshot-live-*.json` (the run folders of those superseded collections) | the same unmasked snapshots as written in their runs | SENSITIVE, same rule (the run folders are sealed; markers are beside them) |
+| `02-live-readonly/final-*`, `me-*/storage/snapshot-final-*.json` | masked names | review before sharing; counts-only summary is `final-report-run-as/storage-summary.json` |
+| `03-persistence-A/`, `05-follow-unfollow-B/`, `06-fixture-readonly/`, `01-lifecycle-root-live/` | masked names, structure only; B includes agent screenshots and views of the app UI | review before sharing; screenshots show the demo app's screens |
+| `04-scratch-roundtrip/` | random scratch bytes' lengths and hashes | no application data |
+Counts-only summaries (`storage report`) carry no names but are still not a claim of safety.
+
+## C1 additions (2026-11-24, disposable fixture `me.fixture.statelab`)
+`07-c1-fixture/` holds synthetic marker data only (random hex and fixed strings; no credential or personal data) plus structure-only snapshots of a fixture that has no user data. Backups are on the execution host, owner-only (0700 directories, tar 0600): `~/.me-runs/me-20261124T015927-5c3d3c04/` (original fixture data), `~/.me-runs/me-20261124T020236-0c53caf5/` (with markers) and the restore's own pre-restore snapshot inside its run; `backup.json`, `inventory.json` and the restore fix script were group-readable (names, hashes, ownership mappings); fixed 2026-11-24: all ME-owned backup material under `~/.me-runs/*/lifecycle/backup` is now owner-only (52 files 0600, 24 directories 0700, 0 exceptions; `08-backup-permissions/result.txt`), and new files are created owner-only (umask 077 in the backup script, every host-text write and the host helper). The creation fix is verified offline by running the real commands under a permissive umask; it was not re-run on the host. Not shareable by default: review first.

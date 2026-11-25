@@ -1,0 +1,58 @@
+{
+ "schema": "me.netcapture-summary/1",
+ "run_id": "me-gatee-fixture-20261119T045530",
+ "session_id": "sc214c6f6a5",
+ "started": 1795082185.615277,
+ "ended": 1795082247.602073,
+ "flows": 9,
+ "finished": 9,
+ "tls_failures": 0,
+ "upstream_blocked_by_policy": 0,
+ "addon_errors": 0,
+ "bodies": {
+  "captured": 5,
+  "truncated": 0,
+  "omitted": 2,
+  "unavailable": 0,
+  "redaction_failed": 0
+ },
+ "stored_body_bytes": 10486001,
+ "limits": {
+  "bodies": true,
+  "max_encoded_bytes": 262144,
+  "max_decoded_bytes": 8388608,
+  "aggregate_bytes": 67108864
+ },
+ "raw_retained": false,
+ "full_capture": {
+  "dir": "/home/kali/me-protected-evidence/phase9-gate-e-fixture/me-gatee-fixture-20261119T045530/sc214c6f6a5",
+  "exchanges": 9,
+  "body_states": {
+   "request_empty": 9,
+   "response_complete": 7,
+   "response_empty": 1,
+   "response_partial": 1
+  },
+  "bytes_written": 20338449,
+  "largest_body": {
+   "flow_id": "F0009",
+   "side": "response",
+   "bytes": 5635071,
+   "state": "partial"
+  },
+  "capture_incomplete": false,
+  "incomplete_reasons": {},
+  "open_at_shutdown": [],
+  "manifest_sha256": "170cc5aa81fe743103995cf83dc4d8b2111f7d19f83e730ec7dc609659d3b501",
+  "limits": {
+   "min_free_bytes": 2147483648,
+   "max_total_bytes": 1073741824,
+   "max_body_bytes": null,
+   "max_decoded_bytes": 1073741824,
+   "decode": true,
+   "redacted_text_max_bytes": 8388608
+  },
+  "websocket": "message payloads are counted, not stored, in full mode"
+ },
+ "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+}

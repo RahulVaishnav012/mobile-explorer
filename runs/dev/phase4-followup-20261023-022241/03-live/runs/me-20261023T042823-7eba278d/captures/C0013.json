@@ -1,0 +1,703 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0013",
+ "ts": "2026-10-23T04:33:43-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "mobilemcp"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2160
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "other_packages": [
+  "com.android.systemui"
+ ],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "",
+    "bounds": [
+     0,
+     66,
+     1080,
+     1836
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 34,
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "",
+   "text": "",
+   "desc": "Login-screen",
+   "bounds": [
+    0,
+    66,
+    1080,
+    1836
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "08ba6ccb7a"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Login / Sign up Form",
+   "desc": "",
+   "bounds": [
+    164,
+    216,
+    915,
+    327
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "194a2e35cd"
+  },
+  {
+   "class": "android.view.ViewGroup",
+   "resource_id": "",
+   "text": "",
+   "desc": "button-login-container",
+   "bounds": [
+    267,
+    479,
+    512,
+    589
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "d6a8106036"
+  },
+  {
+   "class": "android.view.ViewGroup",
+   "resource_id": "",
+   "text": "",
+   "desc": "button-sign-up-container",
+   "bounds": [
+    513,
+    479,
+    813,
+    589
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "707bc15001"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Login",
+   "desc": "",
+   "bounds": [
+    308,
+    490,
+    471,
+    578
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "bf5ca76b66"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Sign up",
+   "desc": "",
+   "bounds": [
+    554,
+    490,
+    771,
+    578
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "c62b23511d"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "RNE__Input__text-input",
+   "text": "",
+   "desc": "input-email",
+   "bounds": [
+    190,
+    750,
+    998,
+    874
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "959ac37df5"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb80\uddf0",
+   "desc": "",
+   "bounds": [
+    83,
+    776,
+    152,
+    847
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "cb48ce6b0d"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "RNE__Input__text-input",
+   "text": "",
+   "desc": "input-password",
+   "bounds": [
+    190,
+    1000,
+    998,
+    1124
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "26df835202"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb80\udf41",
+   "desc": "",
+   "bounds": [
+    83,
+    1026,
+    152,
+    1097
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "a6f67cfc50"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "When the device has Touch/FaceID (iOS) or FingerPrint enabled a biometrics button will be shown to use and test the login.",
+   "desc": "",
+   "bounds": [
+    54,
+    1202,
+    1024,
+    1347
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "0c7dff6fb1"
+  },
+  {
+   "class": "android.view.ViewGroup",
+   "resource_id": "",
+   "text": "",
+   "desc": "button-LOGIN",
+   "bounds": [
+    265,
+    1435,
+    815,
+    1572
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "24d82564cf"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "LOGIN",
+   "desc": "",
+   "bounds": [
+    477,
+    1474,
+    603,
+    1533
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "7f7c4a9db2"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Home",
+   "bounds": [
+    0,
+    1869,
+    154,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "cda26f623a"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Webview",
+   "bounds": [
+    154,
+    1869,
+    309,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "03c40aba45"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Login",
+   "bounds": [
+    309,
+    1869,
+    463,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "8b793b45b4"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Forms",
+   "bounds": [
+    463,
+    1869,
+    617,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "632684b91d"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Swipe",
+   "bounds": [
+    617,
+    1869,
+    771,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "75f00a8946"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Drag",
+   "bounds": [
+    771,
+    1869,
+    926,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "273c12f098"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "desc": "Menu",
+   "bounds": [
+    926,
+    1869,
+    1080,
+    2025
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "12830b156f"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb81\udea1",
+   "desc": "",
+   "bounds": [
+    41,
+    1880,
+    113,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "47190a6372"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb81\udd9f",
+   "desc": "",
+   "bounds": [
+    195,
+    1880,
+    267,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "d9d2581d67"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb80\udf42",
+   "desc": "",
+   "bounds": [
+    350,
+    1880,
+    422,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c3d8f46e58"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb80\udfeb",
+   "desc": "",
+   "bounds": [
+    504,
+    1880,
+    576,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1f9165c081"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb82\udd3c",
+   "desc": "",
+   "bounds": [
+    658,
+    1880,
+    730,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "0f0fe766db"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb80\udddb",
+   "desc": "",
+   "bounds": [
+    812,
+    1880,
+    884,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a3430b7e2d"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "\udb80\udf5c",
+   "desc": "",
+   "bounds": [
+    967,
+    1880,
+    1039,
+    1954
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a76e857e91"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Home",
+   "desc": "",
+   "bounds": [
+    40,
+    1959,
+    114,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "f5b23acaaf"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Web",
+   "desc": "",
+   "bounds": [
+    204,
+    1959,
+    258,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "33fa47772a"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Login",
+   "desc": "",
+   "bounds": [
+    353,
+    1959,
+    418,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "bf5ca76b66"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Forms",
+   "desc": "",
+   "bounds": [
+    500,
+    1959,
+    579,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "947d66950a"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Swipe",
+   "desc": "",
+   "bounds": [
+    657,
+    1959,
+    730,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "8288f99918"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Drag",
+   "desc": "",
+   "bounds": [
+    819,
+    1959,
+    876,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6d80edd441"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Menu",
+   "desc": "",
+   "bounds": [
+    969,
+    1959,
+    1037,
+    2014
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "745abd0bb5"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "a8c557a540bd074a",
+  "l2": "c94d23e738ef0c2b",
+  "l3": "bda9f5d999b5157d",
+  "content_outside": "a9869a148e93844f",
+  "viewport": "f7baf8898fd936f0",
+  "order": "e5e45c118080fdc3",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "af0116834012de4b",
+   "containers": 1,
+   "viewport_items": 12
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0013.png",
+   "sha256": "30f3fba7b14fc534b825f77b82bc509dbe7f3ef0d3bc6b7761bcc9ecbdfe34bf",
+   "bytes": 36231
+  },
+  "hierarchy": {
+   "path": "captures/C0013.xml",
+   "sha256": "9580251ba8e808186d52faa1d625ed57ba2301e7b49e89e471c643fdee1b9c2e",
+   "bytes": 30199
+  }
+ },
+ "note": null
+}

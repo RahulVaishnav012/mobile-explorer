@@ -1,0 +1,5 @@
+# usage: . stage.sh ; stage <name> <me.py args>   (test-only; gates on link health; one command per stage)
+F="/home/kali/Desktop/Mobile Exploration/runs/dev/phase3-followup-20261021-084512"; . "$F/03-live/lib.sh"
+P5="/home/kali/Desktop/Mobile Exploration/runs/dev/phase4-followup-20261023-022241"; export ME_RUNS_DIR="$P5/03-live/runs"; L="$P5/03-live"; ROOT="/home/kali/Desktop/Mobile Exploration"; W=com.wdiodemoapp; X=me.fixture.statelab
+stage() { local sn="$1"; shift; link_ok || { echo "link unhealthy"; return 9; }; echo "$(date -Is) stage $sn: me.py $*" >> "$L/stages/stage-log.txt"; python3 -B "$ROOT/mobile-explorer/scripts/me.py" "$@" > "$L/stages/$sn.json" 2> "$L/stages/$sn.err"; local code=$?; echo "$(date -Is) stage $sn rc=$code" >> "$L/stages/stage-log.txt"; echo "rc=$code"; return $code; }
+preflight() { timeout 100 python3 -B "$ROOT/runs/phase1-2026-10-19/validation-064613-fe341e/diagnostics/preflight.py" 2>&1 | grep -v Pseudo > "$L/$1.json"; python3 -c "import json;d=json.load(open('$L/$1.json'));print(d['ok'],d['blockers'],d['kv']['foreground'],'locks=',d['kv']['locks'],'owned=',d['kv']['owned'])"; }

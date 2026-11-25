@@ -1,0 +1,295 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "device-behavior",
+ "scenario": "background-foreground",
+ "package": "com.wdiodemoapp",
+ "dry_run": false,
+ "before": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.wdiodemoapp",
+   "activity": "com.wdiodemoapp.MainActivity",
+   "is_target_app": true
+  },
+  "process": {
+   "pids": [
+    10427
+   ],
+   "running": true
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "WEBDRIVER",
+   "Demo app for the appium-boilerplate",
+   "&#983093;",
+   "&#983090;",
+   "Support",
+   "&#984737;",
+   "Home",
+   "&#984479;",
+   "Web",
+   "&#983874;",
+   "Login",
+   "&#984043;",
+   "Forms",
+   "&#985404;",
+   "Swipe",
+   "&#983515;",
+   "Drag",
+   "&#983900;",
+   "Menu"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ },
+ "plan": {
+  "schema": "me.recovery-plan/1",
+  "operation": "device-behavior",
+  "scenario": "background-foreground",
+  "package": "com.wdiodemoapp",
+  "serial": "emulator-5554",
+  "created_at": "2026-11-03T05:17:37-0500",
+  "dry_run": false,
+  "not_touched": [
+   "airplane mode",
+   "host networking",
+   "ssh configuration",
+   "unrelated settings"
+  ],
+  "not_restorable_by_tool": [
+   "app state lost when the process stops"
+  ],
+  "original": {
+   "foreground": {
+    "package": "com.wdiodemoapp",
+    "activity": "com.wdiodemoapp.MainActivity",
+    "is_target_app": true
+   }
+  },
+  "planned_commands": [
+   "input keyevent KEYCODE_HOME",
+   "am start -W -n <launcher activity of com.wdiodemoapp>"
+  ],
+  "recovery_commands": [],
+  "note": "no setting changes; the app is started again"
+ },
+ "steps": [
+  {
+   "step": "background",
+   "snapshot": {
+    "orientation": {
+     "accelerometer_rotation": 1,
+     "user_rotation": 0,
+     "current_rotation_degrees": 0
+    },
+    "keyboard": {
+     "input_shown": false
+    },
+    "connectivity": {
+     "airplane_mode": 0,
+     "wifi_on": 1,
+     "mobile_data": 0
+    },
+    "foreground": {
+     "package": "com.google.android.apps.nexuslauncher",
+     "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+     "is_target_app": false
+    },
+    "process": {
+     "pids": [
+      10427
+     ],
+     "running": true
+    },
+    "settings_raw": {
+     "accelerometer_rotation": "1",
+     "user_rotation": "0",
+     "airplane_mode_on": "0",
+     "wifi_on": "1",
+     "mobile_data": "0"
+    },
+    "visible_texts": [
+     "Tuesday, Nov 3",
+     "Messages",
+     "Chrome"
+    ],
+    "screen_dump_available": true,
+    "sources": {
+     "orientation": "device:settings, dumpsys window",
+     "keyboard": "device:dumpsys input_method",
+     "connectivity": "device:settings",
+     "foreground": "device:dumpsys activity activities",
+     "visible_texts": "device:uiautomator dump"
+    }
+   }
+  },
+  {
+   "step": "foreground",
+   "launch": {
+    "component": "com.wdiodemoapp/.MainActivity",
+    "state": {
+     "installed": true,
+     "apk_paths": [
+      "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+     ],
+     "version_code": 21,
+     "version_name": "2.2.0",
+     "uid": 10150,
+     "first_install": "2026-10-22 11:39:07",
+     "last_update": "2026-10-22 11:39:07",
+     "signatures": "signatures:[51ed3f60]",
+     "system": false,
+     "stopped": false,
+     "granted_permissions": [
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.CAMERA",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.ACCESS_MEDIA_LOCATION"
+     ],
+     "foreground": "com.wdiodemoapp/.MainActivity",
+     "pids": [
+      10427
+     ],
+     "data_dir_present": true,
+     "keystore_entries_for_uid": 0,
+     "keystore_status": "none_observed"
+    }
+   },
+   "snapshot": {
+    "orientation": {
+     "accelerometer_rotation": 1,
+     "user_rotation": 0,
+     "current_rotation_degrees": 0
+    },
+    "keyboard": {
+     "input_shown": false
+    },
+    "connectivity": {
+     "airplane_mode": 0,
+     "wifi_on": 1,
+     "mobile_data": 0
+    },
+    "foreground": {
+     "package": "com.wdiodemoapp",
+     "activity": "com.wdiodemoapp.MainActivity",
+     "is_target_app": true
+    },
+    "process": {
+     "pids": [
+      10427
+     ],
+     "running": true
+    },
+    "settings_raw": {
+     "accelerometer_rotation": "1",
+     "user_rotation": "0",
+     "airplane_mode_on": "0",
+     "wifi_on": "1",
+     "mobile_data": "0"
+    },
+    "visible_texts": [
+     "WEBDRIVER",
+     "Demo app for the appium-boilerplate",
+     "&#983093;",
+     "&#983090;",
+     "Support",
+     "&#984737;",
+     "Home",
+     "&#984479;",
+     "Web",
+     "&#983874;",
+     "Login",
+     "&#984043;",
+     "Forms",
+     "&#985404;",
+     "Swipe",
+     "&#983515;",
+     "Drag",
+     "&#983900;",
+     "Menu"
+    ],
+    "screen_dump_available": true,
+    "sources": {
+     "orientation": "device:settings, dumpsys window",
+     "keyboard": "device:dumpsys input_method",
+     "connectivity": "device:settings",
+     "foreground": "device:dumpsys activity activities",
+     "visible_texts": "device:uiautomator dump"
+    }
+   }
+  }
+ ],
+ "precondition": {
+  "app_in_foreground_and_running_at_start": true
+ },
+ "transition_tested": "background_then_resume_of_a_running_app",
+ "process_kept_across_transition": true,
+ "difference_background_vs_foreground": [
+  {
+   "field": "foreground.activity",
+   "was": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "now": "com.wdiodemoapp.MainActivity"
+  },
+  {
+   "field": "visible_texts",
+   "was": 3,
+   "now": 19,
+   "added": [
+    "WEBDRIVER",
+    "Demo app for the appium-boilerplate",
+    "&#983093;",
+    "&#983090;",
+    "Support",
+    "&#984737;",
+    "Home",
+    "&#984479;",
+    "Web",
+    "&#983874;",
+    "Login",
+    "&#984043;",
+    "Forms",
+    "&#985404;",
+    "Swipe",
+    "&#983515;",
+    "Drag",
+    "&#983900;",
+    "Menu"
+   ],
+   "removed": [
+    "Tuesday, Nov 3",
+    "Messages",
+    "Chrome"
+   ]
+  }
+ ],
+ "scope_notes": [
+  "A snapshot is the device's recorded state, not proof of how the app behaves; the visible texts come from one UI dump."
+ ]
+}

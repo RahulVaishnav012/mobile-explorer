@@ -1,0 +1,154 @@
+{
+ "schema": "me.state/2",
+ "id": "S0003",
+ "family": "1f165105036576a8",
+ "fingerprint": "1f165105036576a8",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "1f165105036576a8"
+ },
+ "package": "com.sim.app",
+ "activity": ".Beta",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0004",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "To Gamma",
+   "label": "To Gamma",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "3dda91e804"
+  }
+ ],
+ "captures": [
+  "C0008"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "90549707ea201aa1",
+  "l2": "84c67bcb2a5ad749",
+  "l3": "e72cb404af59099f",
+  "content_outside": "bed6e508fcbf0861",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Beta",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "c6b465b6ba55dc11",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0003.png",
+ "hierarchy": "hierarchy/S0003.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "To Gamma",
+   "ref": null,
+   "status": "unknown_delivery",
+   "attempts": 1,
+   "outcome": null,
+   "reason": "interrupted after the tap was sent; delivery unknown, not repeated",
+   "aid": "A0005",
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "To Gamma",
+    "label": "To Gamma",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "d0c07e72c2eafd01",
+   "ref": null,
+   "to_family": "1f165105036576a8",
+   "from_state": "S0001"
+  }
+ ]
+}

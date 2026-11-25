@@ -1,0 +1,57 @@
+{
+ "schema": "me.netcapture-summary/1",
+ "run_id": "me-20261123T031011-7a8024c5",
+ "session_id": "s750a787a52",
+ "started": 1795421415.079439,
+ "ended": 1795421495.759487,
+ "flows": 4,
+ "finished": 4,
+ "tls_failures": 0,
+ "upstream_blocked_by_policy": 3,
+ "addon_errors": 0,
+ "bodies": {
+  "captured": 5,
+  "truncated": 0,
+  "omitted": 0,
+  "unavailable": 0,
+  "redaction_failed": 0
+ },
+ "stored_body_bytes": 671,
+ "limits": {
+  "bodies": true,
+  "max_encoded_bytes": 262144,
+  "max_decoded_bytes": 8388608,
+  "aggregate_bytes": 67108864
+ },
+ "raw_retained": false,
+ "full_capture": {
+  "dir": "/home/kali/me-protected-evidence/phase9-gate-e-nia/me-20261123T031011-7a8024c5/s750a787a52",
+  "exchanges": 4,
+  "body_states": {
+   "request_empty": 3,
+   "response_complete": 4,
+   "request_complete": 1
+  },
+  "bytes_written": 1383,
+  "largest_body": {
+   "flow_id": "F0001",
+   "side": "response",
+   "bytes": 281,
+   "state": "complete"
+  },
+  "capture_incomplete": false,
+  "incomplete_reasons": {},
+  "open_at_shutdown": [],
+  "manifest_sha256": "e93bd392adb8a806c2c28e51ea28508e41c8458a3ca1aec9394888d71725d518",
+  "limits": {
+   "min_free_bytes": 2147483648,
+   "max_total_bytes": 2147483648,
+   "max_body_bytes": null,
+   "max_decoded_bytes": 1073741824,
+   "decode": true,
+   "redacted_text_max_bytes": 8388608
+  },
+  "websocket": "message payloads are counted, not stored, in full mode"
+ },
+ "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+}

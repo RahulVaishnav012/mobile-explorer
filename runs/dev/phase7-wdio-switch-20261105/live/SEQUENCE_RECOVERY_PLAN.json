@@ -1,0 +1,43 @@
+{
+ "schema": "me.sequence-recovery-plan/1",
+ "written": "2026-11-05T06:15:43-0500",
+ "device": "emulator-5554",
+ "package": "com.wdiodemoapp",
+ "permission": "android.permission.CAMERA",
+ "original_expected": {
+  "state": "granted",
+  "flags": [
+   "USER_SENSITIVE_WHEN_DENIED",
+   "USER_SENSITIVE_WHEN_GRANTED"
+  ],
+  "decision": "granted_without_recorded_user_decision"
+ },
+ "sequence": [
+  "permission-set revoke",
+  "launch + agent navigation to Permissions (read only)",
+  "agent: ONE camera-switch tap (scoped exception, session 1)",
+  "permission-prompt-inspect + permission-prompt deny",
+  "agent session 2: ONE camera-switch tap",
+  "permission-prompt-inspect + permission-prompt allow",
+  "read-only permissions + diff"
+ ],
+ "recovery_if_interrupted_or_blocked": {
+  "command": "permission-set --permission android.permission.CAMERA --action grant",
+  "token": "permission-set:com.wdiodemoapp:android.permission.CAMERA:grant",
+  "note": "only if CAMERA is not granted at the end"
+ },
+ "not_restorable_by_tool": [
+  "USER_SET (and any flag a UI answer sets)",
+  "app-op access times",
+  "app process (stopped by the revoke, restarted by launch)",
+  "app-written data"
+ ],
+ "never": [
+  "deny-dont-ask",
+  "clear flags",
+  "reset data",
+  "reinstall",
+  "change other permissions",
+  "activate camera capture"
+ ]
+}

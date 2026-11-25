@@ -1,0 +1,201 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0001",
+ "ts": "2026-10-27T08:24:39-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 6,
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/field",
+   "text": "",
+   "desc": "Type something",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7283b6c086"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/echo",
+   "text": "You typed: ",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3d3d9900f2"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/pw",
+   "text": "",
+   "desc": "Password",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "flags": [
+    "clickable",
+    "password",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "bbb7bd83df"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/nick",
+   "text": "",
+   "desc": "Nickname",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e463194c07"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/submit",
+   "text": "Submit",
+   "desc": "",
+   "bounds": [
+    100,
+    660,
+    980,
+    780
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "29cbc76fc6"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "About",
+   "desc": "",
+   "bounds": [
+    100,
+    800,
+    980,
+    920
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ff4c6d4214"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "13a58aab6c1fd05e",
+  "l2": "b5658b24eabbe678",
+  "l3": "7172730fd1c107ef",
+  "content_outside": "de029a056d369146",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "101132d0a83814e4",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0001.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0001.xml",
+   "sha256": "3ade2a7d2815c4087e3236bfe60a0c26e471c9e525ba8439fc697eaa71a6fa7a",
+   "bytes": 2596
+  }
+ },
+ "note": null
+}

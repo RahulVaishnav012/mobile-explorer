@@ -1,0 +1,703 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "r",
+ "package": "com.sim.app",
+ "updated": "2026-10-28T08:31:39-0400",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "44f9248c73b9d21e",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "label": "Dead end",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "c112256fc99f5075",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Dead end",
+      "label": "Dead end",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "8afe5af749e017e2",
+     "label": "Nothing",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "ineffective: the screen did not change",
+     "aid": "A0003",
+     "to": null,
+     "effect": "none",
+     "el": {
+      "key": "8afe5af749e017e2",
+      "class": "android.widget.Button",
+      "resource_id": "id/noop",
+      "text": "Nothing",
+      "label": "Nothing",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "d0c07e72c2eafd01",
+     "label": "Loop",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "d0c07e72c2eafd01",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Loop",
+      "label": "Loop",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     }
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "e3587cd4f9a0ca40",
+     "label": "Twin one",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0007",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "e3587cd4f9a0ca40",
+      "class": "android.widget.Button",
+      "resource_id": "id/twin",
+      "text": "Twin one",
+      "label": "Twin one",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     }
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "2b700d4a605cfbf8",
+     "label": "Twin two",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0009",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "2b700d4a605cfbf8",
+      "class": "android.widget.Button",
+      "resource_id": "id/twin",
+      "text": "Twin two",
+      "label": "Twin two",
+      "desc": "",
+      "bounds": [
+       100,
+       660,
+       980,
+       780
+      ]
+     }
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "3a42415ca36f571f",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "ref": null,
+     "to_family": "3a42415ca36f571f",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "dead_end",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".Dead",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0002",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "23391256e2483b11",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0004",
+   "path": [
+    {
+     "type": "tap",
+     "key": "d0c07e72c2eafd01",
+     "ref": null,
+     "to_family": "23391256e2483b11",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".Loop",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "label": "Back to home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0005",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "c112256fc99f5075",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Back to home",
+      "label": "Back to home",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0006",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0004": {
+   "id": "S0004",
+   "family": "b6bf4e748b01c14d",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0007",
+   "path": [
+    {
+     "type": "tap",
+     "key": "e3587cd4f9a0ca40",
+     "ref": null,
+     "to_family": "b6bf4e748b01c14d",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "dead_end",
+   "hierarchy": "hierarchy/S0004.xml",
+   "screenshot": "screenshots/S0004.png",
+   "activity": ".Shared",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0008",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0004",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "d0c07e72c2eafd01"
+  },
+  {
+   "from": "S0003",
+   "action": "A0005",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  },
+  {
+   "from": "S0003",
+   "action": "A0006",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0007",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "e3587cd4f9a0ca40"
+  },
+  {
+   "from": "S0004",
+   "action": "A0008",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0009",
+   "to": "S0004",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2b700d4a605cfbf8"
+  }
+ ],
+ "outcomes": {
+  "new_state": 3,
+  "known_state": 5,
+  "no_change": 1
+ },
+ "counters": {
+  "actions_attempted": 9,
+  "backtracks": 3,
+  "restores": 8,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [],
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "recovery_log": [
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "c112256fc99f",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0002"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0001",
+   "key": "d0c07e72c2ea",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0001",
+   "key": "d0c07e72c2ea",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0003",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0003"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0004",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0004",
+   "event": "step",
+   "frm": "S0001",
+   "key": "e3587cd4f9a0",
+   "ok": true,
+   "arrived": "S0004",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0004",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0004"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0004",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0004"
+  },
+  {
+   "t": "2026-10-28T08:31:39-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  }
+ ],
+ "resumed_from": null
+}

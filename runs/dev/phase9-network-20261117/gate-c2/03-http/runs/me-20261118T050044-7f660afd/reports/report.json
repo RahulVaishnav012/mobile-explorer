@@ -1,0 +1,91 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-18T05:01:12-0500",
+ "run_id": "me-20261118T050044-7f660afd",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase9-network-20261117/gate-c2/03-http/runs/me-20261118T050044-7f660afd",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "failed",
+ "termination": {},
+ "result_class": null,
+ "completeness": null,
+ "application": {
+  "package": "me.fixture.netlab",
+  "launch_activity": null,
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": null,
+  "android_release": null,
+  "sdk_level": null,
+  "model": null,
+  "abi": null,
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-18T05:00:44-0500",
+  "finished_at": "2026-11-18T05:01:12-0500",
+  "duration_s": 28
+ },
+ "numbers": {
+  "states_discovered": null,
+  "transitions_attempted": 0,
+  "transitions_completed": 0,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": null,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": null,
+  "containers_scanned": null
+ },
+ "outcomes": {},
+ "skipped_by_outcome": {},
+ "recovery": {},
+ "coverage": {
+  "graph": {
+   "completeness": null
+  },
+  "unresolved": [],
+  "open_frontier": 0,
+  "open_frontier_by_status": {},
+  "blocked": 0,
+  "containers_scanned": null,
+  "scroll_gestures": null,
+  "eligible_traversal_finished": null
+ },
+ "states": [],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [
+  {
+   "file": "errors/error-001.json",
+   "code": "runner_unavailable",
+   "message": "execution host not reachable or command timed out (status ssh_disconnect)",
+   "t": "2026-11-18T05:01:12-0500"
+  }
+ ],
+ "logs": {
+  "events.jsonl": 291
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "The run did not finish normally (failed); everything recorded before it stopped is kept.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 0,
+  "images_acknowledged": 0,
+  "summary": null
+ },
+ "unreadable_evidence": [],
+ "network": null,
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

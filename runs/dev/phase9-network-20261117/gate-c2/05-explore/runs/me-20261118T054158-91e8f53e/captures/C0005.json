@@ -1,0 +1,357 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0005",
+ "ts": "2026-11-18T05:43:12-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.netlab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 14,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "NetLab",
+   "desc": "",
+   "bounds": [
+    42,
+    174,
+    214,
+    245
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "02f223459b"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "http://netlab.test:18081",
+   "desc": "",
+   "bounds": [
+    24,
+    307,
+    1056,
+    425
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a4e4de3398"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "https://netlab.test:18443",
+   "desc": "",
+   "bounds": [
+    24,
+    425,
+    1056,
+    543
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1f7483f600"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "http://127.0.0.1:18081",
+   "desc": "",
+   "bounds": [
+    24,
+    543,
+    1056,
+    661
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "4729cea216"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "GET item",
+   "desc": "GET item",
+   "bounds": [
+    24,
+    661,
+    1056,
+    787
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "41f05dbd30"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "POST item",
+   "desc": "POST item",
+   "bounds": [
+    24,
+    787,
+    1056,
+    913
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "39ec741d02"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "GET sensitive",
+   "desc": "GET sensitive",
+   "bounds": [
+    24,
+    913,
+    1056,
+    1039
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "10471b7b2b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "GET large",
+   "desc": "GET large",
+   "bounds": [
+    24,
+    1039,
+    1056,
+    1165
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7cb1d7642c"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "GET large gzip",
+   "desc": "GET large gzip",
+   "bounds": [
+    24,
+    1165,
+    1056,
+    1291
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "dc2d33f126"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "GET missing",
+   "desc": "GET missing",
+   "bounds": [
+    24,
+    1291,
+    1056,
+    1417
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c3c6f56817"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "HTTPS GET item",
+   "desc": "HTTPS GET item",
+   "bounds": [
+    24,
+    1417,
+    1056,
+    1543
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6e1fc25710"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "HTTPS POST item",
+   "desc": "HTTPS POST item",
+   "bounds": [
+    24,
+    1543,
+    1056,
+    1669
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "0716ac8d31"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "GET ignoring proxy",
+   "desc": "GET ignoring proxy",
+   "bounds": [
+    24,
+    1669,
+    1056,
+    1795
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ae12986b6d"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "GET http://netlab.test:18081/api/large -> 200 (1048576 bytes) id=nl-5h053vv27-20",
+   "desc": "",
+   "bounds": [
+    24,
+    1795,
+    1056,
+    1889
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c423e623ff"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "2709317acf608cc0",
+  "l2": "4d30b688286e7c89",
+  "l3": "3b9ddc523009390a",
+  "content_outside": "072cf3d0b6726c0e",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.netlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "dfbb9b2c4aea6f3e",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0005.png",
+   "sha256": "38faba80de2ee770248d8a610c24a60d20807ded791a59cc30909245beda428f",
+   "bytes": 123958
+  },
+  "hierarchy": {
+   "path": "captures/C0005.xml",
+   "sha256": "c3976fda367c5aac869d633de1937ee1dda1e841691b0201ab406818f3d66209",
+   "bytes": 14328
+  }
+ },
+ "note": null
+}

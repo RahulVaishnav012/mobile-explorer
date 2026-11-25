@@ -1,0 +1,67 @@
+{
+ "schema": "me.storage-diff/1",
+ "package": "me.fixture.statelab",
+ "before": {
+  "label": "C1-pre-backup-with-markers",
+  "series": "c1-20261124",
+  "completeness": "complete"
+ },
+ "after": {
+  "label": "C3-after-restore",
+  "series": "c1-20261124",
+  "completeness": "complete"
+ },
+ "references": [],
+ "files": {
+  "added": [],
+  "removed": [
+   {
+    "area": "device_protected",
+    "path": "cache",
+    "class": "directory",
+    "size": 4096,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "device_protected",
+    "path": "code_cache",
+    "class": "directory",
+    "size": 4096,
+    "category": "app_state_candidate"
+   }
+  ],
+  "changed": [
+   {
+    "area": "device_protected",
+    "path": ".",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   }
+  ]
+ },
+ "databases": [],
+ "preferences": [],
+ "policy": "storage-change-classes.generic.json",
+ "counts_by_category": {
+  "app_state_candidate": 2,
+  "directory_metadata": 1
+ },
+ "counts": {
+  "files_added": 0,
+  "files_removed": 2,
+  "files_changed": 1,
+  "files_changed_outside_volatile_areas": 1,
+  "databases_changed": 0,
+  "preference_files_changed": 0
+ },
+ "evidence_completeness": {
+  "state": "complete",
+  "notes": []
+ },
+ "interpretation": "A change between two snapshots shows what differs, not which action caused it; link the diff to the workflow, state or action that was exercised (references).",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host)."
+}

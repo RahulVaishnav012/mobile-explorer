@@ -1,0 +1,30 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "device-behavior",
+ "scenario": "rotation",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-03T05:14:27-0500",
+ "dry_run": true,
+ "not_touched": [
+  "airplane mode",
+  "host networking",
+  "ssh configuration",
+  "unrelated settings"
+ ],
+ "not_restorable_by_tool": [
+  "app state lost when the process stops"
+ ],
+ "original": {
+  "accelerometer_rotation": 1,
+  "user_rotation": 0
+ },
+ "planned_commands": [
+  "settings put system accelerometer_rotation 0",
+  "settings put system user_rotation 1"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5554 shell settings put system accelerometer_rotation 1",
+  "adb -s emulator-5554 shell settings put system user_rotation 0"
+ ]
+}

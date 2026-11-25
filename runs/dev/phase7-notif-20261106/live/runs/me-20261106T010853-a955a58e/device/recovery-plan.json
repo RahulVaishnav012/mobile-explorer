@@ -1,0 +1,28 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "permission-set",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "created_at": "2026-11-06T01:08:55-0500",
+ "dry_run": false,
+ "original": {
+  "android.permission.POST_NOTIFICATIONS": {
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SET"
+   ],
+   "appop_mode": null
+  }
+ },
+ "planned_commands": [
+  "pm revoke com.google.samples.apps.nowinandroid.demo.debug android.permission.POST_NOTIFICATIONS"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5556 shell pm grant com.google.samples.apps.nowinandroid.demo.debug android.permission.POST_NOTIFICATIONS"
+ ],
+ "not_restorable_by_tool": [
+  "permission flags (for example the user-set and user-fixed bits): `pm grant` and `pm revoke` may set them and no shell command here clears them",
+  "app-op modes and access times: not changed by this tool; compared and reported only"
+ ]
+}

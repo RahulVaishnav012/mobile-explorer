@@ -1,0 +1,74 @@
+[06:02:47] === 0 PRE-STATE snapshot (read-only)
+device
+[06:02:48] packages before: 
+target already installed (count): 0
+ lastUpdateTime=2026-03-13 11:33:22
+ User 0: ceDataInode=132144 installed=true hidden=false suspended=false stopped=false notLaunched=false enabled=0 instant=false virtual=false
+6328 317684 6214 317684 2 
+shot shot-00-before-install-20261013T060249.png 604653 bytes png_sig True iend True
+[06:02:58] === 1 INSTALL (adb install, no -r/-g/-d)
+Performing Streamed Install
+Success
+package:/data/app/com.intoxalock.servicecenterbeta-aCfUnwv-fzX6G_MovPPtwA==/base.apk
+ versionCode=17 minSdk=29 targetSdk=35
+ versionName=1.16.0
+ firstInstallTime=2026-10-13 15:32:59
+ lastUpdateTime=2026-10-13 15:32:59
+ User 0: ceDataInode=148127 installed=true hidden=false suspended=false stopped=true notLaunched=true enabled=0 instant=false virtual=false
+[06:03:03] === 2 LAUNCH #1
+Starting: Intent { cmp=com.intoxalock.servicecenterbeta/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.intoxalock.servicecenterbeta/.MainActivity
+TotalTime: 2437
+[06:03:14] pid: 6880
+    mResumedActivity: ActivityRecord{e57aa4f u0 com.intoxalock.servicecenterbeta/.MainActivity t237}
+shot shot-01-launch1-20261013T060315.png 916998 bytes png_sig True iend True
+[06:03:31] === 3 FORCE-STOP #1 (target package only)
+[06:03:31] force-stop exit=0
+[06:03:34] pid after stop: []
+ versionCode=17 minSdk=29 targetSdk=35
+ versionName=1.16.0
+ firstInstallTime=2026-10-13 15:32:59
+ lastUpdateTime=2026-10-13 15:32:59
+ User 0: ceDataInode=148127 installed=true hidden=false suspended=false stopped=true notLaunched=false enabled=0 instant=false virtual=false
+[06:03:35] === 4 RELAUNCH #1
+Status: ok
+LaunchState: COLD
+TotalTime: 2122
+[06:03:46] pid: 7071
+    mResumedActivity: ActivityRecord{fa64919 u0 com.intoxalock.servicecenterbeta/.MainActivity t238}
+shot shot-02-relaunch1-20261013T060347.png 941911 bytes png_sig True iend True
+[06:04:10] === 5 FORCE-STOP then CLEAR APP DATA (pm clear, target only)
+Success
+[06:04:13] pid after clear: []
+[06:04:13] === 6 RELAUNCH after clear (first-run state)
+Status: ok
+LaunchState: COLD
+TotalTime: 2409
+[06:04:24] pid: 7472
+    mResumedActivity: ActivityRecord{fa4797 u0 com.intoxalock.servicecenterbeta/.MainActivity t239}
+shot shot-03-after-clear-launch-20261013T060425.png 917520 bytes png_sig True iend True
+[06:05:03] === 7 REINSTALL in place (adb install -r, target only)
+Performing Streamed Install
+Success
+ versionCode=17 minSdk=29 targetSdk=35
+ versionName=1.16.0
+ firstInstallTime=2026-10-13 15:32:59
+ lastUpdateTime=2026-10-13 15:35:05
+ User 0: ceDataInode=148127 installed=true hidden=false suspended=false stopped=true notLaunched=false enabled=0 instant=false virtual=false
+[06:05:09] === 8 REPEATABILITY: 2 more launch/stop cycles
+Status: ok TotalTime: 2232 [06:05:18] cycle2 pid=[7747]
+[06:05:21] cycle2 after stop pid=[]
+Status: ok TotalTime: 2252 [06:05:30] cycle3 pid=[7886]
+[06:05:32] cycle3 after stop pid=[]
+shot shot-04-final-state-20261013T060532.png 604637 bytes png_sig True iend True
+[06:05:39] === 9 POST-STATE (everything else must be unchanged)
+[06:05:40] packages after: 
+179a180
+> package:com.intoxalock.servicecenterbeta
+[06:05:40] diff exit=1 (only the target package line may differ)
+[06:05:40] com.example.noor state unchanged
+[06:05:41] MobSF/qemu pids CHANGED
+device
+[06:05:41] DONE

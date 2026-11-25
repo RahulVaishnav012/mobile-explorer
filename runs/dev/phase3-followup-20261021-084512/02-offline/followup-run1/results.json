@@ -1,0 +1,81 @@
+{
+ "results": [
+  {
+   "name": "R0 the pre-correction code has the three defects; the corrected code does not",
+   "passed": true,
+   "info": {
+    "old": {
+     "dump_vs_main": "structural",
+     "gesture_0_vs_2": "viewport-only",
+     "weak_dialog_id": "dialog"
+    }
+   }
+  },
+  {
+   "name": "R1 missing metadata: compare what both sides have; qualified or unknown, never a forced result",
+   "passed": false,
+   "error": "AssertionError: 2",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 55, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 114, in t_missing_metadata\n    assert S.classify(real(i), real(i, xml=nometa(hier(i))))[\"class\"] == \"equivalent\", i\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2\n"
+  },
+  {
+   "name": "R2 gesture history is not identity; ineffective scroll; anchor approximation guarantees",
+   "passed": false,
+   "error": "AssertionError: same viewport through different gesture sequences",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 55, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 148, in t_gesture_independence\n    assert S.classify(seqs[\"A\"], seqs[\"B\"])[\"class\"] == \"equivalent\", \"same viewport through different gesture sequences\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: same viewport through different gesture sequences\n"
+  },
+  {
+   "name": "R3 overlay/dialog/bottom-sheet rules: basis, confidence, negatives, real archived hierarchies",
+   "passed": true,
+   "info": {
+    "archived_real_hierarchies_by_kind": {
+     "main": 404,
+     "popup_menu": 83
+    },
+    "note": "no real dialog or bottom-sheet exists in the archived evidence: false-positive rate measured, detection recall NOT verified live"
+   }
+  },
+  {
+   "name": "R4 keyboard from two sources: agree, disagree -> unknown, single source",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "R5 dynamic content: counters stay visible; four distinctions",
+   "passed": true,
+   "info": {
+    "equiv": "equivalent",
+    "content": "content-only",
+    "structure": "structural",
+    "viewport": "viewport-only"
+   }
+  },
+  {
+   "name": "R6 earlier Phase 3 live records re-read under the new scheme",
+   "passed": true,
+   "info": {
+    "records_reread": 7
+   }
+  },
+  {
+   "name": "R7 compare-states reports qualified results and the missing information",
+   "passed": true,
+   "info": {
+    "comparison": {
+     "class": "viewport-only",
+     "qualified": true,
+     "missing": [
+      "activity unavailable on both sides",
+      "window kind unavailable on side b",
+      "keyboard state unavailable on both sides"
+     ]
+    }
+   }
+  },
+  {
+   "name": "R8 documentation states the guarantees",
+   "passed": false,
+   "error": "AssertionError: me.fp/3",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 55, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 341, in t_docs\n    assert kw.lower() in t.lower(), kw\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: me.fp/3\n"
+  }
+ ]
+}

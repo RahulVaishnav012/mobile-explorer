@@ -1,0 +1,216 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "fc85a80a46a9d265",
+ "fingerprint": "fc85a80a46a9d265",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "fc85a80a46a9d265"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "label": "OK",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c005ead78b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6d2980efd4"
+  }
+ ],
+ "captures": [
+  "C0002"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "690305a13846a0b2",
+  "l2": "595916fccfa4950a",
+  "l3": "2f55a5c1b84ef4d5",
+  "content_outside": "e2432f49417da17a",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "72bcabcaaa84c1b6",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2,message",
+   "partial_window"
+  ],
+  "bounds": [
+   100,
+   700,
+   980,
+   1200
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,message, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 1,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": {
+  "supported": false,
+  "reason": "the dialog text suggests a consequential or unclear choice",
+  "texts": [
+   "Warning",
+   "Are you sure you want to delete everything? This cannot be undone."
+  ]
+ },
+ "status": "blocked_dialog",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "56ccc0003fe5855d",
+   "label": "OK",
+   "ref": null,
+   "status": "blocked",
+   "attempts": 0,
+   "outcome": "skipped_dialog_unsupported",
+   "reason": "unsupported or ambiguous dialog: the dialog text suggests a consequential or unclear choice",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "56ccc0003fe5855d",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button1",
+    "text": "OK",
+    "label": "OK",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   },
+   "base": "56ccc0003fe5855d",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "c8f75c2fda29bd22",
+   "label": "Cancel",
+   "ref": null,
+   "status": "blocked",
+   "attempts": 0,
+   "outcome": "skipped_dialog_unsupported",
+   "reason": "unsupported or ambiguous dialog: the dialog text suggests a consequential or unclear choice",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "c8f75c2fda29bd22",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button2",
+    "text": "Cancel",
+    "label": "Cancel",
+    "desc": "",
+    "bounds": [
+     100,
+     520,
+     980,
+     640
+    ]
+   },
+   "base": "c8f75c2fda29bd22",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "d0c07e72c2eafd01",
+   "ref": null,
+   "to_family": "fc85a80a46a9d265",
+   "from_state": "S0001",
+   "from_family": "49e6af3f35426e31"
+  }
+ ]
+}

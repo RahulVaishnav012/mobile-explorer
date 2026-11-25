@@ -1,0 +1,234 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-10-29T02:38:07-0400",
+ "run_id": "me-20261029T023807-1872dce9",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/offline-all/skill/test-runs/out1/me-20261029T023807-1872dce9",
+ "is_exploration": true,
+ "kind": "exploration",
+ "mode": "runtime-led depth-first search",
+ "engine": "simulated",
+ "status": "completed",
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+ },
+ "result_class": null,
+ "completeness": null,
+ "application": {
+  "package": "com.sim.app",
+  "launch_activity": null,
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": null,
+  "android_release": null,
+  "sdk_level": null,
+  "model": null,
+  "abi": null,
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-10-29T02:38:07-0400",
+  "finished_at": "2026-10-29T02:38:07-0400",
+  "duration_s": 0
+ },
+ "numbers": {
+  "states_discovered": 9,
+  "transitions_attempted": 12,
+  "transitions_completed": 11,
+  "failed": 1,
+  "unknown_delivery": 0,
+  "skipped": 3,
+  "retries": null,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": null,
+  "containers_scanned": null
+ },
+ "outcomes": {
+  "new_state": 8,
+  "known_state": 2,
+  "skipped_destructive": 1,
+  "skipped_risky": 1,
+  "skipped_input": 1,
+  "left_app": 1,
+  "failed": 1
+ },
+ "skipped_by_outcome": {
+  "skipped_destructive": 1,
+  "skipped_risky": 1,
+  "skipped_input": 1
+ },
+ "recovery": {},
+ "coverage": {
+  "graph": {
+   "completeness": null
+  },
+  "unresolved": [],
+  "open_frontier": 0,
+  "open_frontier_by_status": {},
+  "blocked": 0,
+  "containers_scanned": null,
+  "scroll_gestures": null,
+  "eligible_traversal_finished": null
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".Home",
+   "window": "unknown",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Alpha",
+    "Beta",
+    "Gamma"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".Alpha",
+   "window": "unknown",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "Alpha One",
+    "Alpha Two"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "activity": ".AlphaOne",
+   "window": "unknown",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "Deep One"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0003",
+   "activity": ".AlphaLeaf",
+   "window": "unknown",
+   "screenshot": "screenshots/S0004.png",
+   "state_file": "states/S0004.json",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": []
+  },
+  {
+   "id": "S0005",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0004",
+   "activity": ".AlphaTwo",
+   "window": "unknown",
+   "screenshot": "screenshots/S0005.png",
+   "state_file": "states/S0005.json",
+   "hierarchy": "hierarchy/S0005.xml",
+   "clickable_labels": [
+    "Go Home"
+   ]
+  },
+  {
+   "id": "S0006",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0006",
+   "activity": ".Beta",
+   "window": "unknown",
+   "screenshot": "screenshots/S0006.png",
+   "state_file": "states/S0006.json",
+   "hierarchy": "hierarchy/S0006.xml",
+   "clickable_labels": [
+    "Beta One"
+   ]
+  },
+  {
+   "id": "S0007",
+   "depth": 2,
+   "parent": "S0006",
+   "via_action": "A0007",
+   "activity": ".BetaOne",
+   "window": "unknown",
+   "screenshot": "screenshots/S0007.png",
+   "state_file": "states/S0007.json",
+   "hierarchy": "hierarchy/S0007.xml",
+   "clickable_labels": [
+    "Cycle"
+   ]
+  },
+  {
+   "id": "S0008",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0009",
+   "activity": ".Gamma",
+   "window": "unknown",
+   "screenshot": "screenshots/S0008.png",
+   "state_file": "states/S0008.json",
+   "hierarchy": "hierarchy/S0008.xml",
+   "clickable_labels": [
+    "Delete account",
+    "Send report",
+    "input",
+    "<disabled>",
+    "Open web",
+    "Flaky"
+   ]
+  },
+  {
+   "id": "S0009",
+   "depth": 2,
+   "parent": "S0008",
+   "via_action": "A0015",
+   "activity": ".G2",
+   "window": "unknown",
+   "screenshot": "screenshots/S0009.png",
+   "state_file": "states/S0009.json",
+   "hierarchy": "hierarchy/S0009.xml",
+   "clickable_labels": []
+  }
+ ],
+ "failed_actions": [
+  {
+   "id": "A0014",
+   "from": "S0008",
+   "label": "Flaky",
+   "outcome": "failed",
+   "to": null,
+   "error": "simulated transient engine failure",
+   "reason": null,
+   "t": "2026-10-29T02:38:07-0400"
+  }
+ ],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "run.log": 635
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": null,
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

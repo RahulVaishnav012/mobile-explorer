@@ -1,0 +1,72 @@
+{
+ "run_id": "me-20261019T061815-fb6a4653",
+ "status": "cancelled",
+ "exit_code": null,
+ "stdout": "",
+ "stderr": "signal 15",
+ "elapsed_s": null,
+ "events": [
+  {
+   "t": 1792405095.56,
+   "kind": "lock_acquire",
+   "serial": "emulator-5554",
+   "engine": "appium",
+   "result": "ACQUIRED"
+  },
+  {
+   "t": 1792405096.038,
+   "kind": "device_selected",
+   "serial": "emulator-5554",
+   "engine": "appium",
+   "props": {
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.product.model": "Android SDK built for x86_64"
+   }
+  },
+  {
+   "t": 1792405096.039,
+   "kind": "exec_start",
+   "idx": 1,
+   "timeout_s": 60.0
+  },
+  {
+   "t": 1792405102.372,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261019T061815-fb6a4653 found=2 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1792405102.379,
+   "kind": "exec_end",
+   "idx": 1,
+   "status": "cancelled"
+  },
+  {
+   "t": 1792405103.151,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261019T061815-fb6a4653 found=0 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1792405103.448,
+   "kind": "lock_release",
+   "serial": "emulator-5554",
+   "result": "RELEASED"
+  }
+ ],
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "appium",
+  "props": {
+   "ro.build.version.release": "10",
+   "ro.build.version.sdk": "29",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "Android SDK built for x86_64"
+  }
+ },
+ "stale_cleanup": null
+}

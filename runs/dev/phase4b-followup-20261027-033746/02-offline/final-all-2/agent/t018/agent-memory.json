@@ -1,0 +1,72 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t018",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-27T08:24:52-0400",
+ "engine": "engine",
+ "final": false,
+ "current_state": "S0002",
+ "version": 2,
+ "decisions": 5,
+ "refusals": [
+  {
+   "rule": "skipped_input",
+   "detail": "no input rule identifies this field (impact unclear)",
+   "action": "type",
+   "element": "E1",
+   "at": "2026-10-27T08:24:52-0400",
+   "state": "S0002"
+  },
+  {
+   "rule": "skipped_input",
+   "detail": "password field: credentials are never entered",
+   "action": "type",
+   "element": "E2",
+   "at": "2026-10-27T08:24:52-0400",
+   "state": "S0002"
+  },
+  {
+   "rule": "use_type",
+   "detail": "this is a text field; use the type action (policy-bound)",
+   "action": "tap",
+   "element": "E3",
+   "at": "2026-10-27T08:24:52-0400",
+   "state": "S0002"
+  },
+  {
+   "rule": "skipped_risky",
+   "detail": "label suggests submit/send/spend; needs --allow-risky",
+   "action": "tap",
+   "element": "E4",
+   "at": "2026-10-27T08:24:52-0400",
+   "state": "S0002"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": null,
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.sim.app",
+   "rules": [
+    {
+     "id": "nick",
+     "resource_id": "id/nick",
+     "label": null,
+     "value": "ME-test-1",
+     "note": "demo field"
+    }
+   ]
+  }
+ },
+ "policy": null
+}

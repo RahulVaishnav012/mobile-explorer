@@ -1,0 +1,124 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0006",
+ "ts": "2026-10-22T07:26:12-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "popup_menu",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "signals": [
+   "partial_window",
+   "list_or_popup_class"
+  ],
+  "bounds": [
+   530,
+   77,
+   981,
+   253
+  ],
+  "basis": "partial-size sole window: partial_window, list_or_popup_class"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 2,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/menu_item",
+   "text": "Settings",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a423a7e60f"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/menu_item",
+   "text": "Contact",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "105a8daf1d"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "62d93a4636bd2abb",
+  "l2": "2aab7d6094080cd0",
+  "l3": "940b628be76337a7",
+  "content_outside": "df174ee6993f1978",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "popup_menu",
+   "keyboard": "hidden",
+   "structure": "d3535254f4e4eb6c",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0006.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0006.xml",
+   "sha256": "05bf3479f342b6420d0f1c5fbd410fb10e13b512f3fca4685c39a0d00de94eed",
+   "bytes": 1504
+  }
+ },
+ "note": null
+}

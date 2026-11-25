@@ -1,0 +1,1400 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "collected_at": "2026-11-23T03:12:10-0500",
+ "clock": {
+  "offset_s": 1.092,
+  "uncertainty_s": 1.465,
+  "samples": 40,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 1.001
+ },
+ "observation": {
+  "host_start": 1795421424.834255,
+  "host_end": 1795421506.998,
+  "sample_count": 40,
+  "app_pids": [
+   8728
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "0f85bca8c415f46285dcbdf4da0cf1f8a9021e9ab93ec5a9b759b17df3ffafaf",
+   "bytes": 318259,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 40,
+   "interval_s": "2",
+   "uid": 10194
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "412c4d3b6fc1669615d8100237ba9d553b612c917bec67219db4645d16447871",
+   "bytes": 58990,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 366,
+   "parsed": 365,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "a168575345e76c25f359513cb7da6f54da22eddcad4f0272cfc32b2f96fcdb77",
+   "bytes": 15077,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 4,
+   "connections": 11
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "collected"
+ },
+ "events": [
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1795421433.264,
+   "t_end": 1795421506.998,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.119,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18090,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "CLOSE_WAIT",
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 4,
+    "samples_seen": 75,
+    "present_in_first_sample": false
+   },
+   "id": "N0001"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795421433.363645,
+   "t_end": 1795421433.855104,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "firebase-settings.crashlytics.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 0.491,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0002"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795421433.406703,
+   "t_end": 1795421495.760949,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "firebaseinstallations.googleapis.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 62.354,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0003"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795421433.6144369,
+   "t_end": 1795421433.8585439,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0001",
+   "raw_id_hash": "45aecf3c148d",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "firebaseinstallations.googleapis.com",
+     "port": 443,
+     "ip": "172.217.116.4"
+    },
+    "method": "POST",
+    "path": "/v1/projects/abc/installations",
+    "query_names": [],
+    "status": 400,
+    "duration_ms": 244.1,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "cache-control",
+      "connection",
+      "content-encoding",
+      "content-length",
+      "content-type",
+      "host",
+      "user-agent",
+      "x-android-cert",
+      "x-android-package",
+      "x-firebase-client",
+      "x-goog-api-key"
+     ],
+     "response": [
+      "alt-svc",
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "transfer-encoding",
+      "vary",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 105,
+    "response_bytes": 281,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 105,
+      "encoded_bytes_stored": 105,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 101,
+      "text_bytes": 102,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 105,
+       "bytes_stored": 105,
+       "bytes_lost": 0,
+       "sha256": "f2dc91e46717d36dd6ed4727e7d3b57fca92b2e33d68fc51414ed80ce05dc052",
+       "file": "F0001/request.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 101,
+        "sha256": "8adda578f1da04131f0301280e2c230784c594ed61c3024c871f69c78e5a15cc",
+        "file": "F0001/request.body.decoded",
+        "reason": null
+       },
+       "length_check": {
+        "declared": 105,
+        "observed": 105,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 281,
+      "encoded_bytes_stored": 281,
+      "content_type": "application/json; charset=UTF-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 584,
+      "text_bytes": 449,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 281,
+       "bytes_stored": 281,
+       "bytes_lost": 0,
+       "sha256": "002198d09c2556b7f8b6e90bae71a55f8cc793c42e1689a26af993098bd1a0e7",
+       "file": "F0001/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 584,
+        "sha256": "3fa893b3f1b8806d5b704ad7c91b8026a24456ae67e61febdc7973dc8db9e91a",
+        "file": "F0001/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json; charset=UTF-8",
+    "declared_package": "com.google.samples.apps.nowinandroid.demo.debug"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0001"
+   },
+   "client": [
+    "127.0.0.1",
+    55759
+   ],
+   "id": "N0004"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795421433.636643,
+   "t_end": 1795421433.8499305,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0002",
+   "raw_id_hash": "be95a196fb8d",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "firebase-settings.crashlytics.com",
+     "port": 443,
+     "ip": "142.250.134.94"
+    },
+    "method": "GET",
+    "path": "/spi/v2/platforms/android/gmp/Your:App:Id/settings",
+    "query_names": [
+     "build_version",
+     "display_version",
+     "instance",
+     "source"
+    ],
+    "status": 400,
+    "duration_ms": 213.3,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-crashlytics-api-client-type",
+      "x-crashlytics-api-client-version",
+      "x-crashlytics-developer-token",
+      "x-crashlytics-device-model",
+      "x-crashlytics-google-app-id",
+      "x-crashlytics-installation-id",
+      "x-crashlytics-os-build-version",
+      "x-crashlytics-os-display-version"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-type",
+      "cross-origin-opener-policy",
+      "date",
+      "expires",
+      "pragma",
+      "server",
+      "transfer-encoding",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 64,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 64,
+      "encoded_bytes_stored": 64,
+      "content_type": "text/html; charset=utf-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "text",
+      "decoded_bytes_kept": 40,
+      "text_bytes": 40,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 64,
+       "bytes_stored": 64,
+       "bytes_lost": 0,
+       "sha256": "0286bcbb8874a337a32610c606b713961e7bd347b8b24d0135aa639797097b5e",
+       "file": "F0002/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 40,
+        "sha256": "821786fd9ccea8533cc327889d67cd618727497ab78a8adb9e14d9fd498888f5",
+        "file": "F0002/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "text/html; charset=utf-8"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0002"
+   },
+   "client": [
+    "127.0.0.1",
+    59105
+   ],
+   "id": "N0005"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795421434.010776,
+   "t_end": 1795421477.494624,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "firebase-settings.crashlytics.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 43.484,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0006"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795421434.1342041,
+   "t_end": 1795421434.2942536,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0003",
+   "raw_id_hash": "97af6c7abb05",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "firebase-settings.crashlytics.com",
+     "port": 443,
+     "ip": "142.251.126.94"
+    },
+    "method": "GET",
+    "path": "/spi/v2/platforms/android/gmp/Your%3AApp%3AId/settings",
+    "query_names": [
+     "build_version",
+     "display_version"
+    ],
+    "status": 400,
+    "duration_ms": 160.0,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-crashlytics-api-client-version",
+      "x-crashlytics-device-model",
+      "x-crashlytics-installation-id",
+      "x-crashlytics-os-build-version",
+      "x-crashlytics-os-display-version"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-type",
+      "cross-origin-opener-policy",
+      "date",
+      "expires",
+      "pragma",
+      "server",
+      "transfer-encoding",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 64,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 64,
+      "encoded_bytes_stored": 64,
+      "content_type": "text/html; charset=utf-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "text",
+      "decoded_bytes_kept": 40,
+      "text_bytes": 40,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 64,
+       "bytes_stored": 64,
+       "bytes_lost": 0,
+       "sha256": "0286bcbb8874a337a32610c606b713961e7bd347b8b24d0135aa639797097b5e",
+       "file": "F0003/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 40,
+        "sha256": "821786fd9ccea8533cc327889d67cd618727497ab78a8adb9e14d9fd498888f5",
+        "file": "F0003/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "text/html; charset=utf-8"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0003"
+   },
+   "client": [
+    "127.0.0.1",
+    45103
+   ],
+   "id": "N0007"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795421436.217232,
+   "t_end": 1795421477.498376,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "firebase-settings.crashlytics.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 41.281,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0008"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795421436.3593078,
+   "t_end": 1795421436.454546,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0004",
+   "raw_id_hash": "d5ba2caed4eb",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "firebase-settings.crashlytics.com",
+     "port": 443,
+     "ip": "142.250.134.94"
+    },
+    "method": "GET",
+    "path": "/spi/v2/platforms/android/gmp/Your%3AApp%3AId/settings",
+    "query_names": [
+     "build_version",
+     "display_version"
+    ],
+    "status": 400,
+    "duration_ms": 95.2,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-crashlytics-api-client-version",
+      "x-crashlytics-device-model",
+      "x-crashlytics-installation-id",
+      "x-crashlytics-os-build-version",
+      "x-crashlytics-os-display-version"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-type",
+      "cross-origin-opener-policy",
+      "date",
+      "expires",
+      "pragma",
+      "server",
+      "transfer-encoding",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 64,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 64,
+      "encoded_bytes_stored": 64,
+      "content_type": "text/html; charset=utf-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "text",
+      "decoded_bytes_kept": 40,
+      "text_bytes": 40,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 64,
+       "bytes_stored": 64,
+       "bytes_lost": 0,
+       "sha256": "0286bcbb8874a337a32610c606b713961e7bd347b8b24d0135aa639797097b5e",
+       "file": "F0004/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 40,
+        "sha256": "821786fd9ccea8533cc327889d67cd618727497ab78a8adb9e14d9fd498888f5",
+        "file": "F0004/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "text/html; charset=utf-8"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0004"
+   },
+   "client": [
+    "127.0.0.1",
+    51939
+   ],
+   "id": "N0009"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1795421475.667,
+   "t_end": 1795421506.998,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.065,
+   "observed": {
+    "destination": {
+     "ip": "172.217.116.4",
+     "port": 443,
+     "scope": "public"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 1,
+    "samples_seen": 16,
+    "present_in_first_sample": false
+   },
+   "id": "N0010"
+  }
+ ],
+ "mentions": [
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421435.087,
+   "evidence": {
+    "file": "logcat",
+    "line": 59
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8778,
+    "tag": "FA"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "goo.gl",
+    "port": null,
+    "path": "/NAOOOI.",
+    "query_names": []
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421438.795,
+   "evidence": {
+    "file": "logcat",
+    "line": 295
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421438.799,
+   "evidence": {
+    "file": "logcat",
+    "line": 296
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421438.808,
+   "evidence": {
+    "file": "logcat",
+    "line": 297
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421438.81,
+   "evidence": {
+    "file": "logcat",
+    "line": 298
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421438.811,
+   "evidence": {
+    "file": "logcat",
+    "line": 299
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421438.813,
+   "evidence": {
+    "file": "logcat",
+    "line": 300
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421475.525,
+   "evidence": {
+    "file": "logcat",
+    "line": 328
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8773,
+    "tag": "TRuntime.CctTransportBackend"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebaselogging-pa.googleapis.com",
+    "port": null,
+    "path": "/v1/firelog/legacy/batchlog",
+    "query_names": []
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421488.795,
+   "evidence": {
+    "file": "logcat",
+    "line": 344
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421488.813,
+   "evidence": {
+    "file": "logcat",
+    "line": 345
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421488.832,
+   "evidence": {
+    "file": "logcat",
+    "line": 346
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421488.919,
+   "evidence": {
+    "file": "logcat",
+    "line": 348
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.178,
+   "evidence": {
+    "file": "logcat",
+    "line": 352
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.18,
+   "evidence": {
+    "file": "logcat",
+    "line": 353
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.183,
+   "evidence": {
+    "file": "logcat",
+    "line": 354
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.186,
+   "evidence": {
+    "file": "logcat",
+    "line": 355
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.188,
+   "evidence": {
+    "file": "logcat",
+    "line": 356
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.19,
+   "evidence": {
+    "file": "logcat",
+    "line": 357
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.192,
+   "evidence": {
+    "file": "logcat",
+    "line": 358
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.195,
+   "evidence": {
+    "file": "logcat",
+    "line": 359
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.197,
+   "evidence": {
+    "file": "logcat",
+    "line": 360
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795421489.2,
+   "evidence": {
+    "file": "logcat",
+    "line": 361
+   },
+   "process": {
+    "pid": 8728,
+    "tid": 8728,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "events": 10,
+  "by_kind": {
+   "connection_seen": 6,
+   "http_exchange": 4
+  },
+  "destinations": {
+   "127.0.0.1:18090": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   },
+   "firebase-settings.crashlytics.com:443": {
+    "events": 6,
+    "kinds": {
+     "connection_seen": 3,
+     "http_exchange": 3
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [
+     400
+    ],
+    "failures": []
+   },
+   "firebaseinstallations.googleapis.com:443": {
+    "events": 2,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 1
+    },
+    "methods": [
+     "POST"
+    ],
+    "statuses": [
+     400
+    ],
+    "failures": []
+   },
+   "172.217.116.4:443": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   }
+  },
+  "mentions": 22,
+  "repeated": [
+   {
+    "destination": "firebase-settings.crashlytics.com:443",
+    "occurrences": 2,
+    "median_interval_s": 2.85,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   }
+  ]
+ },
+ "capabilities": {
+  "destination_host": [
+   "proxy"
+  ],
+  "destination_ip": [
+   "proxy",
+   "sockets"
+  ],
+  "port": [
+   "proxy",
+   "sockets"
+  ],
+  "method": [
+   "proxy"
+  ],
+  "path": [
+   "proxy"
+  ],
+  "status": [
+   "proxy"
+  ],
+  "timing": [
+   "proxy"
+  ],
+  "bytes": [
+   "proxy"
+  ],
+  "failure": []
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-a26800a0",
+ "attribution": {
+  "N0002": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0003": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0004": {
+   "state": "declared_by_request",
+   "basis": "the request itself names this package in a header the client sent (configured in the policy). It separates this request from other apps' traffic but is a client-supplied claim: it is not the app's own log of the exchange and not proof against a client that sets it falsely",
+   "evidence": [
+    "N0004"
+   ]
+  },
+  "N0005": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0006": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0007": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0008": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0009": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  }
+ }
+}

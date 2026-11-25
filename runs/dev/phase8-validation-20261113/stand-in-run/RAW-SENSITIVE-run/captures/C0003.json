@@ -1,0 +1,219 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0003",
+ "ts": "2026-11-13T01:13:14-0500",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 7,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/title",
+   "text": "Welcome, guest",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ee33d926eb"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/email",
+   "text": "alice.test@example.invalid",
+   "desc": "Email",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "80b432e1d1"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/pw",
+   "text": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+   "desc": "Password",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "flags": [
+    "clickable",
+    "password",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "334116e3e7"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_login",
+   "text": "Login",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1ada1fb154"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_orders",
+   "text": "My orders",
+   "desc": "",
+   "bounds": [
+    100,
+    660,
+    980,
+    780
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "55e33805ca"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_reset",
+   "text": "Forgot password",
+   "desc": "",
+   "bounds": [
+    100,
+    800,
+    980,
+    920
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "934816253d"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_reg",
+   "text": "Sign up",
+   "desc": "",
+   "bounds": [
+    100,
+    940,
+    980,
+    1060
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7ced4a7e01"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "480d5f5fb19547a2",
+  "l2": "f32a39652f2e82c7",
+  "l3": "f8e96ac71421dbdc",
+  "content_outside": "c90eb4f97368beb9",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "0d76da0ea5015846",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0003.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0003.xml",
+   "sha256": "b05f230cccf5fd1bedd8b3ba2bacdbbfb0ec8c252be3ddcee5db490b57c475f6",
+   "bytes": 3021
+  }
+ },
+ "note": null
+}

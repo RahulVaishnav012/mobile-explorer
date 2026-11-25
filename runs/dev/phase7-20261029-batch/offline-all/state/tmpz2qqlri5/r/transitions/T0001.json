@@ -1,0 +1,41 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-10-29T02:39:11-0400",
+ "action": {
+  "type": "scroll",
+  "index": 1,
+  "container": 0,
+  "container_resource_id": "id/list",
+  "direction": "down",
+  "percent": 0.6,
+  "engine_result": {
+   "performed": true,
+   "can_scroll_more": true,
+   "moved": true
+  }
+ },
+ "from_capture": "C0001",
+ "to_capture": "C0002",
+ "outcome": "performed",
+ "kind": [
+  "viewport-only"
+ ],
+ "comparison": {
+  "class": "viewport-only",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": true,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "same structure and outside content; scroll-container items or their order differ"
+  ],
+  "differs_in": [
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

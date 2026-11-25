@@ -1,0 +1,409 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "54bd5c5cb0a4baf0",
+ "fingerprint": "54bd5c5cb0a4baf0",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "54bd5c5cb0a4baf0"
+ },
+ "package": "me.fixture.authlab",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "Email",
+   "label": "Email",
+   "desc": "input-reset-email",
+   "bounds": [
+    55,
+    465,
+    1025,
+    589
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "36493d7944"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "Reset code",
+   "label": "Reset code",
+   "desc": "input-reset-code",
+   "bounds": [
+    55,
+    589,
+    1025,
+    713
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "de543c1f9e"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "New password",
+   "label": "New password",
+   "desc": "input-reset-password",
+   "bounds": [
+    55,
+    713,
+    1025,
+    837
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "60cb99fc66"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Apply reset",
+   "label": "Apply reset",
+   "desc": "",
+   "bounds": [
+    55,
+    837,
+    1025,
+    969
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "e1f1147739"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Back",
+   "label": "Back",
+   "desc": "",
+   "bounds": [
+    55,
+    969,
+    1025,
+    1101
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "e4c6587737"
+  }
+ ],
+ "captures": [
+  "C0003"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "da7d17e5f9037869",
+  "l2": "92f6d5f64e9989c7",
+  "l3": "9883a0a71348b733",
+  "content_outside": "0a5025d3a87d8eca",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.authlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "49b7f4fd1a4a529c",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "input",
+   "key": "c5c960c12a5a5354",
+   "label": "Email",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+   "aid": "A0002",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "c5c960c12a5a5354",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "text": "Email",
+    "label": "Email",
+    "desc": "input-reset-email",
+    "bounds": [
+     55,
+     465,
+     1025,
+     589
+    ]
+   },
+   "input": {
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_EMAIL",
+    "account": "acct-fixture-1",
+    "rule": "account:reset-email",
+    "flow": "authlab-reset",
+    "field_id": "reset-email",
+    "note": "account value by reference; never recorded",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reset-email",
+     "text": "Email",
+     "label": "Email"
+    }
+   },
+   "base": "c5c960c12a5a5354",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "input",
+   "key": "1cce88a798aadf18",
+   "label": "Reset code",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1cce88a798aadf18",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "text": "Reset code",
+    "label": "Reset code",
+    "desc": "input-reset-code",
+    "bounds": [
+     55,
+     589,
+     1025,
+     713
+    ]
+   },
+   "input": {
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_RESET_CODE",
+    "account": "acct-fixture-1",
+    "rule": "account:reset-code",
+    "flow": "authlab-reset",
+    "field_id": "reset-code",
+    "note": "account value by reference; never recorded",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reset-code",
+     "text": "Reset code",
+     "label": "Reset code"
+    }
+   },
+   "base": "1cce88a798aadf18",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 3,
+   "type": "input",
+   "key": "3fc0452a2231039e",
+   "label": "New password",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "3fc0452a2231039e",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "text": "New password",
+    "label": "New password",
+    "desc": "input-reset-password",
+    "bounds": [
+     55,
+     713,
+     1025,
+     837
+    ]
+   },
+   "input": {
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_PW2",
+    "account": "acct-fixture-1",
+    "rule": "account:reset-password",
+    "flow": "authlab-reset",
+    "field_id": "reset-password",
+    "note": "account value by reference; never recorded",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reset-password",
+     "text": "New password",
+     "label": "New password"
+    }
+   },
+   "base": "3fc0452a2231039e",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "label": "Apply reset",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "a3ef998b1a5d3a88",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Apply reset",
+    "label": "Apply reset",
+    "desc": "",
+    "bounds": [
+     55,
+     837,
+     1025,
+     969
+    ]
+   },
+   "base": "a3ef998b1a5d3a88",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "1fc7744e8d463619",
+   "label": "Back",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1fc7744e8d463619",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Back",
+    "label": "Back",
+    "desc": "",
+    "bounds": [
+     55,
+     969,
+     1025,
+     1101
+    ]
+   },
+   "base": "1fc7744e8d463619",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 6,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "2081fcab1527878d",
+   "ref": null,
+   "to_family": "54bd5c5cb0a4baf0",
+   "from_state": "S0001",
+   "from_family": "a083473e026b8e65"
+  }
+ ]
+}

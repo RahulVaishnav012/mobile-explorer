@@ -1,0 +1,267 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "65c4afbaa2ad8639",
+ "fingerprint": "65c4afbaa2ad8639",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "65c4afbaa2ad8639"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "About",
+   "label": "About",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "ff4c6d4214"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "ME-test-1 Row 01 Row 02 Row 03",
+   "desc": "",
+   "bounds": [
+    0,
+    240,
+    1080,
+    920
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "ac7638f2b3"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/nick",
+   "text": "ME-test-1",
+   "label": "ME-test-1",
+   "desc": "Nickname",
+   "bounds": [
+    20,
+    260,
+    1060,
+    420
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "070f38a8ae"
+  }
+ ],
+ "captures": [
+  "C0002"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "5f560e6ef2f4aa9c",
+  "l2": "d0c10ebfbe9eb471",
+  "l3": "8c93060e2e9bc2d8",
+  "content_outside": "dd572bd6ac06ba7f",
+  "viewport": "289e7bbd9fa54488",
+  "order": "41e09fd66050bbf3",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "6224e34de5f280d0",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 1,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 1,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "About",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "About",
+    "label": "About",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   },
+   "base": "c112256fc99f5075",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "input",
+   "key": "949ea4b8f8cc6dd6@u0x0",
+   "label": "ME-test-1",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "offset": []
+   },
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "949ea4b8f8cc6dd6",
+    "class": "android.widget.EditText",
+    "resource_id": "id/nick",
+    "text": "ME-test-1",
+    "label": "ME-test-1",
+    "desc": "Nickname",
+    "bounds": [
+     20,
+     260,
+     1060,
+     420
+    ]
+   },
+   "input": {
+    "value": "ME-test-1",
+    "rule": "nick",
+    "note": "demo field",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "id/nick",
+     "desc": "Nickname",
+     "text": "ME-test-1",
+     "label": "ME-test-1"
+    }
+   },
+   "base": "949ea4b8f8cc6dd6",
+   "abs": null,
+   "seen": 1,
+   "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "input",
+   "key": "949ea4b8f8cc6dd6@260:20",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "offset": [
+     0,
+     0
+    ]
+   },
+   "to_family": "65c4afbaa2ad8639",
+   "from_state": "S0001",
+   "from_family": "f08c76f40b931582"
+  }
+ ]
+}

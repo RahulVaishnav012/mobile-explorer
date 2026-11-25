@@ -1,0 +1,96 @@
+## manifest components (aapt xmltree)
+    E: uses-sdk (line=7)
+      A: android:name(0x01010003)="android.permission.INTERNET" (Raw: "android.permission.INTERNET")
+      A: android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
+          A: android:name(0x01010003)="android.intent.action.PROCESS_TEXT" (Raw: "android.intent.action.PROCESS_TEXT")
+        A: android:name(0x01010003)="com.ethiotelecom.telebirr.customer.sit" (Raw: "com.ethiotelecom.telebirr.customer.sit")
+        A: android:name(0x01010003)="com.ethiotelecom.telebirr.customer.uat" (Raw: "com.ethiotelecom.telebirr.customer.uat")
+        A: android:name(0x01010003)="cn.tydic.ethiopay" (Raw: "cn.tydic.ethiopay")
+      A: android:name(0x01010003)="android.permission.ACCESS_NETWORK_STATE" (Raw: "android.permission.ACCESS_NETWORK_STATE")
+      A: android:name(0x01010003)="com.example.noor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.example.noor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+      A: android:name(0x01010003)="com.example.noor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.example.noor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+    E: application (line=40)
+      A: android:name(0x01010003)="android.app.Application" (Raw: "android.app.Application")
+      A: android:extractNativeLibs(0x010104ea)=(type 0x12)0x0
+      E: activity (line=46)
+        A: android:name(0x01010003)="com.example.noor.MainActivity" (Raw: "com.example.noor.MainActivity")
+        A: android:exported(0x01010010)=(type 0x12)0xffffffff
+          A: android:name(0x01010003)="io.flutter.embedding.android.NormalTheme" (Raw: "io.flutter.embedding.android.NormalTheme")
+            A: android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+            A: android:name(0x01010003)="android.intent.category.LAUNCHER" (Raw: "android.intent.category.LAUNCHER")
+        A: android:name(0x01010003)="flutterEmbedding" (Raw: "flutterEmbedding")
+      E: service (line=80)
+        A: android:name(0x01010003)="com.huawei.ethiopia.pay.sdk.api.core.service.PayService" (Raw: "com.huawei.ethiopia.pay.sdk.api.core.service.PayService")
+        A: android:exported(0x01010010)=(type 0x12)0xffffffff
+      E: provider (line=85)
+        A: android:name(0x01010003)="io.flutter.plugins.imagepicker.ImagePickerFileProvider" (Raw: "io.flutter.plugins.imagepicker.ImagePickerFileProvider")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+          A: android:name(0x01010003)="android.support.FILE_PROVIDER_PATHS" (Raw: "android.support.FILE_PROVIDER_PATHS")
+      E: service (line=94)
+        A: android:name(0x01010003)="com.google.android.gms.metadata.ModuleDependencies" (Raw: "com.google.android.gms.metadata.ModuleDependencies")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+            A: android:name(0x01010003)="com.google.android.gms.metadata.MODULE_DEPENDENCIES" (Raw: "com.google.android.gms.metadata.MODULE_DEPENDENCIES")
+          A: android:name(0x01010003)="photopicker_activity:0:required" (Raw: "photopicker_activity:0:required")
+      E: activity (line=107)
+        A: android:name(0x01010003)="io.flutter.plugins.urllauncher.WebViewActivity" (Raw: "io.flutter.plugins.urllauncher.WebViewActivity")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+        A: android:name(0x01010003)="androidx.window.extensions" (Raw: "androidx.window.extensions")
+        A: android:name(0x01010003)="androidx.window.sidecar" (Raw: "androidx.window.sidecar")
+      E: provider (line=119)
+        A: android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
+        A: android:exported(0x01010010)=(type 0x12)0x0
+          A: android:name(0x01010003)="androidx.lifecycle.ProcessLifecycleInitializer" (Raw: "androidx.lifecycle.ProcessLifecycleInitializer")
+          A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
+      E: receiver (line=131)
+        A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallReceiver" (Raw: "androidx.profileinstaller.ProfileInstallReceiver")
+        A: android:permission(0x01010006)="android.permission.DUMP" (Raw: "android.permission.DUMP")
+        A: android:exported(0x01010010)=(type 0x12)0xffffffff
+            A: android:name(0x01010003)="androidx.profileinstaller.action.INSTALL_PROFILE" (Raw: "androidx.profileinstaller.action.INSTALL_PROFILE")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.SKIP_FILE" (Raw: "androidx.profileinstaller.action.SKIP_FILE")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.SAVE_PROFILE" (Raw: "androidx.profileinstaller.action.SAVE_PROFILE")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.BENCHMARK_OPERATION" (Raw: "androidx.profileinstaller.action.BENCHMARK_OPERATION")
+## signing
+
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 821eb173209dc984789f4df5e0ee49ddad1a67ad2763d961bef3822500287973
+Signer #1 certificate SHA-1 digest: c224a48e368094a2c6a769fc377cc4ba28d1c040
+Signer #1 certificate MD5 digest: 27b2b266dcfdd80fd7a6b78e9cd6d8b6
+## device read-only
+state: 
+abilist: 
+## pm list packages total
+zsh:5: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:5: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:6: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+0
+## collision: com.example.noor
+NO match for noor
+## com.example.* and third-party packages
+## package path query for target (read-only)
+exit=127
+## storage
+## global proxy / settings (read-only)
+## foreground/top
+## running 3rd-party/frida/mobsf processes
+## host MobSF processes
+zsh:7: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:8: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:9: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:10: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:11: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:11: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:12: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+zsh:13: no such file or directory: /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554
+   6214 kali        04:06:22 /bin/bash ./mobsf_starter_script.sh
+   6328 kali        04:06:16 /home/kali/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64 -avd MobSF_API29 -writable-system -no-snapshot-load
+   9228 kali        04:04:46 /home/kali/Mobile-Security-Framework-MobSF/venv/bin/python /home/kali/Mobile-Security-Framework-MobSF/venv/bin/gunicorn -b [::]:8000 mobsf.MobSF.wsgi:application --workers
+   9249 kali        04:04:45 /home/kali/Mobile-Security-Framework-MobSF/venv/bin/python /home/kali/Mobile-Security-Framework-MobSF/venv/bin/gunicorn -b [::]:8000 mobsf.MobSF.wsgi:application --workers
+ 305814 kali           00:00 zsh -c S=/home/kali/Android/Sdk; A=$S/platform-tools/adb; B=$S/build-tools/36.1.0; F=/home/kali/Downloads/noor_academy.apk echo "## manifest components (aapt xmltree)"; $B
+## listening ports (host)
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:Port
+LISTEN 0      4               127.0.0.1:5554       0.0.0.0:*
+LISTEN 0      5               127.0.0.1:5555       0.0.0.0:*
+LISTEN 0      128             127.0.0.1:5037       0.0.0.0:*
+LISTEN 0      4                   [::1]:5554          [::]:*
+LISTEN 0      5                   [::1]:5555          [::]:*
+LISTEN 0      2048                    *:8000             *:*

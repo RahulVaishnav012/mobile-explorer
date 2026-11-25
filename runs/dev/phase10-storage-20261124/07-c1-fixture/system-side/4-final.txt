@@ -1,0 +1,26 @@
+== package/uid
+    versionCode=1 minSdk=24 targetSdk=29
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    dataDir=/data/user/0/me.fixture.statelab
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+pid=
+== runtime grants
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+== data dirs
+/data/data/me.fixture.statelab|inode=139853|uid=10195|gid=10195|mode=700|u:object_r:app_data_file:s0:c195,c256,c512,c768
+/data/user/0/me.fixture.statelab|inode=139853|uid=10195|gid=10195|mode=700|u:object_r:app_data_file:s0:c195,c256,c512,c768
+/data/user_de/0/me.fixture.statelab|inode=278942|uid=10195|gid=10195|mode=700|u:object_r:app_data_file:s0:c195,c256,c512,c768
+== system-side
+jobscheduler_lines=3
+notification_channel_lines=0
+standby_bucket=10
+appops:
+Uid mode: POST_NOTIFICATION: ignore
+keystore2_entries=unknown (not enumerable on Android 14)
+== data tree
+directory|4096|700|10195|10195|u:object_r:app_data_file:s0:c195,c256,c512,c768|.
+directory|4096|2771|10195|20195|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache
+directory|4096|2700|10195|20195|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache/oat_primary
+directory|4096|2700|10195|20195|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache/oat_primary/x86_64
+regular file|12288|600|10195|20195|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache/oat_primary/x86_64/base.art
+directory|4096|2771|10195|20195|u:object_r:app_data_file:s0:c195,c256,c512,c768|./code_cache

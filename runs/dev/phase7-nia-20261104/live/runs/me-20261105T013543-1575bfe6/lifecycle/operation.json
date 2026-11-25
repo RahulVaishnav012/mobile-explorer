@@ -1,0 +1,73 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "device-behavior",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "dry_run": true,
+ "intended": {
+  "scenario": "network"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   5835
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "scenario": "network",
+  "dry_run": true,
+  "planned_commands": [
+   "svc wifi disable"
+  ],
+  "original": {
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "recovery_commands": [
+   "adb -s emulator-5554 shell svc wifi enable"
+  ],
+  "artifact_file": "device/device-behavior.json"
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "step": "device_state_before",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 4.7
+  }
+ ],
+ "checks": [
+  {
+   "check": "device_state_before_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "dry_run"
+}

@@ -1,0 +1,5 @@
+BEFORE FIX (current code, run3 version):
+  'exit 124'             -> status=remote_timeout  exit_code=124 elapsed=0.246s
+  'exit 137'             -> status=remote_timeout  exit_code=137 elapsed=0.233s
+  'echo hi; exit 124'    -> status=remote_timeout  exit_code=124 elapsed=0.305s
+  'exit 3'               -> status=nonzero_exit    exit_code=3 elapsed=0.233s

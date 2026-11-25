@@ -1,0 +1,123 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.ddms",
+    "module": "ddmlib",
+    "version": "30.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "ddmlib-30.0.0-beta02.jar",
+          "url": "ddmlib-30.0.0-beta02.jar",
+          "size": 557054,
+          "sha512": "b50987d06aea5f27edbff04ed72a0f563f8f0523bb68b923d690ffaf145074bc38059259258454c808737fb825055c8c4c359b8a727550d7f02f22acc535f465",
+          "sha256": "5d8a6bd34f324c0636d3cedf2143dd64c9b48280d04beb31c214b493fc4b6e51",
+          "sha1": "74e213f349b8bf85924f0e1c3b806e6a4c8845ce",
+          "md5": "7a7b073e389ffa2b98e1ee93fe662f7f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools",
+          "module": "common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "net.sf.kxml",
+          "module": "kxml2",
+          "version": {
+            "requires": "2.3.0"
+          }
+        },
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-java",
+          "version": {
+            "requires": "3.10.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ddmlib-30.0.0-beta02.jar",
+          "url": "ddmlib-30.0.0-beta02.jar",
+          "size": 557054,
+          "sha512": "b50987d06aea5f27edbff04ed72a0f563f8f0523bb68b923d690ffaf145074bc38059259258454c808737fb825055c8c4c359b8a727550d7f02f22acc535f465",
+          "sha256": "5d8a6bd34f324c0636d3cedf2143dd64c9b48280d04beb31c214b493fc4b6e51",
+          "sha1": "74e213f349b8bf85924f0e1c3b806e6a4c8845ce",
+          "md5": "7a7b073e389ffa2b98e1ee93fe662f7f"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ddmlib-30.0.0-beta02-javadoc.jar",
+          "url": "ddmlib-30.0.0-beta02-javadoc.jar",
+          "size": 1202006,
+          "sha512": "ca8cc457ea7348f182f1a647efd5c771087c59c2e4aa85b05bfab52cb87fa4bc822fd08df3fbaafb2428909090bd8cb5c74c247ea12a55d4e962cb237a348039",
+          "sha256": "08430ed4f48c4abb54dcd09ce9c7138aaffec4aa39830def321a419d77cf40e9",
+          "sha1": "bafeded53af71206909aebc36244e6f9c886500c",
+          "md5": "ea5128e314c89836856e4482c09a6455"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "ddmlib-30.0.0-beta02-sources.jar",
+          "url": "ddmlib-30.0.0-beta02-sources.jar",
+          "size": 694006,
+          "sha512": "81cb66d8f867fbe12c5276339e4ada0f7f1df23a1ee4961d5bb034bee85caa43925f4622f3c972a0aa7ab5d1d94a7a9d438f2b82726298914c99d7b3a723c42b",
+          "sha256": "df373ac69af5849ba938b9cbd0c3db097f0eb274d57921311d7c2e01b9a1a830",
+          "sha1": "dac4de9221d56eb82c43593a9797a78d907240e4",
+          "md5": "2200481615268a163726e283ce05de37"
+        }
+      ]
+    }
+  ]
+}

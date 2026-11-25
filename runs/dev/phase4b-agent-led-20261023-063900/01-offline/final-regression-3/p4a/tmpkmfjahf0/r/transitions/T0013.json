@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0013",
+ "ts": "2026-10-23T07:08:45-0400",
+ "action": {
+  "action_id": "A0013",
+  "type": "tap",
+  "element": {
+   "key": "f0fd45a6c558639f",
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 6",
+   "label": "Card 6",
+   "desc": "",
+   "bounds": [
+    700,
+    260,
+    1020,
+    460
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0008"
+ },
+ "from_capture": "C0015",
+ "to_capture": "C0016",
+ "outcome": "new_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

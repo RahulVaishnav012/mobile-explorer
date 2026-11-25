@@ -1,0 +1,1358 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261113T070627-cffb37d4",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "updated": "2026-11-13T07:07:58-0500",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "850f9d4164bfc9db",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "91d9ded3c933434a",
+     "label": "Search",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "91d9ded3c933434a",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Search",
+      "desc": "",
+      "bounds": [
+       11,
+       88,
+       143,
+       220
+      ]
+     },
+     "base": "91d9ded3c933434a",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "9703e2bdaeb8dfc9",
+     "label": "Settings",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "9703e2bdaeb8dfc9",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Settings",
+      "desc": "",
+      "bounds": [
+       937,
+       88,
+       1069,
+       220
+      ]
+     },
+     "base": "9703e2bdaeb8dfc9",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "e83e09c3241cb3b8@598:66",
+     "label": "Headlines Headlines",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "e83e09c3241cb3b8",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Headlines Headlines",
+      "desc": "",
+      "bounds": [
+       66,
+       598,
+       924,
+       752
+      ]
+     },
+     "base": "e83e09c3241cb3b8",
+     "abs": [
+      598,
+      66
+     ],
+     "seen": 3
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "93db535c4a421e2b@598:957",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "93db535c4a421e2b",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       957,
+       598,
+       1080,
+       752
+      ]
+     },
+     "base": "93db535c4a421e2b",
+     "abs": [
+      598,
+      957
+     ],
+     "seen": 3
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "e1ec934e4b69a31a@609:770",
+     "label": "Headlines",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "e1ec934e4b69a31a",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Headlines",
+      "desc": "",
+      "bounds": [
+       770,
+       609,
+       902,
+       741
+      ]
+     },
+     "base": "e1ec934e4b69a31a",
+     "abs": [
+      609,
+      770
+     ],
+     "seen": 3
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "58d597a95e8aeb20@785:66",
+     "label": "UI UI",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "58d597a95e8aeb20",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "UI UI",
+      "desc": "",
+      "bounds": [
+       66,
+       785,
+       924,
+       939
+      ]
+     },
+     "base": "58d597a95e8aeb20",
+     "abs": [
+      785,
+      66
+     ],
+     "seen": 3
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "a557577a35506517@785:957",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "a557577a35506517",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       957,
+       785,
+       1080,
+       939
+      ]
+     },
+     "base": "a557577a35506517",
+     "abs": [
+      785,
+      957
+     ],
+     "seen": 3
+    },
+    {
+     "n": 8,
+     "type": "tap",
+     "key": "34cf6e9ac581aebb@796:770",
+     "label": "UI",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "34cf6e9ac581aebb",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "UI",
+      "desc": "",
+      "bounds": [
+       770,
+       796,
+       902,
+       928
+      ]
+     },
+     "base": "34cf6e9ac581aebb",
+     "abs": [
+      796,
+      770
+     ],
+     "seen": 3
+    },
+    {
+     "n": 9,
+     "type": "tap",
+     "key": "5ecdcb989f814128@972:66",
+     "label": "Compose Compose",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "5ecdcb989f814128",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Compose Compose",
+      "desc": "",
+      "bounds": [
+       66,
+       972,
+       924,
+       1126
+      ]
+     },
+     "base": "5ecdcb989f814128",
+     "abs": [
+      972,
+      66
+     ],
+     "seen": 3
+    },
+    {
+     "n": 10,
+     "type": "tap",
+     "key": "63f30c6162cf7eea@972:957",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "63f30c6162cf7eea",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       957,
+       972,
+       1080,
+       1126
+      ]
+     },
+     "base": "63f30c6162cf7eea",
+     "abs": [
+      972,
+      957
+     ],
+     "seen": 3
+    },
+    {
+     "n": 11,
+     "type": "tap",
+     "key": "bba48e2259b18f67@983:770",
+     "label": "Compose",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "bba48e2259b18f67",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Compose",
+      "desc": "",
+      "bounds": [
+       770,
+       983,
+       902,
+       1115
+      ]
+     },
+     "base": "bba48e2259b18f67",
+     "abs": [
+      983,
+      770
+     ],
+     "seen": 3
+    },
+    {
+     "n": 12,
+     "type": "tap",
+     "key": "50fc378e04faabb8",
+     "label": "Saved",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "50fc378e04faabb8",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Saved",
+      "desc": "",
+      "bounds": [
+       368,
+       1808,
+       713,
+       2028
+      ]
+     },
+     "base": "50fc378e04faabb8",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 13,
+     "type": "tap",
+     "key": "b2634a92dbd6873f",
+     "label": "Interests",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "b2634a92dbd6873f",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Interests",
+      "desc": "",
+      "bounds": [
+       735,
+       1808,
+       1080,
+       2028
+      ]
+     },
+     "base": "b2634a92dbd6873f",
+     "abs": null,
+     "seen": 3
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0001",
+     "container": "android.view.View|forYou:topicSelection|0",
+     "axis": null,
+     "stop": "not_scanned",
+     "resolved": false,
+     "viewports": 1,
+     "gestures": 0,
+     "stall_k": null,
+     "end_reported": {},
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 0,
+      "merged_same_row": 0
+     },
+     "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "e0f5c9cc9c83b6ad",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "e83e09c3241cb3b8@598:66",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": [
+       0,
+       0
+      ]
+     },
+     "to_family": "e0f5c9cc9c83b6ad",
+     "from_state": "S0001",
+     "from_family": "850f9d4164bfc9db"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "91d9ded3c933434a",
+     "label": "Search",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "91d9ded3c933434a",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Search",
+      "desc": "",
+      "bounds": [
+       11,
+       88,
+       143,
+       220
+      ]
+     },
+     "base": "91d9ded3c933434a",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "9703e2bdaeb8dfc9",
+     "label": "Settings",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "9703e2bdaeb8dfc9",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Settings",
+      "desc": "",
+      "bounds": [
+       937,
+       88,
+       1069,
+       220
+      ]
+     },
+     "base": "9703e2bdaeb8dfc9",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "e83e09c3241cb3b8@u0x0",
+     "label": "Headlines Headlines",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "e83e09c3241cb3b8",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Headlines Headlines",
+      "desc": "",
+      "bounds": [
+       66,
+       598,
+       924,
+       752
+      ]
+     },
+     "base": "e83e09c3241cb3b8",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "93db535c4a421e2b@u0x0",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "93db535c4a421e2b",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       957,
+       598,
+       1080,
+       752
+      ]
+     },
+     "base": "93db535c4a421e2b",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "e1ec934e4b69a31a@u0x0",
+     "label": "Headlines",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "e1ec934e4b69a31a",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Headlines",
+      "desc": "",
+      "bounds": [
+       770,
+       609,
+       902,
+       741
+      ]
+     },
+     "base": "e1ec934e4b69a31a",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "58d597a95e8aeb20@u0x0",
+     "label": "UI UI",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "58d597a95e8aeb20",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "UI UI",
+      "desc": "",
+      "bounds": [
+       66,
+       785,
+       924,
+       939
+      ]
+     },
+     "base": "58d597a95e8aeb20",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "a557577a35506517@u0x0",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "a557577a35506517",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       957,
+       785,
+       1080,
+       939
+      ]
+     },
+     "base": "a557577a35506517",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 8,
+     "type": "tap",
+     "key": "34cf6e9ac581aebb@u0x0",
+     "label": "UI",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "34cf6e9ac581aebb",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "UI",
+      "desc": "",
+      "bounds": [
+       770,
+       796,
+       902,
+       928
+      ]
+     },
+     "base": "34cf6e9ac581aebb",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 9,
+     "type": "tap",
+     "key": "5ecdcb989f814128@u0x0",
+     "label": "Compose Compose",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "5ecdcb989f814128",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Compose Compose",
+      "desc": "",
+      "bounds": [
+       66,
+       972,
+       924,
+       1126
+      ]
+     },
+     "base": "5ecdcb989f814128",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 10,
+     "type": "tap",
+     "key": "63f30c6162cf7eea@u0x0",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "63f30c6162cf7eea",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       957,
+       972,
+       1080,
+       1126
+      ]
+     },
+     "base": "63f30c6162cf7eea",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 11,
+     "type": "tap",
+     "key": "bba48e2259b18f67@u0x0",
+     "label": "Compose",
+     "ref": {
+      "c": "android.view.View|forYou:topicSelection|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_state_change",
+     "reason": "switch/checkbox/toggle (or a row holding one) changes a setting; never changed",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "bba48e2259b18f67",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Compose",
+      "desc": "",
+      "bounds": [
+       770,
+       983,
+       902,
+       1115
+      ]
+     },
+     "base": "bba48e2259b18f67",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 12,
+     "type": "tap",
+     "key": "8457d27f0226b658@u0x0",
+     "label": "Done",
+     "ref": {
+      "c": "android.view.View|forYou:feed|0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "8457d27f0226b658",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Done",
+      "desc": "",
+      "bounds": [
+       66,
+       1214,
+       1014,
+       1346
+      ]
+     },
+     "base": "8457d27f0226b658",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 13,
+     "type": "tap",
+     "key": "652dee2814029452@u0x0",
+     "label": "",
+     "ref": {
+      "c": "android.view.View|forYou:feed|0",
+      "offset": []
+     },
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "652dee2814029452",
+      "class": "android.view.View",
+      "resource_id": "newsResourceCard:2",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       66,
+       1412,
+       1014,
+       1808
+      ]
+     },
+     "base": "652dee2814029452",
+     "abs": null,
+     "seen": 2,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 14,
+     "type": "tap",
+     "key": "411e354e89b3be48",
+     "label": "Saved",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "411e354e89b3be48",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Saved",
+      "desc": "",
+      "bounds": [
+       368,
+       1808,
+       713,
+       2028
+      ]
+     },
+     "base": "411e354e89b3be48",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 15,
+     "type": "tap",
+     "key": "50fc378e04faabb8",
+     "label": "Interests",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "50fc378e04faabb8",
+      "class": "android.view.View",
+      "resource_id": "",
+      "text": "",
+      "label": "Interests",
+      "desc": "",
+      "bounds": [
+       735,
+       1808,
+       1080,
+       2028
+      ]
+     },
+     "base": "50fc378e04faabb8",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 16,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0002",
+     "container": "android.view.View|forYou:feed|0",
+     "axis": null,
+     "stop": "partially_scrolled",
+     "resolved": false,
+     "viewports": 1,
+     "gestures": 1,
+     "stall_k": null,
+     "end_reported": {
+      "down": true
+     },
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 4,
+      "merged_same_row": 0
+     },
+     "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+    },
+    {
+     "state": "S0002",
+     "container": "android.view.View|forYou:topicSelection|0",
+     "axis": null,
+     "stop": "not_scanned",
+     "resolved": false,
+     "viewports": 1,
+     "gestures": 0,
+     "stall_k": null,
+     "end_reported": {},
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 18,
+      "merged_same_row": 0
+     },
+     "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "e83e09c3241cb3b8@598:66"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "e83e09c3241cb3b8@u0x0"
+  }
+ ],
+ "outcomes": {
+  "new_state": 1,
+  "scroll_no_motion": 1,
+  "known_state": 1
+ },
+ "counters": {
+  "actions_attempted": 3,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 1
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "91d9ded3c933434a",
+   "type": "tap",
+   "label": "Search",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "9703e2bdaeb8dfc9",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "50fc378e04faabb8",
+   "type": "tap",
+   "label": "Saved",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "b2634a92dbd6873f",
+   "type": "tap",
+   "label": "Interests",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "91d9ded3c933434a",
+   "type": "tap",
+   "label": "Search",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "9703e2bdaeb8dfc9",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "652dee2814029452@u0x0",
+   "type": "tap",
+   "label": "",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "411e354e89b3be48",
+   "type": "tap",
+   "label": "Saved",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "50fc378e04faabb8",
+   "type": "tap",
+   "label": "Interests",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Followed one topic and undid it; baseline restored; saving an item was not reachable within the authorization",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ]
+ },
+ "unresolved_coverage": [
+  {
+   "state": "S0001",
+   "container": "android.view.View|forYou:topicSelection|0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0002",
+   "container": "android.view.View|forYou:feed|0",
+   "axis": null,
+   "stop": "partially_scrolled",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 1,
+   "stall_k": null,
+   "end_reported": {
+    "down": true
+   },
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 4,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0002",
+   "container": "android.view.View|forYou:topicSelection|0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 18,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "recovery_log": [],
+ "resumed_from": null
+}

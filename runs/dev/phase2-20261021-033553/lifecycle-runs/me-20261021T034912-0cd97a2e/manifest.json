@@ -1,0 +1,45 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261021T034912-0cd97a2e",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-21T03:49:12-0400",
+ "finished_at": "2026-10-21T03:49:41-0400",
+ "status": "failed",
+ "termination_reason": "failed",
+ "errors": [
+  {
+   "code": "runner_unavailable",
+   "message": "step state: host command ended with status ssh_disconnect",
+   "t": "2026-10-21T03:49:41-0400"
+  }
+ ],
+ "engine": "lifecycle",
+ "command": "install",
+ "authorized": "install:b3nac.injuredandroid",
+ "target": {
+  "package": "b3nac.injuredandroid"
+ },
+ "dry_run": true,
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "lifecycle",
+  "props": {}
+ },
+ "counts": {
+  "steps": 1,
+  "checks": 0,
+  "checks_failed": 0
+ }
+}

@@ -1,0 +1,3382 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261028T014642-4f432d6a",
+ "package": "com.wdiodemoapp",
+ "updated": "2026-10-28T01:56:23-0400",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004",
+  "S0005",
+  "S0006",
+  "S0007"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "59053019112168db",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "ineffective: the screen did not change",
+     "aid": "A0010",
+     "to": null,
+     "effect": "none",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Home",
+      "desc": "Home",
+      "bounds": [
+       0,
+       1869,
+       154,
+       2025
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 14
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Webview",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Webview",
+      "desc": "Webview",
+      "bounds": [
+       154,
+       1869,
+       309,
+       2025
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 14
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Login",
+      "desc": "Login",
+      "bounds": [
+       309,
+       1869,
+       463,
+       2025
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 14
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "Forms",
+     "ref": null,
+     "status": "done",
+     "attempts": 2,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0007",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Forms",
+      "desc": "Forms",
+      "bounds": [
+       463,
+       1869,
+       617,
+       2025
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 14
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 2,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0002",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Swipe",
+      "desc": "Swipe",
+      "bounds": [
+       617,
+       1869,
+       771,
+       2025
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 14
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "label": "Drag",
+     "ref": null,
+     "status": "done",
+     "attempts": 2,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0014",
+     "to": "S0006",
+     "effect": "navigation",
+     "el": {
+      "key": "e7a0261d9b1542a9",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Drag",
+      "desc": "Drag",
+      "bounds": [
+       771,
+       1869,
+       926,
+       2025
+      ]
+     },
+     "base": "e7a0261d9b1542a9",
+     "abs": null,
+     "seen": 14
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "cc0fdb4e2d728e8d",
+     "label": "Menu",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0015",
+     "to": "S0007",
+     "effect": "navigation",
+     "el": {
+      "key": "cc0fdb4e2d728e8d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Menu",
+      "desc": "Menu",
+      "bounds": [
+       926,
+       1869,
+       1080,
+       2025
+      ]
+     },
+     "base": "cc0fdb4e2d728e8d",
+     "abs": null,
+     "seen": 14
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0001",
+     "container": "android.widget.ScrollView||0",
+     "axis": null,
+     "stop": "engine_end_both_directions",
+     "resolved": true,
+     "viewports": 1,
+     "gestures": 2,
+     "stall_k": null,
+     "end_reported": {
+      "down": true,
+      "up": true
+     },
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 0,
+      "merged_same_row": 0
+     },
+     "note": "the engine reported the end in both directions of the axis"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "947a558ecdea7745",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "ref": null,
+     "to_family": "947a558ecdea7745",
+     "from_state": "S0001",
+     "from_family": "59053019112168db"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "9c9c3d1e0930fd62@u0x0",
+     "label": "button-login-container",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "9c9c3d1e0930fd62",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "button-login-container",
+      "desc": "button-login-container",
+      "bounds": [
+       267,
+       479,
+       512,
+       589
+      ]
+     },
+     "base": "9c9c3d1e0930fd62",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "c1753f82950302e3@u0x0",
+     "label": "button-sign-up-container",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "c1753f82950302e3",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "button-sign-up-container",
+      "desc": "button-sign-up-container",
+      "bounds": [
+       513,
+       479,
+       813,
+       589
+      ]
+     },
+     "base": "c1753f82950302e3",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "23ea202f7e55111b@u0x0",
+     "label": "Email",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "label or id suggests credentials, personal data or a consequential field",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "23ea202f7e55111b",
+      "class": "android.widget.EditText",
+      "resource_id": "RNE__Input__text-input",
+      "text": "Email",
+      "label": "Email",
+      "desc": "input-email",
+      "bounds": [
+       190,
+       750,
+       998,
+       874
+      ]
+     },
+     "base": "23ea202f7e55111b",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "a98346bfc5551f3f@u0x0",
+     "label": "Password",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "password field: credentials are never entered",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "a98346bfc5551f3f",
+      "class": "android.widget.EditText",
+      "resource_id": "RNE__Input__text-input",
+      "text": "Password",
+      "label": "Password",
+      "desc": "input-password",
+      "bounds": [
+       190,
+       1000,
+       998,
+       1124
+      ]
+     },
+     "base": "a98346bfc5551f3f",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "08d239966599f56a@u0x0",
+     "label": "button-LOGIN",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "08d239966599f56a",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "button-LOGIN",
+      "desc": "button-LOGIN",
+      "bounds": [
+       265,
+       1435,
+       815,
+       1572
+      ]
+     },
+     "base": "08d239966599f56a",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0009",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Home",
+      "desc": "Home",
+      "bounds": [
+       0,
+       1869,
+       154,
+       2025
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Webview",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Webview",
+      "desc": "Webview",
+      "bounds": [
+       154,
+       1869,
+       309,
+       2025
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 8,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "ineffective: the screen did not change",
+     "aid": "A0010",
+     "to": null,
+     "effect": "none",
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Login",
+      "desc": "Login",
+      "bounds": [
+       309,
+       1869,
+       463,
+       2025
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 9,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "Forms",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0002",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Forms",
+      "desc": "Forms",
+      "bounds": [
+       463,
+       1869,
+       617,
+       2025
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 10,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0011",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Swipe",
+      "desc": "Swipe",
+      "bounds": [
+       617,
+       1869,
+       771,
+       2025
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 11,
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "label": "Drag",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0015",
+     "to": "S0006",
+     "effect": "navigation",
+     "el": {
+      "key": "e7a0261d9b1542a9",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Drag",
+      "desc": "Drag",
+      "bounds": [
+       771,
+       1869,
+       926,
+       2025
+      ]
+     },
+     "base": "e7a0261d9b1542a9",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 12,
+     "type": "tap",
+     "key": "cc0fdb4e2d728e8d",
+     "label": "Menu",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0020",
+     "to": "S0007",
+     "effect": "navigation",
+     "el": {
+      "key": "cc0fdb4e2d728e8d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Menu",
+      "desc": "Menu",
+      "bounds": [
+       926,
+       1869,
+       1080,
+       2025
+      ]
+     },
+     "base": "cc0fdb4e2d728e8d",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 13,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0017",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0002",
+     "container": "android.widget.ScrollView||0",
+     "axis": null,
+     "stop": "engine_end_both_directions",
+     "resolved": true,
+     "viewports": 1,
+     "gestures": 2,
+     "stall_k": null,
+     "end_reported": {
+      "down": true,
+      "up": true
+     },
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 45,
+      "merged_same_row": 0
+     },
+     "note": "the engine reported the end in both directions of the axis"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "73d8c0b4297b7a99",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "path": [
+    {
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "ref": null,
+     "to_family": "947a558ecdea7745",
+     "from_state": "S0001",
+     "from_family": "59053019112168db"
+    },
+    {
+     "type": "tap",
+     "key": "75993294c521db64",
+     "ref": null,
+     "to_family": "73d8c0b4297b7a99",
+     "from_state": "S0002",
+     "from_family": "947a558ecdea7745"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "input",
+     "key": "23ea202f7e55111b@u0x0",
+     "label": "Type something",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": "the screen family changed after typing (for example the keyboard appeared): typed 'ME-test-1'; observed field text 'ME-test-1'; keyboard shown",
+     "aid": "A0003",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "23ea202f7e55111b",
+      "class": "android.widget.EditText",
+      "resource_id": "RNE__Input__text-input",
+      "text": "Type something",
+      "label": "Type something",
+      "desc": "text-input",
+      "bounds": [
+       138,
+       634,
+       943,
+       744
+      ]
+     },
+     "input": {
+      "value": "ME-test-1",
+      "rule": "forms-type-something",
+      "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "RNE__Input__text-input",
+       "desc": "text-input",
+       "text": "Type something",
+       "label": "Type something"
+      }
+     },
+     "base": "23ea202f7e55111b",
+     "abs": null,
+     "seen": 15,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "d470b3113e59a030@u0x0",
+     "label": "OFF",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "d470b3113e59a030",
+      "class": "android.widget.Switch",
+      "resource_id": "",
+      "text": "OFF",
+      "label": "OFF",
+      "desc": "switch",
+      "bounds": [
+       137,
+       1167,
+       265,
+       1241
+      ]
+     },
+     "base": "d470b3113e59a030",
+     "abs": null,
+     "seen": 15,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "41b328d52d7c19d0@u0x0",
+     "label": "Dropdown",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "41b328d52d7c19d0",
+      "class": "android.view.ViewGroup",
+      "resource_id": "android_touchable_wrapper",
+      "text": "",
+      "label": "Dropdown",
+      "desc": "Dropdown",
+      "bounds": [
+       138,
+       1438,
+       943,
+       1548
+      ]
+     },
+     "base": "41b328d52d7c19d0",
+     "abs": null,
+     "seen": 15,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "d34d4544c24352f6@u0x0",
+     "label": "Select an item...",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "no input rule identifies this field (impact unclear)",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "d34d4544c24352f6",
+      "class": "android.widget.EditText",
+      "resource_id": "text_input",
+      "text": "Select an item...",
+      "label": "Select an item...",
+      "desc": "",
+      "bounds": [
+       138,
+       1438,
+       943,
+       1548
+      ]
+     },
+     "base": "d34d4544c24352f6",
+     "abs": null,
+     "seen": 15,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "3b33826566041b8f@u0x0",
+     "label": "button-Active",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "3b33826566041b8f",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "button-Active",
+      "desc": "button-Active",
+      "bounds": [
+       183,
+       1720,
+       526,
+       1836
+      ]
+     },
+     "base": "3b33826566041b8f",
+     "abs": null,
+     "seen": 15,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "6b0fa1b7b433ee63@u0x0",
+     "label": "button-Inactive",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "6b0fa1b7b433ee63",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "button-Inactive",
+      "desc": "button-Inactive",
+      "bounds": [
+       554,
+       1720,
+       898,
+       1836
+      ]
+     },
+     "base": "6b0fa1b7b433ee63",
+     "abs": null,
+     "seen": 15,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Home",
+      "desc": "Home",
+      "bounds": [
+       0,
+       1869,
+       154,
+       2025
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 8,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Webview",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Webview",
+      "desc": "Webview",
+      "bounds": [
+       154,
+       1869,
+       309,
+       2025
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 9,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0007",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Login",
+      "desc": "Login",
+      "bounds": [
+       309,
+       1869,
+       463,
+       2025
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 10,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "Forms",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "local content effect: viewport_items,viewport_order",
+     "aid": "A0012",
+     "to": null,
+     "effect": "local_content",
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Forms",
+      "desc": "Forms",
+      "bounds": [
+       463,
+       1869,
+       617,
+       2025
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 11,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 3,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0012",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Swipe",
+      "desc": "Swipe",
+      "bounds": [
+       617,
+       1869,
+       771,
+       2025
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 12,
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "label": "Drag",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0013",
+     "to": "S0006",
+     "effect": "navigation",
+     "el": {
+      "key": "e7a0261d9b1542a9",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Drag",
+      "desc": "Drag",
+      "bounds": [
+       771,
+       1869,
+       926,
+       2025
+      ]
+     },
+     "base": "e7a0261d9b1542a9",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 13,
+     "type": "tap",
+     "key": "cc0fdb4e2d728e8d",
+     "label": "Menu",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0008",
+     "to": "S0007",
+     "effect": "navigation",
+     "el": {
+      "key": "cc0fdb4e2d728e8d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Menu",
+      "desc": "Menu",
+      "bounds": [
+       926,
+       1869,
+       1080,
+       2025
+      ]
+     },
+     "base": "cc0fdb4e2d728e8d",
+     "abs": null,
+     "seen": 15
+    },
+    {
+     "n": 14,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0003",
+     "container": "android.widget.ScrollView||0",
+     "axis": null,
+     "stop": "engine_end_both_directions",
+     "resolved": true,
+     "viewports": 1,
+     "gestures": 2,
+     "stall_k": null,
+     "end_reported": {
+      "down": true,
+      "up": true
+     },
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 90,
+      "merged_same_row": 0
+     },
+     "note": "the engine reported the end in both directions of the axis"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0004": {
+   "id": "S0004",
+   "family": "d075e2d748caadbb",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0003",
+   "path": [
+    {
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "ref": null,
+     "to_family": "947a558ecdea7745",
+     "from_state": "S0001",
+     "from_family": "59053019112168db"
+    },
+    {
+     "type": "tap",
+     "key": "75993294c521db64",
+     "ref": null,
+     "to_family": "73d8c0b4297b7a99",
+     "from_state": "S0002",
+     "from_family": "947a558ecdea7745"
+    },
+    {
+     "type": "input",
+     "key": "23ea202f7e55111b@u0x0",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "to_family": "d075e2d748caadbb",
+     "from_state": "S0003",
+     "from_family": "73d8c0b4297b7a99"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0004.xml",
+   "screenshot": "screenshots/S0004.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "23ea202f7e55111b@u0x0",
+     "label": "ME-test-1",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "no input rule identifies this field (impact unclear)",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "23ea202f7e55111b",
+      "class": "android.widget.EditText",
+      "resource_id": "RNE__Input__text-input",
+      "text": "ME-test-1",
+      "label": "ME-test-1",
+      "desc": "text-input",
+      "bounds": [
+       138,
+       634,
+       943,
+       744
+      ]
+     },
+     "base": "23ea202f7e55111b",
+     "abs": null,
+     "seen": 1,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "d470b3113e59a030@u0x0",
+     "label": "OFF",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "d470b3113e59a030",
+      "class": "android.widget.Switch",
+      "resource_id": "",
+      "text": "OFF",
+      "label": "OFF",
+      "desc": "switch",
+      "bounds": [
+       137,
+       1167,
+       265,
+       1241
+      ]
+     },
+     "base": "d470b3113e59a030",
+     "abs": null,
+     "seen": 1,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0004",
+     "container": "android.widget.ScrollView||0",
+     "axis": null,
+     "stop": "not_scanned",
+     "resolved": false,
+     "viewports": 1,
+     "gestures": 0,
+     "stall_k": null,
+     "end_reported": {},
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 2,
+      "merged_same_row": 0
+     },
+     "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0005": {
+   "id": "S0005",
+   "family": "9e60e2bde90cda26",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0005",
+   "path": [
+    {
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "ref": null,
+     "to_family": "947a558ecdea7745",
+     "from_state": "S0001",
+     "from_family": "59053019112168db"
+    },
+    {
+     "type": "tap",
+     "key": "75993294c521db64",
+     "ref": null,
+     "to_family": "73d8c0b4297b7a99",
+     "from_state": "S0002",
+     "from_family": "947a558ecdea7745"
+    },
+    {
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "ref": null,
+     "to_family": "9e60e2bde90cda26",
+     "from_state": "S0003",
+     "from_family": "73d8c0b4297b7a99"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0005.xml",
+   "screenshot": "screenshots/S0005.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0012",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Home",
+      "desc": "Home",
+      "bounds": [
+       0,
+       1869,
+       154,
+       2025
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Webview",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Webview",
+      "desc": "Webview",
+      "bounds": [
+       154,
+       1869,
+       309,
+       2025
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 2,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0016",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Login",
+      "desc": "Login",
+      "bounds": [
+       309,
+       1869,
+       463,
+       2025
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "Forms",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0011",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Forms",
+      "desc": "Forms",
+      "bounds": [
+       463,
+       1869,
+       617,
+       2025
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "ineffective: the screen did not change",
+     "aid": "A0003",
+     "to": null,
+     "effect": "none",
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Swipe",
+      "desc": "Swipe",
+      "bounds": [
+       617,
+       1869,
+       771,
+       2025
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "label": "Drag",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0006",
+     "to": "S0006",
+     "effect": "navigation",
+     "el": {
+      "key": "e7a0261d9b1542a9",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Drag",
+      "desc": "Drag",
+      "bounds": [
+       771,
+       1869,
+       926,
+       2025
+      ]
+     },
+     "base": "e7a0261d9b1542a9",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "cc0fdb4e2d728e8d",
+     "label": "Menu",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0007",
+     "effect": "navigation",
+     "el": {
+      "key": "cc0fdb4e2d728e8d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Menu",
+      "desc": "Menu",
+      "bounds": [
+       926,
+       1869,
+       1080,
+       2025
+      ]
+     },
+     "base": "cc0fdb4e2d728e8d",
+     "abs": null,
+     "seen": 11
+    },
+    {
+     "n": 8,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0013",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0005",
+     "container": "android.widget.ScrollView||0",
+     "axis": null,
+     "stop": "engine_end_both_directions",
+     "resolved": true,
+     "viewports": 1,
+     "gestures": 2,
+     "stall_k": null,
+     "end_reported": {
+      "down": true,
+      "up": true
+     },
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 0,
+      "merged_same_row": 0
+     },
+     "note": "the engine reported the end in both directions of the axis"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0006": {
+   "id": "S0006",
+   "family": "06fe7ed05f30d6ce",
+   "depth": 4,
+   "parent": "S0005",
+   "via_action": "A0006",
+   "path": [
+    {
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "ref": null,
+     "to_family": "947a558ecdea7745",
+     "from_state": "S0001",
+     "from_family": "59053019112168db"
+    },
+    {
+     "type": "tap",
+     "key": "75993294c521db64",
+     "ref": null,
+     "to_family": "73d8c0b4297b7a99",
+     "from_state": "S0002",
+     "from_family": "947a558ecdea7745"
+    },
+    {
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "ref": null,
+     "to_family": "9e60e2bde90cda26",
+     "from_state": "S0003",
+     "from_family": "73d8c0b4297b7a99"
+    },
+    {
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "ref": null,
+     "to_family": "06fe7ed05f30d6ce",
+     "from_state": "S0005",
+     "from_family": "9e60e2bde90cda26"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0006.xml",
+   "screenshot": "screenshots/S0006.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "f6e51b284e7fd331",
+     "label": "renew",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "f6e51b284e7fd331",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "renew",
+      "desc": "renew",
+      "bounds": [
+       504,
+       1207,
+       576,
+       1281
+      ]
+     },
+     "base": "f6e51b284e7fd331",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "a3ef998b1a5d3a88",
+     "label": "Home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0017",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "a3ef998b1a5d3a88",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Home",
+      "desc": "Home",
+      "bounds": [
+       0,
+       1869,
+       154,
+       2025
+      ]
+     },
+     "base": "a3ef998b1a5d3a88",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "1fc7744e8d463619",
+     "label": "Webview",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "1fc7744e8d463619",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Webview",
+      "desc": "Webview",
+      "bounds": [
+       154,
+       1869,
+       309,
+       2025
+      ]
+     },
+     "base": "1fc7744e8d463619",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0019",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "2081fcab1527878d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Login",
+      "desc": "Login",
+      "bounds": [
+       309,
+       1869,
+       463,
+       2025
+      ]
+     },
+     "base": "2081fcab1527878d",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "75993294c521db64",
+     "label": "Forms",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0024",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "75993294c521db64",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Forms",
+      "desc": "Forms",
+      "bounds": [
+       463,
+       1869,
+       617,
+       2025
+      ]
+     },
+     "base": "75993294c521db64",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0015",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "18e10371e09f4b6a",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Swipe",
+      "desc": "Swipe",
+      "bounds": [
+       617,
+       1869,
+       771,
+       2025
+      ]
+     },
+     "base": "18e10371e09f4b6a",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "label": "Drag",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "ineffective: the screen did not change",
+     "aid": "A0016",
+     "to": null,
+     "effect": "none",
+     "el": {
+      "key": "e7a0261d9b1542a9",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Drag",
+      "desc": "Drag",
+      "bounds": [
+       771,
+       1869,
+       926,
+       2025
+      ]
+     },
+     "base": "e7a0261d9b1542a9",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 8,
+     "type": "tap",
+     "key": "cc0fdb4e2d728e8d",
+     "label": "Menu",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0007",
+     "to": "S0007",
+     "effect": "navigation",
+     "el": {
+      "key": "cc0fdb4e2d728e8d",
+      "class": "android.widget.Button",
+      "resource_id": "",
+      "text": "",
+      "label": "Menu",
+      "desc": "Menu",
+      "bounds": [
+       926,
+       1869,
+       1080,
+       2025
+      ]
+     },
+     "base": "cc0fdb4e2d728e8d",
+     "abs": null,
+     "seen": 7
+    },
+    {
+     "n": 9,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0014",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0007": {
+   "id": "S0007",
+   "family": "5bc55d792cdfe4d9",
+   "depth": 5,
+   "parent": "S0006",
+   "via_action": "A0007",
+   "path": [
+    {
+     "type": "tap",
+     "key": "2081fcab1527878d",
+     "ref": null,
+     "to_family": "947a558ecdea7745",
+     "from_state": "S0001",
+     "from_family": "59053019112168db"
+    },
+    {
+     "type": "tap",
+     "key": "75993294c521db64",
+     "ref": null,
+     "to_family": "73d8c0b4297b7a99",
+     "from_state": "S0002",
+     "from_family": "947a558ecdea7745"
+    },
+    {
+     "type": "tap",
+     "key": "18e10371e09f4b6a",
+     "ref": null,
+     "to_family": "9e60e2bde90cda26",
+     "from_state": "S0003",
+     "from_family": "73d8c0b4297b7a99"
+    },
+    {
+     "type": "tap",
+     "key": "e7a0261d9b1542a9",
+     "ref": null,
+     "to_family": "06fe7ed05f30d6ce",
+     "from_state": "S0005",
+     "from_family": "9e60e2bde90cda26"
+    },
+    {
+     "type": "tap",
+     "key": "cc0fdb4e2d728e8d",
+     "ref": null,
+     "to_family": "5bc55d792cdfe4d9",
+     "from_state": "S0006",
+     "from_family": "06fe7ed05f30d6ce"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0007.xml",
+   "screenshot": "screenshots/S0007.png",
+   "activity": ".MainActivity",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "f6e51b284e7fd331",
+     "label": "",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "no_change",
+     "reason": "ineffective: the screen did not change",
+     "aid": "A0005",
+     "to": null,
+     "effect": "none",
+     "el": {
+      "key": "f6e51b284e7fd331",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "",
+      "desc": "",
+      "bounds": [
+       0,
+       0,
+       1080,
+       2160
+      ]
+     },
+     "base": "f6e51b284e7fd331",
+     "abs": null,
+     "seen": 9
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "a65c5b9fb9d423b5@u0x0",
+     "label": "side-menu-item-home",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0006",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "a65c5b9fb9d423b5",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-home",
+      "desc": "side-menu-item-home",
+      "bounds": [
+       258,
+       225,
+       1036,
+       354
+      ]
+     },
+     "base": "a65c5b9fb9d423b5",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "25a36c3aaea43864@u0x0",
+     "label": "side-menu-star-webview",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "25a36c3aaea43864",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-webview",
+      "desc": "side-menu-star-webview",
+      "bounds": [
+       964,
+       387,
+       1036,
+       461
+      ]
+     },
+     "base": "25a36c3aaea43864",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "d6cbe1318a993bbf@u0x0",
+     "label": "side-menu-item-webview",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "d6cbe1318a993bbf",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-webview",
+      "desc": "side-menu-item-webview",
+      "bounds": [
+       258,
+       393,
+       937,
+       455
+      ]
+     },
+     "base": "d6cbe1318a993bbf",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "25f549f8c888abe3@u0x0",
+     "label": "side-menu-star-login",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "25f549f8c888abe3",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-login",
+      "desc": "side-menu-star-login",
+      "bounds": [
+       964,
+       528,
+       1036,
+       602
+      ]
+     },
+     "base": "25f549f8c888abe3",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "9ea0bb613002f25e@u0x0",
+     "label": "side-menu-item-login",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0008",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "9ea0bb613002f25e",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-login",
+      "desc": "side-menu-item-login",
+      "bounds": [
+       258,
+       534,
+       937,
+       596
+      ]
+     },
+     "base": "9ea0bb613002f25e",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 7,
+     "type": "tap",
+     "key": "3bfc963e38552e18@u0x0",
+     "label": "side-menu-star-forms",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "3bfc963e38552e18",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-forms",
+      "desc": "side-menu-star-forms",
+      "bounds": [
+       964,
+       669,
+       1036,
+       743
+      ]
+     },
+     "base": "3bfc963e38552e18",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 8,
+     "type": "tap",
+     "key": "982ae0c2ddad0dd1@u0x0",
+     "label": "side-menu-item-forms",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0011",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "982ae0c2ddad0dd1",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-forms",
+      "desc": "side-menu-item-forms",
+      "bounds": [
+       258,
+       675,
+       937,
+       737
+      ]
+     },
+     "base": "982ae0c2ddad0dd1",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 9,
+     "type": "tap",
+     "key": "33b3a884764b6c56@u0x0",
+     "label": "side-menu-star-swipe",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "33b3a884764b6c56",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-swipe",
+      "desc": "side-menu-star-swipe",
+      "bounds": [
+       964,
+       810,
+       1036,
+       884
+      ]
+     },
+     "base": "33b3a884764b6c56",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 10,
+     "type": "tap",
+     "key": "f8b6c4eb02f14a3f@u0x0",
+     "label": "side-menu-item-swipe",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0016",
+     "to": "S0005",
+     "effect": "navigation",
+     "el": {
+      "key": "f8b6c4eb02f14a3f",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-swipe",
+      "desc": "side-menu-item-swipe",
+      "bounds": [
+       258,
+       816,
+       937,
+       878
+      ]
+     },
+     "base": "f8b6c4eb02f14a3f",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 11,
+     "type": "tap",
+     "key": "95dfa43c02bc3f31@u0x0",
+     "label": "side-menu-star-drag",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "95dfa43c02bc3f31",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-drag",
+      "desc": "side-menu-star-drag",
+      "bounds": [
+       964,
+       951,
+       1036,
+       1025
+      ]
+     },
+     "base": "95dfa43c02bc3f31",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 12,
+     "type": "tap",
+     "key": "4b047d72faa6bdb7@u0x0",
+     "label": "side-menu-item-drag",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0023",
+     "to": "S0006",
+     "effect": "navigation",
+     "el": {
+      "key": "4b047d72faa6bdb7",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-drag",
+      "desc": "side-menu-item-drag",
+      "bounds": [
+       258,
+       957,
+       937,
+       1019
+      ]
+     },
+     "base": "4b047d72faa6bdb7",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 13,
+     "type": "tap",
+     "key": "af6091cc98235106@u0x0",
+     "label": "side-menu-star-permissions",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "af6091cc98235106",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-permissions",
+      "desc": "side-menu-star-permissions",
+      "bounds": [
+       964,
+       1092,
+       1036,
+       1166
+      ]
+     },
+     "base": "af6091cc98235106",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 14,
+     "type": "tap",
+     "key": "3e8b31be441cab53@u0x0",
+     "label": "side-menu-item-permissions",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "3e8b31be441cab53",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-permissions",
+      "desc": "side-menu-item-permissions",
+      "bounds": [
+       258,
+       1098,
+       937,
+       1160
+      ]
+     },
+     "base": "3e8b31be441cab53",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 15,
+     "type": "tap",
+     "key": "45173374902913b8@u0x0",
+     "label": "side-menu-star-data-management",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "45173374902913b8",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-star-data-management",
+      "desc": "side-menu-star-data-management",
+      "bounds": [
+       964,
+       1233,
+       1036,
+       1307
+      ]
+     },
+     "base": "45173374902913b8",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 16,
+     "type": "tap",
+     "key": "fe9153c1230b0a98@u0x0",
+     "label": "side-menu-item-data-management",
+     "ref": {
+      "c": "android.widget.ScrollView||0",
+      "offset": []
+     },
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_destructive",
+     "reason": "label matches the destructive/deny pattern",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "fe9153c1230b0a98",
+      "class": "android.view.ViewGroup",
+      "resource_id": "",
+      "text": "",
+      "label": "side-menu-item-data-management",
+      "desc": "side-menu-item-data-management",
+      "bounds": [
+       258,
+       1239,
+       937,
+       1301
+      ]
+     },
+     "base": "fe9153c1230b0a98",
+     "abs": null,
+     "seen": 9,
+     "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+    },
+    {
+     "n": 17,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0009",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0007",
+     "container": "android.widget.ScrollView||0",
+     "axis": null,
+     "stop": "engine_end_both_directions",
+     "resolved": true,
+     "viewports": 1,
+     "gestures": 2,
+     "stall_k": null,
+     "end_reported": {
+      "down": true,
+      "up": true
+     },
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 135,
+      "merged_same_row": 0
+     },
+     "note": "the engine reported the end in both directions of the axis"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "prev:prev:A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:prev:A0002",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:prev:A0003",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "input",
+   "key": "23ea202f7e55111b@u0x0",
+   "carried_over": true
+  },
+  {
+   "from": "S0004",
+   "action": "prev:prev:A0004",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "back",
+   "key": "back",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:prev:A0005",
+   "to": "S0005",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a",
+   "carried_over": true
+  },
+  {
+   "from": "S0005",
+   "action": "prev:prev:A0006",
+   "to": "S0006",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "e7a0261d9b1542a9",
+   "carried_over": true
+  },
+  {
+   "from": "S0006",
+   "action": "prev:prev:A0007",
+   "to": "S0007",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "cc0fdb4e2d728e8d",
+   "carried_over": true
+  },
+  {
+   "from": "S0007",
+   "action": "prev:prev:A0008",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "9ea0bb613002f25e@u0x0",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:prev:A0009",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0007",
+   "action": "prev:prev:A0011",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "982ae0c2ddad0dd1@u0x0",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:prev:A0013",
+   "to": "S0006",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "e7a0261d9b1542a9",
+   "carried_over": true
+  },
+  {
+   "from": "S0006",
+   "action": "prev:prev:A0014",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "back",
+   "key": "back",
+   "carried_over": true
+  },
+  {
+   "from": "S0001",
+   "action": "prev:prev:A0015",
+   "to": "S0007",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "cc0fdb4e2d728e8d",
+   "carried_over": true
+  },
+  {
+   "from": "S0007",
+   "action": "prev:prev:A0016",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "f8b6c4eb02f14a3f@u0x0",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:A0003",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0001",
+   "action": "prev:A0006",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:A0007",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:A0011",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a",
+   "carried_over": true
+  },
+  {
+   "from": "S0005",
+   "action": "prev:A0012",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0001",
+   "action": "prev:A0013",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a",
+   "carried_over": true
+  },
+  {
+   "from": "S0005",
+   "action": "prev:A0014",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:A0015",
+   "to": "S0006",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "e7a0261d9b1542a9",
+   "carried_over": true
+  },
+  {
+   "from": "S0006",
+   "action": "prev:A0017",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0001",
+   "action": "prev:A0018",
+   "to": "S0006",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "e7a0261d9b1542a9",
+   "carried_over": true
+  },
+  {
+   "from": "S0006",
+   "action": "prev:A0019",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:A0020",
+   "to": "S0007",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "cc0fdb4e2d728e8d",
+   "carried_over": true
+  },
+  {
+   "from": "S0007",
+   "action": "prev:A0023",
+   "to": "S0006",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "4b047d72faa6bdb7@u0x0",
+   "carried_over": true
+  },
+  {
+   "from": "S0006",
+   "action": "prev:A0024",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "A0001",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0002",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a"
+  },
+  {
+   "from": "S0005",
+   "action": "A0004",
+   "to": "S0007",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "cc0fdb4e2d728e8d"
+  },
+  {
+   "from": "S0007",
+   "action": "A0006",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "a65c5b9fb9d423b5@u0x0"
+  },
+  {
+   "from": "S0001",
+   "action": "A0007",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64"
+  },
+  {
+   "from": "S0003",
+   "action": "A0008",
+   "to": "S0007",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "cc0fdb4e2d728e8d"
+  },
+  {
+   "from": "S0007",
+   "action": "A0009",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0003",
+   "action": "A0010",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a"
+  },
+  {
+   "from": "S0005",
+   "action": "A0011",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64"
+  },
+  {
+   "from": "S0003",
+   "action": "A0012",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 2,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a"
+  },
+  {
+   "from": "S0005",
+   "action": "A0013",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0014",
+   "to": "S0006",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "e7a0261d9b1542a9"
+  },
+  {
+   "from": "S0006",
+   "action": "A0015",
+   "to": "S0005",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a"
+  },
+  {
+   "from": "S0005",
+   "action": "A0016",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d"
+  },
+  {
+   "from": "S0002",
+   "action": "A0017",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  }
+ ],
+ "outcomes": {
+  "known_state": 15,
+  "no_change": 2
+ },
+ "counters": {
+  "actions_attempted": 17,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [],
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "frontier empty; only S0004 keyboard-variant container deliberately unvisited (needs replayed typing); stopping",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003",
+   "S0004",
+   "S0005",
+   "S0006",
+   "S0007"
+  ]
+ },
+ "unresolved_coverage": [
+  {
+   "state": "S0004",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 2,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "blocked_frontiers": [],
+ "inputs": [
+  {
+   "action": "A0003",
+   "state": "S0003",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "RNE__Input__text-input",
+    "desc": "text-input",
+    "text": "Type something",
+    "label": "Type something"
+   },
+   "rule": "forms-type-something",
+   "value": "ME-test-1",
+   "observed_field_text": "ME-test-1",
+   "typed_ok": true,
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-10-27T08:07:02-0400"
+  }
+ ],
+ "recovery_log": [],
+ "resumed_from": "me-20261028T011233-304784fe"
+}

@@ -1,0 +1,170 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0031",
+ "ts": "2026-10-22T06:55:33-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:contentPanel,parentPanel",
+   "partial_window"
+  ],
+  "bounds": [
+   28,
+   687,
+   964,
+   1319
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:contentPanel,parentPanel, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 4,
+ "elements": [
+  {
+   "class": "android.widget.CheckedTextView",
+   "resource_id": "android:id/text1",
+   "text": "Select an item...",
+   "desc": "",
+   "bounds": [
+    72,
+    753,
+    964,
+    900
+   ],
+   "flags": [
+    "clickable",
+    "checkable"
+   ],
+   "checked": true,
+   "enabled": true,
+   "container": null,
+   "key": "7a9b65ca4c"
+  },
+  {
+   "class": "android.widget.CheckedTextView",
+   "resource_id": "android:id/text1",
+   "text": "webdriver.io is awesome",
+   "desc": "",
+   "bounds": [
+    72,
+    900,
+    964,
+    1047
+   ],
+   "flags": [
+    "clickable",
+    "checkable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e7d150495e"
+  },
+  {
+   "class": "android.widget.CheckedTextView",
+   "resource_id": "android:id/text1",
+   "text": "Appium is awesome",
+   "desc": "",
+   "bounds": [
+    72,
+    1047,
+    964,
+    1194
+   ],
+   "flags": [
+    "clickable",
+    "checkable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7527b23e3b"
+  },
+  {
+   "class": "android.widget.CheckedTextView",
+   "resource_id": "android:id/text1",
+   "text": "This app is awesome",
+   "desc": "",
+   "bounds": [
+    72,
+    1194,
+    964,
+    1319
+   ],
+   "flags": [
+    "clickable",
+    "checkable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "4e8a5e7f5c"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "043738ea2a087fb4",
+  "l2": "b80999cacf83b48b",
+  "l3": "660f398675509363",
+  "content_outside": "6584f4d93215aeff",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "6d72d16c45321aaf",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0031.png",
+   "sha256": "a0bddf1dee4d608aa612d3bce5168a5e192b7c6ac8de646783d057fdd12eda2a",
+   "bytes": 107331
+  },
+  "hierarchy": {
+   "path": "captures/C0031.xml",
+   "sha256": "3f57fc3e2b04946a75998f02aa081b6bcc65d98cbbe62676e63a3bd0ee41008b",
+   "bytes": 8286
+  }
+ },
+ "note": null
+}

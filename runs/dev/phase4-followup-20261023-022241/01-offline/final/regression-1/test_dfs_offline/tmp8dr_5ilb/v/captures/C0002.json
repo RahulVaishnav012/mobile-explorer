@@ -1,0 +1,226 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0002",
+ "ts": "2026-10-23T05:43:43-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "id/list",
+    "bounds": [
+     0,
+     380,
+     1080,
+     1060
+    ]
+   }
+  ],
+  "gesture_index": 1,
+  "gesture": {
+   "container": "android.widget.ScrollView|id/list|0",
+   "direction": "down",
+   "why": "discovery viewport"
+  },
+  "position": {
+   "status": "gesture_history",
+   "gesture_index": 1,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 7,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Alpha",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1c88c0bf11"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Beta",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "8c1959e916"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    0,
+    380,
+    1080,
+    1060
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c83cf06aac"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 04",
+   "desc": "",
+   "bounds": [
+    20,
+    400,
+    1060,
+    560
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "89e0898407"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 05",
+   "desc": "",
+   "bounds": [
+    20,
+    560,
+    1060,
+    720
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "48314d9830"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 06",
+   "desc": "",
+   "bounds": [
+    20,
+    720,
+    1060,
+    880
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "dac509386e"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 07",
+   "desc": "",
+   "bounds": [
+    20,
+    880,
+    1060,
+    1040
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "746ac08da5"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "4b128a57feeef8a1",
+  "l2": "d783d036cbf127b1",
+  "l3": "909246c12a5853a0",
+  "content_outside": "9ca5fdf61d7368f0",
+  "viewport": "856d732ee035fee1",
+  "order": "a6cfb0872dafd61f",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "320b07f67dce2147",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0002.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0002.xml",
+   "sha256": "a1af22045b2d344eb8863d45b0be42c842ea1248c0de63ba30f70c7535ea01a8",
+   "bytes": 2935
+  }
+ },
+ "note": "S0001 viewport 1"
+}

@@ -1,0 +1,27 @@
+removed dump file present? []
+keystore BEFORE tap: []
+TAP at 540 1940 (Flags Overview button) at Wed Oct 21 15:01:36 IST 2026
+fg after tap:     mResumedActivity: ActivityRecord{4488ab0 u0 b3nac.injuredandroid/.FlagsOverview t299}
+pids: [13502]
+## activity manager lines for the app since the marker:
+10-21 15:01:37.080 I/ActivityTaskManager( 1989): START u0 {cmp=b3nac.injuredandroid/.FlagsOverview} from uid 10155
+## indicator counts since the marker:
+   FATAL EXCEPTION: 0
+   Process: b3nac.injuredandroid: 0
+   AEADBadTag: 2
+   InvalidProtocolBufferException: 2
+   GeneralSecurityException: 0
+   KeyStoreException: 0
+   UnrecoverableKey: 0
+   androidx.security: 4
+   MasterKey: 0
+   EncryptedSharedPreferences: 0
+   keystore: 18
+   KeyStore: 0
+## matching lines (exception class names / the app process; first 25):
+10-21 15:01:37.220 I/AndroidKeysetManager(13502): cannot decrypt keyset: javax.crypto.AEADBadTagException
+10-21 15:01:37.221 I/AndroidKeysetManager(13502): cannot read keyset: com.google.crypto.tink.shaded.protobuf.InvalidProtocolBufferException: Protocol message contained an invalid tag (zero).
+10-21 15:01:37.286 I/AndroidKeysetManager(13502): cannot decrypt keyset: javax.crypto.AEADBadTagException
+10-21 15:01:37.287 I/AndroidKeysetManager(13502): cannot read keyset: com.google.crypto.tink.shaded.protobuf.InvalidProtocolBufferException: Protocol message contained an invalid tag (zero).
+keystore AFTER tap: [10155_USRPKEY__androidx_security_master_key_ ]
+prefs AFTER: -rw-rw---- 1 10155 10155 1282 2026-10-21 15:01 b3nac.injuredandroid.encrypted.xml 87661ed3d1331c561488ef45c938ea90e21801d4316b5fdc8d36f8215a37d1c2  /data/data/b3nac.injuredandroid/sh 

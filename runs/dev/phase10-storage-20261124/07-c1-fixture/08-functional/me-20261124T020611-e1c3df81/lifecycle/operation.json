@@ -1,0 +1,173 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "launch",
+ "package": "me.fixture.statelab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10195,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[4e03bf6c]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "component": "me.fixture.statelab/.MainActivity",
+  "state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+   ],
+   "version_code": 1,
+   "version_name": "1.0",
+   "uid": 10195,
+   "first_install": "2026-11-17 15:55:29",
+   "last_update": "2026-11-17 15:55:29",
+   "signatures": "signatures:[4e03bf6c]",
+   "system": false,
+   "stopped": false,
+   "granted_permissions": [],
+   "foreground": "me.fixture.statelab/.MainActivity",
+   "pids": [
+    16646
+   ],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "launch_outcome": "launched_foreground",
+  "launch_detail": {
+   "foreground": "me.fixture.statelab/.MainActivity"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10195,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[4e03bf6c]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "me.fixture.statelab/.MainActivity",
+  "pids": [
+   16646
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.75
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.89
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.36
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.62
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.57
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.9
+  }
+ ],
+ "checks": [
+  {
+   "check": "foreground_is_package",
+   "expected": "me.fixture.statelab",
+   "observed": "me.fixture.statelab",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok",
+ "launch_outcome": "launched_foreground"
+}

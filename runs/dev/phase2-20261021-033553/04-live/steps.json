@@ -1,0 +1,284 @@
+[
+ {
+  "step": "01-backup-reverify-before-destructive",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' backup --package b3nac.injuredandroid --verify /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041203-cbc24655",
+    "link_wait_s": 6.6,
+    "seconds": 1.2
+   }
+  ],
+  "checks_total": 0,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041203-cbc24655"
+ },
+ {
+  "step": "02-status-before-destructive",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' status --package b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041210-04eee62a",
+    "link_wait_s": 6.5,
+    "seconds": 36.0
+   }
+  ],
+  "checks_total": 0,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041210-04eee62a"
+ },
+ {
+  "step": "03-reset-1",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' reset --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json --authorize reset:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041253-8e00988b",
+    "link_wait_s": 6.5,
+    "seconds": 6.4
+   }
+  ],
+  "checks_total": 6,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041253-8e00988b"
+ },
+ {
+  "step": "04-restore-1",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' restore --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json --authorize restore:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041306-9f2b01e2",
+    "link_wait_s": 6.6,
+    "seconds": 43.5
+   }
+  ],
+  "checks_total": 12,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041306-9f2b01e2"
+ },
+ {
+  "step": "05-reset-2",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' reset --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json --authorize reset:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 69,
+    "status": "runner_error",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041356-77ac0db7",
+    "link_wait_s": 6.6,
+    "seconds": 16.4
+   },
+   {
+    "attempt": 2,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041434-42290be7",
+    "link_wait_s": 12.0,
+    "seconds": 11.0
+   }
+  ],
+  "checks_total": 6,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041434-42290be7"
+ },
+ {
+  "step": "06-restore-2",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' restore --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json --authorize restore:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 69,
+    "status": "failed",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041452-fe27f549",
+    "link_wait_s": 6.5,
+    "seconds": 38.2
+   },
+   {
+    "attempt": 2,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041553-7b7100ca",
+    "link_wait_s": 12.9,
+    "seconds": 14.4
+   }
+  ],
+  "checks_total": 12,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041553-7b7100ca"
+ },
+ {
+  "step": "07-backup-after-restore-1",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' backup --package b3nac.injuredandroid --authorize backup:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041614-3b67150c",
+    "link_wait_s": 6.6,
+    "seconds": 15.9
+   }
+  ],
+  "checks_total": 7,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041614-3b67150c"
+ },
+ {
+  "step": "08-reinstall-clean",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' reinstall --package b3nac.injuredandroid --mode clean --apk-set /home/kali/.me-runs/me-20261021T034650-b2671a39/lifecycle/apk --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json --authorize reinstall:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041638-1dc2f7ca",
+    "link_wait_s": 6.5,
+    "seconds": 10.5
+   }
+  ],
+  "checks_total": 11,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041638-1dc2f7ca"
+ },
+ {
+  "step": "09-restore-after-reinstall",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' restore --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json --authorize restore:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041655-9f9fae62",
+    "link_wait_s": 6.6,
+    "seconds": 46.7
+   }
+  ],
+  "checks_total": 12,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041655-9f9fae62"
+ },
+ {
+  "step": "10-backup-final-after-restore",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' backup --package b3nac.injuredandroid --authorize backup:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041805-2badd03d",
+    "link_wait_s": 23.6,
+    "seconds": 20.3
+   }
+  ],
+  "checks_total": 7,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041805-2badd03d"
+ },
+ {
+  "step": "11-reinstall-replace",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' reinstall --package b3nac.injuredandroid --mode replace --apk-set /home/kali/.me-runs/me-20261021T034650-b2671a39/lifecycle/apk --authorize reinstall:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041835-5a13c1a3",
+    "link_wait_s": 6.6,
+    "seconds": 10.5
+   }
+  ],
+  "checks_total": 6,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041835-5a13c1a3"
+ },
+ {
+  "step": "12-launch-final",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' launch --package b3nac.injuredandroid --authorize launch:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041852-6a40ebd4",
+    "link_wait_s": 6.6,
+    "seconds": 12.5
+   }
+  ],
+  "checks_total": 2,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041852-6a40ebd4"
+ },
+ {
+  "step": "13-stop-final",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' stop --package b3nac.injuredandroid --authorize stop:b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041917-1cb8efa0",
+    "link_wait_s": 12.3,
+    "seconds": 4.5
+   }
+  ],
+  "checks_total": 2,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041917-1cb8efa0"
+ },
+ {
+  "step": "14-status-final",
+  "command": "--runs-dir '/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs' status --package b3nac.injuredandroid",
+  "exit": 0,
+  "status": "ok",
+  "attempts": [
+   {
+    "attempt": 1,
+    "exit": 0,
+    "status": "ok",
+    "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041928-92e81323",
+    "link_wait_s": 6.6,
+    "seconds": 1.7
+   }
+  ],
+  "checks_total": 0,
+  "checks_failed": [],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs/me-20261021T041928-92e81323"
+ }
+]

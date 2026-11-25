@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0006",
+ "ts": "2026-10-22T07:47:04-0400",
+ "action": {
+  "action_id": "A0006",
+  "type": "tap",
+  "element": {
+   "key": "322131f3e6b500e7",
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_sheet",
+   "text": "Show bottom sheet",
+   "label": "Show bottom sheet",
+   "desc": "",
+   "bounds": [
+    0,
+    771,
+    1080,
+    903
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0003"
+ },
+ "from_capture": "C0009",
+ "to_capture": "C0010",
+ "outcome": "new_state",
+ "kind": [
+  "window_main_to_bottom_sheet"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

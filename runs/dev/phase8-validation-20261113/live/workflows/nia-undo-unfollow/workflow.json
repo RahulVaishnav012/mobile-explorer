@@ -1,0 +1,170 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-f1b6315e",
+ "name": "nia undo unfollow",
+ "kind": "business_flow",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "created_at": "2026-11-16T04:44:19-0500",
+ "source": {
+  "run": "me-20261116T022519-cee087bc",
+  "actions": [
+   "A0002",
+   "A0003"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "8f336c28e89b88775664036ef301231ddf3d6a2b2f3ccfd7758c4c8fa7bc138e"
+ },
+ "account": null,
+ "preconditions": {
+  "state": "S0003",
+  "family": "a5c63795530125b7",
+  "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+  "visible_texts": [
+   "Search",
+   "Saved",
+   "Settings",
+   "No saved updates",
+   "Updates you save will be stored here\nto read later",
+   "For you",
+   "Interests"
+  ],
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "declared_by_claude": [
+   "Saved tab open, empty ('No saved updates'), Compose still followed (end of record nia-undo-bookmark)",
+   "pre-existing: topic UI followed before these sessions"
+  ],
+  "signals": []
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0002",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0003",
+   "to_state": "S0004",
+   "element": {
+    "label": "Interests",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "50fc378e04faabb8"
+   },
+   "reason": "Navigate to the Interests tab to return to the Compose topic page and undo the follow",
+   "t": "2026-11-16T02:26:46-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "a5c63795530125b7",
+   "to_family": "65e0780d35473910"
+  },
+  {
+   "n": 2,
+   "action": "A0003",
+   "type": "tap",
+   "outcome": "no_change",
+   "from_state": "S0004",
+   "to_state": null,
+   "element": {
+    "label": "FOLLOWING",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "e03e21bafe2521bc"
+   },
+   "reason": "local content effect: viewport_items,viewport_order",
+   "t": "2026-11-16T02:27:42-0500",
+   "seconds_since_previous_step": 56,
+   "from_family": "65e0780d35473910",
+   "to_family": null
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0002",
+   "from": "S0003",
+   "to": "S0004",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0003",
+   "from": "S0004",
+   "to": null,
+   "outcome": "no_change"
+  }
+ ],
+ "postconditions": {
+  "state": "S0004",
+  "family": "65e0780d35473910",
+  "expect_texts": [
+   "NOT FOLLOWING",
+   "Compose",
+   "Bookmark"
+  ],
+  "expect_absent": [
+   "Unbookmark"
+  ],
+  "observed_in": "S0004",
+  "observed_capture": "C0006",
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "signals": [],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [],
+ "source_coverage": {
+  "states_recorded": 4,
+  "candidate_actions": {
+   "explored": 3,
+   "excluded_by_policy_or_safety": 3,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 18,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0003",
+   "S0004"
+  ],
+  "screenshots": [
+   "screenshots/S0003.png",
+   "screenshots/S0004.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0003.xml",
+   "hierarchy/S0004.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": "part 2 of the undo session (run ...T022519-cee087bc, actions A0002-A0003): Interests tab returned to the Compose topic page (the tab's back stack), then Compose was unfollowed. One refused stale-screen request between the parts changed nothing on the device (not an action).",
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

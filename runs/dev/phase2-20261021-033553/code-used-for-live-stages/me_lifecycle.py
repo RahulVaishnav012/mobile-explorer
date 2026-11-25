@@ -1,0 +1,777 @@
+"""Phase 2 lifecycle operations for ONE authorized application: APK inspection, status, install, launch, stop, restart,
+backup, restore, reset and reinstall. Standard library only. Exploration (me_explorer, ui_appium, `explore`) never imports this module.
+
+Rules enforced here (see reference/lifecycle.md):
+* every mutating operation needs `--authorize <operation>:<package>` that equals the command and `--package` exactly;
+* protected packages (system, engine helper) are refused before any device command;
+* mutating operations run inside the runner's exclusive device session (lock, heartbeat, identity binding, command timeouts);
+* destructive operations (reset, clean reinstall, restore) need a verified backup that still matches the current data;
+* each operation records intent, pre-state, steps, verified post-state and an explicit list of checks.
+"""
+import base64, hashlib, json, os, re, shlex, time
+from me_config import PACKAGE_RE, SERIAL_RE
+
+READ_ONLY = ("apk-info", "status")
+MUTATING = ("install", "launch", "stop", "restart", "backup", "restore", "reset", "reinstall")
+PROTECTED_PREFIXES = ("android.", "com.android.", "com.google.android.", "io.appium.")
+RUN_ID_RE = re.compile(r"^me-\d{8}T\d{6}-[0-9a-f]{8}$")
+HOST_PATH_RE = re.compile(r"^(/|~/|\$HOME/)[A-Za-z0-9._/-]+$")
+APK_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.apk$")
+COMPONENT_RE = re.compile(r"^[A-Za-z0-9._]+/[A-Za-z0-9._$]+$")
+MAX_CMD = 60000
+
+
+class LifecycleError(Exception):
+    def __init__(self, code, message, exit_code=64, extra=None):
+        super().__init__(message)
+        self.code, self.exit_code, self.extra = code, exit_code, extra or {}
+
+
+# ---- pure helpers (unit-tested without a device) -----------------------------------------------------------------------
+def check_authorization(op, package, token):
+    """The only accepted token is exactly '<operation>:<package>' for the operation being run on the package being named."""
+    if op not in MUTATING:
+        raise LifecycleError("usage_error", f"{op!r} is not a mutating lifecycle operation")
+    if not PACKAGE_RE.match(package or ""):
+        raise LifecycleError("usage_error", "--package: not a valid Android package name")
+    if token != f"{op}:{package}":
+        raise LifecycleError("authorization_required",
+                             f"{op} needs an explicit authorization: pass --authorize {op}:{package} (exploration or other-operation authorization does not apply)")
+    return True
+
+
+def check_package_allowed(package, system_flag=None):
+    if not PACKAGE_RE.match(package or ""):
+        raise LifecycleError("usage_error", "--package: not a valid Android package name")
+    if package.startswith(PROTECTED_PREFIXES):
+        raise LifecycleError("protected_package", f"{package} is a system or automation-engine package; lifecycle operations are refused")
+    if system_flag:
+        raise LifecycleError("protected_package", f"{package} is flagged as a system application; lifecycle operations are refused")
+    return True
+
+
+def host_path_ok(path):
+    return bool(path) and bool(HOST_PATH_RE.match(path)) and ".." not in path.split("/") and "/.me-runs/me-" in path
+
+
+def fill(template, **kw):
+    out = template
+    for k, v in kw.items():
+        out = out.replace(f"@{k}@", str(v))
+    if re.search(r"@[A-Z_]+@", out):
+        raise LifecycleError("internal_error", "unfilled template placeholder")
+    return out
+
+
+def parse_kv(text):
+    kv = {}
+    for line in text.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            kv[k.strip()] = v.strip()
+    return kv
+
+
+def parse_state(kv):
+    csv = lambda s: [x for x in (s or "").split(",") if x]
+    return {
+        "installed": kv.get("installed") == "1",
+        "apk_paths": csv(kv.get("apk_paths")),
+        "version_code": int(kv["version_code"]) if (kv.get("version_code") or "").isdigit() else None,
+        "version_name": kv.get("version_name") or None,
+        "uid": int(kv["uid"]) if (kv.get("uid") or "").isdigit() else None,
+        "first_install": kv.get("first_install") or None,
+        "last_update": kv.get("last_update") or None,
+        "signatures": kv.get("signatures") or None,
+        "system": kv.get("system") not in (None, "", "0"),
+        "stopped": kv.get("stopped") == "true",
+        "granted_permissions": csv(kv.get("granted")),
+        "foreground": kv.get("foreground") or None,
+        "pids": [int(x) for x in (kv.get("pids") or "").split() if x.isdigit()],
+        "data_dir_present": kv.get("data_dir") == "1",
+        "keystore_entries_for_uid": int(kv["keystore_entries"]) if (kv.get("keystore_entries") or "").isdigit() else None,
+    }
+
+
+def parse_inventory(text):
+    """Device inventory lines: S|type|size|mode|uid|gid|path, Z|context|path, H|sha256|path (paths start with './')."""
+    inv = {}
+    def entry(path):
+        path = "." if path == "." else path[2:] if path.startswith("./") else path
+        return inv.setdefault(path, {"type": None, "size": None, "mode": None, "uid": None, "gid": None, "ctx": None, "sha256": None})
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("|")
+        tag = parts[0]
+        if tag == "S" and len(parts) == 7:
+            typ = "regular file" if parts[1] == "regular empty file" else parts[1]      # stat names a zero-size file differently
+            e = entry(parts[6]); e.update(type=typ, size=int(parts[2]), mode=parts[3], uid=int(parts[4]), gid=int(parts[5]))
+        elif tag == "Z" and len(parts) == 3:
+            entry(parts[2])["ctx"] = parts[1]
+        elif tag == "H" and len(parts) == 3:
+            entry(parts[2])["sha256"] = parts[1]
+        else:
+            raise LifecycleError("inventory_unparseable", f"unexpected inventory line: {line[:80]!r}", 70)
+    return inv
+
+
+def inventory_digest(inv):
+    """Content-and-layout digest (path, type, size for files, mode, sha256); excludes uid/gid/context, which can change with a new install."""
+    rows = []
+    for p in sorted(inv):
+        e = inv[p]
+        rows.append("|".join([p, e["type"] or "", str(e["size"]) if e["type"] == "regular file" else "", e["mode"] or "", e["sha256"] or ""]))
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+
+
+def map_owner(entry, old_uid, new_uid):
+    uid = new_uid if entry["uid"] == old_uid else entry["uid"]
+    gid = entry["gid"]
+    if gid == old_uid:
+        gid = new_uid
+    elif gid == old_uid + 10000:
+        gid = new_uid + 10000
+    return uid, gid
+
+
+def map_ctx(ctx, new_categories):
+    if not ctx or new_categories is None:
+        return ctx
+    parts = ctx.split(":")
+    return ":".join(parts[:4] + [new_categories]) if len(parts) >= 5 else ctx
+
+
+def categories_of(ctx):
+    parts = (ctx or "").split(":")
+    return parts[4] if len(parts) >= 5 else None
+
+
+def compare_inventories(expected, observed, old_uid=None, new_uid=None, new_categories=None, check_ctx=True):
+    """List of differences between the expected (backup) inventory and the observed device inventory; [] means identical
+    after mapping the owner ids and SELinux categories to the current install."""
+    diffs = []
+    for p in sorted(set(expected) | set(observed)):
+        if p not in observed:
+            diffs.append({"path": p, "field": "presence", "expected": "present", "observed": "missing"}); continue
+        if p not in expected:
+            diffs.append({"path": p, "field": "presence", "expected": "absent", "observed": "present"}); continue
+        e, o = expected[p], observed[p]
+        uid, gid = (map_owner(e, old_uid, new_uid) if old_uid is not None and new_uid is not None else (e["uid"], e["gid"]))
+        want = {"type": e["type"], "mode": e["mode"], "uid": uid, "gid": gid}
+        if e["type"] == "regular file":
+            want.update(size=e["size"], sha256=e["sha256"])
+        if check_ctx and e.get("ctx") and o.get("ctx"):
+            want["ctx"] = map_ctx(e["ctx"], new_categories)
+        for k, v in want.items():
+            if o.get(k) != v:
+                diffs.append({"path": p, "field": k, "expected": v, "observed": o.get(k)})
+    return diffs
+
+
+def build_fix_script(package, inv, old_uid, new_uid, new_categories):
+    """Root script that re-applies owner, mode and SELinux context from the backup inventory (mapped to the current install)."""
+    lines = [f"cd /data/data/{package} || exit 1"]
+    for p in sorted(inv, key=lambda x: (x.count("/"), x)):
+        if "'" in p or "\n" in p or "|" in p:
+            raise LifecycleError("unsupported_filename", f"file name not supported by the restore script: {p[:40]!r}", 70)
+        e = inv[p]
+        uid, gid = map_owner(e, old_uid, new_uid)
+        q = "'" + p + "'"
+        lines.append(f"chown {uid}:{gid} {q}")
+        lines.append(f"chmod {e['mode']} {q}")
+        ctx = map_ctx(e.get("ctx"), new_categories)
+        if ctx:
+            lines.append(f"chcon {ctx} {q}")
+    return "\n".join(lines) + "\n"
+
+
+# ---- host-side helper (runs on the execution host with python3; stdlib only) ---------------------------------------
+HOST_TOOL = r'''
+import sys, os, json, hashlib, tarfile, zipfile, subprocess, glob, re
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+def tool(name):
+    cands = glob.glob(os.environ["SDK"] + "/build-tools/*/" + name)
+    return sorted(cands, key=lambda p: (("rc" not in p.split("/")[-2]), [int(x) if x.isdigit() else 0 for x in re.split(r"[.\-]", p.split("/")[-2])]))[-1]
+def apkset(d, write):
+    out = {"dir": d, "files": [], "problems": []}
+    files = sorted(glob.glob(os.path.join(d, "*.apk")))
+    if not files:
+        out["problems"].append("no .apk files in the directory"); print(json.dumps(out)); return
+    aapt2, signer = tool("aapt2"), tool("apksigner")
+    env = dict(os.environ)
+    pkgs, digests, bases = set(), set(), 0
+    for f in files:
+        e = {"name": os.path.basename(f), "bytes": os.path.getsize(f), "sha256": sha256_file(f)}
+        try:
+            e["zip_ok"] = zipfile.ZipFile(f).testzip() is None
+        except Exception as ex:
+            e["zip_ok"] = False; out["problems"].append(e["name"] + ": not a readable zip (" + type(ex).__name__ + ")")
+        r = subprocess.run([aapt2, "dump", "badging", f], capture_output=True, text=True)
+        m = re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", r.stdout)
+        if not m:
+            out["problems"].append(e["name"] + ": aapt2 could not read the package badge"); out["files"].append(e); continue
+        e.update(package=m.group(1), version_code=int(m.group(2)), version_name=m.group(3))
+        sp = re.search(r"split='([^']+)'", r.stdout); e["split"] = sp.group(1) if sp else None
+        la = re.search(r"launchable-activity: name='([^']+)'", r.stdout); e["launchable_activity"] = la.group(1) if la else None
+        e["permissions"] = re.findall(r"uses-permission: name='([^']+)'", r.stdout)
+        sdk = re.search(r"targetSdkVersion:'(\d+)'", r.stdout); e["target_sdk"] = int(sdk.group(1)) if sdk else None
+        s = subprocess.run([signer, "verify", "--print-certs", f], capture_output=True, text=True, env=env)
+        e["signature_verified"] = s.returncode == 0
+        e["signer_sha256"] = re.findall(r"certificate SHA-256 digest: ([0-9a-f]+)", s.stdout)
+        if s.returncode != 0:
+            out["problems"].append(e["name"] + ": apksigner verification failed")
+        pkgs.add(e["package"]); digests.add(tuple(e["signer_sha256"])); bases += 0 if e["split"] else 1
+        out["files"].append(e)
+    if len(pkgs) != 1: out["problems"].append("files belong to different packages: " + ",".join(sorted(pkgs)))
+    if bases != 1: out["problems"].append("expected exactly one base APK, found %d" % bases)
+    if len(digests) > 1: out["problems"].append("files are signed by different certificates")
+    if any(not e.get("zip_ok", False) for e in out["files"]): out["problems"].append("an APK failed the zip integrity test")
+    base = next((e for e in out["files"] if e.get("package") and not e.get("split")), {})
+    out.update(package=base.get("package"), version_code=base.get("version_code"), version_name=base.get("version_name"),
+               launchable_activity=base.get("launchable_activity"), signer_sha256=base.get("signer_sha256"), ok=not out["problems"])
+    if write:
+        open(os.path.join(d, "apkset.json"), "w").write(json.dumps(out, indent=1))
+    print(json.dumps(out))
+def inventory_of(tarp, pkg):
+    inv, problems = {}, []
+    with tarfile.open(tarp) as t:
+        for m in t:
+            n = m.name
+            if n.startswith("/") or ".." in n.split("/"):
+                problems.append("unsafe member name: " + n); continue
+            if n.rstrip("/") == pkg:
+                rel = "."
+            elif n.startswith(pkg + "/"):
+                rel = n[len(pkg) + 1:].rstrip("/")
+            else:
+                problems.append("member outside the package directory: " + n); continue
+            typ = "directory" if m.isdir() else "regular file" if m.isreg() else "symbolic link" if m.issym() else "other"
+            sha = None
+            if m.isreg():
+                h = hashlib.sha256()
+                f = t.extractfile(m)
+                for b in iter(lambda: f.read(1 << 20), b""):
+                    h.update(b)
+                sha = h.hexdigest()
+            inv[rel] = {"type": typ, "size": m.size if m.isreg() else None, "mode": format(m.mode & 0o7777, "o"), "uid": m.uid, "gid": m.gid, "sha256": sha}
+    return inv, problems
+def tarinfo(tarp, pkg, outp):
+    inv, problems = inventory_of(tarp, pkg)
+    json.dump({"package": pkg, "entries": inv}, open(outp, "w"), indent=1)
+    print(json.dumps({"sha256": sha256_file(tarp), "bytes": os.path.getsize(tarp), "members": len(inv), "regular_files": sum(1 for e in inv.values() if e["type"] == "regular file"), "problems": problems}))
+def verify(tarp, invp, sha, nbytes, pkg):
+    res = {"readable": False, "sha_ok": False, "bytes_ok": False, "inventory_ok": False, "problems": []}
+    try:
+        inv, problems = inventory_of(tarp, pkg); res["readable"] = True; res["problems"] += problems
+        res["inventory_ok"] = json.load(open(invp))["entries"] == inv
+    except Exception as ex:
+        res["problems"].append(type(ex).__name__ + ": " + str(ex)[:100])
+    try:
+        res["sha_ok"] = sha256_file(tarp) == sha; res["bytes_ok"] = os.path.getsize(tarp) == int(nbytes)
+    except Exception as ex:
+        res["problems"].append(type(ex).__name__)
+    res["ok"] = res["readable"] and res["sha_ok"] and res["bytes_ok"] and res["inventory_ok"] and not res["problems"]
+    print(json.dumps(res))
+a = sys.argv[1:]
+{"apkset": lambda: apkset(a[1], a[2] == "write"), "tarinfo": lambda: tarinfo(a[1], a[2], a[3]), "verify": lambda: verify(a[1], a[2], a[3], a[4], a[5])}[a[0]]()
+'''
+
+# ---- host/device scripts (templates; values are validated before substitution) ---------------------------------------
+DEV = "D(){ @ADB@ -s @SER@ shell \"$1\" </dev/null 2>&1 | tr -d '\\r'; }\n"
+
+STATE_SCRIPT = DEV + r'''
+PP=$(D "pm path @PKG@")
+echo "apk_paths=$(echo "$PP" | grep '^package:' | sed 's/^package://' | tr '\n' ',')"
+if echo "$PP" | grep -q '^package:'; then echo installed=1; else echo installed=0; fi
+DS=$(D "dumpsys package @PKG@")
+echo "version_code=$(echo "$DS" | grep -m1 -o 'versionCode=[0-9]*' | cut -d= -f2)"
+echo "version_name=$(echo "$DS" | grep -m1 'versionName=' | sed 's/.*versionName=//' | tr -d ' ')"
+UIDV=$(echo "$DS" | grep -m1 -o 'userId=[0-9]*' | cut -d= -f2); echo "uid=$UIDV"
+echo "first_install=$(echo "$DS" | grep -m1 'firstInstallTime=' | sed 's/.*firstInstallTime=//')"
+echo "last_update=$(echo "$DS" | grep -m1 'lastUpdateTime=' | sed 's/.*lastUpdateTime=//')"
+echo "signatures=$(echo "$DS" | grep -m1 -o 'signatures:\[[0-9a-f,]*\]')"
+echo "system=$(echo "$DS" | grep -m1 'flags=' | grep -c 'SYSTEM')"
+echo "stopped=$(echo "$DS" | grep -m1 -o 'stopped=[a-z]*' | cut -d= -f2)"
+echo "granted=$(echo "$DS" | sed -n '/runtime permissions:/,/^$/p' | grep 'granted=true' | sed 's/^ *//; s/:.*//' | tr '\n' ',')"
+echo "foreground=$(D "dumpsys activity activities" | grep -m1 mResumedActivity | sed 's/.* u0 //; s/ .*//')"
+echo "pids=$(D "pidof @PKG@" | tr '\n' ' ' | sed 's/ *$//')"
+echo "data_dir=$(D "su 0 sh -c 'test -d /data/data/@PKG@ && echo 1 || echo 0'")"
+echo "keystore_entries=$(D "su 0 sh -c 'ls /data/misc/keystore/user_0 2>/dev/null | grep -c \"^${UIDV}_\"'")"
+'''
+
+INVENTORY_SCRIPT = DEV + r'''
+D "su 0 sh -c 'cd /data/data/@PKG@ 2>/dev/null && find . -exec stat -c \"S|%F|%s|%a|%u|%g|%n\" {} +'"
+D "su 0 sh -c 'cd /data/data/@PKG@ 2>/dev/null && find . -exec ls -dZ {} +'" | sed 's/^/Z|/; s/ /|/'
+D "su 0 sh -c 'cd /data/data/@PKG@ 2>/dev/null && find . -type f -exec sha256sum {} +'" | sed 's/^\([0-9a-f]*\)  /H|\1|/'
+'''
+
+PULL_SCRIPT = r'''
+set -o pipefail
+D="$HOME/.me-runs/@RID@/lifecycle/apk"; mkdir -p "$D" || exit 90
+for P in @PATHS@; do @ADB@ -s @SER@ pull "$P" "$D/" </dev/null >/dev/null 2>"$D/pull.stderr" || { echo "pull_failed=$P"; exit 91; }; done
+echo "dir=$D"
+for F in "$D"/*.apk; do echo "host_sha=$(sha256sum "$F" | cut -d' ' -f1)  $(basename "$F")"; done
+'''
+
+DEVICE_SHA_SCRIPT = DEV + r'''
+for P in @PATHS@; do echo "device_sha=$(D "sha256sum $P" | cut -d' ' -f1)  $(basename "$P")"; done
+'''
+
+BACKUP_TAR_SCRIPT = r'''
+set -o pipefail
+D="$HOME/.me-runs/@RID@/lifecycle/backup/@TS@"; mkdir -p "$D" || exit 90
+@ADB@ -s @SER@ exec-out "su 0 tar -cf - -C /data/data @PKG@" > "$D/@PKG@.tar" 2> "$D/tar.stderr" </dev/null; echo "tar_rc=$?"
+echo "dir=$D"; echo "tar_stderr_bytes=$(wc -c < "$D/tar.stderr")"
+'''
+
+RESTORE_EXTRACT_SCRIPT = r'''
+@ADB@ -s @SER@ shell "su 0 tar -xf - -C /data/data" < "@TAR@"; echo "extract_rc=$?"
+'''
+
+APPLY_FIX_SCRIPT = r'''
+@ADB@ -s @SER@ shell "su 0 sh" < "@FIX@"; echo "fix_rc=$?"
+'''
+
+
+class Ops:
+    """One lifecycle operation. `scope` is a RunScope (or a test double with the same exec/_require_locked/log interface)."""
+
+    def __init__(self, scope, serial, package, sdk, java_home=None, run_id=None, dry_run=False, sleep=time.sleep, clock=time.time, locked=True):
+        if not SERIAL_RE.match(serial or ""):
+            raise LifecycleError("usage_error", "invalid device serial")
+        self.scope, self.serial, self.package = scope, serial, package
+        self.sdk = sdk
+        self.adb = f"{sdk}/platform-tools/adb"
+        self.java_home = java_home
+        self.run_id = run_id or scope.run_id
+        if not RUN_ID_RE.match(self.run_id or ""):
+            raise LifecycleError("usage_error", "invalid run id")
+        self.dry_run, self._sleep, self._clock, self.locked = dry_run, sleep, clock, locked
+        self.steps, self.checks = [], []
+
+    READ_RETRIES = 4                                                     # read-only steps only; backoff 4, 8, 16, 30 s
+
+    # ---- plumbing ---------------------------------------------------------------------------------------------
+    def _fill(self, template, **kw):
+        return fill(template, ADB=self.adb, SER=self.serial, PKG=self.package, RID=self.run_id, **kw)
+
+    TRANSIENT = ("timeout", "ssh_disconnect", "remote_timeout_ambiguous")
+
+    def _exec(self, step, script, timeout, mutating=False, retries=None):
+        """Run one host step. Read-only (idempotent) steps are retried a bounded number of times when the link drops; mutating steps and
+        steps that append to files are never retried: a repeated mutation could change the device twice."""
+        if mutating and self.locked:
+            self.scope._require_locked(self.serial)                      # identity binding: the lock protects exactly this device
+        if len(script.encode()) > MAX_CMD:
+            raise LifecycleError("internal_error", f"step {step}: script too large")
+        if mutating and self.dry_run:
+            self.steps.append({"step": step, "mutating": True, "dry_run": True, "status": "skipped"})
+            return {"status": "ok", "stdout": "", "stderr": "", "exit_code": 0, "dry_run": True}
+        retries = (0 if mutating else self.READ_RETRIES) if retries is None else retries
+        attempt = 0
+        while True:
+            t0 = self._clock()
+            r = self.scope.exec(f": ME_STEP={step}\n" + script, timeout)
+            entry = {"step": step, "mutating": mutating, "status": r["status"], "exit_code": r["exit_code"], "seconds": round(self._clock() - t0, 2)}
+            if attempt:
+                entry["retry"] = attempt
+            self.steps.append(entry)
+            if r["status"] in self.TRANSIENT and attempt < retries:
+                attempt += 1
+                self._sleep(min(30, 4 * 2 ** (attempt - 1)))
+                continue
+            break
+        if r["status"] in ("timeout", "ssh_disconnect", "cancelled", "spawn_error", "remote_timeout_ambiguous"):
+            raise LifecycleError("runner_unavailable", f"step {step}: host command ended with status {r['status']}", 69, {"stderr": r["stderr"][-200:]})
+        return r
+
+    def _check(self, name, expected, observed, ok=None):
+        ok = (expected == observed) if ok is None else bool(ok)
+        self.checks.append({"check": name, "expected": expected, "observed": observed, "ok": ok})
+        return ok
+
+    def verified(self):
+        return all(c["ok"] for c in self.checks)
+
+    # ---- reading state ------------------------------------------------------------------------------------------
+    def state(self):
+        r = self._exec("state", self._fill(STATE_SCRIPT), 90)
+        return parse_state(parse_kv(r["stdout"]))
+
+    def inventory(self, step="inventory"):
+        r = self._exec(step, self._fill(INVENTORY_SCRIPT), 90)
+        return parse_inventory(r["stdout"])
+
+    def require_installed(self, st):
+        if not st["installed"]:
+            raise LifecycleError("not_installed", f"{self.package} is not installed on {self.serial}; nothing was changed", 64, {"serial": self.serial})
+        check_package_allowed(self.package, st["system"])
+
+    def _poll(self, fn, timeout=15, interval=1.0):
+        t0 = self._clock()
+        while True:
+            v = fn()
+            if v[0] or self._clock() - t0 >= timeout:
+                return v
+            self._sleep(interval)
+
+    # ---- APK inspection ---------------------------------------------------------------------------------------------
+    def _helper(self, step, args, timeout=120):
+        script = f"SDK={shlex.quote(self.sdk)}; export SDK" + (f"; JAVA_HOME={shlex.quote(self.java_home)}; export JAVA_HOME" if self.java_home else "") + \
+                 "\npython3 - " + " ".join(shlex.quote(a) for a in args) + " <<'PYEOF'\n" + HOST_TOOL + "\nPYEOF\n"
+        r = self._exec(step, script, timeout)
+        try:
+            return json.loads(r["stdout"].strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            raise LifecycleError("helper_failed", f"host helper {args[0]} returned no result", 70, {"stderr": r["stderr"][-300:]})
+
+    def apk_info(self, apk_set=None, from_installed=False):
+        out = {}
+        if from_installed:
+            st = self.state()
+            self.require_installed(st)
+            paths = st["apk_paths"]
+            if not paths or any(not re.match(r"^/data/app/[A-Za-z0-9._=+/-]+\.apk$", p) for p in paths):
+                raise LifecycleError("apk_path_unexpected", "installed APK paths are missing or unexpected", 70)
+            r = self._exec("apk_pull", self._fill(PULL_SCRIPT, PATHS=" ".join(shlex.quote(p) for p in paths)), 180)
+            kv = parse_kv(r["stdout"])
+            if "dir" not in kv or r["exit_code"] != 0:
+                raise LifecycleError("apk_pull_failed", "could not copy the installed APK(s) to the run-owned host directory", 70, {"stdout": r["stdout"][-200:], "stderr": r["stderr"][-200:]})
+            apk_set = kv["dir"]
+            host_sha = {l.split("  ")[1]: l.split("=", 1)[1].split("  ")[0] for l in r["stdout"].splitlines() if l.startswith("host_sha=")}
+            d = self._exec("apk_device_sha", self._fill(DEVICE_SHA_SCRIPT, PATHS=" ".join(shlex.quote(p) for p in paths)), 60)
+            dev_sha = {l.split("  ")[1]: l.split("=", 1)[1].split("  ")[0] for l in d["stdout"].splitlines() if l.startswith("device_sha=")}
+            self._check("copy_integrity(device sha256 == host sha256)", dev_sha, host_sha, dev_sha == host_sha and bool(host_sha))
+            out["installed_state"] = st
+        if not host_path_ok(apk_set):
+            raise LifecycleError("usage_error", "--apk-set must be an absolute run-owned host path under .me-runs/me-*/", 64)
+        info = self._helper("apk_inspect", ["apkset", apk_set, "write"])
+        out["apk_set_dir"] = apk_set
+        out["apk_set"] = info
+        self._check("apk_set_valid(zip integrity, one base, one signer, signatures verify)", True, info.get("ok"), info.get("ok"))
+        self._check("apk_package_matches_requested", self.package, info.get("package"))
+        if from_installed:
+            st = out["installed_state"]
+            self._check("apk_version_matches_installed", st["version_code"], info.get("version_code"))
+            self._check("split_count_matches_pm_path", len(st["apk_paths"]), len(info.get("files", [])))
+        return out
+
+    # ---- launch / stop / restart -----------------------------------------------------------------------------------
+    def _resolve_component(self):
+        r = self._exec("resolve_activity", self._fill(DEV + 'D "cmd package resolve-activity --brief -c android.intent.category.LAUNCHER @PKG@" | grep "/" | tail -1\n'), 40)
+        comp = r["stdout"].strip().splitlines()[-1].strip() if r["stdout"].strip() else ""
+        if not COMPONENT_RE.match(comp) or not comp.startswith(self.package + "/"):
+            raise LifecycleError("launcher_activity_unresolved", f"could not resolve a launcher activity for {self.package}", 70)
+        return comp
+
+    def launch(self):
+        comp = self._resolve_component()
+        self._exec("am_start", self._fill(DEV + f'D "am start -W -n {comp}"\n'), 60, mutating=True)
+        if self.dry_run:
+            return {"component": comp, "dry_run": True}
+        ok, st = self._poll(lambda: (lambda s: (s["foreground"] and s["foreground"].startswith(self.package + "/") and bool(s["pids"]), s))(self.state()), 20)
+        self._check("foreground_is_package", self.package, (st["foreground"] or "").split("/")[0])
+        self._check("process_running", True, bool(st["pids"]))
+        return {"component": comp, "state": st}
+
+    def stop(self):
+        before = self.state()
+        self._exec("force_stop", self._fill(DEV + 'D "am force-stop @PKG@"\n'), 40, mutating=True)
+        if self.dry_run:
+            return {"pids_before": before["pids"], "dry_run": True}
+        ok, st = self._poll(lambda: (lambda s: (not s["pids"], s))(self.state()), 15)
+        self._check("no_process", [], st["pids"])
+        self._check("not_foreground", True, not (st["foreground"] or "").startswith(self.package + "/"))
+        return {"pids_before": before["pids"], "state": st}
+
+    def restart(self):
+        before = self.state()
+        stopped = self.stop()
+        started = self.launch()
+        if not self.dry_run:
+            self._check("new_process(pid differs from before)", True, bool(started["state"]["pids"]) and started["state"]["pids"] != before["pids"])
+        return {"pids_before": before["pids"], "stop": stopped, "launch": started}
+
+    # ---- backup / restore --------------------------------------------------------------------------------------------
+    def _write_host_text(self, step, path, text):
+        raw = base64.b64encode(text.encode()).decode()
+        for i in range(0, len(raw), 40000):
+            op = ">" if i == 0 else ">>"
+            self._exec(f"{step}_{i // 40000}", f"printf %s {shlex.quote(raw[i:i + 40000])} | base64 -d {op} {shlex.quote(path)}", 60, mutating=False, retries=0)
+
+    def backup(self, label="backup"):
+        st = self.state()
+        self.require_installed(st)
+        if not st["data_dir_present"]:
+            raise LifecycleError("no_data_dir", "the app has no data directory to back up", 70)
+        self.stop()                                                       # a consistent copy needs a stopped app
+        before = self.inventory("inventory_before_backup")
+        ts = time.strftime("%Y%m%dT%H%M%S", time.localtime(self._clock())) + f"-{label}"
+        r = self._exec("backup_tar", self._fill(BACKUP_TAR_SCRIPT, TS=ts), 180, mutating=True)
+        kv = parse_kv(r["stdout"])
+        d = kv.get("dir")
+        if self.dry_run:
+            return {"dry_run": True}
+        if not d or not host_path_ok(d + "/x"):
+            raise LifecycleError("backup_failed", "backup directory not created", 70)
+        tarp, invp, mp = f"{d}/{self.package}.tar", f"{d}/inventory.json", f"{d}/backup.json"
+        info = self._helper("backup_tarinfo", ["tarinfo", tarp, self.package, invp])
+        after = self.inventory("inventory_after_backup")
+        tar_inv = json.loads(self._exec("backup_read_inventory", f"cat {shlex.quote(invp)}", 60)["stdout"])["entries"]
+        self._check("tar_command_exit_zero", "0", kv.get("tar_rc"))
+        self._check("tar_readable_without_problems", [], info.get("problems"))
+        self._check("data_unchanged_while_copying(device inventory before == after)", inventory_digest(before), inventory_digest(after))
+        diffs = compare_inventories(before, {p: dict(e, ctx=(before.get(p) or {}).get("ctx")) for p, e in tar_inv.items()}, check_ctx=False)
+        self._check("backup_matches_device_data(paths, types, sizes, modes, owners, sha256)", [], diffs[:10], not diffs)
+        manifest = {
+            "schema": "me.backup/1", "package": self.package, "serial": self.serial, "label": label, "run_id": self.run_id,
+            "created_epoch": int(self._clock()), "created_iso": time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(self._clock())),
+            "app": {"version_code": st["version_code"], "version_name": st["version_name"], "uid": st["uid"], "signatures": st["signatures"], "granted_permissions": st["granted_permissions"]},
+            "tar": tarp, "tar_sha256": info["sha256"], "tar_bytes": info["bytes"], "members": info["members"], "regular_files": info["regular_files"],
+            "inventory_file": invp, "inventory_digest": inventory_digest(before), "device_contexts": {p: e.get("ctx") for p, e in before.items()},
+            "method": "su 0 tar -cf - -C /data/data <package> streamed by adb exec-out to the run-owned host directory",
+            "covers": ["everything under /data/data/<package> (databases, shared_prefs, files, cache, code_cache) with names, sizes, modes, numeric owner ids and sha256 per file",
+                       "SELinux contexts are recorded in this manifest (tar does not store them)"],
+            "cannot_preserve": ["Android Keystore keys (for example the AndroidX master key behind EncryptedSharedPreferences): they live outside the app data directory and are deleted when data is cleared or the app is uninstalled, so restored encrypted files may be unreadable by the app",
+                                "runtime permission grants and app-ops (recorded, not restored)", "the app's uid after an uninstall/reinstall (ownership is re-mapped on restore)",
+                                "running process state, notifications, accounts, external-storage data outside /data/data"],
+            "restore_method": "me.py restore --backup <this file>: snapshot current data, force-stop, replace the data directory contents from the tar, re-apply owner/mode/SELinux context mapped to the current uid, verify against inventory.json",
+            "note": "a checksum proves the archive is unchanged and readable; it does not prove a restore works. Restoration is verified separately against the inventory."}
+        self._write_host_text("backup_manifest", mp, json.dumps(manifest, indent=1))
+        v = self._helper("backup_verify", ["verify", tarp, invp, info["sha256"], str(info["bytes"]), self.package])
+        self._check("backup_verified_after_write(readable, sha256, size, inventory re-derived from the tar)", True, v.get("ok"), v.get("ok"))
+        return {"manifest": mp, "dir": d, "tar": tarp, "tar_sha256": info["sha256"], "tar_bytes": info["bytes"], "members": info["members"], "regular_files": info["regular_files"],
+                "inventory_digest": manifest["inventory_digest"], "entries": sorted(before)}
+
+    def load_backup(self, manifest_path):
+        if not host_path_ok(manifest_path) or not manifest_path.endswith("/backup.json"):
+            raise LifecycleError("usage_error", "--backup must be the backup.json of a run-owned backup directory (.me-runs/me-*/lifecycle/backup/*/backup.json)", 64)
+        r = self._exec("backup_load", f"cat {shlex.quote(manifest_path)}", 30)
+        try:
+            m = json.loads(r["stdout"])
+        except ValueError:
+            raise LifecycleError("backup_unreadable", "backup manifest is missing or not valid JSON", 64)
+        if m.get("schema") != "me.backup/1" or m.get("package") != self.package or m.get("serial") != self.serial:
+            raise LifecycleError("backup_mismatch", "backup is for a different package, device or schema", 64)
+        d = os.path.dirname(manifest_path)
+        if m.get("tar") != f"{d}/{self.package}.tar" or m.get("inventory_file") != f"{d}/inventory.json":
+            raise LifecycleError("backup_mismatch", "backup manifest paths do not match its directory", 64)
+        v = self._helper("backup_reverify", ["verify", m["tar"], m["inventory_file"], m["tar_sha256"], str(m["tar_bytes"]), self.package])
+        if not v.get("ok"):
+            raise LifecycleError("backup_unverified", "the backup failed verification (unreadable, checksum, size or inventory mismatch)", 64, {"verify": v})
+        inv = json.loads(self._exec("backup_load_inventory", f"cat {shlex.quote(m['inventory_file'])}", 60)["stdout"])["entries"]
+        for p, e in inv.items():
+            e["ctx"] = (m.get("device_contexts") or {}).get(p)
+        if inventory_digest(inv) != m["inventory_digest"]:
+            raise LifecycleError("backup_unverified", "inventory digest does not match the manifest", 64)
+        return m, inv
+
+    def require_backup_matches_current(self, m, inv, step):
+        cur = self.inventory(step)
+        if inventory_digest(cur) != m["inventory_digest"]:
+            raise LifecycleError("backup_stale", "the app data changed since this backup was made; take a fresh backup (nothing was changed)", 64,
+                                 {"differences": compare_inventories(inv, cur, check_ctx=False)[:10]})
+        return cur
+
+    def _apply_restore(self, m, inv, step):
+        st = self.state()
+        new_uid = st["uid"]
+        old_uid = m["app"]["uid"]
+        cur = self.inventory(f"{step}_pre_inventory")
+        root = cur.get(".") or {}
+        new_cat = categories_of(root.get("ctx")) or categories_of(m["device_contexts"].get("."))
+        self._exec(f"{step}_wipe", self._fill(DEV + 'D "su 0 sh -c \'cd /data/data/@PKG@ && rm -rf ./* ./.[!.]* ./..?*\'"\n'), 60, mutating=True)
+        r = self._exec(f"{step}_extract", self._fill(RESTORE_EXTRACT_SCRIPT, TAR=m["tar"]), 120, mutating=True)
+        rc = parse_kv(r["stdout"]).get("extract_rc")
+        d = os.path.dirname(m["tar"])
+        fix = build_fix_script(self.package, inv, old_uid, new_uid, new_cat)
+        self._write_host_text(f"{step}_fix_upload", f"{d}/restore-fix-{self.run_id}.sh", fix)
+        r2 = self._exec(f"{step}_apply_fix", self._fill(APPLY_FIX_SCRIPT, FIX=f"{d}/restore-fix-{self.run_id}.sh"), 120, mutating=True)
+        frc = parse_kv(r2["stdout"]).get("fix_rc")
+        return old_uid, new_uid, new_cat, rc, frc
+
+    def restore(self, manifest_path):
+        m, inv = self.load_backup(manifest_path)
+        st = self.state()
+        self.require_installed(st)
+        snapshot = None
+        if st["data_dir_present"]:
+            snapshot = self.backup("pre-restore")                         # never replace data that is not itself backed up
+        self.stop()
+        if self.dry_run:
+            return {"dry_run": True, "snapshot": snapshot}
+        old_uid, new_uid, new_cat, rc, frc = self._apply_restore(m, inv, "restore")
+        after = self.inventory("restore_post_inventory")
+        diffs = compare_inventories(inv, after, old_uid, new_uid, new_cat)
+        self._check("tar_extract_exit_zero", "0", rc)
+        self._check("ownership_mode_context_script_exit_zero", "0", frc)
+        self._check("restored_data_matches_backup(paths, types, sizes, modes, mapped owners, mapped SELinux contexts, sha256)", [], diffs[:20], not diffs)
+        return {"backup": manifest_path, "pre_restore_snapshot": snapshot, "uid_before_backup": old_uid, "uid_now": new_uid, "categories_applied": new_cat,
+                "differences": diffs, "restored_files": len(after)}
+
+    # ---- reset (clear data) ----------------------------------------------------------------------------------------
+    def reset(self, manifest_path):
+        m, inv = self.load_backup(manifest_path)
+        st = self.state()
+        self.require_installed(st)
+        self.stop()
+        cur = self.require_backup_matches_current(m, inv, "reset_pre_inventory")
+        r = self._exec("pm_clear", self._fill(DEV + 'D "pm clear @PKG@"\n'), 60, mutating=True)
+        if self.dry_run:
+            return {"dry_run": True}
+        after_state = self.state()
+        after = self.inventory("reset_post_inventory")
+        orig_files = [p for p, e in inv.items() if e["type"] == "regular file"]
+        self._check("pm_clear_reported_success", "Success", r["stdout"].strip().splitlines()[-1] if r["stdout"].strip() else "")
+        self._check("original_data_files_gone", [], [p for p in orig_files if p in after])
+        self._check("app_still_installed_same_version", st["version_code"], after_state["version_code"])
+        self._check("app_not_running", [], after_state["pids"])
+        return {"pre_inventory_files": len(cur), "post_inventory_files": len(after), "post_state": after_state, "backup": manifest_path,
+                "keystore_entries_before": st["keystore_entries_for_uid"], "keystore_entries_after": after_state["keystore_entries_for_uid"]}
+
+    # ---- install / reinstall ---------------------------------------------------------------------------------------
+    def _load_apk_set(self, apk_set):
+        if not host_path_ok(apk_set):
+            raise LifecycleError("usage_error", "--apk-set must be an absolute run-owned host path under .me-runs/me-*/", 64)
+        info = self._helper("apk_inspect", ["apkset", apk_set, "check"])
+        if not info.get("ok"):
+            raise LifecycleError("apk_set_invalid", "the APK set failed validation: " + "; ".join(info.get("problems", []))[:200], 64, {"apk_set": info})
+        if info.get("package") != self.package:
+            raise LifecycleError("package_mismatch", f"the APK set is for {info.get('package')!r}, not the requested {self.package!r}; nothing was changed", 64)
+        for f in info["files"]:
+            if not APK_NAME_RE.match(f["name"]):
+                raise LifecycleError("apk_set_invalid", f"unsafe APK file name {f['name']!r}", 64)
+        return info
+
+    def _installed_hashes(self, st):
+        r = self._exec("installed_apk_sha", self._fill(DEVICE_SHA_SCRIPT, PATHS=" ".join(shlex.quote(p) for p in st["apk_paths"])), 60)
+        return {l.split("  ")[1]: l.split("=", 1)[1].split("  ")[0] for l in r["stdout"].splitlines() if l.startswith("device_sha=")}
+
+    def _install_cmd(self, info, apk_set, replace):
+        names = " ".join(shlex.quote(f["name"]) for f in info["files"])
+        return f'cd {shlex.quote(apk_set)} && {self.adb} -s {self.serial} install-multiple {"-r " if replace else ""}{names} </dev/null'
+
+    def _verify_installed(self, info, before=None):
+        st = self.state()
+        self._check("installed_after", True, st["installed"])
+        self._check("version_code_equals_apk", info["version_code"], st["version_code"])
+        want = {f["name"]: f["sha256"] for f in info["files"]}
+        self._check("installed_apk_sha256_equals_apk_set", want, self._installed_hashes(st) if st["installed"] else {})
+        return st
+
+    def install(self, apk_set, mode):
+        if mode not in ("replace", "fresh"):
+            raise LifecycleError("usage_error", "--mode must be replace or fresh")
+        info = self._load_apk_set(apk_set)
+        pre = self.state()
+        check_package_allowed(self.package, pre["system"])
+        if mode == "fresh" and pre["installed"]:
+            raise LifecycleError("already_installed", "mode fresh refuses to replace an installed app; use --mode replace (keeps data) or reinstall", 64)
+        if mode == "replace" and not pre["installed"]:
+            raise LifecycleError("not_installed", "mode replace needs an installed app; use --mode fresh", 64)
+        if pre["installed"] and info["version_code"] < (pre["version_code"] or 0):
+            raise LifecycleError("downgrade_refused", "the APK set is older than the installed version; downgrades are not performed", 64)
+        before_inv = self.inventory("install_pre_inventory") if (pre["installed"] and pre["data_dir_present"]) else {}
+        r = self._exec("install", self._fill(self._install_cmd(info, apk_set, mode == "replace")), 240, mutating=True)
+        if self.dry_run:
+            return {"dry_run": True, "mode": mode}
+        out = (r["stdout"] + r["stderr"]).strip()
+        self._check("install_command_reported_success", True, "Success" in out, "Success" in out)
+        st = self._verify_installed(info)
+        if mode == "replace" and before_inv:
+            after_inv = self.inventory("install_post_inventory")
+            self._check("data_preserved_by_replace(inventory digest unchanged)", inventory_digest(before_inv), inventory_digest(after_inv))
+            self._check("permission_grants_unchanged", pre["granted_permissions"], st["granted_permissions"])
+        return {"mode_requested": mode, "mode_performed": mode, "installer_output": out[-200:], "version": st["version_code"], "uid": st["uid"],
+                "first_install": st["first_install"], "last_update": st["last_update"]}
+
+    def reinstall(self, mode, apk_set, manifest_path=None):
+        if mode not in ("clean", "replace"):
+            raise LifecycleError("usage_error", "--mode must be clean (uninstall then install: REMOVES app data) or replace (in-place update: KEEPS app data)")
+        info = self._load_apk_set(apk_set)
+        pre = self.state()
+        self.require_installed(pre)
+        if mode == "replace":
+            res = self.install(apk_set, "replace")
+            res["mode_requested"] = "replace"; res["data_preserved_expected"] = True
+            return res
+        if not manifest_path:
+            raise LifecycleError("backup_required", "a clean reinstall removes the app data and needs --backup <backup.json> (create one with the backup command)", 64)
+        if info["version_code"] != pre["version_code"]:
+            raise LifecycleError("apk_version_differs", f"a reinstall uses the same version ({pre['version_code']}); the APK set is {info['version_code']}. Nothing was changed", 64)
+        m, inv = self.load_backup(manifest_path)
+        self.stop()
+        self.require_backup_matches_current(m, inv, "reinstall_pre_inventory")
+        r = self._exec("uninstall", self._fill(f'{self.adb} -s {self.serial} uninstall {self.package} </dev/null'), 90, mutating=True)
+        if self.dry_run:
+            return {"dry_run": True, "mode": mode}
+        out = (r["stdout"] + r["stderr"]).strip()
+        mid = self.state()
+        self._check("uninstall_reported_success", True, "Success" in out, "Success" in out)
+        self._check("package_gone_after_uninstall", False, mid["installed"])
+        self._check("data_dir_gone_after_uninstall", False, mid["data_dir_present"])
+        r2 = self._exec("install_after_uninstall", self._fill(self._install_cmd(info, apk_set, False)), 240, mutating=True)
+        out2 = (r2["stdout"] + r2["stderr"]).strip()
+        self._check("install_command_reported_success", True, "Success" in out2, "Success" in out2)
+        st = self._verify_installed(info)
+        after_inv = self.inventory("reinstall_post_inventory") if st["data_dir_present"] else {}
+        orig_files = [p for p, e in inv.items() if e["type"] == "regular file"]
+        self._check("data_removed_by_clean_reinstall(original data files absent)", [], [p for p in orig_files if p in after_inv])
+        self._check("same_signing_identity", pre["signatures"], st["signatures"])
+        return {"mode_requested": "clean", "mode_performed": "clean", "data_preserved": False, "uid_before": pre["uid"], "uid_after": st["uid"],
+                "first_install_before": pre["first_install"], "first_install_after": st["first_install"], "version_before": pre["version_code"], "version_after": st["version_code"],
+                "keystore_entries_before": pre["keystore_entries_for_uid"], "keystore_entries_after": st["keystore_entries_for_uid"], "backup": manifest_path,
+                "uninstall_output": out[-100:], "install_output": out2[-100:]}
+
+
+def execute(op, ops, args):
+    """Run one operation with a recorded intent, pre-state, result and post-state. Returns the operation record."""
+    rec = {"schema": "me.lifecycle/1", "operation": op, "package": ops.package, "serial": ops.serial, "dry_run": ops.dry_run,
+           "intended": {k: v for k, v in args.items() if v is not None}, "pre_state": None, "result": None, "post_state": None,
+           "steps": ops.steps, "checks": ops.checks, "outcome": None}
+    try:
+        if op not in ("apk-info",):
+            rec["pre_state"] = ops.state()
+            if op == "install" and not rec["pre_state"]["installed"]:
+                check_package_allowed(ops.package)                       # a fresh install: nothing installed yet to inspect
+            elif op != "status":
+                ops.require_installed(rec["pre_state"])
+        if op == "status":
+            rec["result"] = {"data_inventory_files": len(ops.inventory("status_inventory")) if rec["pre_state"]["data_dir_present"] else 0}
+        elif op == "apk-info":
+            rec["result"] = ops.apk_info(args.get("apk_set"), bool(args.get("from_installed")))
+        elif op == "install":
+            rec["result"] = ops.install(args["apk_set"], args["mode"])
+        elif op == "launch":
+            rec["result"] = ops.launch()
+        elif op == "stop":
+            rec["result"] = ops.stop()
+        elif op == "restart":
+            rec["result"] = ops.restart()
+        elif op == "backup":
+            rec["result"] = ops.backup()
+        elif op == "restore":
+            rec["result"] = ops.restore(args["backup"])
+        elif op == "reset":
+            rec["result"] = ops.reset(args["backup"])
+        elif op == "reinstall":
+            rec["result"] = ops.reinstall(args["mode"], args["apk_set"], args.get("backup"))
+        if op not in ("apk-info",) and not ops.dry_run:
+            rec["post_state"] = ops.state()
+        rec["outcome"] = "dry_run" if ops.dry_run else ("ok" if ops.verified() else "verification_failed")
+    except LifecycleError as e:
+        rec["outcome"] = "refused" if e.exit_code == 64 else "failed"
+        rec["error"] = {"code": e.code, "message": str(e), "extra": e.extra}
+        rec["exit_code"] = e.exit_code
+        try:
+            if rec["pre_state"] is not None and not ops.dry_run and e.exit_code != 64:
+                rec["post_state"] = ops.state()                          # what is the device state after a failure?
+        except Exception:
+            pass
+    return rec

@@ -1,0 +1,1228 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0021",
+ "ts": "2026-10-28T02:16:50-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "maestro"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2160
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": true,
+   "independent_check": null
+  }
+ },
+ "other_packages": [
+  "com.android.systemui"
+ ],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "",
+    "bounds": [
+     0,
+     66,
+     1080,
+     1836
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 61,
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "",
+   "text": "",
+   "desc": "Forms-screen",
+   "bounds": [
+    0,
+    66,
+    1080,
+    1836
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "5d7cc42d3c"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Form components",
+   "desc": "",
+   "bounds": [
+    207,
+    66,
+    874,
+    100
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "91ab39825d"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Input field:",
+   "desc": "",
+   "bounds": [
+    137,
+    348,
+    942,
+    407
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "e8aa93aa8b"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "RNE__Input__text-input",
+   "text": "ME-test-1ME-test-1",
+   "desc": "text-input",
+   "bounds": [
+    138,
+    407,
+    943,
+    517
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "02eb8fa8f7"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "You have typed:",
+   "desc": "",
+   "bounds": [
+    110,
+    591,
+    970,
+    644
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "8f40e59677"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "ME-test-1ME-test-1",
+   "desc": "input-text-result",
+   "bounds": [
+    137,
+    671,
+    942,
+    768
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "860a03c87e"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Switch:",
+   "desc": "",
+   "bounds": [
+    137,
+    854,
+    283,
+    913
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "421086ff07"
+  },
+  {
+   "class": "android.widget.Switch",
+   "resource_id": "",
+   "text": "OFF",
+   "desc": "switch",
+   "bounds": [
+    137,
+    940,
+    265,
+    1014
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "eeec0b9da7"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Click to turn the switch ON",
+   "desc": "switch-text",
+   "bounds": [
+    137,
+    1042,
+    597,
+    1095
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "845c6e9893"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Dropdown:",
+   "desc": "",
+   "bounds": [
+    137,
+    1152,
+    942,
+    1211
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "f76a3449af"
+  },
+  {
+   "class": "android.view.ViewGroup",
+   "resource_id": "android_touchable_wrapper",
+   "text": "",
+   "desc": "Dropdown",
+   "bounds": [
+    138,
+    1211,
+    943,
+    1321
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "d48598d369"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "text_input",
+   "text": "Select an item...",
+   "desc": "",
+   "bounds": [
+    138,
+    1211,
+    943,
+    1321
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": false,
+   "container": 0,
+   "key": "bc363fa471"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "dropdown-chevron",
+   "text": "\udb80\udd40",
+   "desc": "",
+   "bounds": [
+    844,
+    1239,
+    910,
+    1307
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "b2e5bd1239"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_header_access_points_menu",
+   "text": "",
+   "desc": "Open features menu",
+   "bounds": [
+    0,
+    1343,
+    128,
+    1464
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3c79f1545d"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "ME-test-1ME-test-1",
+   "bounds": [
+    105,
+    1343,
+    383,
+    1464
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "b4c8bd9463"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "Me-test-1me-test-1",
+   "bounds": [
+    383,
+    1343,
+    696,
+    1464
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7ef88a579b"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_header_voice",
+   "text": "",
+   "desc": "Voice input",
+   "bounds": [
+    975,
+    1343,
+    1074,
+    1464
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "285f6fd256"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_0",
+   "text": "",
+   "desc": "q",
+   "bounds": [
+    6,
+    1481,
+    112,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "f8f270615e"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "1",
+   "desc": "",
+   "bounds": [
+    84,
+    1481,
+    106,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "06a52f4876"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_1",
+   "text": "",
+   "desc": "w",
+   "bounds": [
+    112,
+    1481,
+    218,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6f1dbf96e6"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "2",
+   "desc": "",
+   "bounds": [
+    190,
+    1481,
+    212,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "42dc4e3cae"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_2",
+   "text": "",
+   "desc": "e",
+   "bounds": [
+    218,
+    1481,
+    325,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "532babd71c"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "3",
+   "desc": "",
+   "bounds": [
+    297,
+    1481,
+    319,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "684251e725"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_3",
+   "text": "",
+   "desc": "r",
+   "bounds": [
+    325,
+    1481,
+    432,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "878d336eb6"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "4",
+   "desc": "",
+   "bounds": [
+    404,
+    1481,
+    426,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "9569951a15"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_4",
+   "text": "",
+   "desc": "t",
+   "bounds": [
+    432,
+    1481,
+    539,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "4598db3084"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "5",
+   "desc": "",
+   "bounds": [
+    511,
+    1481,
+    533,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "5e3a848789"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_5",
+   "text": "",
+   "desc": "y",
+   "bounds": [
+    539,
+    1481,
+    646,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a00391cbb7"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "6",
+   "desc": "",
+   "bounds": [
+    618,
+    1481,
+    640,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7dffd9a95d"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_6",
+   "text": "",
+   "desc": "u",
+   "bounds": [
+    646,
+    1481,
+    753,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "5d7d22ce8f"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "7",
+   "desc": "",
+   "bounds": [
+    725,
+    1481,
+    747,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1e0fa44428"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_7",
+   "text": "",
+   "desc": "i",
+   "bounds": [
+    753,
+    1481,
+    860,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "208ed79486"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "8",
+   "desc": "",
+   "bounds": [
+    832,
+    1481,
+    854,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a9556db2e2"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_8",
+   "text": "",
+   "desc": "o",
+   "bounds": [
+    860,
+    1481,
+    967,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "010d6f65d8"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "9",
+   "desc": "",
+   "bounds": [
+    939,
+    1481,
+    961,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "86c14c0979"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_0_9",
+   "text": "",
+   "desc": "p",
+   "bounds": [
+    967,
+    1481,
+    1074,
+    1619
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ef392a74c7"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.google.android.inputmethod.latin:id/label_header",
+   "text": "0",
+   "desc": "",
+   "bounds": [
+    1046,
+    1481,
+    1068,
+    1519
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3e965f7168"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_0",
+   "text": "",
+   "desc": "a",
+   "bounds": [
+    6,
+    1619,
+    166,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "88d5f31c92"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_1",
+   "text": "",
+   "desc": "s",
+   "bounds": [
+    166,
+    1619,
+    272,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "cb7ff133cb"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_2",
+   "text": "",
+   "desc": "d",
+   "bounds": [
+    272,
+    1619,
+    378,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3d7ed37d81"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_3",
+   "text": "",
+   "desc": "f",
+   "bounds": [
+    378,
+    1619,
+    485,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "25b7c4043c"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_4",
+   "text": "",
+   "desc": "g",
+   "bounds": [
+    485,
+    1619,
+    592,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "b00a85c367"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_5",
+   "text": "",
+   "desc": "h",
+   "bounds": [
+    592,
+    1619,
+    699,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "f15bfea70f"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_6",
+   "text": "",
+   "desc": "j",
+   "bounds": [
+    699,
+    1619,
+    806,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "2f4e127252"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_7",
+   "text": "",
+   "desc": "k",
+   "bounds": [
+    806,
+    1619,
+    913,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "5f6bec8c06"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_1_8",
+   "text": "",
+   "desc": "l",
+   "bounds": [
+    913,
+    1619,
+    1074,
+    1758
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "2664ddedb0"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_shift",
+   "text": "",
+   "desc": "Shift",
+   "bounds": [
+    6,
+    1758,
+    166,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "69ffdc50b8"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_1",
+   "text": "",
+   "desc": "z",
+   "bounds": [
+    166,
+    1758,
+    272,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3ea7b6b081"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_2",
+   "text": "",
+   "desc": "x",
+   "bounds": [
+    272,
+    1758,
+    378,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "86943e7a14"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_3",
+   "text": "",
+   "desc": "c",
+   "bounds": [
+    378,
+    1758,
+    485,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "9bfaffe010"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_4",
+   "text": "",
+   "desc": "v",
+   "bounds": [
+    485,
+    1758,
+    592,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "cc9504620a"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_5",
+   "text": "",
+   "desc": "b",
+   "bounds": [
+    592,
+    1758,
+    699,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "40623afb06"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_6",
+   "text": "",
+   "desc": "n",
+   "bounds": [
+    699,
+    1758,
+    806,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ae37e14690"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_2_7",
+   "text": "",
+   "desc": "m",
+   "bounds": [
+    806,
+    1758,
+    913,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "9ee8a3616f"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_del",
+   "text": "",
+   "desc": "Delete",
+   "bounds": [
+    913,
+    1758,
+    1074,
+    1897
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e599e4cf7e"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_switch_to_symbol",
+   "text": "",
+   "desc": "Symbol keyboard",
+   "bounds": [
+    6,
+    1897,
+    166,
+    2028
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "711ceffec7"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_bottom_symbol_1",
+   "text": "",
+   "desc": ",",
+   "bounds": [
+    166,
+    1897,
+    272,
+    2028
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6a45362be9"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_switch_to_next_language",
+   "text": "",
+   "desc": "Emoji button",
+   "bounds": [
+    272,
+    1897,
+    378,
+    2028
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a67c5aaad2"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_space",
+   "text": "",
+   "desc": "Space",
+   "bounds": [
+    378,
+    1897,
+    806,
+    2028
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "8c0642bd23"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_bottom_symbol_2",
+   "text": "",
+   "desc": ".",
+   "bounds": [
+    806,
+    1897,
+    913,
+    2028
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "377b7082fd"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.google.android.inputmethod.latin:id/key_pos_ime_action",
+   "text": "",
+   "desc": "Done",
+   "bounds": [
+    913,
+    1897,
+    1074,
+    2028
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e1fdc02424"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "3429f85f75fd54fb",
+  "l2": "faed054e79b8d672",
+  "l3": "5d6b67d89cdf5cb5",
+  "content_outside": "8083a13bc3840560",
+  "viewport": "43de9fd72694c5ce",
+  "order": "d748063029b89678",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "2c091ea59d6e0fa4",
+   "containers": 1,
+   "viewport_items": 12
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0021.png",
+   "sha256": "f0fef1e2c79b43d810e5c45ef9a104c341edca3b8c87345eafd1a5540d8b85ae",
+   "bytes": 148956
+  },
+  "hierarchy": {
+   "path": "captures/C0021.xml",
+   "sha256": "ca242ad93107b57af7f7f4a65d71d306c3d562b197f44c13d29c7f7914624551",
+   "bytes": 88923
+  }
+ },
+ "note": null
+}

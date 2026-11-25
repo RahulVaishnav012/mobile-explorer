@@ -1,0 +1,8 @@
+{
+ "written": "2026-11-24: generic patterns of well-known device, browser and platform background hosts (connectivity checks, time sync, browser variations and safe-browsing, platform services). A network observation that matches a pattern and is NOT attributed to the application by ME's own attribution evidence is listed as known background traffic, not as an unexplained application reference. A pattern says nothing about any application; an observation attributed to the application (verified or declared by the request) stays attributed even if its host matches.",
+ "background_host_patterns": [
+  "^clientservices\\.googleapis\\.com$", "^connectivitycheck\\.", "^www\\.google\\.com$", "^www\\.gstatic\\.com$", "^android\\.clients\\.google\\.com$", "^android\\.googleapis\\.com$", "^android\\.apis\\.google\\.com$",
+  "^play\\.googleapis\\.com$", "^play-fe\\.googleapis\\.com$", "^safebrowsing\\.googleapis\\.com$", "^update\\.googleapis\\.com$", "^optimizationguide-pa\\.googleapis\\.com$", "^accounts\\.google\\.com$",
+  "^time\\.android\\.com$", "^ntp\\.", "^.*\\.gvt1\\.com$", "^.*\\.gvt2\\.com$", "^fonts\\.gstatic\\.com$", "^mtalk\\.google\\.com$", "^android-context-data\\.googleapis\\.com$", "^www\\.googleapis\\.com$"
+ ]
+}

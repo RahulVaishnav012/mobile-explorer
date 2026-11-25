@@ -1,0 +1,46 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "device-state",
+ "package": "com.wdiodemoapp",
+ "collected_at": "2026-11-03T04:43:23-0500",
+ "state": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.google.android.apps.nexuslauncher",
+   "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "is_target_app": false
+  },
+  "process": {
+   "pids": [],
+   "running": false
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [],
+  "screen_dump_available": false,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ }
+}

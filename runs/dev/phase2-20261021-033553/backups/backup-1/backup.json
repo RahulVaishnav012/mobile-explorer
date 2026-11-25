@@ -1,0 +1,46 @@
+{
+ "schema": "me.backup/1",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "label": "backup",
+ "run_id": "me-20261021T040858-b63019ab",
+ "created_epoch": 1792570143,
+ "created_iso": "2026-10-21T04:09:03-0400",
+ "app": {
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "signatures": "signatures:[4b5abae7]",
+  "granted_permissions": []
+ },
+ "tar": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/b3nac.injuredandroid.tar",
+ "tar_sha256": "43e62aab7e69f5a415317b90868c31b2195910baa4b4b8b3d15c7dfd79a4f235",
+ "tar_bytes": 6656,
+ "members": 8,
+ "regular_files": 1,
+ "inventory_file": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/inventory.json",
+ "inventory_digest": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396",
+ "device_contexts": {
+  ".": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "cache": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "shared_prefs": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "shared_prefs/b3nac.injuredandroid.encrypted.xml": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "files": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "code_cache": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "app_sslcache": "u:object_r:app_data_file:s0:c150,c256,c512,c768",
+  "databases": "u:object_r:app_data_file:s0:c150,c256,c512,c768"
+ },
+ "method": "su 0 tar -cf - -C /data/data <package> streamed by adb exec-out to the run-owned host directory",
+ "covers": [
+  "everything under /data/data/<package> (databases, shared_prefs, files, cache, code_cache) with names, sizes, modes, numeric owner ids and sha256 per file",
+  "SELinux contexts are recorded in this manifest (tar does not store them)"
+ ],
+ "cannot_preserve": [
+  "Android Keystore keys (for example the AndroidX master key behind EncryptedSharedPreferences): they live outside the app data directory and are deleted when data is cleared or the app is uninstalled, so restored encrypted files may be unreadable by the app",
+  "runtime permission grants and app-ops (recorded, not restored)",
+  "the app's uid after an uninstall/reinstall (ownership is re-mapped on restore)",
+  "running process state, notifications, accounts, external-storage data outside /data/data"
+ ],
+ "restore_method": "me.py restore --backup <this file>: snapshot current data, force-stop, replace the data directory contents from the tar, re-apply owner/mode/SELinux context mapped to the current uid, verify against inventory.json",
+ "note": "a checksum proves the archive is unchanged and readable; it does not prove a restore works. Restoration is verified separately against the inventory."
+}

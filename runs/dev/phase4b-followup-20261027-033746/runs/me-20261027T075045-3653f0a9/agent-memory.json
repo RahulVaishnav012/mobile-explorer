@@ -1,0 +1,45 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261027T075045-3653f0a9",
+ "package": "me.fixture.statelab",
+ "mode": "agent_led",
+ "updated": "2026-10-27T07:52:41-0400",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 3,
+ "decisions": 1,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|me.fixture.statelab:id/list|0": [
+   0,
+   0
+  ]
+ },
+ "stop": null,
+ "termination": {
+  "reason": "idle_timeout",
+  "detail": "no request for 60s; memory saved, the frontier is NOT exhausted; resume with agent resume"
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.statelab.json",
+  "target": "me.fixture.statelab",
+  "deny_pattern": null,
+  "dialog_actions": [
+   {
+    "label": "^Close sheet$",
+    "window_kinds": [
+     "bottom_sheet"
+    ],
+    "note": "dismisses the fixture's bottom sheet; local, non-consequential"
+   }
+  ]
+ }
+}

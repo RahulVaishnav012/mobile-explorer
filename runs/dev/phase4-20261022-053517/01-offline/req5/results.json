@@ -1,0 +1,130 @@
+{
+ "results": [
+  {
+   "name": "Q0 candidate action types: tap, menu, scroll, back, input, dialog",
+   "passed": true,
+   "info": {
+    "action_types": [
+     "back",
+     "input",
+     "tap",
+     "scroll"
+    ]
+   }
+  },
+  {
+   "name": "Q1 text input policy: allow-list, synthetic values, sensitive/password/ambiguous refused, off by default",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q2 text input in exploration: typed once, recorded (field, rule, attempt, observed result), nothing submitted, never in dialogs",
+   "passed": true,
+   "info": {
+    "typed": [
+     [
+      "HOME",
+      "id/field",
+      "ME-test-1"
+     ]
+    ],
+    "observed": "ME-test-1"
+   }
+  },
+  {
+   "name": "Q3 observe type step uses the same policy; the engine refuses non-synthetic values",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q4 supported dialogs operated; ambiguous, consequential, form and permission dialogs blocked and reported",
+   "passed": true,
+   "info": {
+    "supported": 1,
+    "blocked": 3,
+    "reasons": [
+     "no clearly understood, non-consequential action is offered",
+     "the dialog contains a text field",
+     "the dialog text suggests a consequential or unclear choice"
+    ]
+   }
+  },
+  {
+   "name": "Q5 exploration memory: states, per-state action tables, attempted/successful/failed/skipped, dead ends, loops, ineffective, repeated, stop reasons",
+   "passed": true,
+   "info": {
+    "states": 4,
+    "actions": 9,
+    "dead_ends": 2,
+    "ineffective": 1
+   }
+  },
+  {
+   "name": "Q6 bounded retries (positioning only), no resend of a sent action, BACK candidates",
+   "passed": true,
+   "info": {
+    "retried_attempts": 2
+   }
+  },
+  {
+   "name": "Q7 interruption keeps the frontier; resumption validates root, replays the verified path, never repeats unknown-delivery actions",
+   "passed": true,
+   "info": {
+    "replayed": 1,
+    "union_families": 5,
+    "full_families": 6
+   }
+  },
+  {
+   "name": "Q8 resumption limitations reported with a preserved frontier",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q9 limits: defaults uncapped, optional limits retained, pending work preserved",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q10 exit criterion: reproducible traversal of controlled graphs, transitions and backtracking, no loops",
+   "passed": true,
+   "info": {
+    "g-basic": {
+     "families": 6,
+     "edges": 12,
+     "backtracks": 5
+    },
+    "g-memory": {
+     "families": 4,
+     "edges": 8,
+     "backtracks": 3
+    },
+    "g-form": {
+     "families": 2,
+     "edges": 2,
+     "backtracks": 1
+    },
+    "g-dialogs": {
+     "families": 5,
+     "edges": 10,
+     "backtracks": 4
+    },
+    "g-counter": {
+     "families": 3,
+     "edges": 4,
+     "backtracks": 2
+    }
+   }
+  },
+  {
+   "name": "Q11 mutation checks for input, dialog, retry and in-flight rules",
+   "passed": true,
+   "info": {
+    "sensitive_label_check_removed": true,
+    "dialog_always_supported": true,
+    "retry_resends": true,
+    "inflight_not_marked": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "written": "2026-11-24: generic library signatures for static APK analysis. Names are widely used libraries only; no application name or package. A match is EVIDENCE (a candidate, or corroborated by a second kind of evidence), not a verified dependency. Package prefixes have at most four segments because the scanner groups defined classes to four.",
+ "libraries": [
+  {
+   "name": "AndroidX Core / AppCompat",
+   "package_prefixes": [
+    "androidx/core",
+    "androidx/appcompat"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.core_",
+    "^androidx\\.appcompat_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Activity / Fragment",
+   "package_prefixes": [
+    "androidx/activity",
+    "androidx/fragment"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.activity_",
+    "^androidx\\.fragment_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Lifecycle",
+   "package_prefixes": [
+    "androidx/lifecycle"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.lifecycle_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Navigation",
+   "package_prefixes": [
+    "androidx/navigation"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.navigation_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Room",
+   "package_prefixes": [
+    "androidx/room"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.room_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "databases/"
+   ],
+   "notes": "the storage pattern is only a hint: any app may keep databases"
+  },
+  {
+   "name": "AndroidX WorkManager",
+   "package_prefixes": [
+    "androidx/work"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.work_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "androidx\\.work",
+    "workdb"
+   ]
+  },
+  {
+   "name": "AndroidX DataStore",
+   "package_prefixes": [
+    "androidx/datastore"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.datastore_"
+   ],
+   "native_lib_patterns": [
+    "libdatastore_shared_counter"
+   ],
+   "storage_name_patterns": [
+    "datastore"
+   ]
+  },
+  {
+   "name": "AndroidX Compose UI",
+   "package_prefixes": [
+    "androidx/compose/ui",
+    "androidx/compose/runtime",
+    "androidx/compose/foundation",
+    "androidx/compose/material3",
+    "androidx/compose/material"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.compose\\."
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Startup / ProfileInstaller",
+   "package_prefixes": [
+    "androidx/startup",
+    "androidx/profileinstaller"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.startup_",
+    "^androidx\\.profileinstaller_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "profileinstalled"
+   ]
+  },
+  {
+   "name": "AndroidX Paging",
+   "package_prefixes": [
+    "androidx/paging"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.paging_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Security Crypto (EncryptedSharedPreferences)",
+   "package_prefixes": [
+    "androidx/security/crypto"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.security_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "androidx_security_crypto"
+   ],
+   "notes": "use of Keystore-backed storage is not shown by the library's presence"
+  },
+  {
+   "name": "AndroidX Graphics Path",
+   "package_prefixes": [
+    "androidx/graphics/path"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.graphics_"
+   ],
+   "native_lib_patterns": [
+    "libandroidx\\.graphics\\.path"
+   ],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "AndroidX Camera / Media3 / Biometric / WebKit",
+   "package_prefixes": [
+    "androidx/camera",
+    "androidx/media3",
+    "androidx/biometric",
+    "androidx/webkit"
+   ],
+   "version_file_patterns": [
+    "^androidx\\.(camera|media3|biometric|webkit)"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Kotlin standard library",
+   "package_prefixes": [
+    "kotlin"
+   ],
+   "version_file_patterns": [
+    "^org\\.jetbrains\\.kotlin_kotlin-stdlib",
+    "kotlin-stdlib"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Kotlinx coroutines",
+   "package_prefixes": [
+    "kotlinx/coroutines"
+   ],
+   "version_file_patterns": [
+    "kotlinx-coroutines"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Kotlinx serialization / datetime",
+   "package_prefixes": [
+    "kotlinx/serialization",
+    "kotlinx/datetime"
+   ],
+   "version_file_patterns": [
+    "kotlinx-serialization",
+    "kotlinx-datetime"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "OkHttp / Okio",
+   "package_prefixes": [
+    "okhttp3",
+    "okio"
+   ],
+   "version_file_patterns": [
+    "okhttp",
+    "okio"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Retrofit",
+   "package_prefixes": [
+    "retrofit2"
+   ],
+   "version_file_patterns": [
+    "retrofit"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Moshi / Gson",
+   "package_prefixes": [
+    "com/squareup/moshi",
+    "com/google/gson"
+   ],
+   "version_file_patterns": [
+    "moshi",
+    "gson"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Ktor client",
+   "package_prefixes": [
+    "io/ktor"
+   ],
+   "version_file_patterns": [
+    "ktor"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "gRPC",
+   "package_prefixes": [
+    "io/grpc"
+   ],
+   "version_file_patterns": [
+    "grpc"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Coil / Glide / Picasso",
+   "package_prefixes": [
+    "coil",
+    "coil3",
+    "com/bumptech/glide",
+    "com/squareup/picasso"
+   ],
+   "version_file_patterns": [
+    "coil",
+    "glide",
+    "picasso"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Dagger / Hilt / javax.inject",
+   "package_prefixes": [
+    "dagger",
+    "javax/inject"
+   ],
+   "version_file_patterns": [
+    "dagger",
+    "hilt"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Koin",
+   "package_prefixes": [
+    "org/koin"
+   ],
+   "version_file_patterns": [
+    "koin"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Firebase Crashlytics",
+   "package_prefixes": [
+    "com/google/firebase/crashlytics"
+   ],
+   "version_file_patterns": [
+    "firebase-crashlytics"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "crashlytics"
+   ]
+  },
+  {
+   "name": "Firebase Analytics / Google Analytics",
+   "package_prefixes": [
+    "com/google/firebase/analytics"
+   ],
+   "version_file_patterns": [
+    "firebase-analytics",
+    "play-services-measurement"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "measurement"
+   ],
+   "notes": "Google Analytics classes live under com/google/android/gms, which the four-segment grouping cannot separate; the version file is the evidence for them"
+  },
+  {
+   "name": "Firebase Cloud Messaging",
+   "package_prefixes": [
+    "com/google/firebase/messaging"
+   ],
+   "version_file_patterns": [
+    "firebase-messaging"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "fcm"
+   ]
+  },
+  {
+   "name": "Firebase Performance",
+   "package_prefixes": [
+    "com/google/firebase/perf"
+   ],
+   "version_file_patterns": [
+    "firebase-perf"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "fireperf",
+    "frc_"
+   ]
+  },
+  {
+   "name": "Firebase Installations / Sessions / Heartbeat",
+   "package_prefixes": [
+    "com/google/firebase/installations",
+    "com/google/firebase/sessions",
+    "com/google/firebase/heartbeatinfo"
+   ],
+   "version_file_patterns": [
+    "firebase-installations",
+    "firebase-sessions"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "firebase",
+    "heartbeat",
+    "session"
+   ]
+  },
+  {
+   "name": "Firebase Remote Config",
+   "package_prefixes": [
+    "com/google/firebase/remoteconfig"
+   ],
+   "version_file_patterns": [
+    "firebase-config"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Firebase core / components",
+   "package_prefixes": [
+    "com/google/firebase/components",
+    "com/google/firebase/provider"
+   ],
+   "version_file_patterns": [
+    "^com\\.google\\.firebase_firebase-(common|components)"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Google Play services (gms, all components)",
+   "package_prefixes": [
+    "com/google/android/gms"
+   ],
+   "version_file_patterns": [
+    "play-services-(basement|base|tasks)"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Google Data Transport",
+   "package_prefixes": [
+    "com/google/android/datatransport"
+   ],
+   "version_file_patterns": [
+    "transport-(api|runtime|backend)"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "datatransport"
+   ]
+  },
+  {
+   "name": "Material Components",
+   "package_prefixes": [
+    "com/google/android/material"
+   ],
+   "version_file_patterns": [
+    "^com\\.google\\.android\\.material_"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Google Play Core / Review / Install referrer",
+   "package_prefixes": [
+    "com/google/android/play",
+    "com/android/installreferrer"
+   ],
+   "version_file_patterns": [
+    "play-core",
+    "installreferrer"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Protocol Buffers",
+   "package_prefixes": [
+    "com/google/protobuf"
+   ],
+   "version_file_patterns": [
+    "protobuf"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Lottie",
+   "package_prefixes": [
+    "com/airbnb/lottie"
+   ],
+   "version_file_patterns": [
+    "lottie"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "ZXing",
+   "package_prefixes": [
+    "com/google/zxing"
+   ],
+   "version_file_patterns": [
+    "zxing"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Timber / SLF4J",
+   "package_prefixes": [
+    "timber",
+    "org/slf4j"
+   ],
+   "version_file_patterns": [
+    "timber",
+    "slf4j"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "RxJava / RxAndroid",
+   "package_prefixes": [
+    "io/reactivex",
+    "rx"
+   ],
+   "version_file_patterns": [
+    "rxjava",
+    "rxandroid"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "SQLCipher",
+   "package_prefixes": [
+    "net/sqlcipher",
+    "net/zetetic"
+   ],
+   "version_file_patterns": [
+    "sqlcipher"
+   ],
+   "native_lib_patterns": [
+    "libsqlcipher"
+   ],
+   "storage_name_patterns": [],
+   "notes": "encrypted databases cannot be read by the storage tools"
+  },
+  {
+   "name": "React Native / Hermes",
+   "package_prefixes": [
+    "com/facebook/react",
+    "com/facebook/hermes"
+   ],
+   "version_file_patterns": [
+    "react-native",
+    "hermes"
+   ],
+   "native_lib_patterns": [
+    "libhermes",
+    "libreactnative"
+   ],
+   "storage_name_patterns": [],
+   "notes": "JavaScript bundles are only string-scanned"
+  },
+  {
+   "name": "Flutter engine",
+   "package_prefixes": [
+    "io/flutter"
+   ],
+   "version_file_patterns": [
+    "flutter"
+   ],
+   "native_lib_patterns": [
+    "libflutter"
+   ],
+   "storage_name_patterns": [],
+   "notes": "Dart code is compiled to native code and only string-scanned"
+  },
+  {
+   "name": "Chromium WebView glue / Conscrypt / JNA",
+   "package_prefixes": [
+    "org/chromium",
+    "org/conscrypt",
+    "com/sun/jna"
+   ],
+   "version_file_patterns": [
+    "conscrypt",
+    "jna"
+   ],
+   "native_lib_patterns": [
+    "libconscrypt",
+    "libjnidispatch"
+   ],
+   "storage_name_patterns": []
+  },
+  {
+   "name": "Firebase Authentication",
+   "package_prefixes": [
+    "com/google/firebase/auth"
+   ],
+   "version_file_patterns": [
+    "^firebase-auth$",
+    "firebase-auth-interop"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "firebaseauth",
+    "firebase_auth"
+   ]
+  },
+  {
+   "name": "Firebase Realtime Database / Firestore",
+   "package_prefixes": [
+    "com/google/firebase/database",
+    "com/google/firebase/firestore"
+   ],
+   "version_file_patterns": [
+    "^firebase-database",
+    "^firebase-firestore"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": [
+    "firestore",
+    "firebase_database"
+   ]
+  },
+  {
+   "name": "Kotlin Android extensions / ktx modules",
+   "package_prefixes": [
+    "kotlinx/android"
+   ],
+   "version_file_patterns": [
+    "kotlin-android-extensions"
+   ],
+   "native_lib_patterns": [],
+   "storage_name_patterns": []
+  }
+ ]
+}

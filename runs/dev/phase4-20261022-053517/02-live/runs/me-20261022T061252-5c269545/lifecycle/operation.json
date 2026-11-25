@@ -1,0 +1,243 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "backup",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "me.fixture.statelab/.MainActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "manifest": "/home/kali/.me-runs/me-20261022T061252-5c269545/lifecycle/backup/20261022T061257-backup/backup.json",
+  "dir": "/home/kali/.me-runs/me-20261022T061252-5c269545/lifecycle/backup/20261022T061257-backup",
+  "tar": "/home/kali/.me-runs/me-20261022T061252-5c269545/lifecycle/backup/20261022T061257-backup/com.wdiodemoapp.tar",
+  "tar_sha256": "291292f4ab55d1271bc0e10de8e20f8a0108a2152047dbcc5c5fedbacd712def",
+  "tar_bytes": 1420800,
+  "members": 45,
+  "regular_files": 21,
+  "inventory_digest": "b7f3fb596a1a2682dec756ccbc2c5d6a82d85bceb8bcafdff874e654956990b8",
+  "entries": [
+   ".",
+   "app_textures",
+   "app_webview",
+   "app_webview/Cookies",
+   "app_webview/Cookies-journal",
+   "app_webview/GPUCache",
+   "app_webview/GPUCache/index",
+   "app_webview/GPUCache/index-dir",
+   "app_webview/GPUCache/index-dir/the-real-index",
+   "app_webview/Web Data",
+   "app_webview/Web Data-journal",
+   "app_webview/blob_storage",
+   "app_webview/blob_storage/fb6b0825-a8cd-405f-b6c6-ddb3683ae4bf",
+   "app_webview/metrics_guid",
+   "app_webview/pref_store",
+   "app_webview/variations_seed_new",
+   "app_webview/variations_stamp",
+   "app_webview/webview_data.lock",
+   "cache",
+   "cache/ExponentAsset-6e435534bd35da5fef04168860a9b8fa.ttf",
+   "cache/WebView",
+   "cache/WebView/Crash Reports",
+   "cache/WebView/Crashpad",
+   "cache/WebView/Crashpad/attachments",
+   "cache/WebView/Crashpad/completed",
+   "cache/WebView/Crashpad/new",
+   "cache/WebView/Crashpad/pending",
+   "cache/WebView/Crashpad/settings.dat",
+   "cache/WebView/SafeBrowsing",
+   "cache/org.chromium.android_webview",
+   "cache/org.chromium.android_webview/Code Cache",
+   "cache/org.chromium.android_webview/Code Cache/js",
+   "cache/org.chromium.android_webview/Code Cache/js/index",
+   "cache/org.chromium.android_webview/Code Cache/js/index-dir",
+   "cache/org.chromium.android_webview/Code Cache/js/index-dir/the-real-index",
+   "cache/org.chromium.android_webview/index",
+   "cache/org.chromium.android_webview/index-dir",
+   "cache/org.chromium.android_webview/index-dir/the-real-index",
+   "code_cache",
+   "files",
+   "files/profileInstalled",
+   "files/profileinstaller_profileWrittenFor_lastUpdateTime.dat",
+   "shared_prefs",
+   "shared_prefs/WebViewChromiumPrefs.xml",
+   "shared_prefs/expo.modules.kotlin.PersistentDataManager.xml"
+  ]
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "me.fixture.statelab/.MainActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.6
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "inventory_before_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  },
+  {
+   "step": "backup_tar",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "backup_tarinfo",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "inventory_after_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.6
+  },
+  {
+   "step": "backup_read_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.93
+  },
+  {
+   "step": "backup_manifest_0",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "backup_verify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.48
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "tar_command_exit_zero",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "check": "tar_readable_without_problems",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "data_unchanged_while_copying(device inventory before == after)",
+   "expected": "b7f3fb596a1a2682dec756ccbc2c5d6a82d85bceb8bcafdff874e654956990b8",
+   "observed": "b7f3fb596a1a2682dec756ccbc2c5d6a82d85bceb8bcafdff874e654956990b8",
+   "ok": true
+  },
+  {
+   "check": "backup_matches_device_data(paths, types, sizes, modes, owners, sha256)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backup_verified_after_write(readable, sha256, size, inventory re-derived from the tar)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

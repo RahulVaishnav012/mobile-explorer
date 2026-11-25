@@ -1,0 +1,6 @@
+{"expect_texts": ["NOT FOLLOWING", "Compose"],
+ "expect_absent": ["FOLLOWING Compose"],
+ "auth_state_before": {"state": "unknown", "evidence_texts": []},
+ "auth_state_after": {"state": "unknown", "evidence_texts": []},
+ "preconditions": ["the Compose item is saved and Compose is followed (end of record nia-follow-bookmark-saved, run ...T022257-94379497)", "Saved tab open listing one item with control Unbookmark", "pre-existing: topic UI followed before these sessions (not changed by the undo)"],
+ "notes": "undo sequence of a separate session (run ...T022519-cee087bc): remove the bookmark, return through the Interests tab to the Compose topic page, unfollow Compose. Not merged with the follow session."}

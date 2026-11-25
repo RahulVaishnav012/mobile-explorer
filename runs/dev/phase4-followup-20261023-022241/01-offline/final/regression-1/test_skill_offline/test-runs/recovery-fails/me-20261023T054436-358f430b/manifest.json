@@ -1,0 +1,77 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261023T054436-358f430b",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-23T05:44:36-0400",
+ "finished_at": "2026-10-23T05:44:36-0400",
+ "status": "partial",
+ "termination_reason": "recovery_failed",
+ "errors": [],
+ "engine": "simulated",
+ "authorized": false,
+ "target": {
+  "package": "com.sim.app",
+  "activity": null
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": null,
+  "settle_seconds": 0.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": null,
+  "sdk_root": null,
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": null,
+  "runs_dir": "/tmp/me-reg-1792748622/test_skill_offline/test-runs/recovery-fails",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "states": 4,
+  "actions_attempted": 3,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 3,
+   "skipped_unrestorable": 3
+  },
+  "backtracks": 0,
+  "restores": 1,
+  "max_depth_seen": 3,
+  "termination": {
+   "reason": "recovery_failed",
+   "detail": "could not return to S0003"
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3"
+ },
+ "strategy": "v1",
+ "exploration_settings": {
+  "auto_scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "policy": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "resume_from": null
+ }
+}

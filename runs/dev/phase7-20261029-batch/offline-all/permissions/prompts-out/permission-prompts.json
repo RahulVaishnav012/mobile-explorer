@@ -1,0 +1,39 @@
+{
+ "schema": "me.permission-prompts/1",
+ "run": "me-20261029T024111-82c89a53",
+ "package": "com.sim.app",
+ "prompts": [
+  {
+   "transition": "T0011",
+   "action": "A0017",
+   "trigger_label": "Open perms",
+   "trigger_state": "S0001",
+   "prompt_window_package": "com.google.android.permissioncontroller",
+   "prompt_text": null,
+   "other_texts": [],
+   "options": [
+    {
+     "label": "Allow",
+     "resource_id": "id/permission_allow_button",
+     "role": "allow"
+    },
+    {
+     "label": "Don't allow",
+     "resource_id": "id/permission_deny_button",
+     "role": "deny"
+    }
+   ],
+   "category_inferred_from_text": null,
+   "operated": false,
+   "capture": "C0012",
+   "evidence": {
+    "screenshot": "captures/C0012.png",
+    "hierarchy": "captures/C0012.xml",
+    "transition": "transitions/T0011.json"
+   }
+  }
+ ],
+ "count": 1,
+ "meaning": "A prompt is a recorded permission window met while exploring. The explorer never operates one, so this records that a prompt appeared and what triggered it; it does not say what the app does after a decision. The category is inferred from the prompt text.",
+ "limitations": []
+}

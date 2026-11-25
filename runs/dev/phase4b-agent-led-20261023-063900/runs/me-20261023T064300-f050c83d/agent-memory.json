@@ -1,0 +1,64 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261023T064300-f050c83d",
+ "package": "me.fixture.statelab",
+ "mode": "agent_led",
+ "updated": "2026-10-23T06:45:38-0400",
+ "engine": "appium",
+ "final": false,
+ "current_state": "S0001",
+ "version": 7,
+ "decisions": 11,
+ "refusals": [
+  {
+   "rule": "view_required",
+   "detail": "open evidence.view with the image-reading tool and pass --seen <code>; a path in JSON is not proof of viewing",
+   "action": "scroll",
+   "element": null,
+   "at": "2026-10-23T06:41:02-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|me.fixture.statelab:id/list|0": null
+ },
+ "stop": {
+  "reason": "all three controls of the fixture screen were exercised; the list was only partly scrolled and its end is unconfirmed, so coverage stays unresolved",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "at": "2026-10-23T06:45:38-0400"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "all three controls of the fixture screen were exercised; the list was only partly scrolled and its end is unconfirmed, so coverage stays unresolved",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.statelab.json",
+  "target": "me.fixture.statelab",
+  "deny_pattern": null,
+  "dialog_actions": [
+   {
+    "label": "^Close sheet$",
+    "window_kinds": [
+     "bottom_sheet"
+    ],
+    "note": "dismisses the fixture's bottom sheet; local, non-consequential"
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "schema": "me.state/2",
+ "id": "S0010",
+ "family": "b6f2da770025441b",
+ "fingerprint": "b6f2da770025441b",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "b6f2da770025441b"
+ },
+ "package": "com.sim.app",
+ "activity": ".R9",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0017",
+ "elements": [],
+ "captures": [
+  "C0020"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "7acb905646b9870f",
+  "l2": "a0830e30a117f81f",
+  "l3": "4a63344b4612e32d",
+  "content_outside": "5ec9e9f67fcfae03",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".R9",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "323e48758d643546",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0010.png",
+ "hierarchy": "hierarchy/S0010.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 4,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "dead_end",
+ "actions": [
+  {
+   "n": 1,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0018",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "8821b77c8b4c55e8",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "to_family": "b6f2da770025441b",
+   "from_state": "S0001"
+  }
+ ]
+}

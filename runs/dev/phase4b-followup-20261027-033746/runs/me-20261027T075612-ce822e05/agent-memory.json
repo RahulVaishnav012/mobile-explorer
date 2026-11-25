@@ -1,0 +1,55 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261027T075612-ce822e05",
+ "package": "me.fixture.statelab",
+ "mode": "agent_led",
+ "updated": "2026-10-27T08:02:58-0400",
+ "engine": "appium",
+ "final": false,
+ "current_state": "S0001",
+ "version": 19,
+ "decisions": 18,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|me.fixture.statelab:id/list|0": null
+ },
+ "stop": {
+  "reason": "all six controls and BACK on both overlays exercised; the 30-row list scrolled to both ends (engine reported both); nothing pending",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "at": "2026-10-27T08:02:58-0400"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "all six controls and BACK on both overlays exercised; the 30-row list scrolled to both ends (engine reported both); nothing pending",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.statelab.json",
+  "target": "me.fixture.statelab",
+  "deny_pattern": null,
+  "dialog_actions": [
+   {
+    "label": "^Close sheet$",
+    "window_kinds": [
+     "bottom_sheet"
+    ],
+    "note": "dismisses the fixture's bottom sheet; local, non-consequential"
+   }
+  ]
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "7a66c2740b26f92c",
+ "fingerprint": "7a66c2740b26f92c",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "7a66c2740b26f92c"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tab_home",
+   "text": "Home",
+   "label": "Home",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "2788542ccf"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tab_page",
+   "text": "Page",
+   "label": "Page",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "9110b91b46"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tab_menu",
+   "text": "Menu",
+   "label": "Menu",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "1bceb3bdc7"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0006",
+  "C0010",
+  "C0011",
+  "C0012",
+  "C0013",
+  "C0014",
+  "C0015",
+  "C0016",
+  "C0017",
+  "C0018"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "d7558536c5b50e4d",
+  "l2": "396004aa228b60a7",
+  "l3": "584513bf0b0f575f",
+  "content_outside": "4c60795d569e9b50",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "2f34ee0723ef9a26",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 27,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "9c4a2be9551c6940",
+   "label": "Home",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "ineffective: the screen did not change",
+   "aid": "A0001",
+   "to": null,
+   "effect": "none",
+   "el": {
+    "key": "9c4a2be9551c6940",
+    "class": "android.widget.Button",
+    "resource_id": "id/tab_home",
+    "text": "Home",
+    "label": "Home",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "19ccc967d9e70b07",
+   "label": "Page",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0002",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "19ccc967d9e70b07",
+    "class": "android.widget.Button",
+    "resource_id": "id/tab_page",
+    "text": "Page",
+    "label": "Page",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "67bb8b81a51d45bc",
+   "label": "Menu",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0020",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "67bb8b81a51d45bc",
+    "class": "android.widget.Button",
+    "resource_id": "id/tab_menu",
+    "text": "Menu",
+    "label": "Menu",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

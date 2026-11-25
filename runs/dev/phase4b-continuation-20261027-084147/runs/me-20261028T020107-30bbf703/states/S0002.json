@@ -1,0 +1,459 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "947a558ecdea7745",
+ "fingerprint": "947a558ecdea7745",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "947a558ecdea7745"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0003",
+ "elements": [],
+ "captures": [
+  "C0008"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "a8c557a540bd074a",
+  "l2": "9f86d65599571fea",
+  "l3": "91ccf1ee69c24432",
+  "content_outside": "a9869a148e93844f",
+  "viewport": "de3b718c6978439b",
+  "order": "fb242b1dd491d77f",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "af0116834012de4b",
+   "containers": 1,
+   "viewport_items": 12
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "decision": "resumed",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView||0",
+   "axis": "none",
+   "stop": "static",
+   "resolved": true,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "no gesture changed the container's items on either axis (content fits, or the container is not gesture-scrollable)",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 24,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "carried_over_from": "me-20261028T010915-d31216cf",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "label": "Home",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0010",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "a3ef998b1a5d3a88",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Home",
+    "desc": "Home",
+    "bounds": [
+     0,
+     1869,
+     154,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "1fc7744e8d463619",
+   "label": "Webview",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1fc7744e8d463619",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Webview",
+    "desc": "Webview",
+    "bounds": [
+     154,
+     1869,
+     309,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "2081fcab1527878d",
+   "label": "Login",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "ineffective: the screen did not change",
+   "aid": "A0011",
+   "to": null,
+   "effect": "none",
+   "el": {
+    "key": "2081fcab1527878d",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Login",
+    "desc": "Login",
+    "bounds": [
+     309,
+     1869,
+     463,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "75993294c521db64",
+   "label": "Forms",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0012",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "75993294c521db64",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Forms",
+    "desc": "Forms",
+    "bounds": [
+     463,
+     1869,
+     617,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "18e10371e09f4b6a",
+   "label": "Swipe",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0022",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "18e10371e09f4b6a",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Swipe",
+    "desc": "Swipe",
+    "bounds": [
+     617,
+     1869,
+     771,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "type": "tap",
+   "key": "e7a0261d9b1542a9",
+   "label": "Drag",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0023",
+   "to": "S0005",
+   "effect": "navigation",
+   "el": {
+    "key": "e7a0261d9b1542a9",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Drag",
+    "desc": "Drag",
+    "bounds": [
+     771,
+     1869,
+     926,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "type": "tap",
+   "key": "cc0fdb4e2d728e8d",
+   "label": "Menu",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0024",
+   "to": "S0006",
+   "effect": "navigation",
+   "el": {
+    "key": "cc0fdb4e2d728e8d",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "",
+    "label": "Menu",
+    "desc": "Menu",
+    "bounds": [
+     926,
+     1869,
+     1080,
+     2025
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "type": "tap",
+   "key": "9c9c3d1e0930fd62",
+   "label": "button-login-container",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "9c9c3d1e0930fd62",
+    "class": "android.view.ViewGroup",
+    "resource_id": "",
+    "text": "",
+    "label": "button-login-container",
+    "desc": "button-login-container",
+    "bounds": [
+     267,
+     479,
+     512,
+     589
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "type": "tap",
+   "key": "c1753f82950302e3",
+   "label": "button-sign-up-container",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "c1753f82950302e3",
+    "class": "android.view.ViewGroup",
+    "resource_id": "",
+    "text": "",
+    "label": "button-sign-up-container",
+    "desc": "button-sign-up-container",
+    "bounds": [
+     513,
+     479,
+     813,
+     589
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "type": "tap",
+   "key": "23ea202f7e55111b",
+   "label": "Email",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "label or id suggests credentials, personal data or a consequential field",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "23ea202f7e55111b",
+    "class": "android.widget.EditText",
+    "resource_id": "RNE__Input__text-input",
+    "text": "Email",
+    "label": "Email",
+    "desc": "input-email",
+    "bounds": [
+     190,
+     750,
+     998,
+     874
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "type": "tap",
+   "key": "a98346bfc5551f3f",
+   "label": "Password",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "label or id suggests credentials, personal data or a consequential field",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "a98346bfc5551f3f",
+    "class": "android.widget.EditText",
+    "resource_id": "RNE__Input__text-input",
+    "text": "Password",
+    "label": "Password",
+    "desc": "input-password",
+    "bounds": [
+     190,
+     1000,
+     998,
+     1124
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "type": "tap",
+   "key": "08d239966599f56a",
+   "label": "button-LOGIN",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "08d239966599f56a",
+    "class": "android.view.ViewGroup",
+    "resource_id": "",
+    "text": "",
+    "label": "button-LOGIN",
+    "desc": "button-LOGIN",
+    "bounds": [
+     265,
+     1435,
+     815,
+     1572
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0025",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "path": [
+  {
+   "type": "tap",
+   "key": "2081fcab1527878d",
+   "ref": null,
+   "to_family": "947a558ecdea7745",
+   "from_state": "S0001"
+  }
+ ]
+}

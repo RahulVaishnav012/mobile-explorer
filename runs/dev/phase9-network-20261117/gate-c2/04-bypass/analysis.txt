@@ -1,0 +1,12 @@
+logcat events parsed: 16 | source_status collected
+== proxy flows with attribution
+  F0001 nl-5d59ki5a8-14  GET /api/items/42    plain_http status=200 server=200 attribution=verified evidence=['N0026']
+  F0002 nl-5e20qaxev-16  GET /api/items/43    decrypted  status=200 server=200 attribution=verified evidence=['N0040']
+== correlation classes: {'background': 43, 'temporally_associated': 3}
+   A0001 F0001 GET netlab.test:18081/api/items/42 200 background verified
+   A0003 F0002 GET netlab.test:18443/api/items/43 200 background verified
+== bypass: server saw [('nl-5dhq17lm4-15', '/api/items/44', '127.0.0.1:18081')] | proxy flow carrying that id: []
+   passive sockets: direct connections seen: {'direct_public_connections_seen': [], 'basis': 'none seen by the passive observer (which cannot see short connections)'}
+   route journal: [[18080, 18080], [18081, 18081]] restored | proxy journal: restored
+   system CA: applied_verified | target_app_https: {'state': 'captured_verified_target_traffic', 'decrypted_exchanges': 1, 'verified_as_target': 1, 'tls_failures': 24}
+== summary: {'status': 'restored', 'note': None} {'status': 'restored'} {'events': 46, 'proxy_flows': 2, 'decrypted_https': 1, 'plain_http': 1, 'tls_failures': 24, 'metadata_only_connections': 2, 'endpoints': 8, 'correlation': {'background': 43, 'temporally_associated': 3}}

@@ -1,0 +1,189 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-10-28T08:27:25-0400",
+ "run_id": "me-20261028T081844-230fd9ec",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase5-6-20261028-batch/02-live/runs/me-20261028T081844-230fd9ec",
+ "is_exploration": true,
+ "kind": "exploration",
+ "mode": "runtime-led depth-first search",
+ "engine": "appium",
+ "status": "partial",
+ "termination": {
+  "reason": "budget_actions",
+  "detail": "budget {'max_depth': None, 'max_actions': 14, 'max_states': None, 'max_seconds': None}"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.wdiodemoapp",
+  "launch_activity": "com.wdiodemoapp.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "android_release": "10",
+  "sdk_level": "29",
+  "model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-10-28T08:18:44-0400",
+  "finished_at": "2026-10-28T08:27:25-0400",
+  "duration_s": 521
+ },
+ "numbers": {
+  "states_discovered": 5,
+  "transitions_attempted": 14,
+  "transitions_completed": 14,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 33,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 16,
+  "containers_scanned": 4
+ },
+ "outcomes": {
+  "skipped_destructive": 13,
+  "no_change": 4,
+  "new_state": 4,
+  "skipped_input": 4,
+  "known_state": 6,
+  "skipped_budget": 16
+ },
+ "skipped_by_outcome": {
+  "skipped_destructive": 13,
+  "skipped_input": 4,
+  "skipped_budget": 16
+ },
+ "recovery": {
+  "restores": 6,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "routes": 3,
+  "direct": 3
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 20,
+  "blocked": 0
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0003",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "button-login-container",
+    "button-sign-up-container",
+    "Email",
+    "Password",
+    "button-LOGIN",
+    "Home"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0012",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "ME-test-1",
+    "OFF",
+    "Dropdown",
+    "Select an item...",
+    "button-Active",
+    "button-Inactive"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0023",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0004.png",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  },
+  {
+   "id": "S0005",
+   "depth": 4,
+   "parent": "S0004",
+   "via_action": "A0029",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0005.png",
+   "hierarchy": "hierarchy/S0005.xml",
+   "clickable_labels": [
+    "renew",
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 2205,
+  "device-logcat.txt": 69733,
+  "events.jsonl": 4996,
+  "run.log": 752
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "20 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": null,
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null
+}

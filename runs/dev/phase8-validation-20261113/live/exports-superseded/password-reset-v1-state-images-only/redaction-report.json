@@ -1,0 +1,39 @@
+{
+ "replacements": {
+  "password_field": 3,
+  "screenshot_rectangles": 4,
+  "secret_value": 9,
+  "masked_password": 4
+ },
+ "secret_values_given": 5,
+ "limits": [
+  "original (sealed) evidence is not modified; only copies are redacted",
+  "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+  "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+  "an empty replacement count is not proof that no secret was present"
+ ],
+ "secret_refs_missing": [],
+ "files": [
+  "states/S0001.json",
+  "hierarchy/S0001.xml",
+  "states/S0002.json",
+  "hierarchy/S0002.xml",
+  "states/S0003.json",
+  "hierarchy/S0003.xml",
+  "actions/actions.jsonl",
+  "transitions/T0001.json",
+  "transitions/T0002.json",
+  "transitions/T0003.json",
+  "transitions/T0004.json",
+  "transitions/T0005.json",
+  "workflow.json"
+ ],
+ "screenshots": [
+  "screenshots/S0001.png",
+  "screenshots/S0002.png",
+  "screenshots/S0003.png"
+ ],
+ "screenshots_not_exported": [],
+ "source_run": "me-20261113T051222-72191f01",
+ "note": "evidence copies for the workflow only; the source run is unchanged and may contain typed values"
+}

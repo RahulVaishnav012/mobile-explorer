@@ -1,0 +1,59 @@
+{
+ "results": [
+  {
+   "name": "P5-1 an exploration produces report.md, report.json and integrity.json; the figures are reconstructed from the evidence; only runs/<run-id>/ is created",
+   "passed": true,
+   "info": {
+    "states": 6,
+    "attempted": 11
+   }
+  },
+  {
+   "name": "P5-2 integrity: a changed, missing or added file is detected; a run without integrity.json is unverifiable, not intact",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-3 an interrupted run still produces a report that says it did not finish and lists what is open",
+   "passed": true,
+   "info": {
+    "limits": 4
+   }
+  },
+  {
+   "name": "P5-4 failed actions are preserved; damaged evidence is reported, not skipped silently",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-5 `report` rebuilds the report from the evidence into a new directory and never modifies the run",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-6 an agent-led run is sealed with a report and integrity record when it ends",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-7 device log filtering keeps the app's lines, fatal and ANR lines, and the most recent ones",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-8 an ordinary run creates no development-validation tree (ADR-ME-018)",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-9 an explicit limit is named in the report; a platform inventory can be attached to the report of a run",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P5-10 the report has a coverage summary with the true reason for each skip; its links resolve (also when rebuilt elsewhere); device logs are reported present or absent",
+   "passed": true,
+   "info": {}
+  }
+ ]
+}

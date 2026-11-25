@@ -1,0 +1,778 @@
+# logcat (main, system, crash buffers as dumped), last 6000 lines, filtered to lines that mention com.google.samples.apps.nowinandroid.demo.debug or its process ids [12315], plus FATAL EXCEPTION and ANR lines; 777 of 777 matching lines kept
+11-13 17:33:53.217  1986  2855 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} from uid 2000
+11-13 17:33:53.406  1986  2015 I ActivityManager: Start proc 12315:com.google.samples.apps.nowinandroid.demo.debug/u0a156 for activity {com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}
+11-13 17:33:53.407 12315 12315 I roid.demo.debu: Late-enabling -Xcheck:jni
+11-13 17:33:53.418 12315 12315 E roid.demo.debu: Unknown bits set in runtime_flags: 0x8000
+11-13 17:33:53.418 12315 12315 W roid.demo.debu: Unexpected CPU variant for X86 using defaults: x86_64
+11-13 17:33:53.825 12315 12315 W roid.demo.debu: Class com.google.android.gms.common.api.internal.BackgroundDetector failed lock verification and will run slower.
+11-13 17:33:53.825 12315 12315 W roid.demo.debu: Common causes for lock verification issues are non-optimized dex code
+11-13 17:33:53.825 12315 12315 W roid.demo.debu: and incorrect proguard optimizations.
+11-13 17:33:54.034 12315 12315 D SessionsDependencies: Dependency to CRASHLYTICS added.
+11-13 17:33:54.050 12315 12315 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-13 17:33:54.224 12315 12315 D FirebaseSessions: Initializing Firebase Sessions SDK.
+11-13 17:33:54.234 12315 12315 W roid.demo.debu: Class com.google.android.gms.tasks.zzw failed lock verification and will run slower.
+11-13 17:33:54.235 12315 12315 W roid.demo.debu: Class com.google.android.gms.tasks.zzr failed lock verification and will run slower.
+11-13 17:33:54.278 12315 12315 I FirebaseCrashlytics: Initializing Firebase Crashlytics 19.3.0 for com.google.samples.apps.nowinandroid.demo.debug
+11-13 17:33:54.302 12315 12315 D SessionsDependencies: Subscriber CRASHLYTICS registered.
+11-13 17:33:54.307 12315 12346 W roid.demo.debu: Class com.google.android.gms.dynamite.zzb failed lock verification and will run slower.
+11-13 17:33:54.307 12315 12346 W roid.demo.debu: Class com.google.android.gms.dynamite.zza failed lock verification and will run slower.
+11-13 17:33:54.310 12315 12315 W roid.demo.debu: Class com.google.android.gms.tasks.zzn failed lock verification and will run slower.
+11-13 17:33:54.311 12315 12315 W roid.demo.debu: Class com.google.android.gms.tasks.zzm failed lock verification and will run slower.
+11-13 17:33:54.311 12315 12315 W roid.demo.debu: Class com.google.android.gms.tasks.zzl failed lock verification and will run slower.
+11-13 17:33:54.312 12315 12315 W roid.demo.debu: Class com.google.android.gms.tasks.zzh failed lock verification and will run slower.
+11-13 17:33:54.312 12315 12346 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:127 and remote module com.google.android.gms.measurement.dynamite:15
+11-13 17:33:54.312 12315 12346 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+11-13 17:33:54.327 12315 12347 W roid.demo.debu: Class com.google.android.gms.tasks.zzj failed lock verification and will run slower.
+11-13 17:33:54.350 12315 12315 I FirebaseInitProvider: FirebaseApp initialization successful
+11-13 17:33:54.359 12315 12315 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+11-13 17:33:54.360 12315 12347 I FirebaseCrashlytics: No version control information found
+11-13 17:33:54.369 12315 12354 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+11-13 17:33:54.378 12315 12315 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+11-13 17:33:54.378 12315 12315 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+11-13 17:33:54.384 12315 12362 D WM-ForceStopRunnable: The default process name was not specified.
+11-13 17:33:54.385 12315 12362 D WM-ForceStopRunnable: Performing cleanup operations.
+11-13 17:33:54.402 12315 12363 I FA      : App measurement deactivated via the manifest
+11-13 17:33:54.403 12315 12363 I FA      : App measurement initialized, version: 106000
+11-13 17:33:54.403 12315 12363 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-13 17:33:54.404 12315 12363 I FA      : To enable faster debug mode event logging run:
+11-13 17:33:54.404 12315 12363 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.samples.apps.nowinandroid.demo.debug
+11-13 17:33:54.413 12315 12363 E FA      : Invalid google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI. provided id: Your:App:Id
+11-13 17:33:54.419 12315 12362 D WM-ForceStopRunnable: Application was force-stopped, rescheduling.
+11-13 17:33:54.425 12315 12369 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+11-13 17:33:54.426 12315 12369 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+11-13 17:33:54.435 12315 12369 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-13 17:33:54.410 12315 12315 W RenderThread: type=1400 audit(0.0:74): avc: denied { write } for name="property_service" dev="tmpfs" ino=8492 scontext=u:r:untrusted_app:s0:c156,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.google.samples.apps.nowinandroid.demo.debug
+11-13 17:33:54.475 12315 12369 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: Settings request failed.
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: java.net.ConnectException: Failed to connect to firebase-settings.crashlytics.com/2404:6800:4000:1006::5e:443
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:131)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:90)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:30)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.network.HttpGetRequest.execute(HttpGetRequest.java:80)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.settings.DefaultSettingsSpiCall.invoke(DefaultSettingsSpiCall.java:114)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.settings.SettingsController$1.lambda$then$0$com-google-firebase-crashlytics-internal-settings-SettingsController$1(SettingsController.java:204)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.settings.SettingsController$1$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-13 17:33:54.480 12315 12353 E FirebaseCrashlytics: 	at java.lang.Thread.run(Thread.java:919)
+11-13 17:33:54.482 12315 12369 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-13 17:33:54.491 12315 12371 D WM-SystemJobScheduler: Scheduling work ID 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038Job ID 2
+11-13 17:33:54.501 12315 12371 D WM-GreedyScheduler: Starting tracking for 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038
+11-13 17:33:54.520 12315 12362 D WM-ConstraintTracker: NetworkStateTracker24: initial state = NetworkState(isConnected=true, isValidated=true, isMetered=false, isNotRoaming=true)
+11-13 17:33:54.520 12315 12362 D WM-NetworkStateTracker: Registering network callback
+11-13 17:33:54.529 12315 12374 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps SignalStrength: -30]
+11-13 17:33:54.531 12315 12362 D WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+11-13 17:33:54.531 12315 12362 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0)
+11-13 17:33:54.536 12315 12362 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->peekLong(JZ)J (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->pokeLong(JJZ)V (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->pokeInt(JIZ)V (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->peekInt(JZ)I (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->pokeByteArray(J[BII)V (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->peekByteArray(J[BII)V (greylist, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->objectFieldOffset(Ljava/lang/reflect/Field;)J (greylist,core-platform-api, reflection, allowed)
+11-13 17:33:54.568 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->arrayBaseOffset(Ljava/lang/Class;)I (greylist,core-platform-api, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->arrayIndexScale(Ljava/lang/Class;)I (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden field Ljava/nio/Buffer;->address:J (greylist, reflection, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:54.569 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:54.583 12315 12354 W roid.demo.debu: Class com.google.android.gms.tasks.zzi failed lock verification and will run slower.
+11-13 17:33:54.585 12315 12347 W InstallationId: Error getting authentication token.
+11-13 17:33:54.585 12315 12347 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-13 17:33:54.585 12315 12347 W InstallationId: 	at java.lang.Thread.run(Thread.java:919)
+11-13 17:33:54.589 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:54.589 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:54.600 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:54.600 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:54.606 12315 12338 D SessionConfigFetcher: Fetching settings from server.
+11-13 17:33:54.618 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:54.632 12315 12315 D StrictMode: StrictMode policy violation; ~duration=26 ms: android.os.strictmode.DiskReadViolation
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1556)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:69)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:73)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:7246)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:281)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at java.io.File.exists(File.java:815)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:645)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:636)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:592)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:787)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:439)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:178)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.getMetadataClient(RemoteConfigComponent.java:313)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.get(RemoteConfigComponent.java:169)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.isFirebaseRemoteConfigAvailable(RemoteConfigManager.java:401)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.triggerRemoteConfigFetchIfNecessary(RemoteConfigManager.java:337)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getRemoteConfigValue(RemoteConfigManager.java:301)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getBoolean(RemoteConfigManager.java:213)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getRemoteConfigBoolean(ConfigResolver.java:867)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getIsExperimentTTIDEnabled(ConfigResolver.java:826)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.firebase.perf.metrics.AppStartTrace.onActivityResumed(AppStartTrace.java:355)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.Application.dispatchActivityResumed(Application.java:436)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.Activity.dispatchActivityResumed(Activity.java:1265)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.Activity.onResume(Activity.java:1789)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.google.samples.apps.nowinandroid.MainActivity.onResume(MainActivity.kt:179)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1446)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.Activity.performResume(Activity.java:7939)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:4195)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ActivityThread.handleResumeActivity(ActivityThread.java:4237)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.servertransaction.ResumeActivityItem.execute(ResumeActivityItem.java:52)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:176)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:97)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2016)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.os.Looper.loop(Looper.java:214)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+11-13 17:33:54.632 12315 12315 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+11-13 17:33:54.634 12315 12363 W roid.demo.debu: Class com.google.android.gms.common.internal.BaseGmsClient failed lock verification and will run slower.
+11-13 17:33:54.636 12315 12363 W roid.demo.debu: Class com.google.android.gms.common.internal.GmsClientSupervisor failed lock verification and will run slower.
+11-13 17:33:54.637 12315 12363 W roid.demo.debu: Class com.google.android.gms.common.internal.zzs failed lock verification and will run slower.
+11-13 17:33:54.645 12315 12315 D StrictMode: StrictMode policy violation; ~duration=25 ms: android.os.strictmode.DiskReadViolation
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1556)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:261)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.SharedPreferencesImpl.getLong(SharedPreferencesImpl.java:314)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.remoteconfig.internal.ConfigMetadataClient.getFetchTimeoutInSeconds(ConfigMetadataClient.java:92)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.getFrcBackendApiClient(RemoteConfigComponent.java:264)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.getFetchHandler(RemoteConfigComponent.java:278)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.get(RemoteConfigComponent.java:190)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.isFirebaseRemoteConfigAvailable(RemoteConfigManager.java:401)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.triggerRemoteConfigFetchIfNecessary(RemoteConfigManager.java:337)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getRemoteConfigValue(RemoteConfigManager.java:301)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getBoolean(RemoteConfigManager.java:213)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getRemoteConfigBoolean(ConfigResolver.java:867)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getIsExperimentTTIDEnabled(ConfigResolver.java:826)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.firebase.perf.metrics.AppStartTrace.onActivityResumed(AppStartTrace.java:355)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.Application.dispatchActivityResumed(Application.java:436)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.Activity.dispatchActivityResumed(Activity.java:1265)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.Activity.onResume(Activity.java:1789)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.google.samples.apps.nowinandroid.MainActivity.onResume(MainActivity.kt:179)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1446)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.Activity.performResume(Activity.java:7939)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:4195)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.ActivityThread.handleResumeActivity(ActivityThread.java:4237)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.servertransaction.ResumeActivityItem.execute(ResumeActivityItem.java:52)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:176)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:97)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2016)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.os.Looper.loop(Looper.java:214)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+11-13 17:33:54.645 12315 12315 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+11-13 17:33:54.649 12315 12358 E SessionConfigFetcher: Error failing to fetch the remote configs: Failed to connect to firebase-settings.crashlytics.com/2404:6800:4000:1006::5e:443
+11-13 17:33:54.650 12315 12363 W roid.demo.debu: Class com.google.android.gms.common.internal.zzp failed lock verification and will run slower.
+11-13 17:33:54.651 12315 12343 D LifecycleServiceBinder: Binding service to application.
+11-13 17:33:54.659 12315 12338 D SessionLifecycleClient: Queued message 1. Queue size 1
+11-13 17:33:54.827 12315 12315 W roid.demo.debu: Accessing hidden method Landroid/view/View;->getViewRootImpl()Landroid/view/ViewRootImpl; (greylist, reflection, allowed)
+11-13 17:33:54.827 12315 12315 W roid.demo.debu: Accessing hidden field Landroid/view/View$AttachInfo;->mVisibleInsets:Landroid/graphics/Rect; (greylist, reflection, allowed)
+11-13 17:33:54.827 12315 12315 W roid.demo.debu: Accessing hidden field Landroid/view/ViewRootImpl;->mAttachInfo:Landroid/view/View$AttachInfo; (greylist, reflection, allowed)
+11-13 17:33:54.829 12315 12315 W roid.demo.debu: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (greylist, reflection, allowed)
+11-13 17:33:54.948 12315 12315 W roid.demo.debu: Accessing hidden field Landroid/content/res/Configuration;->windowConfiguration:Landroid/app/WindowConfiguration; (greylist, reflection, allowed)
+11-13 17:33:54.948 12315 12315 W roid.demo.debu: Accessing hidden method Landroid/app/WindowConfiguration;->getBounds()Landroid/graphics/Rect; (greylist, reflection, allowed)
+11-13 17:33:55.307 12315 12315 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=ForYou)])
+11-13 17:33:55.342 12315 12367 D HostConnection: HostConnection::get() New Host Connection established 0x7caaacaa06c0, tid 12367
+11-13 17:33:55.356 12315 12367 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+11-13 17:33:55.376 12315 12367 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-13 17:33:55.399 12315 12367 D EGL_emulation: eglCreateContext: 0x7caaacaa12a0: maj 3 min 1 rcv 4
+11-13 17:33:55.405 12315 12367 D EGL_emulation: eglMakeCurrent: 0x7caaacaa12a0: ver 3 1 (tinfo 0x7caa5933c3e0)
+11-13 17:33:55.406 12315 12367 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+11-13 17:33:55.406 12315 12367 E eglCodecCommon: glUtilsParamSize: unknow param 0x000082da
+11-13 17:33:55.415 12315 12367 W Gralloc3: mapper 3.x is not supported
+11-13 17:33:55.423 12315 12367 D HostConnection: createUnique: call
+11-13 17:33:55.424 12315 12367 D HostConnection: HostConnection::get() New Host Connection established 0x7caaacaa13e0, tid 12367
+11-13 17:33:55.433 12315 12367 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+11-13 17:33:55.434 12315 12367 D eglCodecCommon: allocate: Ask for block of size 0x1000
+11-13 17:33:55.434 12315 12367 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff704000 size 0x2000
+11-13 17:33:55.437 12315 12315 D SessionLifecycleService: Service bound to new client on process 12315
+11-13 17:33:55.447 12315 12315 W roid.demo.debu: Class com.google.android.gms.common.internal.zzc failed lock verification and will run slower.
+11-13 17:33:55.452 12315 12382 D SessionLifecycleService: App has not yet foregrounded. Using previously stored session.
+11-13 17:33:55.452 12315 12382 D SessionLifecycleService: Client android.os.Messenger@991ea2d bound at 21822546. Clients: 1
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->pokeByte(JB)V (greylist, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Llibcore/io/Memory;->peekByte(J)B (greylist, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getLong(Ljava/lang/Object;J)J (greylist,core-platform-api, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putLong(Ljava/lang/Object;JJ)V (greylist, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, reflection, allowed)
+11-13 17:33:55.497 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, reflection, allowed)
+11-13 17:33:55.500 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:55.500 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:55.501 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:55.501 12315 12351 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:55.516 12315 12362 W roid.demo.debu: Accessing hidden method Landroid/database/sqlite/SQLiteDatabase;->getThreadSession()Landroid/database/sqlite/SQLiteSession; (greylist, reflection, allowed)
+11-13 17:33:55.516 12315 12362 W roid.demo.debu: Accessing hidden method Landroid/database/sqlite/SQLiteSession;->beginTransaction(ILandroid/database/sqlite/SQLiteTransactionListener;ILandroid/os/CancellationSignal;)V (greylist, reflection, allowed)
+11-13 17:33:55.524 12315 12315 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+11-13 17:33:55.566 12315 12367 D EGL_emulation: eglMakeCurrent: 0x7caaacaa12a0: ver 3 1 (tinfo 0x7caa5933c3e0)
+11-13 17:33:55.630  2562 12390 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.samples.apps.nowinandroid.demo.debug flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+11-13 17:33:55.697 12315 12367 I OpenGLRenderer: Davey! duration=945ms; Flags=0, IntendedVsync=21821850880059, Vsync=21822617546695, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=21822626767710, AnimationStart=21822626813120, PerformTraversalsStart=21822643569440, DrawStart=21822644052650, SyncQueued=21822666293380, SyncStart=21822668886060, IssueDrawCommandsStart=21822668974040, SwapBuffers=21822752851010, FrameCompleted=21822799116760, DequeueBufferDuration=116000, QueueBufferDuration=8484000, 
+11-13 17:33:55.698 12315 12380 W roid.demo.debu: Accessing hidden field Landroid/view/Choreographer;->mLastFrameTimeNanos:J (greylist, reflection, allowed)
+11-13 17:33:55.698 12315 12380 V NiA Jank: FrameData(frameStartNanos=21821850880059, frameDurationUiNanos=815501301, frameDurationCpuNanos=948236701, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:55.707 12315 12315 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0)
+11-13 17:33:55.713 12315 12315 D WM-WorkForegroundRunnab: Updating notification for com.google.samples.apps.nowinandroid.sync.workers.DelegatingWorker
+11-13 17:33:55.714 12315 12315 D SessionLifecycleClient: Connected to SessionLifecycleService. Queue size 1
+11-13 17:33:55.731 12315 12339 D SessionLifecycleClient: Sending lifecycle 1 to service
+11-13 17:33:55.734 12315 12382 D SessionLifecycleService: Activity foregrounding at 21822833.
+11-13 17:33:55.734 12315 12382 D SessionLifecycleService: Cold start detected.
+11-13 17:33:55.737 12315 12382 D SessionLifecycleService: Generated new session.
+11-13 17:33:55.737 12315 12382 D SessionLifecycleService: Broadcasting new session
+11-13 17:33:55.748 12315 12370 D WM-Processor: Work WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0) is already enqueued for processing
+11-13 17:33:55.761 12315 12371 I WM-Processor: Moving WorkSpec (8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038) to the foreground
+11-13 17:33:55.769 12315 12339 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+11-13 17:33:55.829  1986  2013 I ActivityTaskManager: Displayed com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity: +2s485ms
+11-13 17:33:55.832 12315 12315 D SessionLifecycleClient: Session update received.
+11-13 17:33:55.832 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:55.832 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:55.832 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:55.832 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:55.852 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:55.855 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:55.857 12315 12387 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:55.863 12315 12343 D SessionLifecycleClient: Notified CRASHLYTICS of new session 1395fdebe7284d9bbf0b5d0d0f343914
+11-13 17:33:55.904 12315 12315 I WM-SystemFgDispatcher: Started foreground service Intent { act=ACTION_START_FOREGROUND cmp=com.google.samples.apps.nowinandroid.demo.debug/androidx.work.impl.foreground.SystemForegroundService (has extras) }
+11-13 17:33:55.905 12315 12315 D WM-SystemFgDispatcher: Notifying with (id:0, workSpecId: 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, notificationType :0)
+11-13 17:33:55.909 12315 12315 D WM-WorkerWrapper: Starting work for com.google.samples.apps.nowinandroid.sync.workers.DelegatingWorker
+11-13 17:33:55.910 12315 12315 D WM-SystemFgDispatcher: Notifying with (id:0, workSpecId: 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, notificationType :0)
+11-13 17:33:55.911 12315 12385 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=network_sync_started, extras=[])
+11-13 17:33:55.911 12315 12385 D StubSyncSubscriber: Subscribing to sync
+11-13 17:33:55.917 12315 12321 I roid.demo.debu: Compiler allocated 5569KB to compile boolean androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation(java.util.Set)
+11-13 17:33:55.950 12315 12380 V NiA Jank: FrameData(frameStartNanos=21822801185458, frameDurationUiNanos=129592022, frameDurationCpuNanos=198324002, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:56.064 12315 12380 V NiA Jank: FrameData(frameStartNanos=21822930777480, frameDurationUiNanos=69623532, frameDurationCpuNanos=264839512, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:56.132  2722  7729 W GmscoreIpa: Can't build MobileApplication indexable: URL too long intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.samples.apps.nowinandroid.demo.debug;component=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity;end [CONTEXT service_id=255 ]
+11-13 17:33:56.492 12315 12374 I NetworkObserver: ONLINE
+11-13 17:33:56.580 12315 12315 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+11-13 17:33:56.598 12315 12431 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:56.598 12315 12431 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:56.598 12315 12431 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:33:56.598 12315 12431 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:56.632 12315 12408 W roid.demo.debu: Long monitor contention with owner DefaultDispatcher-worker-6 (12386) at sun.misc.Cleaner sun.misc.Cleaner.add(sun.misc.Cleaner)(Cleaner.java:84) waiters=0 in coil.disk.DiskLruCache$Snapshot coil.disk.DiskLruCache.get(java.lang.String) for 122ms
+11-13 17:33:56.646 12315 12367 I OpenGLRenderer: Davey! duration=796ms; Flags=0, IntendedVsync=21822951167402, Vsync=21823017834066, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=21823026337890, AnimationStart=21823026394240, PerformTraversalsStart=21823180140530, DrawStart=21823180378740, SyncQueued=21823617639340, SyncStart=21823617904220, IssueDrawCommandsStart=21823617983110, SwapBuffers=21823705318350, FrameCompleted=21823748142100, DequeueBufferDuration=1638000, QueueBufferDuration=8840000, 
+11-13 17:33:56.646 12315 12380 V NiA Jank: FrameData(frameStartNanos=21823000401012, frameDurationUiNanos=666550828, frameDurationCpuNanos=796974698, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:56.742 12315 12431 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:33:56.751 12315 12367 I OpenGLRenderer: Davey! duration=815ms; Flags=0, IntendedVsync=21823034508856, Vsync=21823667842164, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=21823681913980, AnimationStart=21823681977230, PerformTraversalsStart=21823696488710, DrawStart=21823737062340, SyncQueued=21823745487910, SyncStart=21823749067760, IssueDrawCommandsStart=21823767303580, SwapBuffers=21823777612890, FrameCompleted=21823853542130, DequeueBufferDuration=28987000, QueueBufferDuration=318000, 
+11-13 17:33:56.761 12315 12380 V NiA Jank: FrameData(frameStartNanos=21823666951840, frameDurationUiNanos=729214874, frameDurationCpuNanos=819033274, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:56.841 12315 12443 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428
+11-13 17:33:56.842 12315 12443 I okhttp.OkHttpClient: --> END GET
+11-13 17:33:56.853 12315 12441 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594
+11-13 17:33:56.853 12315 12441 I okhttp.OkHttpClient: --> END GET
+11-13 17:33:56.854 12315 12447 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269
+11-13 17:33:56.855 12315 12447 I okhttp.OkHttpClient: --> END GET
+11-13 17:33:56.857 12315 12380 V NiA Jank: FrameData(frameStartNanos=21824396166714, frameDurationUiNanos=70759568, frameDurationCpuNanos=243933028, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:56.865 12315 12442 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48
+11-13 17:33:56.865 12315 12442 I okhttp.OkHttpClient: --> END GET
+11-13 17:33:56.907 12315 12446 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac
+11-13 17:33:56.908 12315 12446 I okhttp.OkHttpClient: --> END GET
+11-13 17:33:56.932 12315 12380 V NiA Jank: FrameData(frameStartNanos=21824466926282, frameDurationUiNanos=106037097, frameDurationCpuNanos=249972327, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.026 12315 12380 V NiA Jank: FrameData(frameStartNanos=21824572963379, frameDurationUiNanos=127106970, frameDurationCpuNanos=247954440, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.117 12315 12380 V NiA Jank: FrameData(frameStartNanos=21824700070349, frameDurationUiNanos=106790736, frameDurationCpuNanos=240691786, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.205 12315 12380 V NiA Jank: FrameData(frameStartNanos=21824806861085, frameDurationUiNanos=122118515, frameDurationCpuNanos=250581215, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.269 12315 12446 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.283 12315 12380 V NiA Jank: FrameData(frameStartNanos=21824928979600, frameDurationUiNanos=90086748, frameDurationCpuNanos=223531018, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.284 12315 12447 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.343 12315 12441 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.354 12315 12443 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.363 12315 12441 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:57.366 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:57.375 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825019066348, frameDurationUiNanos=70474977, frameDurationCpuNanos=214153037, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.378 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:57.378 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:57.386 12315 12461 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f
+11-13 17:33:57.386 12315 12461 I okhttp.OkHttpClient: --> END GET
+11-13 17:33:57.387 12315 12442 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.398 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:57.398 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:57.422 12315 12442 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:57.455 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825089541325, frameDurationUiNanos=110686803, frameDurationCpuNanos=223597023, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.456 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.461 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:57.461 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.462 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.462 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.557 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825200228128, frameDurationUiNanos=49073544, frameDurationCpuNanos=194935064, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.560 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.582 12315 12461 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.584 12315 12461 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:33:57.587 12315 12376 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:33:57.646 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825249301672, frameDurationUiNanos=174628335, frameDurationCpuNanos=264246125, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.740 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825423930007, frameDurationUiNanos=107847510, frameDurationCpuNanos=248550750, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.741 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:33:57.822 12315 12328 I roid.demo.debu: Background concurrent copying GC freed 80590(3990KB) AllocSpace objects, 6(248KB) LOS objects, 43% free, 7823KB/13MB, paused 424us total 238.073ms
+11-13 17:33:57.834 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825531777517, frameDurationUiNanos=94765457, frameDurationCpuNanos=255599477, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.888 12315 12347 W InstallationId: Error getting authentication token.
+11-13 17:33:57.888 12315 12347 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-13 17:33:57.888 12315 12347 W InstallationId: 	at java.lang.Thread.run(Thread.java:919)
+11-13 17:33:57.891 12315 12347 D SessionConfigFetcher: Fetching settings from server.
+11-13 17:33:57.938 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825626542974, frameDurationUiNanos=135451168, frameDurationCpuNanos=272423188, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:57.945 12315 12358 E SessionConfigFetcher: Error failing to fetch the remote configs: Failed to connect to firebase-settings.crashlytics.com/2404:6800:4000:1006::5e:443
+11-13 17:33:58.027 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825761994142, frameDurationUiNanos=89460817, frameDurationCpuNanos=264096037, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.119 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825851454959, frameDurationUiNanos=77788771, frameDurationCpuNanos=253602021, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.205 12315 12380 V NiA Jank: FrameData(frameStartNanos=21825929243730, frameDurationUiNanos=93996730, frameDurationCpuNanos=256034910, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.287 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826023240460, frameDurationUiNanos=84230306, frameDurationCpuNanos=237942046, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.366 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826107470766, frameDurationUiNanos=65952593, frameDurationCpuNanos=216551233, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.397 12315 12347 W InstallationId: Error getting authentication token.
+11-13 17:33:58.397 12315 12347 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-13 17:33:58.397 12315 12347 W InstallationId: 	at java.lang.Thread.run(Thread.java:919)
+11-13 17:33:58.430 12315 12338 D EventGDTLogger: Session Event Type: SESSION_START
+11-13 17:33:58.431 12315 12338 D SessionFirelogPublisher: Successfully logged Session Start event.
+11-13 17:33:58.442 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826173423359, frameDurationUiNanos=47349708, frameDurationCpuNanos=193030638, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.541 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826220773067, frameDurationUiNanos=58526652, frameDurationCpuNanos=210671302, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.664 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826279299719, frameDurationUiNanos=66884691, frameDurationCpuNanos=229989071, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.734 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826346184410, frameDurationUiNanos=86745985, frameDurationCpuNanos=236675805, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.879 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826455539329, frameDurationUiNanos=77840226, frameDurationCpuNanos=245860116, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:58.961 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826533379555, frameDurationUiNanos=101409796, frameDurationCpuNanos=211865576, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.037 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826634789351, frameDurationUiNanos=63669436, frameDurationCpuNanos=188822736, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.137 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826698458787, frameDurationUiNanos=67410528, frameDurationCpuNanos=221683138, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.212 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826765869315, frameDurationUiNanos=51938821, frameDurationCpuNanos=213430031, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.288 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826817808136, frameDurationUiNanos=48838165, frameDurationCpuNanos=189130125, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.370 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826866646301, frameDurationUiNanos=76361207, frameDurationCpuNanos=221410357, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.455 12315 12380 V NiA Jank: FrameData(frameStartNanos=21826943007508, frameDurationUiNanos=89686104, frameDurationCpuNanos=239729224, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.539 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827032693612, frameDurationUiNanos=81991959, frameDurationCpuNanos=231080019, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.601 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827114685571, frameDurationUiNanos=71241646, frameDurationCpuNanos=202466376, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.677 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827185927217, frameDurationUiNanos=72042090, frameDurationCpuNanos=211958270, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.761 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827257969307, frameDurationUiNanos=60257203, frameDurationCpuNanos=212166223, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.836 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827318226510, frameDurationUiNanos=72719687, frameDurationCpuNanos=220618837, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:33:59.842 12315 12482 D ProfileInstaller: Installing profile for com.google.samples.apps.nowinandroid.demo.debug
+11-13 17:33:59.881 12315 12384 D ProfileInstaller: Status code: 327680
+11-13 17:33:59.881 12315 12384 D ProfileInstaller: Profile enqueued for compilation
+11-13 17:33:59.991 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827424094219, frameDurationUiNanos=50483290, frameDurationCpuNanos=198424590, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.071 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827474577509, frameDurationUiNanos=37326030, frameDurationCpuNanos=181972510, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.130 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827511903539, frameDurationUiNanos=70792772, frameDurationCpuNanos=198628152, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.204 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827582696311, frameDurationUiNanos=73942681, frameDurationCpuNanos=189378891, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.273 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827656638992, frameDurationUiNanos=56946565, frameDurationCpuNanos=191873465, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.342 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827713585557, frameDurationUiNanos=46257117, frameDurationCpuNanos=176708777, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.423 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827759842674, frameDurationUiNanos=68698896, frameDurationCpuNanos=191261846, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.563 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827860387430, frameDurationUiNanos=92968798, frameDurationCpuNanos=214142138, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.721 12315 12380 V NiA Jank: FrameData(frameStartNanos=21827971707436, frameDurationUiNanos=35369207, frameDurationCpuNanos=180910227, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.795 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828007076643, frameDurationUiNanos=65256794, frameDurationCpuNanos=202765074, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.870 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828072333437, frameDurationUiNanos=82520730, frameDurationCpuNanos=223592430, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:00.949 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828154854167, frameDurationUiNanos=57853674, frameDurationCpuNanos=199725614, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.034 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828212707841, frameDurationUiNanos=152803609, frameDurationCpuNanos=235423159, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.175 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828376954926, frameDurationUiNanos=76612075, frameDurationCpuNanos=210390825, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.280 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828453567001, frameDurationUiNanos=73604685, frameDurationCpuNanos=231625455, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.350 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828527171686, frameDurationUiNanos=47549503, frameDurationCpuNanos=218125153, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.424 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828574721189, frameDurationUiNanos=49251533, frameDurationCpuNanos=167821513, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.488 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828623972722, frameDurationUiNanos=47412092, frameDurationCpuNanos=180149862, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.563 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828671384814, frameDurationUiNanos=45274039, frameDurationCpuNanos=179114829, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.636 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828716658853, frameDurationUiNanos=52426122, frameDurationCpuNanos=194763262, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.726 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828769084975, frameDurationUiNanos=44310343, frameDurationCpuNanos=172378093, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.806 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828813395318, frameDurationUiNanos=42730556, frameDurationCpuNanos=198328396, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.879 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828856125874, frameDurationUiNanos=84123710, frameDurationCpuNanos=231170750, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:01.946 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828940249584, frameDurationUiNanos=59466910, frameDurationCpuNanos=181969530, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.013 12315 12380 V NiA Jank: FrameData(frameStartNanos=21828999716494, frameDurationUiNanos=34671120, frameDurationCpuNanos=164231690, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.086 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829034387614, frameDurationUiNanos=69000337, frameDurationCpuNanos=204154167, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.168 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829103387951, frameDurationUiNanos=156956019, frameDurationCpuNanos=218817219, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.375 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829306095616, frameDurationUiNanos=45531466, frameDurationCpuNanos=172471596, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.457 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829379203388, frameDurationUiNanos=35218842, frameDurationCpuNanos=179680912, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.684 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829597324080, frameDurationUiNanos=37754240, frameDurationCpuNanos=188602680, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.801 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829635078320, frameDurationUiNanos=75916024, frameDurationCpuNanos=224904784, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.827 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829745137493, frameDurationUiNanos=44476037, frameDurationCpuNanos=184069367, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:02.982 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829906232171, frameDurationUiNanos=34856869, frameDurationCpuNanos=176641159, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.053 12315 12380 V NiA Jank: FrameData(frameStartNanos=21829956232169, frameDurationUiNanos=54005621, frameDurationCpuNanos=199184561, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.261 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830106226490, frameDurationUiNanos=86328310, frameDurationCpuNanos=256820390, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.353 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830230416495, frameDurationUiNanos=46950805, frameDurationCpuNanos=224049545, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.433 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830294470843, frameDurationUiNanos=78433537, frameDurationCpuNanos=240669347, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.515 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830422192108, frameDurationUiNanos=37802902, frameDurationCpuNanos=194928782, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.597 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830467365470, frameDurationUiNanos=79023170, frameDurationCpuNanos=231484690, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.845 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830739640453, frameDurationUiNanos=43077967, frameDurationCpuNanos=207652587, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:03.953 12315 12380 V NiA Jank: FrameData(frameStartNanos=21830786401097, frameDurationUiNanos=151198033, frameDurationCpuNanos=268659473, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.113 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831017234082, frameDurationUiNanos=43306328, frameDurationCpuNanos=197848808, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.201 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831083748571, frameDurationUiNanos=60916129, frameDurationCpuNanos=219491309, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.281 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831167112938, frameDurationUiNanos=51705562, frameDurationCpuNanos=215587532, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.357 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831218818500, frameDurationUiNanos=93995271, frameDurationCpuNanos=244308731, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.440 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831312813771, frameDurationUiNanos=81822845, frameDurationCpuNanos=234678035, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.530 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831398427594, frameDurationUiNanos=137858026, frameDurationCpuNanos=233420266, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.705 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831574111719, frameDurationUiNanos=61886841, frameDurationCpuNanos=233163701, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.787 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831640080610, frameDurationUiNanos=81668360, frameDurationCpuNanos=248437470, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:04.886 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831740079165, frameDurationUiNanos=96651315, frameDurationCpuNanos=247723245, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.004 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831836730480, frameDurationUiNanos=82154014, frameDurationCpuNanos=287942994, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.085 12315 12380 V NiA Jank: FrameData(frameStartNanos=21831918884494, frameDurationUiNanos=96034646, frameDurationCpuNanos=269276406, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.168 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832025084963, frameDurationUiNanos=97867677, frameDurationCpuNanos=245207817, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.260 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832125126324, frameDurationUiNanos=79102556, frameDurationCpuNanos=236643806, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.330 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832216796823, frameDurationUiNanos=73986537, frameDurationCpuNanos=215454797, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.846 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832733450805, frameDurationUiNanos=47485645, frameDurationCpuNanos=214161545, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:05.922 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832783438295, frameDurationUiNanos=95493155, frameDurationCpuNanos=240215405, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.007 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832883418262, frameDurationUiNanos=69284718, frameDurationCpuNanos=225888938, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.089 12315 12380 V NiA Jank: FrameData(frameStartNanos=21832966751592, frameDurationUiNanos=70015488, frameDurationCpuNanos=224129918, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.161 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833050084922, frameDurationUiNanos=83474038, frameDurationCpuNanos=213366898, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.316 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833216770283, frameDurationUiNanos=51235957, frameDurationCpuNanos=201528487, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.386 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833283442370, frameDurationUiNanos=70882740, frameDurationCpuNanos=204066680, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.734 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833677963075, frameDurationUiNanos=51240025, frameDurationCpuNanos=158210155, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:06.955 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833866900747, frameDurationUiNanos=53225223, frameDurationCpuNanos=171886723, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.003 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833933634391, frameDurationUiNanos=39507199, frameDurationCpuNanos=171112749, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.092 12315 12380 V NiA Jank: FrameData(frameStartNanos=21833983623800, frameDurationUiNanos=60173180, frameDurationCpuNanos=190633300, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.141 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834050280490, frameDurationUiNanos=81611220, frameDurationCpuNanos=192370890, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.218 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834150276720, frameDurationUiNanos=35053570, frameDurationCpuNanos=159568930, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.293 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834185330290, frameDurationUiNanos=62205908, frameDurationCpuNanos=199800248, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.361 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834268000193, frameDurationUiNanos=57460477, frameDurationCpuNanos=194948627, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.437 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834404379494, frameDurationUiNanos=47425726, frameDurationCpuNanos=134447616, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.656 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834561486525, frameDurationUiNanos=49319235, frameDurationCpuNanos=196685275, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.733 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834644753666, frameDurationUiNanos=49504204, frameDurationCpuNanos=190149874, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.820 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834700324909, frameDurationUiNanos=62836631, frameDurationCpuNanos=212026621, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.880 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834791839488, frameDurationUiNanos=46219262, frameDurationCpuNanos=190208102, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:07.958 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834854232397, frameDurationUiNanos=61242643, frameDurationCpuNanos=205460913, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.044 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834916791411, frameDurationUiNanos=69351549, frameDurationCpuNanos=229383139, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.115 12315 12380 V NiA Jank: FrameData(frameStartNanos=21834986142960, frameDurationUiNanos=85692003, frameDurationCpuNanos=237303623, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.192 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835083367654, frameDurationUiNanos=68311806, frameDurationCpuNanos=210922076, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.270 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835166658107, frameDurationUiNanos=79013043, frameDurationCpuNanos=205409643, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.358 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835245671150, frameDurationUiNanos=65620504, frameDurationCpuNanos=213299364, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.412 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835320945436, frameDurationUiNanos=62832894, frameDurationCpuNanos=193560234, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.528 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835404325347, frameDurationUiNanos=59626283, frameDurationCpuNanos=191167323, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.577 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835466784650, frameDurationUiNanos=62364200, frameDurationCpuNanos=212111860, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.664 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835533418154, frameDurationUiNanos=75071456, frameDurationCpuNanos=231803526, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.756 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835652857503, frameDurationUiNanos=39538707, frameDurationCpuNanos=204988787, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.833 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835700146206, frameDurationUiNanos=70780274, frameDurationCpuNanos=234975084, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:08.941 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835770926480, frameDurationUiNanos=95984990, frameDurationCpuNanos=251404540, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.010 12315 12380 V NiA Jank: FrameData(frameStartNanos=21835866911470, frameDurationUiNanos=85434620, frameDurationCpuNanos=233289170, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.161 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836055293600, frameDurationUiNanos=62501780, frameDurationCpuNanos=207653100, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.241 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836128652184, frameDurationUiNanos=100535816, frameDurationCpuNanos=214534486, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.354 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836229188000, frameDurationUiNanos=60377229, frameDurationCpuNanos=218028329, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.494 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836366771288, frameDurationUiNanos=73653362, frameDurationCpuNanos=229402732, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.567 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836470551179, frameDurationUiNanos=44858631, frameDurationCpuNanos=198576021, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.645 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836531662287, frameDurationUiNanos=124790463, frameDurationCpuNanos=215476373, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:09.942 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836857327681, frameDurationUiNanos=49571419, frameDurationCpuNanos=186975829, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.017 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836924029476, frameDurationUiNanos=56311234, frameDurationCpuNanos=195273364, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.090 12315 12380 V NiA Jank: FrameData(frameStartNanos=21836983577468, frameDurationUiNanos=66593772, frameDurationCpuNanos=208788752, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.167 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837066751427, frameDurationUiNanos=76042033, frameDurationCpuNanos=202183523, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.253 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837161249789, frameDurationUiNanos=48205851, frameDurationCpuNanos=194269581, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.338 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837222325049, frameDurationUiNanos=52628031, frameDurationCpuNanos=210144941, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.401 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837311295287, frameDurationUiNanos=51748773, frameDurationCpuNanos=192105543, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.488 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837391253618, frameDurationUiNanos=46757542, frameDurationCpuNanos=198612092, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.623 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837538096814, frameDurationUiNanos=55093246, frameDurationCpuNanos=186614736, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.709 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837597360205, frameDurationUiNanos=101669115, frameDurationCpuNanos=205805335, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.864 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837700245742, frameDurationUiNanos=48834928, frameDurationCpuNanos=191617628, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.923 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837750245740, frameDurationUiNanos=73506460, frameDurationCpuNanos=216317390, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:10.937 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837823752200, frameDurationUiNanos=79808121, frameDurationCpuNanos=222010861, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.011 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837903560321, frameDurationUiNanos=70684995, frameDurationCpuNanos=212790705, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.083 12315 12380 V NiA Jank: FrameData(frameStartNanos=21837983665852, frameDurationUiNanos=61391198, frameDurationCpuNanos=201732628, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.156 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838050339294, frameDurationUiNanos=65723056, frameDurationCpuNanos=207653376, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.238 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838133744491, frameDurationUiNanos=56868259, frameDurationCpuNanos=206457029, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.314 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838239626294, frameDurationUiNanos=34379266, frameDurationCpuNanos=176719096, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.389 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838276220000, frameDurationUiNanos=80306320, frameDurationCpuNanos=214660970, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.547 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838433850435, frameDurationUiNanos=114217735, frameDurationCpuNanos=214931045, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.621 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838586262076, frameDurationUiNanos=38774324, frameDurationCpuNanos=136695224, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.718 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838629132937, frameDurationUiNanos=43393823, frameDurationCpuNanos=189892163, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.799 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838672526760, frameDurationUiNanos=58448237, frameDurationCpuNanos=231643947, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.869 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838755360630, frameDurationUiNanos=68759540, frameDurationCpuNanos=215658060, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:11.937 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838845874480, frameDurationUiNanos=79945560, frameDurationCpuNanos=192886380, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.012 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838937326240, frameDurationUiNanos=40470380, frameDurationCpuNanos=171895880, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.079 12315 12380 V NiA Jank: FrameData(frameStartNanos=21838997338644, frameDurationUiNanos=46011196, frameDurationCpuNanos=183281916, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.144 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839044017135, frameDurationUiNanos=68213775, frameDurationCpuNanos=201753255, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.222 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839150706651, frameDurationUiNanos=34766119, frameDurationCpuNanos=173227009, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.297 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839185472770, frameDurationUiNanos=66523085, frameDurationCpuNanos=214739285, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.374 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839273151190, frameDurationUiNanos=62018810, frameDurationCpuNanos=203101630, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.448 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839348183008, frameDurationUiNanos=59567332, frameDurationCpuNanos=199198682, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.518 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839434040141, frameDurationUiNanos=48093369, frameDurationCpuNanos=185634669, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.599 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839500746123, frameDurationUiNanos=55852567, frameDurationCpuNanos=200527927, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.675 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839559091751, frameDurationUiNanos=63025979, frameDurationCpuNanos=217657479, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.750 12577 12606 I appium  : Created the new session with id d615a412-bfe8-4b54-90c7-ed7e73966fca and capabilities {appPackage=com.google.samples.apps.nowinandroid.demo.debug, networkConnectionEnabled=true, noReset=true, warnings={}, databaseEnabled=false, deviceName=emulator-5554, platform=LINUX, deviceUDID=emulator-5554, appActivity=com.google.samples.apps.nowinandroid.MainActivity, desired={platformName=Android, automationName=UiAutomator2, udid=emulator-5554, noReset=true, newCommandTimeout=60.0, adbExecTimeout=30000.0, systemPort=8211.0, appPackage=com.google.samples.apps.nowinandroid.demo.debug, appActivity=com.google.samples.apps.nowinandroid.MainActivity}, newCommandTimeout=60.0, adbExecTimeout=30000.0, automationName=UiAutomator2, webStorageEnabled=false, locationContextEnabled=false, takesScreenshot=true, javascriptEnabled=true, platformName=Android, udid=emulator-5554, systemPort=8211.0}
+11-13 17:34:12.773 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839625381344, frameDurationUiNanos=127700946, frameDurationCpuNanos=250083616, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:12.821 12315 12384 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:12.821 12315 12384 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:34:12.821 12315 12384 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:12.837 12315 12351 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=network_sync_successful, extras=[])
+11-13 17:34:12.940 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839833760985, frameDurationUiNanos=47874155, frameDurationCpuNanos=206360805, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.024 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839883760983, frameDurationUiNanos=97426247, frameDurationCpuNanos=241809677, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.100 12315 12380 V NiA Jank: FrameData(frameStartNanos=21839981187230, frameDurationUiNanos=79217878, frameDurationCpuNanos=232285728, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.170 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840060405108, frameDurationUiNanos=81373434, frameDurationCpuNanos=221201404, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.248 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840141778542, frameDurationUiNanos=96332228, frameDurationCpuNanos=205506968, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.301 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840238110770, frameDurationUiNanos=71567431, frameDurationCpuNanos=169148531, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.365 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840317210833, frameDurationUiNanos=34414697, frameDurationCpuNanos=149116337, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.402 12315 12370 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, tags={ com.google.samples.apps.nowinandroid.sync.workers.DelegatingWorker } ]
+11-13 17:34:13.418 12315 12370 D WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver disabled
+11-13 17:34:13.487 12315 12315 D WM-Processor: Processor 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038 executed; reschedule = false
+11-13 17:34:13.487 12315 12315 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0)
+11-13 17:34:13.488 12315 12315 D WM-SystemJobService: 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038 executed on JobScheduler
+11-13 17:34:13.488 12315 12315 D WM-SystemFgDispatcher: Removing Notification (id: 0, workSpecId: WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0), notificationType: 0
+11-13 17:34:13.554 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840492289509, frameDurationUiNanos=72047781, frameDurationCpuNanos=163792181, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.561 12315 12315 I WM-SystemFgDispatcher: Stopping foreground service
+11-13 17:34:13.561 12315 12315 D WM-SystemFgService: Shutting down.
+11-13 17:34:13.625 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840567313582, frameDurationUiNanos=63756718, frameDurationCpuNanos=159649288, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.666 12315 12362 D WM-GreedyScheduler: Cancelling work ID 8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038
+11-13 17:34:13.681 12315 12370 D WM-NetworkStateTracker: Unregistering network callback
+11-13 17:34:13.692  1986  2013 I ActivityTaskManager: Fully drawn com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity: +20s457ms
+11-13 17:34:13.699 12315 12315 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=8c5b0ec4-8cf8-4ae5-9bfb-e59d306ad038, generation=0)
+11-13 17:34:13.745 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840631070300, frameDurationUiNanos=182484556, frameDurationCpuNanos=242372236, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.779  1986  4491 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} from uid 2000
+11-13 17:34:13.833 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840813554856, frameDurationUiNanos=45669209, frameDurationCpuNanos=153294039, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.897 12315 12380 V NiA Jank: FrameData(frameStartNanos=21840859224065, frameDurationUiNanos=50287531, frameDurationCpuNanos=189228071, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:13.913 12315 12347 D SessionLifecycleClient: Sending lifecycle 2 to service
+11-13 17:34:13.914 12315 12382 D SessionLifecycleService: Activity backgrounding at 21841015
+11-13 17:34:13.969 12315 12315 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@252e48f
+11-13 17:34:14.024 12315 12354 W roid.demo.debu: Class com.google.android.gms.tasks.zzaf failed lock verification and will run slower.
+11-13 17:34:14.045 12315 12347 D SessionLifecycleClient: Sending lifecycle 1 to service
+11-13 17:34:14.045 12315 12382 D SessionLifecycleService: Activity foregrounding at 21841146.
+11-13 17:34:14.233 12315 12354 W roid.demo.debu: Class com.google.android.gms.tasks.zzk failed lock verification and will run slower.
+11-13 17:34:14.339 12315 12315 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=ForYou)])
+11-13 17:34:14.477 12315 12367 D EGL_emulation: eglMakeCurrent: 0x7caaacaa12a0: ver 3 1 (tinfo 0x7caa5933c3e0)
+11-13 17:34:14.516 12315 12380 V NiA Jank: FrameData(frameStartNanos=21841178266659, frameDurationUiNanos=395969311, frameDurationCpuNanos=439259191, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:14.569  2562 12638 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.google.samples.apps.nowinandroid.demo.debug flg=0x45000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+11-13 17:34:14.796 12315 12461 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f
+11-13 17:34:14.796 12315 12461 I okhttp.OkHttpClient: --> END GET
+11-13 17:34:14.799  1986  2013 I ActivityTaskManager: Fully drawn com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity: +825ms
+11-13 17:34:14.816 12315 12447 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594
+11-13 17:34:14.816 12315 12447 I okhttp.OkHttpClient: --> END GET
+11-13 17:34:14.817 12315 12442 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48
+11-13 17:34:14.817 12315 12442 I okhttp.OkHttpClient: --> END GET
+11-13 17:34:14.830 12315 12443 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269
+11-13 17:34:14.830 12315 12443 I okhttp.OkHttpClient: --> END GET
+11-13 17:34:14.859 12315 12441 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac
+11-13 17:34:14.859 12315 12441 I okhttp.OkHttpClient: --> END GET
+11-13 17:34:14.936 12315 12380 V NiA Jank: FrameData(frameStartNanos=21841574235970, frameDurationUiNanos=430298325, frameDurationCpuNanos=500493225, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:15.096  2722  7203 W GmscoreIpa: Can't build MobileApplication indexable: URL too long intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.samples.apps.nowinandroid.demo.debug;component=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity;end [CONTEXT service_id=255 ]
+11-13 17:34:15.131 12315 12461 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.142 12315 12461 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:34:15.142 12315 12461 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.165 12315 12380 V NiA Jank: FrameData(frameStartNanos=21842004534295, frameDurationUiNanos=464732831, frameDurationCpuNanos=582935411, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:15.167 12315 12446 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428
+11-13 17:34:15.167 12315 12446 I okhttp.OkHttpClient: --> END GET
+11-13 17:34:15.170 12315 12447 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.175 12315 12441 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.177 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:34:15.177 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.177 12315 12441 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.179 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.189 12315 12447 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.215 12315 12443 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.215 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.217 12315 12443 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.222 12315 12442 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.226 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.228 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.228 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.268 12315 12446 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.273 12315 12446 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.274 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.297 12315 12328 I roid.demo.debu: Background young concurrent copying GC freed 21729(1377KB) AllocSpace objects, 0(0B) LOS objects, 5% free, 12MB/13MB, paused 529us total 123.212ms
+11-13 17:34:15.375 12315 12380 V NiA Jank: FrameData(frameStartNanos=21842469267126, frameDurationUiNanos=311903325, frameDurationCpuNanos=343031805, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:15.388 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.388 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.391 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.399 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.399 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.401 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:34:15.535 12315 12380 V NiA Jank: FrameData(frameStartNanos=21842781170451, frameDurationUiNanos=157812311, frameDurationCpuNanos=201031461, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:34:15.648 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:34:15.648 12315 12651 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:34:15.685 12315 12328 I roid.demo.debu: Background concurrent copying GC freed 85522(4377KB) AllocSpace objects, 7(268KB) LOS objects, 39% free, 9405KB/15MB, paused 1.488ms total 268.318ms
+11-13 17:34:15.921 12315 12321 I roid.demo.debu: Compiler allocated 4813KB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+11-13 17:34:39.255 12315 12359 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: Couldn't open connection, returning with 500
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: java.net.ConnectException: Failed to connect to firebaselogging-pa.googleapis.com/2001:4860:4840:400:::443
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:131)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream(HttpURLConnectionImpl.java:262)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream(DelegatingHttpsURLConnection.java:219)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream(HttpsURLConnectionImpl.java:30)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend.doSend(CctTransportBackend.java:341)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend.$r8$lambda$5Jm_DhYLwiwBKncaqypAUFDEpD8(Unknown Source:0)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend$$ExternalSyntheticLambda0.apply(D8$$SyntheticClass:0)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.retries.Retries.retry(Retries.java:54)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend.send(CctTransportBackend.java:410)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader.logAndUpdateState(Uploader.java:148)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader.lambda$upload$1$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader(Uploader.java:106)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.SafeLoggingExecutor$SafeLoggingRunnable.run(SafeLoggingExecutor.java:47)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-13 17:34:39.509 12315 12359 E TRuntime.CctTransportBackend: 	at java.lang.Thread.run(Thread.java:919)
+11-13 17:34:59.194 12315 12315 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=Saved)])
+11-13 17:34:59.200 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886217962440, frameDurationUiNanos=48984640, frameDurationCpuNanos=75972220, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.268 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886267967819, frameDurationUiNanos=40478501, frameDurationCpuNanos=102243801, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.406 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886308446320, frameDurationUiNanos=79794683, frameDurationCpuNanos=223735373, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.477 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886388241003, frameDurationUiNanos=99747394, frameDurationCpuNanos=228118184, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.546 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886487988397, frameDurationUiNanos=153564708, frameDurationCpuNanos=263038528, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.619 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886641553105, frameDurationUiNanos=50723775, frameDurationCpuNanos=186213435, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.689 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886692276880, frameDurationUiNanos=66977392, frameDurationCpuNanos=206335532, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.762 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886759254272, frameDurationUiNanos=64062003, frameDurationCpuNanos=195893913, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.833 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886823316275, frameDurationUiNanos=67841925, frameDurationCpuNanos=200040725, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.901 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886891158200, frameDurationUiNanos=76427817, frameDurationCpuNanos=201808237, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:34:59.972 12315 12380 V NiA Jank: FrameData(frameStartNanos=21886967586017, frameDurationUiNanos=54838335, frameDurationCpuNanos=191092155, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:35:00.041 12315 12380 V NiA Jank: FrameData(frameStartNanos=21887022424352, frameDurationUiNanos=69968307, frameDurationCpuNanos=204680747, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:35:00.042 12315 12321 I roid.demo.debu: Compiler allocated 5494KB to compile void androidx.navigation3.ui.NavDisplayKt__NavDisplayKt.NavDisplay(androidx.navigation3.scene.SceneState, androidx.navigationevent.compose.NavigationEventState, androidx.compose.ui.Modifier, androidx.compose.ui.Alignment, androidx.compose.animation.SizeTransform, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function1, kotlin.jvm.functions.Function2, androidx.compose.runtime.Composer, int, int)
+11-13 17:35:00.142 12315 12380 V NiA Jank: FrameData(frameStartNanos=21887092392659, frameDurationUiNanos=78923268, frameDurationCpuNanos=211869978, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:35:00.205 12315 12380 V NiA Jank: FrameData(frameStartNanos=21887171315927, frameDurationUiNanos=88068562, frameDurationCpuNanos=205447752, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@4f0dec6])
+11-13 17:36:29.934 12901 12931 I appium  : Created the new session with id 481f082b-eb1a-42c2-bf0d-fcd37e87cc7a and capabilities {appPackage=com.google.samples.apps.nowinandroid.demo.debug, networkConnectionEnabled=true, noReset=true, warnings={}, databaseEnabled=false, deviceName=emulator-5554, platform=LINUX, deviceUDID=emulator-5554, appActivity=com.google.samples.apps.nowinandroid.MainActivity, desired={platformName=Android, automationName=UiAutomator2, udid=emulator-5554, noReset=true, newCommandTimeout=60.0, adbExecTimeout=30000.0, systemPort=8211.0, appPackage=com.google.samples.apps.nowinandroid.demo.debug, appActivity=com.google.samples.apps.nowinandroid.MainActivity}, newCommandTimeout=60.0, adbExecTimeout=30000.0, automationName=UiAutomator2, webStorageEnabled=false, locationContextEnabled=false, takesScreenshot=true, javascriptEnabled=true, platformName=Android, udid=emulator-5554, systemPort=8211.0}
+11-13 17:36:30.131  1986  2399 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} from uid 2000
+11-13 17:36:30.142 12315 12338 D SessionLifecycleClient: Sending lifecycle 2 to service
+11-13 17:36:30.143 12315 12382 D SessionLifecycleService: Activity backgrounding at 21977244
+11-13 17:36:30.148 12315 12315 W ActivityThread: handleWindowVisibility: no activity for token android.os.BinderProxy@9000ff5
+11-13 17:36:30.220 12315 12347 D SessionLifecycleClient: Sending lifecycle 1 to service
+11-13 17:36:30.220 12315 12382 D SessionLifecycleService: Activity foregrounding at 21977322.
+11-13 17:36:30.379 12315 12315 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=ForYou)])
+11-13 17:36:30.379 12315 12321 I roid.demo.debu: Compiler allocated 5518KB to compile void androidx.compose.material3.AppBarKt.TopAppBarLayout-_5F1rQI(androidx.compose.ui.Modifier, androidx.compose.material3.internal.FloatProducer, long, long, long, long, kotlin.jvm.functions.Function2, androidx.compose.ui.text.TextStyle, kotlin.jvm.functions.Function2, androidx.compose.ui.text.TextStyle, kotlin.jvm.functions.Function0, androidx.compose.foundation.layout.Arrangement$Vertical, androidx.compose.ui.Alignment$Horizontal, int, boolean, kotlin.jvm.functions.Function2, kotlin.jvm.functions.Function2, float, androidx.compose.foundation.layout.PaddingValues, androidx.compose.runtime.Composer, int, int)
+11-13 17:36:30.534 12315 12367 D EGL_emulation: eglMakeCurrent: 0x7caaacaa12a0: ver 3 1 (tinfo 0x7caa5933c3e0)
+11-13 17:36:30.556 12315 12380 V NiA Jank: FrameData(frameStartNanos=21977367934894, frameDurationUiNanos=267279846, frameDurationCpuNanos=289948216, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:30.648 12315 12380 V NiA Jank: FrameData(frameStartNanos=21977635214740, frameDurationUiNanos=85033020, frameDurationCpuNanos=129232970, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:30.703  1986  2013 I ActivityTaskManager: Fully drawn com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity: +571ms
+11-13 17:36:30.918 12315 12969 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594
+11-13 17:36:30.918 12315 12969 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:30.929 12315 12968 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f
+11-13 17:36:30.929 12315 12968 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:30.941 12315 12970 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48
+11-13 17:36:30.941 12315 12970 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:30.964 12315 12974 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac
+11-13 17:36:30.964 12315 12974 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:30.968 12315 12972 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269
+11-13 17:36:30.968 12315 12972 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:31.029 12315 12380 V NiA Jank: FrameData(frameStartNanos=21977720247760, frameDurationUiNanos=380760559, frameDurationCpuNanos=446896249, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:31.105 12315 12328 I roid.demo.debu: Background young concurrent copying GC freed 67147(3913KB) AllocSpace objects, 24(864KB) LOS objects, 26% free, 11MB/15MB, paused 3.074ms total 324.798ms
+11-13 17:36:31.139 12315 12380 V NiA Jank: FrameData(frameStartNanos=21978101008319, frameDurationUiNanos=370192848, frameDurationCpuNanos=472397418, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:31.146 12315 12969 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.156 12315 12972 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.165 12315 12969 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getObject(Ljava/lang/Object;J)Ljava/lang/Object; (greylist, linking, allowed)
+11-13 17:36:31.166 12315 12969 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.183 12315 12976 I okhttp.OkHttpClient: --> GET https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428
+11-13 17:36:31.183 12315 12976 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:31.183 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:36:31.183 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.185 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.185 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.198 12315 12970 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.219 12315 12380 V NiA Jank: FrameData(frameStartNanos=21978471201167, frameDurationUiNanos=47818106, frameDurationCpuNanos=192245946, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:31.220 12315 12970 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.221 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.223 12315 12968 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.235 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.235 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.249 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.251 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.260 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.261 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.262 12315 12974 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.263 12315 12974 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.302 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.339 12315 12380 V NiA Jank: FrameData(frameStartNanos=21978519019273, frameDurationUiNanos=107970032, frameDurationCpuNanos=194247812, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:31.340 12315 12976 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.341 12315 12976 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.401 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.403 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.415 12315 12380 V NiA Jank: FrameData(frameStartNanos=21978626989305, frameDurationUiNanos=69914432, frameDurationCpuNanos=177126572, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:31.432 12315 12315 I RealImageLoader: 🚨 Failed - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428 - java.net.ConnectException: Failed to connect to firebasestorage.googleapis.com/2001:4860:4847:400:::443
+11-13 17:36:31.518 12315 12380 V NiA Jank: FrameData(frameStartNanos=21978696903737, frameDurationUiNanos=163987545, frameDurationCpuNanos=249871005, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:31.620 12315 12315 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:36:31.625 12315 12975 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putInt(Ljava/lang/Object;JI)V (greylist, linking, allowed)
+11-13 17:36:31.694 12901 12936 I appium  : The following child nodes of android.view.accessibility.AccessibilityNodeInfo@eb7a; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 242 - 1080, 1808); packageName: com.google.samples.apps.nowinandroid.demo.debug; className: android.view.View; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null] are nulls: [1]
+11-13 17:36:40.287 12315 12359 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: Couldn't open connection, returning with 500
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: java.net.ConnectException: Failed to connect to firebaselogging-pa.googleapis.com/2001:4860:4840:400:::443
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:131)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getOutputStream(HttpURLConnectionImpl.java:262)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getOutputStream(DelegatingHttpsURLConnection.java:219)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getOutputStream(HttpsURLConnectionImpl.java:30)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend.doSend(CctTransportBackend.java:341)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend.$r8$lambda$5Jm_DhYLwiwBKncaqypAUFDEpD8(Unknown Source:0)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend$$ExternalSyntheticLambda0.apply(D8$$SyntheticClass:0)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.retries.Retries.retry(Retries.java:54)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.cct.CctTransportBackend.send(CctTransportBackend.java:410)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader.logAndUpdateState(Uploader.java:148)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader.lambda$upload$1$com-google-android-datatransport-runtime-scheduling-jobscheduling-Uploader(Uploader.java:106)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.scheduling.jobscheduling.Uploader$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at com.google.android.datatransport.runtime.SafeLoggingExecutor$SafeLoggingRunnable.run(SafeLoggingExecutor.java:47)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+11-13 17:36:40.319 12315 12359 E TRuntime.CctTransportBackend: 	at java.lang.Thread.run(Thread.java:919)
+11-13 17:36:49.749 12315 12380 V NiA Jank: FrameData(frameStartNanos=21996784624078, frameDurationUiNanos=37629622, frameDurationCpuNanos=60988032, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.013 12315 12962 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:36:50.125 12315 12962 I chatty  : uid=10156(com.google.samples.apps.nowinandroid.demo.debug) DefaultDispatch identical 168 lines
+11-13 17:36:50.125 12315 12962 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:36:50.125 12315 12321 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:36:50.125 12315 12962 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:36:50.146 12315 12315 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=topic_followed, extras=[Param(key=followed_topic_id, value=1)])
+11-13 17:36:50.286 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997250727319, frameDurationUiNanos=53300931, frameDurationCpuNanos=117787931, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.359 12315 12976 I okhttp.OkHttpClient: --> GET https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhH63icac2kmydOI8Fs2I09KiuRA3GUo2pfZ1Wpf0M5JIEoVQ8dj9LYSl8jpxSQlmlsUVXoeXbwN4UbHMCf5p0M7FHh_EXzMeFRAJ-6feI9-7eIyhBmtGZSD5o-MItwFLH_ESi15Cxd01AlznWaGy9WDqhK0NWtMQwiWELg3xE1I7hba-_7eVqs747V/w1200-h630-p-k-no-nu/WhasNewinPixelDevices_Social.png
+11-13 17:36:50.359 12315 12976 I okhttp.OkHttpClient: --> END GET
+11-13 17:36:50.389 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997350778902, frameDurationUiNanos=113506988, frameDurationCpuNanos=140179498, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.429 12315 12328 I roid.demo.debu: Background concurrent copying GC freed 85523(4503KB) AllocSpace objects, 17(596KB) LOS objects, 37% free, 10MB/16MB, paused 541us total 193.979ms
+11-13 17:36:50.454 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997464285890, frameDurationUiNanos=106441052, frameDurationCpuNanos=188365722, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.459 12315 12976 I okhttp.OkHttpClient: <-- HTTP FAILED: java.net.ConnectException: Failed to connect to blogger.googleusercontent.com/2404:6800:4000:1025::84:443
+11-13 17:36:50.646 12315 12315 I RealImageLoader: 🚨 Failed - https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhH63icac2kmydOI8Fs2I09KiuRA3GUo2pfZ1Wpf0M5JIEoVQ8dj9LYSl8jpxSQlmlsUVXoeXbwN4UbHMCf5p0M7FHh_EXzMeFRAJ-6feI9-7eIyhBmtGZSD5o-MItwFLH_ESi15Cxd01AlznWaGy9WDqhK0NWtMQwiWELg3xE1I7hba-_7eVqs747V/w1200-h630-p-k-no-nu/WhasNewinPixelDevices_Social.png - java.net.ConnectException: Failed to connect to blogger.googleusercontent.com/2404:6800:4000:1025::84:443
+11-13 17:36:50.721 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997598835085, frameDurationUiNanos=52184600, frameDurationCpuNanos=308474180, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.821 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997651019685, frameDurationUiNanos=226062026, frameDurationCpuNanos=358203156, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.913 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997877081711, frameDurationUiNanos=60745717, frameDurationCpuNanos=247729847, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:36:50.985 12315 12380 V NiA Jank: FrameData(frameStartNanos=21997937827428, frameDurationUiNanos=104062599, frameDurationCpuNanos=252899999, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:09.072 12901 12936 W UiDevice: java.util.concurrent.TimeoutException: Expected event not received within: 1000 ms among: [EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 22014407; PackageName: com.google.samples.apps.nowinandroid.demo.debug; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.view.ViewGroup; Text: []; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: -1; ScrollY: -1; MaxScrollX: -1; MaxScrollY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null ]; recordCount: 0, EventType: TYPE_WINDOW_CONTENT_CHANGED; EventTime: 22014507; PackageName: com.google.samples.apps.nowinandroid.demo.debug; MovementGranularity: 0; Action: 0; ContentChangeTypes: [CONTENT_CHANGE_TYPE_SUBTREE]; WindowChangeTypes: [] [ ClassName: android.view.View; Text: []; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: true; Password: false; Checked: false; FullScreen: false; Scrollable: false; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: -1; ScrollY: -1; MaxScrollX: -1; MaxScrollY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: null ]; recordCount: 0]
+11-13 17:37:36.083 12315 12962 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->putObject(Ljava/lang/Object;JLjava/lang/Object;)V (greylist, linking, allowed)
+11-13 17:37:36.093 12315 12962 W roid.demo.debu: Accessing hidden method Lsun/misc/Unsafe;->getInt(Ljava/lang/Object;J)I (greylist, linking, allowed)
+11-13 17:37:36.169 12315 12315 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=topic_unfollowed, extras=[Param(key=unfollowed_topic_id, value=1)])
+11-13 17:37:36.349 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043349361970, frameDurationUiNanos=80748476, frameDurationCpuNanos=170402476, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.408 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043430110446, frameDurationUiNanos=118890830, frameDurationCpuNanos=204470280, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.472 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043549001276, frameDurationUiNanos=62750412, frameDurationCpuNanos=172661612, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.532 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043611751688, frameDurationUiNanos=47386596, frameDurationCpuNanos=166387446, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.588 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043659138284, frameDurationUiNanos=63480111, frameDurationCpuNanos=171812371, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.645 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043722618395, frameDurationUiNanos=53510036, frameDurationCpuNanos=162934246, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.705 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043776128431, frameDurationUiNanos=42901763, frameDurationCpuNanos=155993783, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.767 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043819030194, frameDurationUiNanos=57962579, frameDurationCpuNanos=167716389, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.827 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043876992773, frameDurationUiNanos=45417247, frameDurationCpuNanos=160883187, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-13 17:37:36.888 12315 12380 V NiA Jank: FrameData(frameStartNanos=22043922410020, frameDurationUiNanos=46005521, frameDurationCpuNanos=161802561, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])

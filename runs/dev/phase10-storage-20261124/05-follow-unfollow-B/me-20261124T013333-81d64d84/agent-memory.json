@@ -1,0 +1,44 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261124T013333-81d64d84",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "mode": "agent_led",
+ "updated": "2026-11-24T01:36:27-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0003",
+ "version": 5,
+ "decisions": 2,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.view.View|forYou:topicSelection|0": [
+   0,
+   0
+  ],
+  "S0002|android.view.View|forYou:topicSelection|0": [
+   0,
+   0
+  ],
+  "S0003|android.view.View|interests:topics|0": null
+ },
+ "stop": null,
+ "termination": {
+  "reason": "client_end",
+  "detail": "pre-state recorded: For you shows the onboarding prompt (Headlines, UI, Compose unfollowed, Done disabled); Interests list: 10 visible topics all unfollowed"
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "input_policy": null
+ },
+ "policy": {
+  "file": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/policies/observe.json",
+  "target": "com.google.samples.apps.nowinandroid.demo.debug",
+  "deny_pattern": "\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "dialog_actions": null,
+  "control_actions": null,
+  "auth_flow": null
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "6b27cdb2a9",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "484b1d4a92",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "c98f7234fa",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "7eda5fdc1c",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "286d3c2ac8",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "01b7fce2a6",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "17876d4934",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "5e80a35134",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "92bb45b0a2",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "a26c76c595",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "e4f343a630",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "41b3a8ec34",
+   "reason": "skipped_destructive"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 1,
+  "actions_skipped": 12,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "skipped_destructive": 12,
+   "no_change": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ }
+}

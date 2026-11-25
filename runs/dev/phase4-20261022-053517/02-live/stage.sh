@@ -1,0 +1,5 @@
+# usage: . stage.sh ; stage <name> <me.py args>   (test-only; gates on link health; one command per stage)
+F="/home/kali/Desktop/Mobile Exploration/runs/dev/phase3-followup-20261021-084512"; . "$F/03-live/lib.sh"
+P4="/home/kali/Desktop/Mobile Exploration/runs/dev/phase4-20261022-053517"; export ME_RUNS_DIR="$P4/02-live/runs"; L="$P4/02-live"; W=com.wdiodemoapp; X=me.fixture.statelab
+stage() { n="$1"; shift; link_ok || { echo "link unhealthy"; return 9; }; echo "$(date -Is) stage $n: me.py $*" >> "$L/stages/stage-log.txt"; python3 -B "$ROOT/mobile-explorer/scripts/me.py" "$@" > "$L/stages/$n.json" 2> "$L/stages/$n.err"; rc=$?; echo "$(date -Is) stage $n rc=$rc" >> "$L/stages/stage-log.txt"; echo "rc=$rc"; return $rc; }
+preflight() { timeout 100 python3 -B "$ROOT/runs/phase1-2026-10-19/validation-064613-fe341e/diagnostics/preflight.py" 2>&1 | grep -v Pseudo > "$L/$1.json"; python3 -c "import json;d=json.load(open('$L/$1.json'));print(d['ok'],d['blockers'],d['kv']['foreground'],'locks=',d['kv']['locks'],'owned=',d['kv']['owned'])"; }

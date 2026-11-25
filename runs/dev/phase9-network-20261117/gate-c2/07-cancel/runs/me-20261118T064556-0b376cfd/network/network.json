@@ -1,0 +1,1131 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "me.fixture.netlab",
+ "collected_at": "2026-11-18T06:47:03-0500",
+ "clock": {
+  "offset_s": -0.731,
+  "uncertainty_s": 1.458,
+  "samples": 13,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 1.0091
+ },
+ "observation": {
+  "host_start": 1795002414.6228914,
+  "host_end": 1795002439.731,
+  "sample_count": 13,
+  "app_pids": [
+   14654
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "076d33c2886959ca001c2c9fb547d6a35422d379566e2571da5ee3dede6d6f19",
+   "bytes": 64776,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 13,
+   "interval_s": "2",
+   "uid": 10200
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "e28b7d54be7cfff3fa7e8ad1e32a6f8c00e5c465c8e25578f8289865d7b12065",
+   "bytes": 17906,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 143,
+   "parsed": 142,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 0,
+   "connections": 0
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "not_collected: the proxy produced no events"
+ },
+ "events": [
+  {
+   "source": "logcat",
+   "t": 1794997236.063,
+   "t_device": 1794997235.332,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 34
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 15172,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-4nfuv9x3t-1",
+    "status": 200,
+    "duration_ms": 34
+   },
+   "t_end_device": 1794997235.366,
+   "uncertainty_s": 1.458,
+   "t_end": 1794997236.097,
+   "id": "N0001"
+  },
+  {
+   "source": "logcat",
+   "t": 1794997314.078,
+   "t_device": 1794997313.347,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 39
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 15669,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-4ofp3lcq3-2",
+    "failure": "UnknownHostException",
+    "failure_class": "java.net.UnknownHostException"
+   },
+   "failure_kind": "dns_failure",
+   "t_end_device": 1794997313.567,
+   "uncertainty_s": 1.458,
+   "t_end": 1794997314.298,
+   "id": "N0002"
+  },
+  {
+   "source": "logcat",
+   "t": 1794997590.686,
+   "t_device": 1794997589.955,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 43
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 16903,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-4ryroq3i0-3",
+    "failure": "UnknownHostException",
+    "failure_class": "java.net.UnknownHostException"
+   },
+   "failure_kind": "dns_failure",
+   "t_end_device": 1794997589.965,
+   "uncertainty_s": 1.458,
+   "t_end": 1794997590.696,
+   "id": "N0003"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998583.225,
+   "t_device": 1794998582.494,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 47
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 19420,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-54mqgtmto-4",
+    "status": 200,
+    "duration_ms": 713
+   },
+   "t_end_device": 1794998583.207,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998583.938,
+   "id": "N0004"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998626.097,
+   "t_device": 1794998625.366,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 52
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 19631,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-556fhp0v9-5",
+    "status": 502,
+    "duration_ms": 21
+   },
+   "t_end_device": 1794998625.387,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998626.118,
+   "id": "N0005"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998879.128,
+   "t_device": 1794998878.397,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 56
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 20810,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-58eo5qjp0-6",
+    "status": 201,
+    "duration_ms": 24
+   },
+   "t_end_device": 1794998878.421,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998879.152,
+   "id": "N0006"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998894.36,
+   "t_device": 1794998893.629,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 60
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 20894,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/sensitive",
+    "query_names": [],
+    "request_id": "nl-58lo2j5oi-7",
+    "status": 200,
+    "duration_ms": 15
+   },
+   "t_end_device": 1794998893.644,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998894.375,
+   "id": "N0007"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998911.512,
+   "t_device": 1794998910.781,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 64
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 20987,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "kb"
+    ],
+    "request_id": "nl-58tjq85gv-8",
+    "status": 200,
+    "duration_ms": 75
+   },
+   "t_end_device": 1794998910.856,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998911.587,
+   "id": "N0008"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998925.744,
+   "t_device": 1794998925.013,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 67
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21082,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "gzip",
+     "kb"
+    ],
+    "request_id": "nl-59033zfuu-9",
+    "status": 200,
+    "duration_ms": 59
+   },
+   "t_end_device": 1794998925.072,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998925.803,
+   "id": "N0009"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998941.827,
+   "t_device": 1794998941.096,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 71
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21202,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/missing",
+    "query_names": [],
+    "request_id": "nl-597h3d0j4-10",
+    "status": 404,
+    "duration_ms": 47
+   },
+   "t_end_device": 1794998941.143,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998941.874,
+   "id": "N0010"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998955.479,
+   "t_device": 1794998954.748,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 74
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21278,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-59dqvbtjd-11",
+    "status": 201,
+    "duration_ms": 156
+   },
+   "t_end_device": 1794998954.904,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998955.635,
+   "id": "N0011"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998971.144,
+   "t_device": 1794998970.413,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 78
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21370,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-59kxxvoiq-12",
+    "failure": "SocketTimeoutException",
+    "failure_class": "java.net.SocketTimeoutException"
+   },
+   "failure_kind": "timeout",
+   "t_end_device": 1794998990.416,
+   "uncertainty_s": 1.458,
+   "t_end": 1794998991.147,
+   "id": "N0012"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999004.189,
+   "t_device": 1794999003.458,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 83
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21542,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5a04g85xc-13",
+    "status": 200,
+    "duration_ms": 66
+   },
+   "t_end_device": 1794999003.524,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999004.255,
+   "id": "N0013"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999250.475,
+   "t_device": 1794999249.744,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 87
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 22372,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-5d59ki5a8-14",
+    "status": 200,
+    "duration_ms": 20
+   },
+   "t_end_device": 1794999249.764,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999250.495,
+   "id": "N0014"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999277.592,
+   "t_device": 1794999276.861,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 91
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 22504,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/44",
+    "query_names": [],
+    "request_id": "nl-5dhq17lm4-15",
+    "status": 200,
+    "duration_ms": 10
+   },
+   "t_end_device": 1794999276.871,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999277.602,
+   "id": "N0015"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999321.775,
+   "t_device": 1794999321.044,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 96
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 22724,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5e20qaxev-16",
+    "status": 200,
+    "duration_ms": 156
+   },
+   "t_end_device": 1794999321.201,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999321.932,
+   "id": "N0016"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999535.842,
+   "t_device": 1794999535.111,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 100
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23435,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-5gsd0pnvz-17",
+    "status": 200,
+    "duration_ms": 29
+   },
+   "t_end_device": 1794999535.14,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999535.871,
+   "id": "N0017"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999541.093,
+   "t_device": 1794999540.362,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 104
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23488,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-5gurukmr9-18",
+    "status": 201,
+    "duration_ms": 16
+   },
+   "t_end_device": 1794999540.378,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999541.109,
+   "id": "N0018"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999546.484,
+   "t_device": 1794999545.753,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 107
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23534,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/sensitive",
+    "query_names": [],
+    "request_id": "nl-5gx90l4z5-19",
+    "status": 200,
+    "duration_ms": 27
+   },
+   "t_end_device": 1794999545.78,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999546.511,
+   "id": "N0019"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999552.778,
+   "t_device": 1794999552.047,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 111
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23583,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "kb"
+    ],
+    "request_id": "nl-5h053vv27-20",
+    "status": 200,
+    "duration_ms": 40
+   },
+   "t_end_device": 1794999552.087,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999552.818,
+   "id": "N0020"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999557.959,
+   "t_device": 1794999557.228,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 114
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23634,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "gzip",
+     "kb"
+    ],
+    "request_id": "nl-5h2isjkpb-21",
+    "status": 200,
+    "duration_ms": 49
+   },
+   "t_end_device": 1794999557.277,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999558.008,
+   "id": "N0021"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999567.246,
+   "t_device": 1794999566.515,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 117
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23693,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/missing",
+    "query_names": [],
+    "request_id": "nl-5h6sdcvhh-22",
+    "failure": "SocketTimeoutException",
+    "failure_class": "java.net.SocketTimeoutException"
+   },
+   "failure_kind": "timeout",
+   "t_end_device": 1794999586.518,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999587.249,
+   "id": "N0022"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999574.463,
+   "t_device": 1794999573.732,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 119
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23753,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5ha3qeau2-23",
+    "status": 200,
+    "duration_ms": 103
+   },
+   "t_end_device": 1794999573.835,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999574.566,
+   "id": "N0023"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999579.344,
+   "t_device": 1794999578.613,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 124
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23802,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-5hccg4s91-24",
+    "status": 201,
+    "duration_ms": 88
+   },
+   "t_end_device": 1794999578.7,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999579.431,
+   "id": "N0024"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999585.511,
+   "t_device": 1794999584.78,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 129
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23859,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "ip": "127.0.0.1",
+     "scope": "loopback"
+    },
+    "method": "GET",
+    "path": "/api/items/44",
+    "query_names": [],
+    "request_id": "nl-5hf6g5ldf-25",
+    "failure": "ConnectException",
+    "failure_class": "java.net.ConnectException"
+   },
+   "failure_kind": "connect_failure",
+   "t_end_device": 1794999584.784,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999585.515,
+   "id": "N0025"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999742.528,
+   "t_device": 1794999741.797,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 135
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 24667,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5jfb7ru86-26",
+    "failure": "SSLHandshakeException",
+    "failure_class": "javax.net.ssl.SSLHandshakeException"
+   },
+   "failure_kind": "tls_failure",
+   "t_end_device": 1794999742.211,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999742.942,
+   "id": "N0026"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999757.511,
+   "t_device": 1794999756.78,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 139
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 24751,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-5jm70c8r2-27",
+    "status": 200,
+    "duration_ms": 1132
+   },
+   "t_end_device": 1794999757.912,
+   "uncertainty_s": 1.458,
+   "t_end": 1794999758.643,
+   "id": "N0027"
+  }
+ ],
+ "mentions": [],
+ "summary": {
+  "events": 27,
+  "by_kind": {
+   "http_exchange": 21,
+   "http_failure": 6
+  },
+  "destinations": {
+   "netlab.test:18081": {
+    "events": 16,
+    "kinds": {
+     "http_exchange": 14,
+     "http_failure": 2
+    },
+    "methods": [
+     "GET",
+     "POST"
+    ],
+    "statuses": [
+     200,
+     502,
+     201,
+     404
+    ],
+    "failures": [
+     "SocketTimeoutException"
+    ]
+   },
+   "netlab.test:18443": {
+    "events": 9,
+    "kinds": {
+     "http_failure": 3,
+     "http_exchange": 6
+    },
+    "methods": [
+     "GET",
+     "POST"
+    ],
+    "statuses": [
+     200,
+     201
+    ],
+    "failures": [
+     "UnknownHostException",
+     "SSLHandshakeException"
+    ]
+   },
+   "127.0.0.1:18081": {
+    "events": 2,
+    "kinds": {
+     "http_exchange": 1,
+     "http_failure": 1
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": [
+     "ConnectException"
+    ]
+   }
+  },
+  "mentions": 0,
+  "repeated": [
+   {
+    "destination": "netlab.test:18081",
+    "occurrences": 16,
+    "median_interval_s": 16.08,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "netlab.test:18443",
+    "occurrences": 9,
+    "median_interval_s": 264.65,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "127.0.0.1:18081",
+    "occurrences": 2,
+    "median_interval_s": 307.92,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   }
+  ]
+ },
+ "capabilities": {
+  "destination_host": [
+   "logcat"
+  ],
+  "destination_ip": [
+   "logcat"
+  ],
+  "port": [
+   "logcat"
+  ],
+  "method": [
+   "logcat"
+  ],
+  "path": [
+   "logcat"
+  ],
+  "status": [
+   "logcat"
+  ],
+  "timing": [
+   "logcat"
+  ],
+  "bytes": [],
+  "failure": [
+   "logcat"
+  ]
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-b9ea24ff",
+ "attribution": {}
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "me.api-inventory/1",
+ "counts": {
+  "observation_rows": 0,
+  "proxy_exchanges": 0,
+  "app_log_observations": 0,
+  "app_log_paired_with_a_proxy_exchange": 0,
+  "app_log_only": 0,
+  "exchanges": 0,
+  "distinct_resources": 0,
+  "endpoint_entries": 0,
+  "endpoint_entries_by_class": {
+   "api_like": 0,
+   "media_static": 0,
+   "unknown": 0
+  },
+  "business_apis": null
+ },
+ "definitions": {
+  "observation_rows": "every proxy exchange and every app-logged request considered, before reconciliation",
+  "exchanges": "proxy exchanges plus app-logged requests with no proxy exchange to pair with (a paired app-log row corroborates, it is not a second exchange)",
+  "distinct_resources": "different method + host + path (query ignored; %3A and ':' are the same)",
+  "endpoint_entries": "inventory rows: one per method + host + path pattern; a path becomes a pattern only when two or more values were seen",
+  "business_apis": "not determinable from traffic: an image URL or a repeated request is not a business API, and an entry count is not an API count (null = not counted)"
+ },
+ "endpoints": [],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

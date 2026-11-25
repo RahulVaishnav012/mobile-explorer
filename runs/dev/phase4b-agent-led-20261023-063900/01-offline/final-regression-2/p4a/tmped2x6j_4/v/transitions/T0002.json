@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0002",
+ "ts": "2026-10-23T06:55:24-0400",
+ "action": {
+  "action_id": "A0002",
+  "type": "tap",
+  "element": {
+   "key": "c112256fc99f5075",
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Go home",
+   "label": "Go home",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ]
+  },
+  "from_state": "S0002",
+  "to_state": "S0001"
+ },
+ "from_capture": "C0005",
+ "to_capture": "C0006",
+ "outcome": "known_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+## A (corrected). final-offline-run hashes, each group checked from its own base directory
+  scripts/*.py: 10 OK, 0 not OK
+  SKILL.md, reference/*.md, tests/phase1/*.py, tests/phase2/*.py: 14 OK, 0 not OK
+
+## C detail: what changed in me_lifecycle.py / me.py between the live-stage snapshot and now (diff size and the nature of the hunks)
+  me_lifecycle.py: 143 changed lines
+  me.py: 26 changed lines
+  new/changed function names in me_lifecycle.py since the live stages:
+    + def check_recovery_acknowledgment(ack_op, package, token):
+    + def compare_with_backup(self, manifest_path):
+    + def __init__(self, scope, serial, package, sdk, java_home=None, run_id=None, dry_run=False, sleep=time.sleep, clock=time.time, locked=True,
+    + def _keystore_loss(before, after):
+    + def keystore_status(n):
+    + def _parse_state(kv, csv):
+    + def recovery_ack_op(op, mode=None):
+    + def _require_ack(self, ack_op):
+    + def restoration_report(diffs, manifest, state_now, verified_ran=True):
+  functions in me_lifecycle.py whose BODY changed (same name, different text):
+    ['__init__', '_exec', 'backup', 'entry', 'reinstall', 'reset', 'restore']

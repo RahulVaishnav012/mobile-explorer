@@ -1,0 +1,130 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-03T04:49:15-0500",
+ "run_id": "me-20261103T044709-d498fbc7",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/runs/me-20261103T044709-d498fbc7",
+ "is_exploration": true,
+ "kind": "exploration",
+ "mode": "runtime-led depth-first search",
+ "engine": "appium",
+ "status": "failed",
+ "termination": {
+  "reason": "engine_failure",
+  "detail": "appium unreachable: [Errno 104] Connection reset by peer"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.wdiodemoapp",
+  "launch_activity": "com.wdiodemoapp.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "android_release": "10",
+  "sdk_level": "29",
+  "model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-03T04:47:09-0500",
+  "finished_at": "2026-11-03T04:49:15-0500",
+  "duration_s": 126
+ },
+ "numbers": {
+  "states_discovered": 1,
+  "transitions_attempted": 0,
+  "transitions_completed": 0,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 1,
+  "retries": 1,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 1
+ },
+ "outcomes": {
+  "skipped_destructive": 1
+ },
+ "skipped_by_outcome": {
+  "skipped_destructive": 1
+ },
+ "recovery": {
+  "restores": 1,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [
+   {
+    "state": "S0001",
+    "stop": "failure"
+   }
+  ],
+  "open_frontier": 5,
+  "open_frontier_by_status": {
+   "pending": 5
+  },
+  "blocked": 0,
+  "containers_scanned": 1,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": false
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": null,
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [
+  {
+   "file": "errors/error-001.json",
+   "code": "engine_failure",
+   "message": "appium unreachable: [Errno 104] Connection reset by peer",
+   "t": "2026-11-03T04:48:24-0500"
+  }
+ ],
+ "logs": {
+  "device-crash.txt": 1121,
+  "device-logcat.txt": 205,
+  "events.jsonl": 2934,
+  "run.log": 518
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "The run did not finish normally (engine_failure); everything recorded before it stopped is kept.",
+  "1 scrolling area(s) could not be fully scanned: S0001 (failure).",
+  "5 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": null,
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

@@ -1,0 +1,98 @@
+diff '--color=auto' -ruN -x build -x .gradle -x local.properties src/DynamicFeatureNavigation/DSL/app/build.gradle build-src/app/build.gradle
+--- src/DynamicFeatureNavigation/DSL/app/build.gradle	2026-11-24 06:44:55.738779007 -0500
++++ build-src/app/build.gradle	2026-11-24 07:17:46.702345381 -0500
+@@ -56,6 +56,9 @@
+     api 'androidx.fragment:fragment:1.3.4-ktx'
+     api 'androidx.constraintlayout:constraintlayout:2.0.4'
+     api "org.jetbrains.kotlin:kotlin-stdlib:1.5.0"
++    // task-local change: the Kotlin plugin adds these to every feature module; the base provides them once
++    api "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.5.0"
++    api "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.5.0"
+     implementation 'androidx.appcompat:appcompat:1.3.0'
+     implementation 'androidx.navigation:navigation-dynamic-features-fragment:2.4.0-alpha01'
+ }
+diff '--color=auto' -ruN -x build -x .gradle -x local.properties src/DynamicFeatureNavigation/DSL/included/src/main/java/com/example/android/dfn/dsl/included/MyFragment.kt build-src/included/src/main/java/com/example/android/dfn/dsl/included/MyFragment.kt
+--- src/DynamicFeatureNavigation/DSL/included/src/main/java/com/example/android/dfn/dsl/included/MyFragment.kt	2026-11-24 06:44:55.795341783 -0500
++++ build-src/included/src/main/java/com/example/android/dfn/dsl/included/MyFragment.kt	2026-11-24 07:28:12.946691169 -0500
+@@ -18,4 +18,4 @@
+ 
+ import androidx.fragment.app.Fragment
+ 
+-class MyFragment : Fragment(R.layout.on_demand_fragment)
++class MyFragment : Fragment(R.layout.included_fragment)
+diff '--color=auto' -ruN -x build -x .gradle -x local.properties src/DynamicFeatureNavigation/DSL/included/src/main/res/layout/included_fragment.xml build-src/included/src/main/res/layout/included_fragment.xml
+--- src/DynamicFeatureNavigation/DSL/included/src/main/res/layout/included_fragment.xml	1969-12-31 19:00:00.000000000 -0500
++++ build-src/included/src/main/res/layout/included_fragment.xml	2026-11-24 06:44:55.799359333 -0500
+@@ -0,0 +1,33 @@
++<?xml version="1.0" encoding="utf-8"?><!--
++  ~ Copyright 2020 The Android Open Source Project
++  ~
++  ~ Licensed under the Apache License, Version 2.0 (the "License");
++  ~ you may not use this file except in compliance with the License.
++  ~ You may obtain a copy of the License at
++  ~
++  ~      http://www.apache.org/licenses/LICENSE-2.0
++  ~
++  ~ Unless required by applicable law or agreed to in writing, software
++  ~ distributed under the License is distributed on an "AS IS" BASIS,
++  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++  ~ See the License for the specific language governing permissions and
++  ~ limitations under the License.
++  -->
++
++<androidx.constraintlayout.widget.ConstraintLayout
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    xmlns:app="http://schemas.android.com/apk/res-auto"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent">
++
++    <TextView
++        android:id="@+id/textView"
++        android:layout_width="wrap_content"
++        android:layout_height="wrap_content"
++        style="@style/AppTheme.TitleText"
++        android:text="@string/ondemand_fragment_title"
++        app:layout_constraintBottom_toBottomOf="parent"
++        app:layout_constraintEnd_toEndOf="parent"
++        app:layout_constraintStart_toStartOf="parent"
++        app:layout_constraintTop_toTopOf="parent" />
++</androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file
+diff '--color=auto' -ruN -x build -x .gradle -x local.properties src/DynamicFeatureNavigation/DSL/included/src/main/res/layout/on_demand_fragment.xml build-src/included/src/main/res/layout/on_demand_fragment.xml
+--- src/DynamicFeatureNavigation/DSL/included/src/main/res/layout/on_demand_fragment.xml	2026-11-24 06:44:55.799359333 -0500
++++ build-src/included/src/main/res/layout/on_demand_fragment.xml	1969-12-31 19:00:00.000000000 -0500
+@@ -1,33 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?><!--
+-  ~ Copyright 2020 The Android Open Source Project
+-  ~
+-  ~ Licensed under the Apache License, Version 2.0 (the "License");
+-  ~ you may not use this file except in compliance with the License.
+-  ~ You may obtain a copy of the License at
+-  ~
+-  ~      http://www.apache.org/licenses/LICENSE-2.0
+-  ~
+-  ~ Unless required by applicable law or agreed to in writing, software
+-  ~ distributed under the License is distributed on an "AS IS" BASIS,
+-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-  ~ See the License for the specific language governing permissions and
+-  ~ limitations under the License.
+-  -->
+-
+-<androidx.constraintlayout.widget.ConstraintLayout
+-    xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:app="http://schemas.android.com/apk/res-auto"
+-    android:layout_width="match_parent"
+-    android:layout_height="match_parent">
+-
+-    <TextView
+-        android:id="@+id/textView"
+-        android:layout_width="wrap_content"
+-        android:layout_height="wrap_content"
+-        style="@style/AppTheme.TitleText"
+-        android:text="@string/ondemand_fragment_title"
+-        app:layout_constraintBottom_toBottomOf="parent"
+-        app:layout_constraintEnd_toEndOf="parent"
+-        app:layout_constraintStart_toStartOf="parent"
+-        app:layout_constraintTop_toTopOf="parent" />
+-</androidx.constraintlayout.widget.ConstraintLayout>
+\ No newline at end of file

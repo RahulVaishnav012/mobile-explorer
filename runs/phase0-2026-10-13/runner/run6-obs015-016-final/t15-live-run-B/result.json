@@ -1,0 +1,72 @@
+{
+ "run_id": "me-20261014T084740-704e3fea",
+ "status": "cancelled",
+ "exit_code": null,
+ "stdout": "",
+ "stderr": "signal 15",
+ "elapsed_s": null,
+ "events": [
+  {
+   "t": 1791982061.791,
+   "kind": "lock_acquire",
+   "serial": "test-live-b",
+   "engine": "runner_test",
+   "result": "ACQUIRED"
+  },
+  {
+   "t": 1791982063.009,
+   "kind": "device_selected",
+   "serial": "test-live-b",
+   "engine": "runner_test",
+   "props": {
+    "ro.build.version.release": "",
+    "ro.build.version.sdk": "",
+    "ro.product.cpu.abi": "",
+    "ro.product.model": ""
+   }
+  },
+  {
+   "t": 1791982063.01,
+   "kind": "exec_start",
+   "idx": 1,
+   "timeout_s": 150.0
+  },
+  {
+   "t": 1791982104.895,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261014T084740-704e3fea found=2 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791982104.895,
+   "kind": "exec_end",
+   "idx": 1,
+   "status": "cancelled"
+  },
+  {
+   "t": 1791982105.757,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261014T084740-704e3fea found=0 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791982106.099,
+   "kind": "lock_release",
+   "serial": "test-live-b",
+   "result": "RELEASED"
+  }
+ ],
+ "device": {
+  "serial": "test-live-b",
+  "engine": "runner_test",
+  "props": {
+   "ro.build.version.release": "",
+   "ro.build.version.sdk": "",
+   "ro.product.cpu.abi": "",
+   "ro.product.model": ""
+  }
+ },
+ "stale_cleanup": null
+}

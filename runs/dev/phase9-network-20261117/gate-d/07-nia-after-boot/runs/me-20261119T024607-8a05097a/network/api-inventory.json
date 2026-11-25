@@ -1,0 +1,145 @@
+{
+ "schema": "me.api-inventory/1",
+ "endpoints": [
+  {
+   "endpoint": "E001",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "https",
+   "host": "firebase-settings.crashlytics.com",
+   "port": 443,
+   "path_pattern": "/spi/v2/platforms/android/gmp/Your%3AApp%3AId/settings",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/spi/v2/platforms/android/gmp/Your%3AApp%3AId/settings"
+   ],
+   "query_param_names": [
+    "build_version",
+    "display_version"
+   ],
+   "request_count": 2,
+   "response_count": 2,
+   "status_codes": {
+    "400": 2
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 118.6,
+    "median": 240.75,
+    "max": 362.9
+   },
+   "content_types": [
+    "text/html"
+   ],
+   "decryption": {
+    "decrypted": 2
+   },
+   "attribution": {
+    "unknown": 2
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0007",
+    "N0009"
+   ],
+   "evidence_flows": [
+    "F0003",
+    "F0004"
+   ]
+  },
+  {
+   "endpoint": "E002",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "https",
+   "host": "firebase-settings.crashlytics.com",
+   "port": 443,
+   "path_pattern": "/spi/v2/platforms/android/gmp/Your:App:Id/settings",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/spi/v2/platforms/android/gmp/Your:App:Id/settings"
+   ],
+   "query_param_names": [
+    "build_version",
+    "display_version",
+    "instance",
+    "source"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "400": 1
+   },
+   "failures": 1,
+   "timing_ms": null,
+   "content_types": [
+    "text/html"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0003"
+   ],
+   "evidence_flows": [
+    "F0001"
+   ]
+  },
+  {
+   "endpoint": "E003",
+   "kind": "observed",
+   "method": "POST",
+   "scheme": "https",
+   "host": "firebaseinstallations.googleapis.com",
+   "port": 443,
+   "path_pattern": "/v1/projects/abc/installations",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/v1/projects/abc/installations"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "400": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 89.4,
+    "median": 89.4,
+    "max": 89.4
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "declared_by_request": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0004"
+   ],
+   "evidence_flows": [
+    "F0002"
+   ]
+  }
+ ],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

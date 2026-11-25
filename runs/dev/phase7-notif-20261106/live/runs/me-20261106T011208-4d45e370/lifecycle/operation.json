@@ -1,0 +1,100 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "reset",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": true,
+ "intended": {
+  "backup": "/home/kali/.me-runs/me-20261106T011146-e72f82fb/lifecycle/backup/20261106T011151-backup/backup.json",
+  "acknowledged_recovery_limits": "reset:com.google.samples.apps.nowinandroid.demo.debug"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "dry_run": true
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.27
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.31
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.48
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "dry_run": true,
+   "status": "skipped"
+  },
+  {
+   "step": "reset_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "pm_clear",
+   "mutating": true,
+   "dry_run": true,
+   "status": "skipped"
+  }
+ ],
+ "checks": [],
+ "outcome": "dry_run"
+}

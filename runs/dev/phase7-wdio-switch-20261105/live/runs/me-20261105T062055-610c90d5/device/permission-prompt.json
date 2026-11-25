@@ -1,0 +1,257 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "permission-prompt",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "permission": "android.permission.CAMERA",
+ "choice": "allow",
+ "dry_run": false,
+ "inspection": {
+  "dir": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T062042-b07ac2a0",
+  "fingerprint": "fd7c34dc01c22d1385e7110923fa640124c6c471031e07e67114a66796ddcb36",
+  "age_s": 13,
+  "code_verified": true
+ },
+ "prompt": {
+  "is_permission_dialog": true,
+  "message": "Allow wdiodemoapp to take pictures and record video?",
+  "category": "camera",
+  "page_total": null,
+  "buttons": [
+   {
+    "choice": "allow",
+    "id": "permission_allow_button",
+    "text": "Allow",
+    "bounds": [
+     72,
+     990,
+     1008,
+     1144
+    ],
+    "center": [
+     540,
+     1067
+    ],
+    "clickable": true
+   },
+   {
+    "choice": "deny",
+    "id": "permission_deny_button",
+    "text": "Deny",
+    "bounds": [
+     72,
+     1147,
+     1008,
+     1301
+    ],
+    "center": [
+     540,
+     1224
+    ],
+    "clickable": true
+   },
+   {
+    "choice": "deny-dont-ask",
+    "id": "permission_deny_and_dont_ask_again_button",
+    "text": "Deny & don\u2019t ask again",
+    "bounds": [
+     72,
+     1304,
+     1008,
+     1458
+    ],
+    "center": [
+     540,
+     1381
+    ],
+    "clickable": true
+   }
+  ],
+  "other_buttons": [],
+  "message_nodes": 1,
+  "problems": []
+ },
+ "requesting_package": "com.wdiodemoapp",
+ "button": {
+  "choice": "allow",
+  "id": "permission_allow_button",
+  "text": "Allow",
+  "bounds": [
+   72,
+   990,
+   1008,
+   1144
+  ],
+  "center": [
+   540,
+   1067
+  ],
+  "clickable": true
+ },
+ "before": {
+  "state": "denied",
+  "decision": "denied_by_user",
+  "flags": [
+   "USER_SET",
+   "USER_SENSITIVE_WHEN_GRANTED",
+   "USER_SENSITIVE_WHEN_DENIED"
+  ],
+  "appop_mode": "ignore"
+ },
+ "plan": {
+  "schema": "me.recovery-plan/1",
+  "operation": "permission-prompt",
+  "package": "com.wdiodemoapp",
+  "serial": "emulator-5554",
+  "permission": "android.permission.CAMERA",
+  "choice": "allow",
+  "created_at": "2026-11-05T06:20:59-0500",
+  "dry_run": false,
+  "original": {
+   "android.permission.CAMERA": {
+    "state": "denied",
+    "flags": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED",
+     "USER_SET"
+    ],
+    "appop_mode": "ignore"
+   }
+  },
+  "planned_commands": [
+   "input tap 540 1067   (button 'permission_allow_button': 'Allow')"
+  ],
+  "recovery_commands": [
+   "adb -s emulator-5554 shell pm revoke com.wdiodemoapp android.permission.CAMERA"
+  ],
+  "not_restorable_by_tool": [
+   "permission flags (for example the user-set and user-fixed bits): `pm grant` and `pm revoke` may set them and no shell command here clears them",
+   "app-op modes and access times: not changed by this tool; compared and reported only",
+   "answering a prompt through the UI sets the user-set (and, after a repeated denial, user-fixed) permission flags; restoring the state with `pm` does not clear them"
+  ]
+ },
+ "tap": {
+  "x": 540,
+  "y": 1067
+ },
+ "dialog_dismissed": true,
+ "after": {
+  "state": "granted",
+  "decision": "granted_without_recorded_user_decision",
+  "flags": [
+   "USER_SENSITIVE_WHEN_GRANTED",
+   "USER_SENSITIVE_WHEN_DENIED"
+  ],
+  "appop_mode": null
+ },
+ "state_as_expected": true,
+ "differences": [
+  {
+   "field": "state",
+   "original": "denied",
+   "now": "granted"
+  },
+  {
+   "field": "flags",
+   "original": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SET"
+   ],
+   "now": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED"
+   ]
+  },
+  {
+   "field": "appop_mode",
+   "original": "ignore",
+   "now": null
+  }
+ ],
+ "app_behavior_after": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0,
+   "app_requested_orientation": "SCREEN_ORIENTATION_PORTRAIT",
+   "user_rotation_mode": "USER_ROTATION_FREE",
+   "window_user_rotation_degrees": 0,
+   "fixed_to_user_rotation": false
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.wdiodemoapp",
+   "activity": "com.wdiodemoapp.MainActivity",
+   "is_target_app": true
+  },
+  "process": {
+   "pids": [
+    9741
+   ],
+   "running": true
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "Permissions",
+   "\udb83\udd5d",
+   "Camera",
+   "ON",
+   "\udb80\udf6e",
+   "Microphone",
+   "\udb81\udfd9",
+   "Location",
+   "\udb82\udd76",
+   "Photo library",
+   "\udb81\udea1",
+   "Home",
+   "\udb81\udd9f",
+   "Web",
+   "\udb80\udf42",
+   "Login",
+   "\udb80\udfeb",
+   "Forms",
+   "\udb82\udd3c",
+   "Swipe",
+   "\udb80\udddb",
+   "Drag",
+   "\udb80\udf5c",
+   "Menu"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ },
+ "evidence": {
+  "screenshot_after": "device/prompt/after.png",
+  "inspection_view": "views/P0001.jpg",
+  "hierarchy_before": "device/prompt/inspect.xml"
+ },
+ "state_left_as_chosen": "the permission state is left as the answer made it; the recovery plan lists the command that restores the state, which needs its own authorization",
+ "meaning": "The answer was given through the real system prompt; the state, flags and app-ops are the device's own record. What the app did afterwards is the visible text of one UI dump, not a verdict on its behavior.",
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the permission inventory is complete.",
+  "Granted and denied are the device's recorded state at collection time. \"No decision recorded\" is inferred from the flags: it does not prove that a prompt was never shown.",
+  "A permission group, category or appop is the device's own classification or a keyword map; a category says nothing about which screens use the permission.",
+  "App-op output that is empty, or has no record for a permission, is not evidence that the permission was never used: the device lists only the operations it has recorded for the app.",
+  "Nothing here proves how the app behaves with or without a permission; that needs the observed states of an exploration or the behavior snapshots of a matrix run."
+ ]
+}

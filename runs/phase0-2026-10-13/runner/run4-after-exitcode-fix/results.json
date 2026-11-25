@@ -1,0 +1,171 @@
+[
+ {
+  "test": "T1 control: stdout/stderr/exit statuses",
+  "passed": true,
+  "statuses": [
+   "ok",
+   "nonzero_exit",
+   "nonzero_exit",
+   "nonzero_exit"
+  ],
+  "exit_codes": [
+   0,
+   7,
+   127,
+   255
+  ],
+  "elapsed": [
+   0.235,
+   0.273
+  ],
+  "seconds": 1.4
+ },
+ {
+  "test": "T2 timeout kills remote tree (incl. setsid escapee)",
+  "passed": true,
+  "status": "timeout",
+  "elapsed_s": 4.972,
+  "exit_code": null,
+  "reap": "reap run=me-20261014T082419-fc200f66 found=7 survivors=0",
+  "remaining_markers": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "includes_setsid_escapee": true,
+  "decoy_alive": true,
+  "lock_free": true,
+  "partial_stdout": [
+   "START",
+   "SPAWNED"
+  ],
+  "ssh_exit_code": 143,
+  "seconds": 10.1
+ },
+ {
+  "test": "T3 control after timeout",
+  "passed": true,
+  "plain": "ok",
+  "with_lock": "ok",
+  "seconds": 2.1
+ },
+ {
+  "test": "T4 cancellation SIGTERM/SIGINT",
+  "passed": true,
+  "sigterm": {
+   "signal": "SIGTERM",
+   "exit": 130,
+   "status": "cancelled",
+   "cancel_to_exit_s": 1.7,
+   "run_id": "me-20261014T082431-f6fffb1a"
+  },
+  "sigint": {
+   "signal": "SIGINT",
+   "exit": 130,
+   "status": "cancelled",
+   "cancel_to_exit_s": 1.8,
+   "run_id": "me-20261014T082435-24de334e"
+  },
+  "seconds": 8.6
+ },
+ {
+  "test": "T5 SSH disconnect",
+  "passed": true,
+  "status": "ssh_disconnect",
+  "exit": 2,
+  "reap": "reap run=me-20261014T082440-95d96e1a found=4 survivors=0",
+  "elapsed": 1.516,
+  "seconds": 4.3
+ },
+ {
+  "test": "T6 runner SIGKILL: dead-man + lease",
+  "passed": true,
+  "runner_killed_at_s": 2.1,
+  "remote_alive_after_runner_kill": true,
+  "remote_gone_at_s": 14.3,
+  "expected_deadman_s": 11,
+  "lock_busy_while_leased": true,
+  "lock_taken_over_at_s": 16.0,
+  "lease_s": 16,
+  "got": "ACQUIRED_AFTER_STALE",
+  "seconds": 16.9
+ },
+ {
+  "test": "T7 exclusive device lock",
+  "passed": true,
+  "refused": {
+   "maestro": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.0
+   },
+   "mobile_mcp": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.2
+   },
+   "appium": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.2
+   }
+  },
+  "refused_command_never_ran": true,
+  "acquired_after_release": true,
+  "seconds": 7.7
+ },
+ {
+  "test": "T8 owned daemon/forward/tunnel cleanup only",
+  "passed": true,
+  "own_forward_removed": true,
+  "decoy_forward_remains": true,
+  "daemon_gone": true,
+  "tunnel_closed": true,
+  "events": [
+   "tunnel_closed",
+   "reap",
+   "forward_removed",
+   "lock_release"
+  ],
+  "seconds": 5.9
+ },
+ {
+  "test": "T10 input validation",
+  "passed": true,
+  "rejected": 9,
+  "seconds": 0.2
+ },
+ {
+  "test": "T12 exit-code classification",
+  "passed": true,
+  "unit_cases": 9,
+  "live": {
+   "exit 124": [
+    "nonzero_exit",
+    124
+   ],
+   "exit 137": [
+    "nonzero_exit",
+    137
+   ],
+   "echo hi; exit 124": [
+    "nonzero_exit",
+    124
+   ]
+  },
+  "seconds": 0.6
+ },
+ {
+  "test": "T11 final control + protected resources unchanged",
+  "passed": true,
+  "protected_unchanged": true,
+  "snapshot_lines": 9,
+  "seconds": 0.9
+ },
+ {
+  "test": "decoy",
+  "decoy_survived_all_tests": true,
+  "decoy_removed": true
+ }
+]

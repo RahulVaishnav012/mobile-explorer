@@ -1,0 +1,51 @@
+== suites (results.json re-counted)
+  Phase 2 offline FINAL (follow-up): (22, 22, [])
+  Phase 2 offline earlier run5: (17, 17, [])
+  Phase 1 offline FINAL (follow-up, polluted env): (30, 30, [])
+  Phase 1 ONLINE after lifecycle sequence: (10, 10, [])
+== retained failed/earlier Phase 2 offline runs:
+    phase2-20261021-033553/run1 (14, 15)
+    phase2-20261021-033553/run2 (15, 15)
+    phase2-20261021-033553/run3 (16, 16)
+    phase2-20261021-033553/run4 (16, 16)
+    phase2-20261021-033553/run5 (17, 17)
+    phase2-followup-20261021-050020/phase2-run1-after-api-change (16, 17)
+    phase2-followup-20261021-050020/phase2-run2 (18, 22)
+    phase2-followup-20261021-050020/phase2-run3 (22, 22)
+    phase2-followup-20261021-050020/phase2-run4-final (22, 22)
+== live stage A (final attempt) and B step logs
+== live stage A (reconstructed from stdout files) and stage B (steps.json = the stage B log)
+  stage B: 14 steps; exit codes {0: 14}; steps with failed checks: []
+  stage A: 25 steps; exit codes {0: 22, 64: 2, 75: 1}; steps with failed checks: []
+  stage B step names: ['01-backup-reverify-before-destructive', '02-status-before-destructive', '03-reset-1', '04-restore-1', '05-reset-2', '06-restore-2', '07-backup-after-restore-1', '08-reinstall-clean', '09-restore-after-reinstall', '10-backup-final-after-restore', '11-reinstall-replace', '12-launch-final', '13-stop-final', '14-status-final']
+  failed/blocked stage-A attempts kept: ['attempt-1-link-drop-before-retry-policy', 'attempt-2-link-outage-retry-exhausted', 'attempt-3-stale-lock-after-outage', 'attempt-4-preflight-empty-probe', 'attempt-5-link-drop-at-lock-acquire']
+== every lifecycle operation record (Phase 2 + follow-up): (operation, outcome) counts
+    ('apk-info', 'ok') 1
+    ('backup', 'ok') 3
+    ('backup-verify', 'ok') 2
+    ('install', 'dry_run') 2
+    ('install', 'failed') 2
+    ('install', 'ok') 2
+    ('install', 'refused') 2
+    ('launch', 'ok') 6
+    ('reinstall', 'ok') 2
+    ('reset', 'ok') 2
+    ('restart', 'ok') 3
+    ('restore', 'failed') 1
+    ('restore', 'ok') 3
+    ('status', 'ok') 13
+    ('stop', 'ok') 8
+    ('stop', 'refused') 1
+== backups: dev-VM copies vs manifests; inventory digests
+  backup-1: tar sha256 matches manifest True (43e62aab7e69…); members 8; digest fee7f427ffd0…; keystore recorded at backup time: (not recorded)
+  backup-2-after-restore-1: tar sha256 matches manifest True (d71b5ec537b2…); members 8; digest fee7f427ffd0…; keystore recorded at backup time: (not recorded)
+  backup-3-final: tar sha256 matches manifest True (4ddb9eda8a6d…); members 8; digest fee7f427ffd0…; keystore recorded at backup time: (not recorded)
+  all three inventory digests equal: True
+== probe evidence files present: {'probe2-tap-output.txt': True, 'probe2-flags-overview-screen.png': True, 'before-after-probe-summary.txt': True, 'status-backup1-before-probe.json': True, 'status-backup1-after-probe.json': True, 'probe2-ui-after-scroll.xml': True}
+== the non-ok operation records, with error and the last steps
+  install  failed   code=runner_unavailable dry_run=True mutating_step_started=[] last=[('state', 'ssh_disconnect')]
+  install  failed   code=runner_unavailable dry_run=True mutating_step_started=[] last=[('install_pre_inventory', 'ssh_disconnect'), ('install_pre_inventory', 'ssh_disconnect')]
+  stop     refused  code=not_installed dry_run=False mutating_step_started=[] last=[('state', 'ssh_disconnect'), ('state', 'ok')]
+  install  refused  code=package_mismatch dry_run=False mutating_step_started=[] last=[('state', 'ok'), ('apk_inspect', 'ok')]
+  install  refused  code=apk_set_invalid dry_run=False mutating_step_started=[] last=[('state', 'ok'), ('apk_inspect', 'ok')]
+  restore  failed   code=runner_unavailable dry_run=False mutating_step_started=['force_stop', 'backup_tar', 'force_stop'] last=[('force_stop', 'ssh_disconnect'), ('state', 'ok')]

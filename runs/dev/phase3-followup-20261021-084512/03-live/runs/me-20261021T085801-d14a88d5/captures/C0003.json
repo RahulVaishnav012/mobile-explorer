@@ -1,0 +1,162 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0003",
+ "ts": "2026-10-21T08:58:31-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "b3nac.injuredandroid",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "popup_menu",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "signals": [
+   "partial_window",
+   "list_or_popup_class"
+  ],
+  "bounds": [
+   530,
+   77,
+   981,
+   253
+  ],
+  "basis": "partial-size sole window: partial_window, list_or_popup_class"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": 0,
+  "gesture": null,
+  "position": {
+   "status": "gesture_history",
+   "gesture_index": 0,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 4,
+ "elements": [
+  {
+   "class": "android.widget.LinearLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    530,
+    77,
+    981,
+    209
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ade05a51af"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "b3nac.injuredandroid:id/title",
+   "text": "Settings",
+   "desc": "",
+   "bounds": [
+    574,
+    113,
+    981,
+    172
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3fe7dc28f9"
+  },
+  {
+   "class": "android.widget.LinearLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    530,
+    209,
+    981,
+    253
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ade05a51af"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "b3nac.injuredandroid:id/title",
+   "text": "Contact",
+   "desc": "",
+   "bounds": [
+    574,
+    245,
+    981,
+    253
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "597c110545"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "dd4cb92e7c772a80",
+  "l2": "64339eeed14d5b10",
+  "l3": "6ef3718ecb100182",
+  "content_outside": "719e1f4667406af1",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "b3nac.injuredandroid",
+   "activity": ".MainActivity",
+   "window": "popup_menu",
+   "keyboard": "hidden",
+   "structure": "5a47d9d4ca3200bd",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0003.png",
+   "sha256": "7d01734e804e5bef6a2564ae60bfb295eeaffc6fdd94aae15dbfe6c241756210",
+   "bytes": 115039
+  },
+  "hierarchy": {
+   "path": "captures/C0003.xml",
+   "sha256": "b42678f8e4336be67767a95ba03008ff06aa513296ecfd2d4371d444b57b230f",
+   "bytes": 7381
+  }
+ },
+ "note": "after tap 'More options More options'"
+}

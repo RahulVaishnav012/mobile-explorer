@@ -1,0 +1,31 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "device-behavior",
+ "scenario": "background-foreground",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-03T05:14:22-0500",
+ "dry_run": true,
+ "not_touched": [
+  "airplane mode",
+  "host networking",
+  "ssh configuration",
+  "unrelated settings"
+ ],
+ "not_restorable_by_tool": [
+  "app state lost when the process stops"
+ ],
+ "original": {
+  "foreground": {
+   "package": "com.wdiodemoapp",
+   "activity": "com.wdiodemoapp.MainActivity",
+   "is_target_app": true
+  }
+ },
+ "planned_commands": [
+  "input keyevent KEYCODE_HOME",
+  "am start -W -n <launcher activity of com.wdiodemoapp>"
+ ],
+ "recovery_commands": [],
+ "note": "no setting changes; the app is started again"
+}

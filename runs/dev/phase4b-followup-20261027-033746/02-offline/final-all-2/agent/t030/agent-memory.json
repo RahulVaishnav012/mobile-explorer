@@ -1,0 +1,49 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t030",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-27T08:24:52-0400",
+ "engine": "mobilemcp",
+ "final": false,
+ "current_state": "S0001",
+ "version": 2,
+ "decisions": 3,
+ "refusals": [
+  {
+   "rule": "switch_not_authorized",
+   "detail": "'maestro' is not in --allow-engines for this session",
+   "action": "switch_engine",
+   "element": null,
+   "at": "2026-10-27T08:24:52-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "switch_not_authorized",
+   "detail": "'appium' is not in --allow-engines for this session",
+   "action": "switch_engine",
+   "element": null,
+   "at": "2026-10-27T08:24:52-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|id/list|0": [
+   0,
+   0
+  ]
+ },
+ "stop": null,
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

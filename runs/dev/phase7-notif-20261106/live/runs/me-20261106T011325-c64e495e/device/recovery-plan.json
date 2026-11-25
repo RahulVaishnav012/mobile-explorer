@@ -1,0 +1,29 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "permission-prompt",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "permission": "android.permission.POST_NOTIFICATIONS",
+ "choice": "deny",
+ "created_at": "2026-11-06T01:13:29-0500",
+ "dry_run": false,
+ "original": {
+  "android.permission.POST_NOTIFICATIONS": {
+   "state": "denied",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED"
+   ],
+   "appop_mode": "ignore"
+  }
+ },
+ "planned_commands": [
+  "input tap 540 1428   (button 'permission_deny_button': 'Don\u2019t allow')"
+ ],
+ "recovery_commands": [],
+ "not_restorable_by_tool": [
+  "permission flags (for example the user-set and user-fixed bits): `pm grant` and `pm revoke` may set them and no shell command here clears them",
+  "app-op modes and access times: not changed by this tool; compared and reported only",
+  "answering a prompt through the UI sets the user-set (and, after a repeated denial, user-fixed) permission flags; restoring the state with `pm` does not clear them"
+ ]
+}

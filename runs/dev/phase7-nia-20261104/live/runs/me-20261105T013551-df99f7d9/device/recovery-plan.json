@@ -1,0 +1,30 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "device-behavior",
+ "scenario": "rotation",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-05T01:35:56-0500",
+ "dry_run": true,
+ "not_touched": [
+  "airplane mode",
+  "host networking",
+  "ssh configuration",
+  "unrelated settings"
+ ],
+ "not_restorable_by_tool": [
+  "app state lost when the process stops"
+ ],
+ "original": {
+  "accelerometer_rotation": 1,
+  "user_rotation": 0
+ },
+ "original_display_rotation_degrees": 0,
+ "planned_commands": [
+  "wm set-user-rotation lock 1   (writes accelerometer_rotation=0 and user_rotation=1; a plain `settings put` of user_rotation was observed not to rotate this display)"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5554 shell settings put system accelerometer_rotation 1",
+  "adb -s emulator-5554 shell settings put system user_rotation 0"
+ ]
+}

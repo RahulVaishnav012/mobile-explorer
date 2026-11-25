@@ -1,0 +1,142 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-2bd0796d",
+ "name": "nia final condition",
+ "kind": "business_flow",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "created_at": "2026-11-16T04:44:20-0500",
+ "source": {
+  "run": "me-20261116T022858-13794723",
+  "actions": [
+   "A0001"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "310dc81a0c33e2b3e451b359499a1ec763ace00de1ab1f87c1fbd9ae1b8a74c6"
+ },
+ "account": null,
+ "preconditions": {
+  "state": "S0001",
+  "family": "65e0780d35473910",
+  "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+  "visible_texts": [
+   "Back",
+   "NOT FOLLOWING",
+   "Compose",
+   "The new Google Pixel Watch is here  \u2014 start building for Wear OS! \u231a",
+   "Bookmark",
+   "For you",
+   "Saved",
+   "Interests"
+  ],
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "declared_by_claude": [
+   "Compose topic page open, Compose NOT FOLLOWING, item control reads Bookmark (end of record nia-undo-unfollow); a new session after the Appium daemon expired"
+  ],
+  "signals": []
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0001",
+   "to_state": "S0002",
+   "element": {
+    "label": "For you",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "9703e2bdaeb8dfc9"
+   },
+   "reason": "Verify baseline: open the For you tab (navigation)",
+   "t": "2026-11-16T02:29:33-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "65e0780d35473910",
+   "to_family": "e0f5c9cc9c83b6ad"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0001",
+   "from": "S0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0002",
+  "family": "e0f5c9cc9c83b6ad",
+  "expect_texts": [
+   "What are you interested in?",
+   "Done"
+  ],
+  "expect_absent": [
+   "No saved updates"
+  ],
+  "observed_in": "S0002",
+  "observed_capture": "C0003",
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "signals": [],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [],
+ "source_coverage": {
+  "states_recorded": 2,
+  "candidate_actions": {
+   "explored": 1,
+   "excluded_by_policy_or_safety": 12,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 9,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001",
+   "S0002"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0002.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0002.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": "observed final condition (run ...T022858-13794723, action A0001: For you tab). The screenshot (captures after A0001) shows Headlines and Compose with '+', UI with a check mark (as found at the start of the sessions), Done visible. The check-mark state is visible in the image only; the text hierarchy does not carry it.",
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

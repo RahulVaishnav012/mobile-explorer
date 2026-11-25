@@ -1,0 +1,188 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261029T024054-0c55b06a",
+ "package": "com.sim.app",
+ "updated": "2026-10-29T02:40:58-0400",
+ "final": true,
+ "order": [
+  "S0001"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "23b8c2f131771f12",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "c112256fc99f5075",
+     "label": "Alpha",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "c112256fc99f5075",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Alpha",
+      "label": "Alpha",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     },
+     "base": "c112256fc99f5075",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "d0c07e72c2eafd01",
+     "label": "Beta",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "d0c07e72c2eafd01",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn",
+      "text": "Beta",
+      "label": "Beta",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "d0c07e72c2eafd01",
+     "abs": null,
+     "seen": 2
+    }
+   ],
+   "coverage": [
+    {
+     "state": "S0001",
+     "container": "android.widget.ScrollView|id/list|0",
+     "axis": null,
+     "stop": "not_scanned",
+     "resolved": false,
+     "viewports": 1,
+     "gestures": 0,
+     "stall_k": null,
+     "end_reported": {},
+     "identity": {
+      "multi_label_groups": 0,
+      "ambiguous_groups": 0,
+      "merged_same_row": 0
+     },
+     "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+    }
+   ],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [],
+ "outcomes": {},
+ "counters": {
+  "actions_attempted": 0,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "c112256fc99f5075",
+   "type": "tap",
+   "label": "Alpha",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "d0c07e72c2eafd01",
+   "type": "tap",
+   "label": "Beta",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": "client_end",
+  "detail": "test finished"
+ },
+ "unresolved_coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "recovery_log": [],
+ "resumed_from": null
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t004",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-23T06:57:29-0400",
+ "engine": "engine",
+ "final": false,
+ "current_state": "S0001",
+ "version": 1,
+ "decisions": 6,
+ "refusals": [
+  {
+   "rule": "view_required",
+   "detail": "open evidence.view with the image-reading tool and pass --seen <code>; a path in JSON is not proof of viewing",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:57:29-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "view_not_confirmed",
+   "detail": "the code does not match the image of the latest version; open evidence.view and read the banner",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:57:29-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "stale_version",
+   "detail": "the latest digest is version 1; the request cites 0",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:57:29-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "reason_required",
+   "detail": "every action needs a concise reason (no chain-of-thought)",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:57:29-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "reason_too_long",
+   "detail": "the reason is limited to 200 characters",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:57:29-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "text_only_not_enabled",
+   "detail": "text-only decisions are off; start the session with --allow-text-only to accept a stated limitation",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:57:29-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|id/list|0": [
+   0,
+   0
+  ]
+ },
+ "stop": null,
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

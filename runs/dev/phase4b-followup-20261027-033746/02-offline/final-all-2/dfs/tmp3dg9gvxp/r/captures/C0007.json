@@ -1,0 +1,192 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0007",
+ "ts": "2026-10-27T08:24:30-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.HorizontalScrollView",
+    "resource_id": "id/list",
+    "bounds": [
+     0,
+     240,
+     1080,
+     480
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 5,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Start",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "f0691dd703"
+  },
+  {
+   "class": "android.widget.HorizontalScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    0,
+    240,
+    1080,
+    480
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "98235059b8"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 1",
+   "desc": "",
+   "bounds": [
+    20,
+    260,
+    340,
+    460
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "ebcaa0f5e3"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 2",
+   "desc": "",
+   "bounds": [
+    360,
+    260,
+    680,
+    460
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "43fa9271f7"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 3",
+   "desc": "",
+   "bounds": [
+    700,
+    260,
+    1020,
+    460
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "210f28a7d1"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "d31f9941258fbab6",
+  "l2": "c45833253994637c",
+  "l3": "78e2be968a890467",
+  "content_outside": "8c26a9ddca42d97a",
+  "viewport": "5b2f9f07cab9a53e",
+  "order": "a815abb3d7c0baad",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "349664c91935aedb",
+   "containers": 1,
+   "viewport_items": 3
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0007.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0007.xml",
+   "sha256": "74696c2e4b5ae9f1b573dd0893785a34b77fd6eba14beaef725534d302cb78b4",
+   "bytes": 2236
+  }
+ },
+ "note": null
+}

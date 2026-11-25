@@ -1,0 +1,873 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "w001",
+ "package": "com.sim.app",
+ "updated": "2026-11-13T01:13:14-0500",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "1ed4a9a05043dba0",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "input",
+     "key": "aba618fa5e866268",
+     "label": "Email",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "aba618fa5e866268",
+      "class": "android.widget.EditText",
+      "resource_id": "id/email",
+      "text": "",
+      "label": "Email",
+      "desc": "Email",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "input": {
+      "value": "<redacted>",
+      "secret": true,
+      "secret_ref": "env:ME_T_USER",
+      "account": "acct-test-1",
+      "rule": "account:email",
+      "flow": "login-form-1",
+      "field_id": "email",
+      "note": "account value by reference; never recorded",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "id/email",
+       "desc": "Email",
+       "text": "",
+       "label": "Email"
+      }
+     },
+     "base": "aba618fa5e866268",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 2,
+     "type": "input",
+     "key": "5ef57462a3644bf2",
+     "label": "Password",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "5ef57462a3644bf2",
+      "class": "android.widget.EditText",
+      "resource_id": "id/pw",
+      "text": "",
+      "label": "Password",
+      "desc": "Password",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "input": {
+      "value": "<redacted>",
+      "secret": true,
+      "secret_ref": "env:ME_T_PW",
+      "account": "acct-test-1",
+      "rule": "account:password",
+      "flow": "login-form-1",
+      "field_id": "password",
+      "note": "account value by reference; never recorded",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "id/pw",
+       "desc": "Password",
+       "text": "",
+       "label": "Password"
+      }
+     },
+     "base": "5ef57462a3644bf2",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "7618dda5bc536660",
+     "label": "Login",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_risky",
+     "reason": "the account policy's submit control needs every credential field typed first",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "7618dda5bc536660",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_login",
+      "text": "Login",
+      "label": "Login",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     },
+     "base": "7618dda5bc536660",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "8c4c67007057954c",
+     "label": "My orders",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "8c4c67007057954c",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_orders",
+      "text": "My orders",
+      "label": "My orders",
+      "desc": "",
+      "bounds": [
+       100,
+       660,
+       980,
+       780
+      ]
+     },
+     "base": "8c4c67007057954c",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "b753a2d61d0e9d0e",
+     "label": "Forgot password",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "b753a2d61d0e9d0e",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_reset",
+      "text": "Forgot password",
+      "label": "Forgot password",
+      "desc": "",
+      "bounds": [
+       100,
+       800,
+       980,
+       920
+      ]
+     },
+     "base": "b753a2d61d0e9d0e",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "b56ed844e6f3178d",
+     "label": "Sign up",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "b56ed844e6f3178d",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_reg",
+      "text": "Sign up",
+      "label": "Sign up",
+      "desc": "",
+      "bounds": [
+       100,
+       940,
+       980,
+       1060
+      ]
+     },
+     "base": "b56ed844e6f3178d",
+     "abs": null,
+     "seen": 1
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "a83edc3ca6b3a300",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "input",
+     "key": "aba618fa5e866268",
+     "ref": null,
+     "to_family": "a83edc3ca6b3a300",
+     "from_state": "S0001",
+     "from_family": "1ed4a9a05043dba0"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "aba618fa5e866268",
+     "label": "alice.test@example.invalid",
+     "ref": null,
+     "status": "skipped",
+     "attempts": 0,
+     "outcome": "skipped_input",
+     "reason": "account field refused: input budget used or secret reference not set in the environment",
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "aba618fa5e866268",
+      "class": "android.widget.EditText",
+      "resource_id": "id/email",
+      "text": "alice.test@example.invalid",
+      "label": "alice.test@example.invalid",
+      "desc": "Email",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "aba618fa5e866268",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "input",
+     "key": "5ef57462a3644bf2",
+     "label": "Password",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "input_unverified",
+     "reason": "typed '<redacted>'; observed field text '<masked by the app>'; keyboard shown",
+     "aid": "A0002",
+     "to": null,
+     "effect": "input",
+     "el": {
+      "key": "5ef57462a3644bf2",
+      "class": "android.widget.EditText",
+      "resource_id": "id/pw",
+      "text": "",
+      "label": "Password",
+      "desc": "Password",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "input": {
+      "value": "<redacted>",
+      "secret": true,
+      "secret_ref": "env:ME_T_PW",
+      "account": "acct-test-1",
+      "rule": "account:password",
+      "flow": "login-form-1",
+      "field_id": "password",
+      "note": "account value by reference; never recorded",
+      "field": {
+       "class": "android.widget.EditText",
+       "resource_id": "id/pw",
+       "desc": "Password",
+       "text": "",
+       "label": "Password"
+      }
+     },
+     "base": "5ef57462a3644bf2",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "7618dda5bc536660",
+     "label": "Login",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "7618dda5bc536660",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_login",
+      "text": "Login",
+      "label": "Login",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     },
+     "base": "7618dda5bc536660",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 4,
+     "type": "tap",
+     "key": "8c4c67007057954c",
+     "label": "My orders",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "8c4c67007057954c",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_orders",
+      "text": "My orders",
+      "label": "My orders",
+      "desc": "",
+      "bounds": [
+       100,
+       660,
+       980,
+       780
+      ]
+     },
+     "base": "8c4c67007057954c",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 5,
+     "type": "tap",
+     "key": "b753a2d61d0e9d0e",
+     "label": "Forgot password",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "b753a2d61d0e9d0e",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_reset",
+      "text": "Forgot password",
+      "label": "Forgot password",
+      "desc": "",
+      "bounds": [
+       100,
+       800,
+       980,
+       920
+      ]
+     },
+     "base": "b753a2d61d0e9d0e",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 6,
+     "type": "tap",
+     "key": "b56ed844e6f3178d",
+     "label": "Sign up",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "b56ed844e6f3178d",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_reg",
+      "text": "Sign up",
+      "label": "Sign up",
+      "desc": "",
+      "bounds": [
+       100,
+       940,
+       980,
+       1060
+      ]
+     },
+     "base": "b56ed844e6f3178d",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 7,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "df5745add55e755d",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0003",
+   "path": [
+    {
+     "type": "input",
+     "key": "aba618fa5e866268",
+     "ref": null,
+     "to_family": "a83edc3ca6b3a300",
+     "from_state": "S0001",
+     "from_family": "1ed4a9a05043dba0"
+    },
+    {
+     "type": "tap",
+     "key": "7618dda5bc536660",
+     "ref": null,
+     "to_family": "df5745add55e755d",
+     "from_state": "S0002",
+     "from_family": "a83edc3ca6b3a300"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "8c4c67007057954c",
+     "label": "My orders",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "8c4c67007057954c",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_orders",
+      "text": "My orders",
+      "label": "My orders",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "8c4c67007057954c",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "57a54478c85c34dd",
+     "label": "Logout",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "57a54478c85c34dd",
+      "class": "android.widget.Button",
+      "resource_id": "id/btn_logout",
+      "text": "Logout",
+      "label": "Logout",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "base": "57a54478c85c34dd",
+     "abs": null,
+     "seen": 1
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "input",
+   "key": "aba618fa5e866268"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "7618dda5bc536660"
+  }
+ ],
+ "outcomes": {
+  "new_state": 2,
+  "input_unverified": 1
+ },
+ "counters": {
+  "actions_attempted": 3,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "5ef57462a3644bf2",
+   "type": "input",
+   "label": "Password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "8c4c67007057954c",
+   "type": "tap",
+   "label": "My orders",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "b753a2d61d0e9d0e",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "b56ed844e6f3178d",
+   "type": "tap",
+   "label": "Sign up",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "8c4c67007057954c",
+   "type": "tap",
+   "label": "My orders",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "b753a2d61d0e9d0e",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "b56ed844e6f3178d",
+   "type": "tap",
+   "label": "Sign up",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "8c4c67007057954c",
+   "type": "tap",
+   "label": "My orders",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "57a54478c85c34dd",
+   "type": "tap",
+   "label": "Logout",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "done",
+  "evidence": [
+   "S0001"
+  ]
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [
+  {
+   "action": "A0001",
+   "state": "S0001",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "id/email",
+    "desc": "Email",
+    "text": "",
+    "label": "Email"
+   },
+   "rule": "account:email",
+   "value": "<redacted>",
+   "secret": true,
+   "account": "acct-test-1",
+   "observed_field_text": "<redacted>",
+   "typed_ok": true,
+   "masked_by_app": false,
+   "note": null,
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-11-13T01:13:14-0500"
+  },
+  {
+   "action": "A0002",
+   "state": "S0002",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "id/pw",
+    "desc": "Password",
+    "text": "",
+    "label": "Password"
+   },
+   "rule": "account:password",
+   "value": "<redacted>",
+   "secret": true,
+   "account": "acct-test-1",
+   "observed_field_text": "<masked by the app>",
+   "typed_ok": false,
+   "masked_by_app": true,
+   "note": "a password field shows masked text: the typed value cannot be confirmed from the screen",
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-11-13T01:13:14-0500"
+  }
+ ],
+ "recovery_log": [],
+ "resumed_from": null
+}

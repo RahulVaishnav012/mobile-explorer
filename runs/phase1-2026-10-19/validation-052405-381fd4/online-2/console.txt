@@ -1,0 +1,11 @@
+PASS O0 preflight: device ready, target installed, no locks/forwards/automation, no fixed-name collisions 
+PASS O1 doctor against the real host 
+PASS O2/O3 devices, select (auto, explicit, missing) 
+PASS O4 default (uncapped) exploration of the authorized app with the test-only filter 
+PASS O5 explicit operator cap still works 
+PASS O6 package not installed: refused, nothing left behind 
+PASS O7 device busy: refused without touching the lock holder 
+PASS O8 SIGTERM after real evidence exists: exit 130, partial results, full cleanup 
+PASS O9 specific before/after state comparison 
+
+SUMMARY: 9 passed, 0 failed (evidence: /home/kali/Desktop/Mobile Exploration/runs/phase1-2026-10-19/validation-052405-381fd4/online-2/out)

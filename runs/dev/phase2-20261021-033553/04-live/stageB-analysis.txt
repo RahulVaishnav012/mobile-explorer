@@ -1,0 +1,31 @@
+== the two retried steps: what failed on attempt 1, and was it before any harmful step?
+ 05-reset-2 attempt 1: exit 69 status runner_error | no operation record (failed before the operation began): lock acquire failed rc=255:  
+ 05-reset-2 attempt 2: exit 0 status ok | error None | steps: [('pm_clear', 'ok'), ('state', 'ok'), ('reset_post_inventory', 'ok'), ('state', 'ok')]
+ 06-restore-2 attempt 1: exit 69 status failed | error runner_unavailable | steps: [('backup_verify', 'ok'), ('state', 'ok'), ('force_stop', 'ssh_disconnect'), ('state', 'ok')]
+ 06-restore-2 attempt 2: exit 0 status ok | error None | steps: [('restore_fix_upload_0', 'ok'), ('restore_apply_fix', 'ok'), ('restore_post_inventory', 'ok'), ('state', 'ok')]
+== reset-1
+ checks: ['no_process', 'not_foreground', 'pm_clear_reported_success', 'original_data_files_gone', 'app_still_installed_same_version', 'app_not_running']
+ inventory files before/after: 8 1 | keystore entries for uid before/after: 1 0 | post data_dir_present: True
+== restore-1
+ differences vs backup: [] | uid before backup/now: 10150 10150 | files restored: 8 | pre-restore snapshot: ['.']
+== reinstall clean
+{'mode_requested': 'clean', 'mode_performed': 'clean', 'data_preserved': False, 'uid_before': 10150, 'uid_after': 10155, 'first_install_before': '2026-03-18 18:05:24', 'first_install_after': '2026-10-21 13:57:59', 'version_before': 17, 'version_after': 17, 'keystore_entries_before': 0, 'keystore_entries_after': 0}
+ checks: [('no_process', True), ('not_foreground', True), ('uninstall_reported_success', True), ('package_gone_after_uninstall', True), ('data_dir_gone_after_uninstall', True), ('install_command_reported_success', True), ('installed_after', True), ('version_code_equals_apk', True), ('installed_apk_sha256_equals_apk_set', True), ('data_removed_by_clean_reinstall(original data files absent)', True), ('same_signing_identity', True)]
+ installer: Success
+== restore after reinstall
+ uid before backup/now: 10150 10155 | categories applied: c155,c256,c512,c768 | differences: [] | files: 8
+== final independent proof
+ original backup inventory_digest : fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396
+ final archive inventory_digest   : fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396
+ match: True
+== replace reinstall
+{'mode_requested': 'replace', 'mode_performed': 'replace', 'version': 17, 'uid': 10155} ['install_command_reported_success', 'installed_after', 'version_code_equals_apk', 'installed_apk_sha256_equals_apk_set', 'data_preserved_by_replace(inventory digest unchang', 'permission_grants_unchanged']
+== initial vs final state
+  installed: True -> True
+  version_code: 17 -> 17
+  uid: 10150 -> 10155
+  first_install: 2026-03-18 18:05:24 -> 2026-10-21 13:57:59
+  last_update: None -> 2026-10-21 13:59:55
+  data_dir_present: True -> True
+  keystore_entries_for_uid: 1 -> 0
+old backup unchanged: True ['741f33f5bf6a410e6b03974ce1b21e29b3351b7264e60ce1a77a02380042c70f', '86528']

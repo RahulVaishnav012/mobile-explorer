@@ -1,0 +1,45 @@
+{
+ "requested_mode": "proxy",
+ "active_mode": "passive_only",
+ "https_mode": "none",
+ "passive_fallback": "active",
+ "degraded": {
+  "reason": "proxy_process_ended",
+  "at": 1794986141.955
+ },
+ "proxy_start": {
+  "pid": 29632,
+  "ready": true,
+  "https_mode": "intercept",
+  "owned_pids": [
+   29633
+  ]
+ },
+ "proxy_apply": {
+  "status": "applied",
+  "endpoint": "10.0.2.2:18080"
+ },
+ "proxy_applied_at": 1794986077.292,
+ "device_to_proxy": {
+  "state": "failed",
+  "basis": "device-side TCP connect to 10.0.2.2:18080: "
+ },
+ "passive_start": {
+  "pid": 31519
+ },
+ "begun_at": 1794986125.043,
+ "last_health": {
+  "alive": false,
+  "owned_pids": [],
+  "heartbeat_age_s": 45.6,
+  "flows": 0,
+  "healthy": false,
+  "at": 1794986136.738
+ },
+ "proxy_restore": {
+  "status": "restored",
+  "note": null
+ },
+ "setup_required": [],
+ "notices_once_per_run": []
+}

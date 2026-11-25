@@ -1,0 +1,140 @@
+[
+ {
+  "name": "F2-dialog C3 window kind",
+  "expected": "dialog",
+  "observed": "dialog (strong; alert_panel_ids:alertTitle,button1,button2,buttonPanel,partial_window; inferred)",
+  "met": true
+ },
+ {
+  "name": "F2-dialog C4 window kind",
+  "expected": "dialog",
+  "observed": "dialog (strong; alert_panel_ids:alertTitle,button1,button2,buttonPanel,partial_window; inferred)",
+  "met": true
+ },
+ {
+  "name": "F3-sheet C3 window kind",
+  "expected": "bottom_sheet",
+  "observed": "bottom_sheet (weak; partial_window_anchored_at_bottom,no explicit sheet id; inferred)",
+  "met": true
+ },
+ {
+  "name": "F3-sheet C4 window kind",
+  "expected": "bottom_sheet",
+  "observed": "bottom_sheet (weak; partial_window_anchored_at_bottom,no explicit sheet id; inferred)",
+  "met": true
+ },
+ {
+  "name": "F2-dialog C1 window kind",
+  "expected": "main",
+  "observed": "main (moderate; full_size_window; inferred)",
+  "met": true
+ },
+ {
+  "name": "F2-dialog C5 window kind",
+  "expected": "main",
+  "observed": "main (moderate; full_size_window; inferred)",
+  "met": true
+ },
+ {
+  "name": "F3-sheet C5 window kind",
+  "expected": "main",
+  "observed": "main (moderate; full_size_window; inferred)",
+  "met": true
+ },
+ {
+  "name": "bottom sheet confidence",
+  "expected": "weak (framework dialog, no sheet id)",
+  "observed": "weak",
+  "met": true
+ },
+ {
+  "name": "dialog confidence",
+  "expected": "strong (alert panel ids)",
+  "observed": "strong",
+  "met": true
+ },
+ {
+  "name": "keyboard on a screen without a text field",
+  "expected": "hidden and observed in every capture; both sources where the system query answered",
+  "observed": "42 captures: 41 confirmed by both sources, 1 single-source (independent query returned nothing), others 0",
+  "met": true
+ },
+ {
+  "name": "main vs dialog",
+  "expected": "structural",
+  "observed": "structural",
+  "met": true
+ },
+ {
+  "name": "main vs bottom sheet",
+  "expected": "structural",
+  "observed": "structural",
+  "met": true
+ },
+ {
+  "name": "dialog recapture while open",
+  "expected": "equivalent",
+  "observed": "equivalent",
+  "met": true
+ },
+ {
+  "name": "sheet recapture while open",
+  "expected": "equivalent",
+  "observed": "equivalent",
+  "met": true
+ },
+ {
+  "name": "recapture with the automatic counter",
+  "expected": "content-only (Seconds), structure and viewport the same",
+  "observed": "content-only differs_in=['outside_content']",
+  "met": true
+ },
+ {
+  "name": "Tick pressed (button counter)",
+  "expected": "Ticks 0 -> 1 -> 2 visible in the records, content-only",
+  "observed": "['Ticks: 0'] ['Ticks: 1'] ['Ticks: 2']; content-only",
+  "met": true
+ },
+ {
+  "name": "counter values kept (7 captures)",
+  "expected": "7 distinct Seconds values",
+  "observed": "7 distinct",
+  "met": true
+ },
+ {
+  "name": "top-of-list captures with different gesture history",
+  "expected": "same viewport",
+  "observed": "gesture_index=[0, -1, -1, 2]; equal=True",
+  "met": true
+ },
+ {
+  "name": "bottom captures incl. 3 ineffective gestures",
+  "expected": "same viewport",
+  "observed": "gesture_index=[2, 2, 3, 4, 5]; equal=True",
+  "met": true
+ },
+ {
+  "name": "down:2 then up:2 returns to the start",
+  "expected": "C19 viewport == C14 == C1",
+  "observed": "True True",
+  "met": true
+ },
+ {
+  "name": "different visible items distinguishable",
+  "expected": "top != bottom != middle",
+  "observed": "True True True True",
+  "met": true
+ },
+ {
+  "name": "ineffective gestures flagged (at the top: 1; at the bottom: 3)",
+  "expected": "effective=false for gestures at an end that move nothing",
+  "observed": "[False, True, True, True, False, False, False, True, True, True, True, True, True, True]",
+  "met": true
+ },
+ {
+  "name": "main screen after stop+launch and restart vs the first capture",
+  "expected": "only the counter can differ (it restarts at 1 after each launch, so equal or content-only are both correct)",
+  "observed": "[('equivalent', []), ('equivalent', []), ('content-only', ['outside_content'])]",
+  "met": true
+ }
+]

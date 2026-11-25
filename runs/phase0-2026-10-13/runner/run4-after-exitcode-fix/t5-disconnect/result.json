@@ -1,0 +1,59 @@
+{
+ "run_id": "me-20261014T082440-95d96e1a",
+ "exec_index": 1,
+ "status": "ssh_disconnect",
+ "exit_code": null,
+ "stdout": "",
+ "stderr": "",
+ "elapsed_s": 1.516,
+ "timeout_s": 60.0,
+ "remote_limit_s": 65,
+ "cleanup": {
+  "rc": 0,
+  "out": "reap run=me-20261014T082440-95d96e1a found=4 survivors=0",
+  "err": ""
+ },
+ "ssh_exit_code": -9,
+ "events": [
+  {
+   "t": 1791980680.465,
+   "kind": "lock_acquire",
+   "serial": "emulator-5554",
+   "engine": "runner_test",
+   "result": "ACQUIRED"
+  },
+  {
+   "t": 1791980680.465,
+   "kind": "exec_start",
+   "idx": 1,
+   "timeout_s": 60.0
+  },
+  {
+   "t": 1791980681.981,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261014T082440-95d96e1a found=4 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791980681.981,
+   "kind": "exec_end",
+   "idx": 1,
+   "status": "ssh_disconnect",
+   "exit_code": -9
+  },
+  {
+   "t": 1791980682.663,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261014T082440-95d96e1a found=0 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791980682.929,
+   "kind": "lock_release",
+   "serial": "emulator-5554",
+   "result": "RELEASED"
+  }
+ ]
+}

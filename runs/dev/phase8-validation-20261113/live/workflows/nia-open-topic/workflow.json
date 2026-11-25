@@ -1,0 +1,150 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-269498e6",
+ "name": "nia open topic page",
+ "kind": "business_flow",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "created_at": "2026-11-16T04:44:38-0500",
+ "source": {
+  "run": "me-20261116T022123-dd953aa0",
+  "actions": [
+   "A0001"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "c19c52a3e9af9d7c706b4e887e50356ae30b19fd5ece3ad82474895565a942e8"
+ },
+ "account": null,
+ "preconditions": {
+  "state": "S0001",
+  "family": "1d889322dfecd164",
+  "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+  "visible_texts": [
+   "Search",
+   "Interests",
+   "Settings",
+   "Accessibility",
+   "Follow interest",
+   "Android Auto",
+   "Android Studio & Tools",
+   "Android TV",
+   "Architecture",
+   "Camera & Media",
+   "Compose",
+   "Data Storage",
+   "For you",
+   "Saved"
+  ],
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "declared_by_claude": [
+   "Interests tab open listing topics with '+' (Compose not followed)",
+   "pre-existing: topic UI followed before these sessions (first observed in run me-20261116T021722-162bdd51, V0002)"
+  ],
+  "signals": []
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0001",
+   "to_state": "S0002",
+   "element": {
+    "label": "Compose Follow interest",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "ba42f8500f93be2b"
+   },
+   "reason": "Authorized local navigation: open the Compose topic page from its list row (scoped exception open-topic-page); no preference change",
+   "t": "2026-11-16T02:22:14-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "1d889322dfecd164",
+   "to_family": "65e0780d35473910"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0001",
+   "from": "S0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0002",
+  "family": "65e0780d35473910",
+  "expect_texts": [
+   "NOT FOLLOWING",
+   "Compose",
+   "Bookmark"
+  ],
+  "expect_absent": [
+   "Accessibility"
+  ],
+  "observed_in": "S0002",
+  "observed_capture": "C0003",
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "signals": [],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [],
+ "source_coverage": {
+  "states_recorded": 2,
+  "candidate_actions": {
+   "explored": 1,
+   "excluded_by_policy_or_safety": 18,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 8,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001",
+   "S0002"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0002.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0002.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": "navigation only (scoped exception open-topic-page, row 'Compose Follow interest'): opens the Compose topic page. Start of the sequence continued in run ...T022257-94379497 (separate session, not merged).",
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

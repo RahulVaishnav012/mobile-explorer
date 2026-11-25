@@ -1,0 +1,49 @@
+{
+ "run_id": "me-20261013T083229-6c6c3c0f",
+ "status": "cancelled",
+ "exit_code": null,
+ "stdout": "",
+ "stderr": "signal 2",
+ "elapsed_s": null,
+ "events": [
+  {
+   "t": 1791894749.992,
+   "kind": "lock_acquire",
+   "serial": "emulator-5554",
+   "engine": "runner_test",
+   "result": "ACQUIRED"
+  },
+  {
+   "t": 1791894749.992,
+   "kind": "exec_start",
+   "idx": 1,
+   "timeout_s": 60.0
+  },
+  {
+   "t": 1791894752.429,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261013T083229-6c6c3c0f found=4 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791894752.429,
+   "kind": "exec_end",
+   "idx": 1,
+   "status": "cancelled"
+  },
+  {
+   "t": 1791894754.113,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261013T083229-6c6c3c0f found=0 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791894755.039,
+   "kind": "lock_release",
+   "serial": "emulator-5554",
+   "result": "RELEASED"
+  }
+ ]
+}

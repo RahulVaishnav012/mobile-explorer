@@ -1,0 +1,237 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "restart",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.ACCESS_FINE_LOCATION",
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.ACCESS_COARSE_LOCATION",
+   "android.permission.CAMERA",
+   "android.permission.WRITE_EXTERNAL_STORAGE",
+   "android.permission.RECORD_AUDIO",
+   "android.permission.ACCESS_MEDIA_LOCATION"
+  ],
+  "foreground": "me.fixture.statelab/.MainActivity",
+  "pids": [
+   9956
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "pids_before": [
+   9956
+  ],
+  "stop": {
+   "pids_before": [
+    9956
+   ],
+   "state": {
+    "installed": true,
+    "apk_paths": [
+     "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+    ],
+    "version_code": 21,
+    "version_name": "2.2.0",
+    "uid": 10150,
+    "first_install": "2026-10-22 11:39:07",
+    "last_update": "2026-10-22 11:39:07",
+    "signatures": "signatures:[51ed3f60]",
+    "system": false,
+    "stopped": true,
+    "granted_permissions": [
+     "android.permission.ACCESS_FINE_LOCATION",
+     "android.permission.READ_EXTERNAL_STORAGE",
+     "android.permission.ACCESS_COARSE_LOCATION",
+     "android.permission.CAMERA",
+     "android.permission.WRITE_EXTERNAL_STORAGE",
+     "android.permission.RECORD_AUDIO",
+     "android.permission.ACCESS_MEDIA_LOCATION"
+    ],
+    "foreground": "me.fixture.statelab/.MainActivity",
+    "pids": [],
+    "data_dir_present": true,
+    "keystore_entries_for_uid": 0,
+    "keystore_status": "none_observed"
+   }
+  },
+  "launch": {
+   "component": "com.wdiodemoapp/.MainActivity",
+   "state": {
+    "installed": true,
+    "apk_paths": [
+     "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+    ],
+    "version_code": 21,
+    "version_name": "2.2.0",
+    "uid": 10150,
+    "first_install": "2026-10-22 11:39:07",
+    "last_update": "2026-10-22 11:39:07",
+    "signatures": "signatures:[51ed3f60]",
+    "system": false,
+    "stopped": false,
+    "granted_permissions": [
+     "android.permission.ACCESS_FINE_LOCATION",
+     "android.permission.READ_EXTERNAL_STORAGE",
+     "android.permission.ACCESS_COARSE_LOCATION",
+     "android.permission.CAMERA",
+     "android.permission.WRITE_EXTERNAL_STORAGE",
+     "android.permission.RECORD_AUDIO",
+     "android.permission.ACCESS_MEDIA_LOCATION"
+    ],
+    "foreground": "com.wdiodemoapp/.MainActivity",
+    "pids": [
+     13373
+    ],
+    "data_dir_present": true,
+    "keystore_entries_for_uid": 0,
+    "keystore_status": "none_observed"
+   }
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.ACCESS_FINE_LOCATION",
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.ACCESS_COARSE_LOCATION",
+   "android.permission.CAMERA",
+   "android.permission.WRITE_EXTERNAL_STORAGE",
+   "android.permission.RECORD_AUDIO",
+   "android.permission.ACCESS_MEDIA_LOCATION"
+  ],
+  "foreground": "com.wdiodemoapp/.MainActivity",
+  "pids": [
+   13373
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.31
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.74
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.45
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.83
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.81
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.2
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.49
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.77
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.64
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "foreground_is_package",
+   "expected": "com.wdiodemoapp",
+   "observed": "com.wdiodemoapp",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "new_process(pid differs from before)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

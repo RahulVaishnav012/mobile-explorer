@@ -1,0 +1,225 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0006",
+ "ts": "2026-10-23T04:25:10-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "mobilemcp"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2160
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2,buttonPanel",
+   "partial_window"
+  ],
+  "bounds": [
+   72,
+   831,
+   1008,
+   1263
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,buttonPanel, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "other_packages": [
+  "com.android.systemui"
+ ],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "android:id/scrollView",
+    "bounds": [
+     72,
+     977,
+     1008,
+     1036
+    ]
+   },
+   {
+    "id": 1,
+    "class": "android.widget.ScrollView",
+    "resource_id": "android:id/buttonPanel",
+    "bounds": [
+     72,
+     1109,
+     1008,
+     1263
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 6,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/alertTitle",
+   "text": "Fixture dialog",
+   "desc": "",
+   "bounds": [
+    138,
+    881,
+    942,
+    955
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "a5aa6967e9"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "android:id/scrollView",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    72,
+    977,
+    1008,
+    1036
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "08e9e63c0a"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/message",
+   "text": "A standard dialog.",
+   "desc": "",
+   "bounds": [
+    72,
+    977,
+    1008,
+    1036
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "1cb082cbd0"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "android:id/buttonPanel",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    72,
+    1109,
+    1008,
+    1263
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "dd204cfa6c"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "desc": "",
+   "bounds": [
+    615,
+    1120,
+    799,
+    1252
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "6d2980efd4"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "desc": "",
+   "bounds": [
+    799,
+    1120,
+    975,
+    1252
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "c005ead78b"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "314cf83afa050c1c",
+  "l2": "cf8039db70f09aba",
+  "l3": "afc22bb2a372b7fc",
+  "content_outside": "706a40f959fa5810",
+  "viewport": "ff9ace668ba4b184",
+  "order": "52502aff85574b83",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "2c71f96721694ac2",
+   "containers": 2,
+   "viewport_items": 3
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0006.png",
+   "sha256": "9b6480a3d11653161ea9fc4146e2bed1b2a483aa5cb0b31203c2775fe1d5a702",
+   "bytes": 22185
+  },
+  "hierarchy": {
+   "path": "captures/C0006.xml",
+   "sha256": "74f2346d6480bcf576d95d6e86b783b83e2d6f6be92e7dac7f8be9c1b01f1717",
+   "bytes": 21246
+  }
+ },
+ "note": null
+}

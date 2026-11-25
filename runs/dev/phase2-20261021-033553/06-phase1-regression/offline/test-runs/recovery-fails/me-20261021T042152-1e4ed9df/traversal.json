@@ -1,0 +1,130 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0003",
+   "action": "A0003",
+   "to": "S0004",
+   "outcome": "new_state"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "discover",
+   "state": "S0004",
+   "depth": 3
+  },
+  {
+   "event": "descend",
+   "state": "S0004",
+   "depth": 3
+  },
+  {
+   "event": "backtrack",
+   "state": "S0003",
+   "depth": 2,
+   "restore": {
+    "method": "replay",
+    "back_presses": 9,
+    "ok": false
+   }
+  }
+ ],
+ "backtracks": 0,
+ "restores": 1,
+ "max_depth_seen": 3,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "f126e11660",
+   "reason": "skipped_unrestorable"
+  },
+  {
+   "state": "S0001",
+   "element": "b7800ffc13",
+   "reason": "skipped_unrestorable"
+  },
+  {
+   "state": "S0002",
+   "element": "361eff09f9",
+   "reason": "skipped_unrestorable"
+  }
+ ],
+ "counts": {
+  "states": 4,
+  "actions_attempted": 3,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 3,
+   "skipped_unrestorable": 3
+  },
+  "backtracks": 0,
+  "restores": 1,
+  "max_depth_seen": 3,
+  "termination": {
+   "reason": "recovery_failed",
+   "detail": "could not return to S0003"
+  }
+ },
+ "termination": {
+  "reason": "recovery_failed",
+  "detail": "could not return to S0003"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ }
+}

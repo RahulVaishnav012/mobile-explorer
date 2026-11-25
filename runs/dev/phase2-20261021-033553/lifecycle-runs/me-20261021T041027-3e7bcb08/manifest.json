@@ -1,0 +1,41 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261021T041027-3e7bcb08",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-21T04:10:27-0400",
+ "finished_at": "2026-10-21T04:10:28-0400",
+ "status": "device_busy",
+ "termination_reason": "device_busy",
+ "errors": [
+  {
+   "code": "device_busy",
+   "message": "device emulator-5554 is locked: BUSY me-20261021T041018-04a98326 appium 1792570919",
+   "t": "2026-10-21T04:10:28-0400"
+  }
+ ],
+ "engine": "lifecycle",
+ "command": "stop",
+ "authorized": "stop:b3nac.injuredandroid",
+ "target": {
+  "package": "b3nac.injuredandroid"
+ },
+ "dry_run": false,
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "steps": 0,
+  "checks": 0,
+  "checks_failed": 0
+ }
+}

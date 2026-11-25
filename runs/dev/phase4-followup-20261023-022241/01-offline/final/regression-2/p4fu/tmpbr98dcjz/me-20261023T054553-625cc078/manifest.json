@@ -1,0 +1,105 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261023T054553-625cc078",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-23T05:45:53-0400",
+ "finished_at": "2026-10-23T05:45:53-0400",
+ "status": "partial",
+ "termination_reason": "completed",
+ "errors": [],
+ "engine": "simulated",
+ "authorized": false,
+ "target": {
+  "package": "com.sim.app",
+  "activity": null
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": null,
+  "settle_seconds": 0.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": null,
+  "sdk_root": null,
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": null,
+  "runs_dir": "/tmp/me-reg2-1792748724/p4fu/tmpbr98dcjz",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "states": 3,
+  "actions_attempted": 4,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 2,
+   "known_state": 2
+  },
+  "backtracks": 2,
+  "restores": 4,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage; scroll coverage is unresolved for some containers"
+  },
+  "strategy": "family",
+  "families": 3,
+  "scroll_gestures": 15,
+  "containers_scanned": 1,
+  "unresolved_coverage": 1,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 3,
+  "retries": 0,
+  "dead_ends": 2,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 0,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 4,
+   "back_presses": 2,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0,
+   "direct": 2
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3"
+ },
+ "strategy": "family",
+ "exploration_settings": {
+  "auto_scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "policy": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "resume_from": null
+ }
+}

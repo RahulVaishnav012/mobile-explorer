@@ -1,0 +1,16 @@
+google/sdk_gphone_x86_64/generic_x86_64:10/QSR1.211112.011/13135432:userdebug/dev-keys
+1
+package:b3nac.injuredandroid
+package:com.crewhubapp
+package:com.example.noor
+package:com.inclusionservices.whitingturner
+package:com.intoxalock.servicecenterbeta
+package:com.wdiodemoapp
+package:io.appium.settings
+package:io.appium.uiautomator2.server
+package:io.appium.uiautomator2.server.test
+package:me.fixture.statelab
+b3nac.injuredandroid firstInstallTime=2026-10-21 13:57:59
+me.fixture.statelab firstInstallTime=2026-10-22 12:04:39
+com.wdiodemoapp firstInstallTime=2026-10-22 11:39:07
+15149 zsh -c A=~/Android/Sdk/platform-tools/adb; S=emulator-5554; $A -s $S shell getprop ro.build.fingerprint; $A -s $S shell getprop sys.boot_completed; $A -s $S shell pm list packages -3 | sort; for p in b3nac.injuredandroid me.fixture.statelab com.wdiodemoapp; do echo $p $($A -s $S shell dumpsys package $p | grep -m1 firstInstallTime); done; pgrep -af "appium|maestro" | head -3

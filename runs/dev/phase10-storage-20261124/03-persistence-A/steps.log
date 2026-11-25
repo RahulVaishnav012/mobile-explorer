@@ -1,0 +1,24 @@
+01:28:49 START
+pid=       topResumedActivity=ActivityRecord{bab470f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t114} 
+01:28:55 snapshot A0-baseline-stopped rc=0 complete 73 gaps 0
+01:29:08 launch rc=0 None None
+pid=7824 Failed to write while dumping service activity: Broken pipe     topResumedActivity=ActivityRecord{c7e404b u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainAc 
+01:29:09 settling 25 s
+01:29:40 snapshot A1-running-after-launch rc=0 complete 73 gaps 0
+pid=7824     topResumedActivity=ActivityRecord{c7e404b u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainAc Failed to write while dumping service activity: Broken pipe 
+01:30:04 stop rc=70
+pid=8515       topResumedActivity=ActivityRecord{bab470f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t114} 
+01:30:12 snapshot A2-after-force-stop rc=0 complete 72 gaps 0
+01:30:32 restart rc=0 None
+pid=9370     topResumedActivity=ActivityRecord{7fff8c8 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainAc 
+01:30:33 settling 25 s
+01:31:04 snapshot A3-running-after-restart rc=0 complete 73 gaps 0
+pid=9370 Failed to write while dumping service activity: Broken pipe     topResumedActivity=ActivityRecord{7fff8c8 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainAc 
+01:31:04 DONE (app left running for proposal B)
+01:31:40 before stop: 9370 rc=0 
+01:31:41 stop2 rc=0 ; after: 9370 rc=0 
+01:31:41 snapshot A2b rc=0 ; after: 9370 rc=0 
+01:31:57 (repeat attempt; the first try of this step did not run) before stop: 9370 rc=0 
+01:32:13 repeat force-stop (the two earlier attempts of this step did not run: shell quoting); before: 9370 rc=0 
+01:32:25 stop2 rc=0 ; process after: rc=1 
+01:32:33 snapshot A2b rc=0 ; process after: rc=1 

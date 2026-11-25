@@ -1,0 +1,30 @@
+{
+ "schema": "authlab.expected-states/1",
+ "source": "FixtureModel.java and MainActivity.java (this directory); verified on a JVM by model-test/ModelTest.java (32 checks)",
+ "package": "me.fixture.authlab",
+ "states": {
+  "HOME_SIGNED_OUT": {"visible": ["AuthLab", "Signed out", "Login", "Sign up", "Forgot password", "My bookings", "Settings"], "absent": ["Welcome back", "Logout"]},
+  "HOME_SIGNED_IN": {"visible": ["AuthLab", "Signed in", "Welcome back", "My bookings", "Logout", "Settings"], "absent": ["Signed out", "Login"]},
+  "REGISTER": {"visible": ["AuthLab registration", "Registration", "Register", "Back"]},
+  "RESET": {"visible": ["AuthLab password reset", "Password reset", "Apply reset", "Back"]},
+  "CONFIG": {"visible": ["AuthLab settings", "Timeout 30 seconds", "Timeout 120 seconds", "Timeout 600 seconds", "Start over", "Forget test account", "Back"]},
+  "BOOKINGS": {"visible": ["AuthLab my bookings", "New booking", "Logout", "Back"]},
+  "NEW_BOOKING": {"visible": ["AuthLab new booking", "Add item: Seat", "Confirm booking", "Cancel"]}
+ },
+ "transitions": [
+  {"id": "gate", "from": "HOME_SIGNED_OUT", "event": "tap My bookings", "to": "HOME_SIGNED_OUT", "postcondition_visible": ["Please log in to continue"]},
+  {"id": "login_ok", "from": "HOME_SIGNED_OUT", "event": "type email, type password, tap Login (account exists, values correct)", "to": "HOME_SIGNED_IN", "postcondition_visible": ["Login succeeded", "Welcome back", "Logout"], "postcondition_absent": ["Signed out"]},
+  {"id": "login_fail", "from": "HOME_SIGNED_OUT", "event": "type email, type wrong password, tap Login", "to": "HOME_SIGNED_OUT", "postcondition_visible": ["Login failed: invalid email or password", "Signed out"], "postcondition_absent": ["Welcome back"]},
+  {"id": "access", "from": "HOME_SIGNED_IN", "event": "tap My bookings", "to": "BOOKINGS", "postcondition_visible": ["AuthLab my bookings"]},
+  {"id": "logout", "from": "HOME_SIGNED_IN", "event": "tap Logout", "to": "HOME_SIGNED_OUT", "postcondition_visible": ["You have been logged out", "Signed out"], "postcondition_absent": ["Welcome back"]},
+  {"id": "loss_of_access", "from": "HOME_SIGNED_OUT (after logout)", "event": "tap My bookings", "to": "HOME_SIGNED_OUT", "postcondition_visible": ["Please log in to continue"]},
+  {"id": "expiry", "from": "HOME_SIGNED_IN with timeout T seconds, more than T seconds after login", "event": "tap My bookings", "to": "HOME_SIGNED_OUT", "postcondition_visible": ["Session expired. Please log in again.", "Signed out"], "postcondition_absent": ["AuthLab my bookings"]},
+  {"id": "register_ok", "from": "REGISTER (no account yet)", "event": "type reg-email, type reg-password (at least 8 characters, e-mail contains @), tap Register", "to": "REGISTER", "postcondition_visible": ["Account created (local fixture)"]},
+  {"id": "register_again", "from": "REGISTER (account exists)", "event": "tap Register", "to": "REGISTER", "postcondition_visible": ["Registration refused: an account already exists"]},
+  {"id": "reset_ok", "from": "RESET (account exists)", "event": "type reset-email, reset-code (first 8 hex of SHA-256('authlab-reset:' + lower-case e-mail)), new password, tap Apply reset", "to": "HOME_SIGNED_OUT", "postcondition_visible": ["Password changed (local fixture)", "Signed out"]},
+  {"id": "reset_fail", "from": "RESET", "event": "wrong code or unknown e-mail, tap Apply reset", "to": "RESET", "postcondition_visible": ["Reset failed: wrong code or unknown e-mail"]},
+  {"id": "timeout_30", "from": "CONFIG", "event": "tap Timeout 30 seconds", "to": "CONFIG", "postcondition_visible": ["Session timeout: 30 seconds", "Session timeout set to 30 seconds"]},
+  {"id": "booking_flow", "from": "HOME_SIGNED_IN", "event": "My bookings, New booking, Add item: Seat, Confirm booking", "to": "BOOKINGS", "postcondition_visible": ["Booking confirmed: 1001", "Bookings placed: 1", "Booking 1001: confirmed"], "note": "the booking number is 1000 + the number of bookings placed; 'Start over' in settings returns it to 0 placed"}
+ ],
+ "policy_refusals_by_design": {"Logout": "wording (logout) refused by the default safety policy: needs the named logout control", "Confirm booking": "wording (confirm) refused: needs the named action control", "Apply reset": "wording (reset) refused: needs the named submit control"}
+}

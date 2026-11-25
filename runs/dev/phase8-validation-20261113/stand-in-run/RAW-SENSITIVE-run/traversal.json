@@ -1,0 +1,422 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "input",
+   "key": "aba618fa5e866268"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "7618dda5bc536660"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "1ed4a9a05043dba0"
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "a83edc3ca6b3a300"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2,
+   "family": "df5745add55e755d"
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 2,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "7618dda5bc536660",
+   "reason": "skipped_risky"
+  },
+  {
+   "state": "S0002",
+   "element": "aba618fa5e866268",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0002",
+   "element": "7618dda5bc536660",
+   "reason": "skipped_risky"
+  }
+ ],
+ "counts": {
+  "states": 3,
+  "actions_attempted": 3,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 2,
+   "input_unverified": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "agent_stop",
+   "detail": "done",
+   "evidence": [
+    "S0001"
+   ]
+  },
+  "strategy": "family",
+  "families": 3,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 4,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 2,
+  "pending_frontier": 11,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "done",
+  "evidence": [
+   "S0001"
+  ]
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "1ed4a9a05043dba0": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/btn_login|Login",
+    "android.widget.Button|id/btn_orders|My orders",
+    "android.widget.Button|id/btn_reg|Sign up",
+    "android.widget.Button|id/btn_reset|Forgot password",
+    "android.widget.EditText|id/email|",
+    "android.widget.EditText|id/pw|"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 2,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "a83edc3ca6b3a300": {
+   "state": "S0002",
+   "labels": [
+    "android.widget.Button|id/btn_login|Login",
+    "android.widget.Button|id/btn_orders|My orders",
+    "android.widget.Button|id/btn_reg|Sign up",
+    "android.widget.Button|id/btn_reset|Forgot password",
+    "android.widget.EditText|id/email|",
+    "android.widget.EditText|id/pw|"
+   ],
+   "variants": {
+    "distinct_content_variants": 2,
+    "observations": 4,
+    "changed_observations": 2,
+    "first": {
+     "t": "2026-11-13T01:13:14-0500",
+     "values": {
+      "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+     }
+    },
+    "last": {
+     "t": "2026-11-13T01:13:14-0500",
+     "values": {
+      "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+     }
+    },
+    "sample": [
+     {
+      "t": "2026-11-13T01:13:14-0500",
+      "values": {
+       "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+      }
+     },
+     {
+      "t": "2026-11-13T01:13:14-0500",
+      "values": {
+       "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+      }
+     }
+    ],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "df5745add55e755d": {
+   "state": "S0003",
+   "labels": [
+    "android.widget.Button|id/btn_logout|Logout",
+    "android.widget.Button|id/btn_orders|My orders"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 1,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [
+  {
+   "action": "A0001",
+   "state": "S0001",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "id/email",
+    "desc": "Email",
+    "text": "",
+    "label": "Email"
+   },
+   "rule": "account:email",
+   "value": "<redacted>",
+   "secret": true,
+   "account": "acct-test-1",
+   "observed_field_text": "<redacted>",
+   "typed_ok": true,
+   "masked_by_app": false,
+   "note": null,
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-11-13T01:13:14-0500"
+  },
+  {
+   "action": "A0002",
+   "state": "S0002",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "id/pw",
+    "desc": "Password",
+    "text": "",
+    "label": "Password"
+   },
+   "rule": "account:password",
+   "value": "<redacted>",
+   "secret": true,
+   "account": "acct-test-1",
+   "observed_field_text": "<masked by the app>",
+   "typed_ok": false,
+   "masked_by_app": true,
+   "note": "a password field shows masked text: the typed value cannot be confirmed from the screen",
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-11-13T01:13:14-0500"
+  }
+ ],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "5ef57462a3644bf2",
+   "type": "input",
+   "label": "Password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "8c4c67007057954c",
+   "type": "tap",
+   "label": "My orders",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "b753a2d61d0e9d0e",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "b56ed844e6f3178d",
+   "type": "tap",
+   "label": "Sign up",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "8c4c67007057954c",
+   "type": "tap",
+   "label": "My orders",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "b753a2d61d0e9d0e",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "b56ed844e6f3178d",
+   "type": "tap",
+   "label": "Sign up",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "8c4c67007057954c",
+   "type": "tap",
+   "label": "My orders",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "57a54478c85c34dd",
+   "type": "tap",
+   "label": "Logout",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "partial_unresolved_or_blocked",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

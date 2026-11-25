@@ -1,0 +1,73 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "install",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "dry_run": true,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-20261021T034650-b2671a39/lifecycle/apk",
+  "mode": "replace"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-AQDujytEzNrnECaKZOYiIQ==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-03-18 18:05:24",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 1
+ },
+ "result": {
+  "dry_run": true,
+  "mode": "replace"
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.42
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "step": "install_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.28
+  },
+  {
+   "step": "install",
+   "mutating": true,
+   "dry_run": true,
+   "status": "skipped"
+  }
+ ],
+ "checks": [],
+ "outcome": "dry_run"
+}

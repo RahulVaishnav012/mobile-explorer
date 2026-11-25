@@ -1,0 +1,95 @@
+{
+ "evidence": {
+  "note": "evidence_ref in each row is the exchange folder name inside the protected store; this export does not contain the protected content",
+  "protected_location": "execution host mobile-explorer-host: /home/kali/me-protected-evidence/wtcrew-manual-20261123/me-20261123T045653-c7043287/sf307e73575/",
+  "protected_manifest_sha256": "b45b45807ff1ef448237426ed359211657919857ad66be96fee6fd8496dfe948",
+  "run_id": "me-20261123T045653-c7043287",
+  "source_flows_sha256": "29dae1d9ce07e33a4ae1086406df998d3413d2f970582366ca41ce56a6b86758"
+ },
+ "label": "METADATA-ONLY SHAREABLE EXPORT - not zero-risk, see limitations",
+ "limitations": [
+  "Metadata only: no request or response body text, no header values, no cookies, no query values, no raw application log messages and no body hashes are included. The complete originals, where they were kept, are in the protected evidence named in `evidence`.",
+  "Not zero-risk: hosts, path words, query names and header names are kept as observed (after shape-based sanitizing of ids and tokens) and can still be sensitive in an unusual application; review them before sharing outside the owner's team.",
+  "'Complete' means the message as the capture proxy exposed it, not wire bytes; traffic that bypassed the proxy or was pinned is invisible. The export cannot show that every application request was captured.",
+  "Times are seconds after the first exchange on the capture host's clock; a sequence of times does not show which user action caused a request."
+ ],
+ "run_id": "me-20261123T045653-c7043287",
+ "schema": "me.network-metadata-export/1",
+ "summary": {
+  "all_exchanges_and_bodies_complete": false,
+  "body_capture_states": {
+   "request": {
+    "complete": 7,
+    "empty": 21
+   },
+   "response": {
+    "complete": 25,
+    "empty": 1,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  "body_shareable_text_states": {
+   "request": {
+    "captured": 4,
+    "empty": 21,
+    "omitted": 3
+   },
+   "response": {
+    "captured": 21,
+    "empty": 1,
+    "omitted": 4,
+    "partial": 1,
+    "unavailable": 1
+   }
+  },
+  "by_decryption": {
+   "decrypted": 28
+  },
+  "by_exchange_state": {
+   "complete": 26,
+   "partial_received": 2
+  },
+  "by_host": {
+   "android-context-data.googleapis.com": 1,
+   "android.apis.google.com": 1,
+   "android.googleapis.com": 1,
+   "firebaseinstallations.googleapis.com": 1,
+   "www.google.com": 3,
+   "www.googleapis.com": 1,
+   "yms-security-backoffice.actbi.com": 18,
+   "ymsbackofficestorage.blob.core.windows.net": 2
+  },
+  "by_method": {
+   "GET": 20,
+   "POST": 8
+  },
+  "by_status_class": {
+   "2xx": 25,
+   "4xx": 3
+  },
+  "bytes_lost_total": 0,
+  "connections": {
+   "available": true,
+   "events_by_type": {
+    "server_connected": 13,
+    "server_disconnected": 13,
+    "tls_failed_client": 1
+   },
+   "failures": [
+    {
+     "error_class": "connection_closed",
+     "event": "tls_failed_client",
+     "host": "www.google.com",
+     "port": 443
+    }
+   ]
+  },
+  "exchanges": 28,
+  "exchanges_not_fully_complete": [
+   "F0005",
+   "F0010"
+  ],
+  "exchanges_whose_body_completeness_cannot_be_judged": []
+ }
+}

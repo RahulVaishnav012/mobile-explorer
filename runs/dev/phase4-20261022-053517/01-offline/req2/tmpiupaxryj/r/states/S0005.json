@@ -1,0 +1,93 @@
+{
+ "schema": "me.state/2",
+ "id": "S0005",
+ "family": "27f918b1439f685f",
+ "fingerprint": "27f918b1439f685f",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "27f918b1439f685f"
+ },
+ "package": "com.sim.app",
+ "activity": ".End",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0005",
+ "elements": [],
+ "captures": [
+  "C0009"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "bc2f7ccc11c1452a",
+  "l2": "8888b061518a8ce3",
+  "l3": "0cd2cac157b72f0c",
+  "content_outside": "52ad02bfa08037c3",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".End",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "323e48758d643546",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0005.png",
+ "hierarchy": "hierarchy/S0005.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [],
+ "path": [
+  {
+   "type": "tap",
+   "key": "6bb460d9f7a6e0b0",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 3,
+    "back": "up",
+    "fwd": "down"
+   },
+   "to_family": "27f918b1439f685f"
+  }
+ ]
+}

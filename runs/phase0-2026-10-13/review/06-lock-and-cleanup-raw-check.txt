@@ -1,0 +1,28 @@
+### B. raw competing-run results (run3)
+t7-after     status= ok | stderr=  | events: ['lock_acquire', 'exec_start', 'exec_end', 'reap', 'lock_release']
+t7-appium    status= device_busy | stderr= device emulator-5554 is locked: BUSY me-20261013T083652-a8d6801e appium 1791895083 | events: ['lock_acquire', 'reap']
+t7-holder    status= cancelled | stderr= signal 15 | events: ['lock_acquire', 'exec_start', 'reap', 'exec_end', 'reap', 'lock_release']
+t7-maestro   status= device_busy | stderr= device emulator-5554 is locked: BUSY me-20261013T083652-a8d6801e appium 1791895083 | events: ['lock_acquire', 'reap']
+t7-mobile_mcp status= device_busy | stderr= device emulator-5554 is locked: BUSY me-20261013T083652-a8d6801e appium 1791895083 | events: ['lock_acquire', 'reap']
+
+### C. cleanup hook code as implemented
+43:        caps = {"platformName": "Android", "appium:automationName": "UiAutomator2", "appium:udid": udid or self.serial,
+46:        self.scope.own_forward(udid or self.serial, f"tcp:{self.system_port}", "tcp:6790")   # declared so cleanup can remove it
+47:        if not getattr(self, "_hook_registered", False):          # device-side residue after an engine crash (verified: EV-0xx probe)
+48:            self._hook_registered = True
+49:            ser = udid or self.serial
+50:            self.scope.add_cleanup("appium_uiautomator2_server",
+51:                                   lambda: self.scope.device_shell(ser, "am force-stop io.appium.uiautomator2.server"))
+323:    def device_shell(self, serial, command, timeout_s=20):
+324-        if not SERIAL_RE.match(serial) or not re.match(r"^[A-Za-z0-9 ._:=/-]+$", command):
+325-            raise RunnerError("unsafe device shell command")
+326-        return self.exec(f"{_adb()} -s {serial} shell {command} </dev/null", timeout_s)
+327-
+
+### C. does the adapter check its serial equals the locked serial?
+NO such check in engine_appium.py
+
+### C. T9a/T9b/T9c raw (run3)
+T9a engine failure (Appium bad device) | passed True | {'leftovers': {'owned': 0, 'listening': '0', 'lock': 'FREE'}}
+T9b Appium crash mid-session | passed True | {'leftovers': {'owned': 0, 'listening': '0', 'lock': 'FREE'}, 'system_port_forward_removed': True, 'foreign_forward_survived': True, 'ui2_server_procs_during_session': 1, 'ui2_server_procs_after_cleanup': 0}
+T9c Appium reconnect after failures | passed True | {'page_source_chars': 16713, 'png_bytes': 102939, 'leftovers': {'owned': 0, 'listening': '0', 'lock': 'FREE'}}

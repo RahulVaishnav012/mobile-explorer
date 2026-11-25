@@ -1,0 +1,44 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261027T071335-ceebb374",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-10-27T07:25:48-0400",
+ "engine": "maestro",
+ "final": false,
+ "current_state": "S0001",
+ "version": 1,
+ "decisions": 0,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": null,
+ "termination": {
+  "reason": "client_end",
+  "detail": "idle Maestro experiment finished: adbd was killed by the livelock watchdog"
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  }
+ },
+ "policy": {
+  "file": "setup/policies/com.wdiodemoapp.json",
+  "target": "com.wdiodemoapp",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "dialog_actions": null
+ }
+}

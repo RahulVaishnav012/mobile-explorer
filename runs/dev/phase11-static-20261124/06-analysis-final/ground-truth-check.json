@@ -1,0 +1,49 @@
+{
+ "all_ok": true,
+ "results": {
+  "netlab": {
+   "checks": {
+    "package": true,
+    "permissions": true,
+    "components": true,
+    "exact_urls_equal_source_literals": true,
+    "path_strings_equal_source_literals": true,
+    "network_security_config": true
+   },
+   "source_urls": [
+    "http://127.0.0.1:18081",
+    "http://netlab.test:18081",
+    "https://netlab.test:18443"
+   ],
+   "source_paths": [
+    "/api/items",
+    "/api/items/{num}",
+    "/api/large",
+    "/api/missing",
+    "/api/sensitive"
+   ]
+  },
+  "statelab": {
+   "checks": {
+    "package": true,
+    "permissions": true,
+    "components": true,
+    "exact_urls_equal_source_literals": true,
+    "path_strings_equal_source_literals": true
+   },
+   "source_urls": [],
+   "source_paths": []
+  },
+  "authlab": {
+   "checks": {
+    "package": true,
+    "permissions": true,
+    "components": true,
+    "exact_urls_equal_source_literals": true,
+    "path_strings_equal_source_literals": true
+   },
+   "source_urls": [],
+   "source_paths": []
+  }
+ }
+}

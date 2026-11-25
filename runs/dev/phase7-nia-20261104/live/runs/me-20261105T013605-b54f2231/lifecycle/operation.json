@@ -1,0 +1,176 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "device-behavior",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "scenario": "background-foreground"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   5835
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "scenario": "background-foreground",
+  "dry_run": false,
+  "steps": [
+   "background",
+   "foreground"
+  ],
+  "transition_tested": "background_then_resume_of_a_running_app",
+  "process_kept_across_transition": true,
+  "restoration": null,
+  "artifact_file": "device/device-behavior.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   5835
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.69
+  },
+  {
+   "step": "device_state_before",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.77
+  },
+  {
+   "step": "bg_home",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.79
+  },
+  {
+   "step": "device_state_background",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 7.17
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 3.66
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.21
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.0
+  },
+  {
+   "step": "device_state_foreground",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.61
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.69
+  }
+ ],
+ "checks": [
+  {
+   "check": "device_state_before_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "device_state_background_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "app_not_in_foreground_after_home",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "foreground_is_package",
+   "expected": "com.google.samples.apps.nowinandroid.demo.debug",
+   "observed": "com.google.samples.apps.nowinandroid.demo.debug",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "device_state_foreground_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "app_in_foreground_after_launch",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

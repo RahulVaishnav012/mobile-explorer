@@ -1,0 +1,150 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "me.fixture.netlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "from_installed": true,
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "installed_state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~68i4u6qkgk7d0MrZQw6B6Q==/me.fixture.netlab-Qg1ypjPjkuvTCT9QhHP5Vg==/base.apk"
+   ],
+   "version_code": 1,
+   "version_name": "1.0",
+   "uid": 10200,
+   "first_install": "2026-11-18 12:55:02",
+   "last_update": "2026-11-18 15:46:21",
+   "signatures": "signatures:[b602afd7]",
+   "system": false,
+   "stopped": false,
+   "granted_permissions": [],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261124T025736-0cbccdcc/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-20261124T025736-0cbccdcc/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 12794,
+     "sha256": "03d1ed0193e851fb1e13d8c2b3ba40b9ae6c2cadefd976d57761e247ef111344",
+     "zip_ok": true,
+     "package": "me.fixture.netlab",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": null,
+     "launchable_activity": "me.fixture.netlab.MainActivity",
+     "permissions": [
+      "android.permission.INTERNET"
+     ],
+     "target_sdk": 29,
+     "signature_verified": true,
+     "signer_sha256": [
+      "fd2be74a33dc825978bdf64a1bf633e9679f062ae6dd6c41302630d558a5ae28"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "me.fixture.netlab",
+   "version_code": 1,
+   "version_name": "1.0",
+   "launchable_activity": "me.fixture.netlab.MainActivity",
+   "signer_sha256": [
+    "fd2be74a33dc825978bdf64a1bf633e9679f062ae6dd6c41302630d558a5ae28"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.32
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.58
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.26
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.33
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.71
+  }
+ ],
+ "checks": [
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "03d1ed0193e851fb1e13d8c2b3ba40b9ae6c2cadefd976d57761e247ef111344"
+   },
+   "observed": {
+    "base.apk": "03d1ed0193e851fb1e13d8c2b3ba40b9ae6c2cadefd976d57761e247ef111344"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.netlab",
+   "observed": "me.fixture.netlab",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

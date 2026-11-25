@@ -1,0 +1,75 @@
+## which classes start FlagsOverview or SettingsActivity (references by type)
+  b3nac.injuredandroid.MainActivity -> FlagsOverview (1)
+  b3nac.injuredandroid.MainActivity -> SettingsActivity (1)
+  b3nac.injuredandroid.FlagsOverview -> FlagsOverview (132)
+  b3nac.injuredandroid.FlagSevenSqliteActivity -> FlagsOverview (1)
+  b3nac.injuredandroid.FlagTenUnicodeActivity -> FlagsOverview (3)
+  b3nac.injuredandroid.FlagFourActivity -> FlagsOverview (3)
+  b3nac.injuredandroid.FlagOneLoginActivity -> FlagsOverview (3)
+  b3nac.injuredandroid.FlagSixLoginActivity -> FlagsOverview (1)
+  b3nac.injuredandroid.FlagThreeActivity -> FlagsOverview (3)
+  b3nac.injuredandroid.FlagOneSuccess -> SettingsActivity (1)
+  b3nac.injuredandroid.SettingsActivity -> SettingsActivity (1)
+  b3nac.injuredandroid.FlagFiveReceiver -> FlagsOverview (3)
+  b3nac.injuredandroid.FlagsOverview$a -> FlagsOverview (1)
+  b3nac.injuredandroid.e -> SettingsActivity (1)
+  b3nac.injuredandroid.AssemblyActivity$b -> FlagsOverview (1)
+  b3nac.injuredandroid.CSPBypassActivity$d -> FlagsOverview (1)
+  b3nac.injuredandroid.DeepLinkActivity$c -> FlagsOverview (3)
+  b3nac.injuredandroid.FlagEightLoginActivity$c -> FlagsOverview (1)
+  b3nac.injuredandroid.FlagEighteenActivity$b -> FlagsOverview (1)
+  b3nac.injuredandroid.FlagNineFirebaseActivity$b -> FlagsOverview (1)
+  b3nac.injuredandroid.FlagSeventeenActivity$b -> FlagsOverview (1)
+  b3nac.injuredandroid.RCEActivity$b -> FlagsOverview (1)
+  b3nac.injuredandroid.FlagTwelveProtectedActivity -> FlagsOverview (1)
+  b3nac.injuredandroid.b25lActivity -> FlagsOverview (3)
+## MainActivity: menu / click handlers (method names and activity targets)
+.class public final Lb3nac/injuredandroid/MainActivity;
+.method public constructor <init>()V
+.method private final F()V
+    const-class v2, Lb3nac/injuredandroid/DeepLinkActivity;
+    const-class v1, Lb3nac/injuredandroid/RCEActivity;
+.method public final goToFlagEightLoginActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagEightLoginActivity;
+.method public final goToFlagEighteenActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagEighteenActivity;
+.method public final goToFlagElevenDeeplinkActivity(Landroid/view/View;)V
+    iget p1, p0, Lb3nac/injuredandroid/MainActivity;->w:I
+    iget p1, p0, Lb3nac/injuredandroid/MainActivity;->w:I
+    iput p1, p0, Lb3nac/injuredandroid/MainActivity;->w:I
+.method public final goToFlagFifteenActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/AssemblyActivity;
+.method public final goToFlagFiveReceiver(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/TestBroadcastReceiver;
+.method public final goToFlagFlagsOverview(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagsOverview;
+.method public final goToFlagFourLogin(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagFourActivity;
+.method public final goToFlagFourteenActivity(Landroid/view/View;)V
+.method public final goToFlagNineFirebaseActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagNineFirebaseActivity;
+.method public final goToFlagOneLogin(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagOneLoginActivity;
+.method public final goToFlagSevenSqliteActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagSevenSqliteActivity;
+.method public final goToFlagSeventeenActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagSeventeenActivity;
+.method public final goToFlagSixLoginActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagSixLoginActivity;
+.method public final goToFlagSixteenActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/CSPBypassActivity;
+.method public final goToFlagTenUnicodeActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagTenUnicodeActivity;
+.method public final goToFlagThirteenActivity(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/RCEActivity;
+.method public final goToFlagThreeResources(Landroid/view/View;)V
+    const-class v0, Lb3nac/injuredandroid/FlagThreeActivity;
+## resource names containing fav / overview (from the resource table, names only)
+    resource 0x7f0b0031 layout/activity_flags_overview
+      () (file) res/layout/activity_flags_overview.xml type=XML
+    resource 0x7f0b0049 layout/content_flags_overview
+      () (file) res/layout/content_flags_overview.xml type=XML
+    resource 0x7f0c0000 menu/menu_main
+      () (file) res/menu/menu_main.xml type=XML
+    resource 0x7f0f0074 string/flags_overview
+      () "Flags Overview"

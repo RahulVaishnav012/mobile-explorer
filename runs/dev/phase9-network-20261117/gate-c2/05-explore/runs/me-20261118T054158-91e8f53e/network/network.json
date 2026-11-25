@@ -1,0 +1,2395 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "me.fixture.netlab",
+ "collected_at": "2026-11-18T05:44:16-0500",
+ "clock": {
+  "offset_s": -0.778,
+  "uncertainty_s": 1.495,
+  "samples": 43,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 0.9996
+ },
+ "observation": {
+  "host_start": 1794999529.2952397,
+  "host_end": 1794999617.742,
+  "sample_count": 43,
+  "app_pids": [
+   14654
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "06fdc0095a314900c5fc16de0e20856e123e0eaf5c9c2c87cc2ea6c380e11aad",
+   "bytes": 225707,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 43,
+   "interval_s": "2",
+   "uid": 10200
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "ad037613ed24863b3d1102954ec011d3b6dae8a0de9a200e0be97786194e70ea",
+   "bytes": 16700,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 134,
+   "parsed": 133,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "d312f182d5248e6a305853e1f79165d2ef1dfc06b2582279b26e168492285d98",
+   "bytes": 548256,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 8,
+   "connections": 17
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "collected"
+ },
+ "events": [
+  {
+   "source": "logcat",
+   "t": 1794997236.11,
+   "t_device": 1794997235.332,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 34
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 15172,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-4nfuv9x3t-1",
+    "status": 200,
+    "duration_ms": 34
+   },
+   "t_end_device": 1794997235.366,
+   "uncertainty_s": 1.495,
+   "t_end": 1794997236.144,
+   "id": "N0001"
+  },
+  {
+   "source": "logcat",
+   "t": 1794997314.125,
+   "t_device": 1794997313.347,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 39
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 15669,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-4ofp3lcq3-2",
+    "failure": "UnknownHostException",
+    "failure_class": "java.net.UnknownHostException"
+   },
+   "failure_kind": "dns_failure",
+   "t_end_device": 1794997313.567,
+   "uncertainty_s": 1.495,
+   "t_end": 1794997314.345,
+   "id": "N0002"
+  },
+  {
+   "source": "logcat",
+   "t": 1794997590.733,
+   "t_device": 1794997589.955,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 43
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 16903,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-4ryroq3i0-3",
+    "failure": "UnknownHostException",
+    "failure_class": "java.net.UnknownHostException"
+   },
+   "failure_kind": "dns_failure",
+   "t_end_device": 1794997589.965,
+   "uncertainty_s": 1.495,
+   "t_end": 1794997590.743,
+   "id": "N0003"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998583.272,
+   "t_device": 1794998582.494,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 47
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 19420,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-54mqgtmto-4",
+    "status": 200,
+    "duration_ms": 713
+   },
+   "t_end_device": 1794998583.207,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998583.985,
+   "id": "N0004"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998626.144,
+   "t_device": 1794998625.366,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 52
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 19631,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-556fhp0v9-5",
+    "status": 502,
+    "duration_ms": 21
+   },
+   "t_end_device": 1794998625.387,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998626.165,
+   "id": "N0005"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998879.175,
+   "t_device": 1794998878.397,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 56
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 20810,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-58eo5qjp0-6",
+    "status": 201,
+    "duration_ms": 24
+   },
+   "t_end_device": 1794998878.421,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998879.199,
+   "id": "N0006"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998894.407,
+   "t_device": 1794998893.629,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 60
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 20894,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/sensitive",
+    "query_names": [],
+    "request_id": "nl-58lo2j5oi-7",
+    "status": 200,
+    "duration_ms": 15
+   },
+   "t_end_device": 1794998893.644,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998894.422,
+   "id": "N0007"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998911.559,
+   "t_device": 1794998910.781,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 64
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 20987,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "kb"
+    ],
+    "request_id": "nl-58tjq85gv-8",
+    "status": 200,
+    "duration_ms": 75
+   },
+   "t_end_device": 1794998910.856,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998911.634,
+   "id": "N0008"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998925.791,
+   "t_device": 1794998925.013,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 67
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21082,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "gzip",
+     "kb"
+    ],
+    "request_id": "nl-59033zfuu-9",
+    "status": 200,
+    "duration_ms": 59
+   },
+   "t_end_device": 1794998925.072,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998925.85,
+   "id": "N0009"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998941.874,
+   "t_device": 1794998941.096,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 71
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21202,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/missing",
+    "query_names": [],
+    "request_id": "nl-597h3d0j4-10",
+    "status": 404,
+    "duration_ms": 47
+   },
+   "t_end_device": 1794998941.143,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998941.921,
+   "id": "N0010"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998955.526,
+   "t_device": 1794998954.748,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 74
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21278,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-59dqvbtjd-11",
+    "status": 201,
+    "duration_ms": 156
+   },
+   "t_end_device": 1794998954.904,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998955.682,
+   "id": "N0011"
+  },
+  {
+   "source": "logcat",
+   "t": 1794998971.191,
+   "t_device": 1794998970.413,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 78
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21370,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-59kxxvoiq-12",
+    "failure": "SocketTimeoutException",
+    "failure_class": "java.net.SocketTimeoutException"
+   },
+   "failure_kind": "timeout",
+   "t_end_device": 1794998990.416,
+   "uncertainty_s": 1.495,
+   "t_end": 1794998991.194,
+   "id": "N0012"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999004.236,
+   "t_device": 1794999003.458,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 83
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 21542,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5a04g85xc-13",
+    "status": 200,
+    "duration_ms": 66
+   },
+   "t_end_device": 1794999003.524,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999004.302,
+   "id": "N0013"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999250.522,
+   "t_device": 1794999249.744,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 87
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 22372,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-5d59ki5a8-14",
+    "status": 200,
+    "duration_ms": 20
+   },
+   "t_end_device": 1794999249.764,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999250.542,
+   "id": "N0014"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999277.639,
+   "t_device": 1794999276.861,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 91
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 22504,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/44",
+    "query_names": [],
+    "request_id": "nl-5dhq17lm4-15",
+    "status": 200,
+    "duration_ms": 10
+   },
+   "t_end_device": 1794999276.871,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999277.649,
+   "id": "N0015"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999321.822,
+   "t_device": 1794999321.044,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 96
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 22724,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5e20qaxev-16",
+    "status": 200,
+    "duration_ms": 156
+   },
+   "t_end_device": 1794999321.201,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999321.979,
+   "id": "N0016"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999528.499702,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "android.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for android.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0017"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1794999529.327,
+   "t_end": 1794999575.689,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.092,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18081,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 1,
+    "samples_seen": 23,
+    "present_in_first_sample": true
+   },
+   "id": "N0018"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1794999529.327,
+   "t_end": 1794999617.742,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.103,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18080,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "CLOSE_WAIT",
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 4,
+    "samples_seen": 71,
+    "present_in_first_sample": true
+   },
+   "id": "N0019"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999535.4783893,
+   "t_end": 1794999535.4881067,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0001",
+   "raw_id_hash": "cc1c86a56c7e",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "status": 200,
+    "duration_ms": 9.7,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "set-cookie"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 0,
+    "response_bytes": 102,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 102,
+      "encoded_bytes_stored": 102,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 102,
+      "text_bytes": 89
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-5gsd0pnvz-17",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0001"
+   },
+   "client": [
+    "127.0.0.1",
+    52171
+   ],
+   "id": "N0020"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1794999535.482932,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": null,
+     "ip": "127.0.0.1",
+     "port": 18081
+    },
+    "decryption": "metadata_only"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0021"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999535.889,
+   "t_device": 1794999535.111,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 100
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23435,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-5gsd0pnvz-17",
+    "status": 200,
+    "duration_ms": 29
+   },
+   "t_end_device": 1794999535.14,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999535.918,
+   "id": "N0022"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999540.7164118,
+   "t_end": 1794999540.7240415,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0002",
+   "raw_id_hash": "17e8970fb805",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "status": 201,
+    "duration_ms": 7.6,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "content-length",
+      "content-type",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 99,
+    "response_bytes": 76,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 99,
+      "encoded_bytes_stored": 99,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 99,
+      "text_bytes": 86
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 76,
+      "encoded_bytes_stored": 76,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 76,
+      "text_bytes": 76
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-5gurukmr9-18",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0002"
+   },
+   "client": [
+    "127.0.0.1",
+    52171
+   ],
+   "id": "N0023"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999541.14,
+   "t_device": 1794999540.362,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 104
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23488,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-5gurukmr9-18",
+    "status": 201,
+    "duration_ms": 16
+   },
+   "t_end_device": 1794999540.378,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999541.156,
+   "id": "N0024"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999546.1064465,
+   "t_end": 1794999546.1153886,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0003",
+   "raw_id_hash": "0cf869dbd791",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/sensitive",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 8.9,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "set-cookie"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 0,
+    "response_bytes": 171,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 171,
+      "encoded_bytes_stored": 171,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 171,
+      "text_bytes": 154
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-5gx90l4z5-19",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0003"
+   },
+   "client": [
+    "127.0.0.1",
+    52171
+   ],
+   "id": "N0025"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999546.531,
+   "t_device": 1794999545.753,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 107
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23534,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/sensitive",
+    "query_names": [],
+    "request_id": "nl-5gx90l4z5-19",
+    "status": 200,
+    "duration_ms": 27
+   },
+   "t_end_device": 1794999545.78,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999546.558,
+   "id": "N0026"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999552.4026864,
+   "t_end": 1794999552.4138198,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0004",
+   "raw_id_hash": "9761e94e0b18",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "kb"
+    ],
+    "status": 200,
+    "duration_ms": 11.1,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 0,
+    "response_bytes": 1048576,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1048576,
+      "encoded_bytes_stored": 262144,
+      "content_type": "text/plain",
+      "content_encoding": null,
+      "state": "truncated",
+      "reason": "encoded body limited to 262144 bytes",
+      "kind": "text",
+      "decoded_bytes_kept": 262144,
+      "text_bytes": 262144
+     }
+    },
+    "content_type": "text/plain",
+    "request_id": "nl-5h053vv27-20",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0004"
+   },
+   "client": [
+    "127.0.0.1",
+    52171
+   ],
+   "id": "N0027"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999552.825,
+   "t_device": 1794999552.047,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 111
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23583,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "kb"
+    ],
+    "request_id": "nl-5h053vv27-20",
+    "status": 200,
+    "duration_ms": 40
+   },
+   "t_end_device": 1794999552.087,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999552.865,
+   "id": "N0028"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999557.5834985,
+   "t_end": 1794999557.6187415,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0005",
+   "raw_id_hash": "e5bf35bc9de8",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "gzip",
+     "kb"
+    ],
+    "status": 200,
+    "duration_ms": 35.2,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-encoding",
+      "content-length",
+      "content-type",
+      "date",
+      "server"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 0,
+    "response_bytes": 15327,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 15327,
+      "encoded_bytes_stored": 15327,
+      "content_type": "text/plain",
+      "content_encoding": "gzip",
+      "state": "truncated",
+      "reason": "decoded body limited to 262144 bytes",
+      "kind": "text",
+      "decoded_bytes_kept": 262144,
+      "text_bytes": 262144
+     }
+    },
+    "content_type": "text/plain",
+    "request_id": "nl-5h2isjkpb-21",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0005"
+   },
+   "client": [
+    "127.0.0.1",
+    52171
+   ],
+   "id": "N0029"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999558.006,
+   "t_device": 1794999557.228,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 114
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23634,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/large",
+    "query_names": [
+     "gzip",
+     "kb"
+    ],
+    "request_id": "nl-5h2isjkpb-21",
+    "status": 200,
+    "duration_ms": 49
+   },
+   "t_end_device": 1794999557.277,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999558.055,
+   "id": "N0030"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_failure",
+   "t": 1794999566.868581,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0006",
+   "raw_id_hash": "330c2e1a5ed9",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/missing",
+    "query_names": [],
+    "status": null,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": []
+    },
+    "decryption": "failed",
+    "request_bytes": 0,
+    "response_bytes": null,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {}
+    },
+    "content_type": null,
+    "request_id": "nl-5h6sdcvhh-22",
+    "failure": "capture ended before the exchange finished"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0006"
+   },
+   "client": [
+    "127.0.0.1",
+    52171
+   ],
+   "id": "N0031"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999567.293,
+   "t_device": 1794999566.515,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 117
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23693,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/missing",
+    "query_names": [],
+    "request_id": "nl-5h6sdcvhh-22",
+    "failure": "SocketTimeoutException",
+    "failure_class": "java.net.SocketTimeoutException"
+   },
+   "failure_kind": "timeout",
+   "t_end_device": 1794999586.518,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999587.296,
+   "id": "N0032"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999574.1290576,
+   "t_end": 1794999574.1828616,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0007",
+   "raw_id_hash": "44c9532f39ff",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 53.8,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "set-cookie"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 102,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 102,
+      "encoded_bytes_stored": 102,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 102,
+      "text_bytes": 89
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-5ha3qeau2-23",
+    "routed_to": {
+     "scheme": "https",
+     "host": "127.0.0.1",
+     "port": 18443,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0007"
+   },
+   "client": [
+    "127.0.0.1",
+    50489
+   ],
+   "id": "N0033"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1794999574.131547,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "netlab.test",
+     "ip": "127.0.0.1",
+     "port": 18443
+    },
+    "decryption": "metadata_only"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0034"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999574.51,
+   "t_device": 1794999573.732,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 119
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23753,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "GET",
+    "path": "/api/items/43",
+    "query_names": [],
+    "request_id": "nl-5ha3qeau2-23",
+    "status": 200,
+    "duration_ms": 103
+   },
+   "t_end_device": 1794999573.835,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999574.613,
+   "id": "N0035"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999578.305081,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for www.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0036"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999578.467653,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0037"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999578.579701,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0038"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999578.792512,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0039"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794999578.969835,
+   "t_end": 1794999579.030782,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0008",
+   "raw_id_hash": "87ac1f5ed10c",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443,
+     "ip": "127.0.0.1"
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "status": 201,
+    "duration_ms": 60.9,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "content-length",
+      "content-type",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 54,
+    "response_bytes": 67,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 54,
+      "encoded_bytes_stored": 54,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 54,
+      "text_bytes": 58
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 67,
+      "encoded_bytes_stored": 67,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 67,
+      "text_bytes": 67
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-5hccg4s91-24",
+    "routed_to": {
+     "scheme": "https",
+     "host": "127.0.0.1",
+     "port": 18443,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0008"
+   },
+   "client": [
+    "127.0.0.1",
+    50489
+   ],
+   "id": "N0040"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999579.23829,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0041"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999579.391,
+   "t_device": 1794999578.613,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 124
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23802,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443
+    },
+    "method": "POST",
+    "path": "/api/items",
+    "query_names": [],
+    "request_id": "nl-5hccg4s91-24",
+    "status": 201,
+    "duration_ms": 88
+   },
+   "t_end_device": 1794999578.7,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999579.478,
+   "id": "N0042"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999580.087083,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0043"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999581.709696,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0044"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999585.069607,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0045"
+  },
+  {
+   "source": "logcat",
+   "t": 1794999585.558,
+   "t_device": 1794999584.78,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 129
+   },
+   "process": {
+    "pid": 14654,
+    "tid": 23859,
+    "tag": "NetLab"
+   },
+   "kind": "http_failure",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "ip": "127.0.0.1",
+     "scope": "loopback"
+    },
+    "method": "GET",
+    "path": "/api/items/44",
+    "query_names": [],
+    "request_id": "nl-5hf6g5ldf-25",
+    "failure": "ConnectException",
+    "failure_class": "java.net.ConnectException"
+   },
+   "failure_kind": "connect_failure",
+   "t_end_device": 1794999584.784,
+   "uncertainty_s": 1.495,
+   "t_end": 1794999585.562,
+   "id": "N0046"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1794999588.565692,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "android.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for android.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0047"
+  }
+ ],
+ "mentions": [],
+ "summary": {
+  "events": 47,
+  "by_kind": {
+   "connection_seen": 4,
+   "http_exchange": 27,
+   "http_failure": 6,
+   "tls_failure": 10
+  },
+  "destinations": {
+   "netlab.test:18081": {
+    "events": 21,
+    "kinds": {
+     "http_exchange": 18,
+     "http_failure": 3
+    },
+    "methods": [
+     "GET",
+     "POST"
+    ],
+    "statuses": [
+     200,
+     502,
+     201,
+     404
+    ],
+    "failures": [
+     "SocketTimeoutException",
+     "capture ended before the exchange finished"
+    ]
+   },
+   "netlab.test:18443": {
+    "events": 11,
+    "kinds": {
+     "http_failure": 2,
+     "http_exchange": 8,
+     "connection_seen": 1
+    },
+    "methods": [
+     "GET",
+     "POST"
+    ],
+    "statuses": [
+     200,
+     201
+    ],
+    "failures": [
+     "UnknownHostException"
+    ]
+   },
+   "127.0.0.1:18081": {
+    "events": 4,
+    "kinds": {
+     "http_exchange": 1,
+     "connection_seen": 2,
+     "http_failure": 1
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": [
+     "ConnectException"
+    ]
+   },
+   "android.googleapis.com:443": {
+    "events": 2,
+    "kinds": {
+     "tls_failure": 2
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "The client does not trust the proxy's certificate for android.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"
+    ]
+   },
+   "127.0.0.1:18080": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   },
+   "www.googleapis.com:443": {
+    "events": 1,
+    "kinds": {
+     "tls_failure": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "The client does not trust the proxy's certificate for www.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"
+    ]
+   },
+   "remoteprovisioning.googleapis.com:443": {
+    "events": 7,
+    "kinds": {
+     "tls_failure": 7
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"
+    ]
+   }
+  },
+  "mentions": 0,
+  "repeated": [
+   {
+    "destination": "netlab.test:18081",
+    "occurrences": 15,
+    "median_interval_s": 15.66,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "netlab.test:18443",
+    "occurrences": 8,
+    "median_interval_s": 276.61,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "127.0.0.1:18081",
+    "occurrences": 4,
+    "median_interval_s": 50.08,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "remoteprovisioning.googleapis.com:443",
+    "occurrences": 4,
+    "median_interval_s": 1.62,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "android.googleapis.com:443",
+    "occurrences": 2,
+    "median_interval_s": 60.07,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   }
+  ]
+ },
+ "capabilities": {
+  "destination_host": [
+   "logcat",
+   "proxy"
+  ],
+  "destination_ip": [
+   "logcat",
+   "proxy",
+   "sockets"
+  ],
+  "port": [
+   "logcat",
+   "proxy",
+   "sockets"
+  ],
+  "method": [
+   "logcat",
+   "proxy"
+  ],
+  "path": [
+   "logcat",
+   "proxy"
+  ],
+  "status": [
+   "logcat",
+   "proxy"
+  ],
+  "timing": [
+   "logcat",
+   "proxy"
+  ],
+  "bytes": [
+   "proxy"
+  ],
+  "failure": [
+   "logcat",
+   "proxy"
+  ]
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-9cdc7fae",
+ "attribution": {
+  "N0017": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0020": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0022"
+   ]
+  },
+  "N0021": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0023": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0024"
+   ]
+  },
+  "N0025": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0026"
+   ]
+  },
+  "N0027": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0028"
+   ]
+  },
+  "N0029": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0030"
+   ]
+  },
+  "N0031": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0032"
+   ]
+  },
+  "N0033": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0035"
+   ]
+  },
+  "N0034": {
+   "state": "inferred",
+   "basis": "the app's own logs or sockets show the same destination near this time; this does not identify the exchange",
+   "evidence": [
+    "N0032",
+    "N0035",
+    "N0042"
+   ]
+  },
+  "N0036": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0037": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0038": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0039": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0040": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0042"
+   ]
+  },
+  "N0041": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0043": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0044": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0045": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0047": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  }
+ }
+}

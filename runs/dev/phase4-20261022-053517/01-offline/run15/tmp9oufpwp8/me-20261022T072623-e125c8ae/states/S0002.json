@@ -1,0 +1,194 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "0a6ae51024f85c1b",
+ "fingerprint": "0a6ae51024f85c1b",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "0a6ae51024f85c1b"
+ },
+ "package": "com.sim.app",
+ "activity": ".Alpha",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Alpha_One",
+   "text": "Alpha One",
+   "label": "Alpha One",
+   "desc": "",
+   "bounds": [
+    100,
+    200,
+    980,
+    320
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "360343d0b2"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Alpha_Two",
+   "text": "Alpha Two",
+   "label": "Alpha Two",
+   "desc": "",
+   "bounds": [
+    100,
+    360,
+    980,
+    480
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "361eff09f9"
+  }
+ ],
+ "captures": [
+  "C0002",
+  "C0006",
+  "C0009"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "7bd30f40a81d5460",
+  "l2": "cc21c565506046af",
+  "l3": "c1e1252a25bbd5ee",
+  "content_outside": "6951a64c3fc59fa4",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Alpha",
+   "window": "unknown",
+   "keyboard": "unknown",
+   "structure": "8c798ccbb85786f4",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "unknown",
+  "marking": "unknown",
+  "confidence": "none",
+  "signals": [],
+  "basis": "window bounds or display size missing",
+  "missing": [
+   "display size"
+  ]
+ },
+ "keyboard": {
+  "state": "unknown",
+  "marking": "unknown",
+  "basis": "no keyboard query is supported",
+  "sources": {}
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 16,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "61d940fa7a2b95b0",
+   "label": "Alpha One",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0002",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "61d940fa7a2b95b0",
+    "class": "android.widget.Button",
+    "resource_id": "id/Alpha_One",
+    "text": "Alpha One",
+    "label": "Alpha One",
+    "desc": "",
+    "bounds": [
+     100,
+     200,
+     980,
+     320
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "201b22f8bdd90478",
+   "label": "Alpha Two",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0006",
+   "to": "S0005",
+   "effect": "navigation",
+   "el": {
+    "key": "201b22f8bdd90478",
+    "class": "android.widget.Button",
+    "resource_id": "id/Alpha_Two",
+    "text": "Alpha Two",
+    "label": "Alpha Two",
+    "desc": "",
+    "bounds": [
+     100,
+     360,
+     980,
+     480
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0009",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "0f393894b81b4285",
+   "ref": null,
+   "to_family": "0a6ae51024f85c1b"
+  }
+ ]
+}

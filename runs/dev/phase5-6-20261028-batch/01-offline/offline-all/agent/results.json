@@ -1,0 +1,193 @@
+{
+ "results": [
+  {
+   "name": "G1 nothing happens without a request; explore() disabled; outside calls refused",
+   "passed": true,
+   "info": {
+    "violations": 1
+   }
+  },
+  {
+   "name": "G2 look: digest with policy verdicts, viewing JPEG separate from the untouched PNG, code only inside the image",
+   "passed": true,
+   "info": {
+    "view": "views/V0001.jpg",
+    "elements": 2
+   }
+  },
+  {
+   "name": "G3 one act request performs exactly one device action and is recorded",
+   "passed": true,
+   "info": {
+    "audit": true
+   }
+  },
+  {
+   "name": "G4 gates: reason, version, image acknowledgement, explicit text-only limitation",
+   "passed": true,
+   "info": {
+    "refusals": 6
+   }
+  },
+  {
+   "name": "G4b a missing imaging library is reported, never silently replaced by text-only",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G5 stale screen and stale target are refused without acting",
+   "passed": true,
+   "info": {
+    "rule": "stale_target"
+   }
+  },
+  {
+   "name": "G6 safety rules hold against persuasive reasons; deny pattern applies",
+   "passed": true,
+   "info": {
+    "refused": 3
+   }
+  },
+  {
+   "name": "G7 permission dialogs never operated; consequential dialogs blocked; local ones allowed",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G7b fixture-style dialog exception is exact and narrow",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G8 scroll is one gesture; same-label rows never visible together stay distinct",
+   "passed": true,
+   "info": {
+    "edit_rows": 2
+   }
+  },
+  {
+   "name": "G9 typing is policy-bound; the agent cannot supply a value",
+   "passed": true,
+   "info": {
+    "typed": 1
+   }
+  },
+  {
+   "name": "G10 restore: plan first, every step validated and recorded, stops on an unexpected screen, never replays typing",
+   "passed": true,
+   "info": {
+    "steps": 2
+   }
+  },
+  {
+   "name": "G11 memory reload after a crash: frontier kept, in-flight action never repeated, nothing replayed",
+   "passed": true,
+   "info": {
+    "states": 2
+   }
+  },
+  {
+   "name": "G12 idle timeout saves a resumable partial, never exhausts the frontier; renew/disable; lock loss",
+   "passed": true,
+   "info": {
+    "resumable": true
+   }
+  },
+  {
+   "name": "G13 capability discovery; unsupported action becomes an explicit frontier, never complete",
+   "passed": true,
+   "info": {
+    "unsupported": 2
+   }
+  },
+  {
+   "name": "G14 engine switch only when authorised at start, one engine at a time",
+   "passed": true,
+   "info": {
+    "order": [
+     "close-old",
+     "open-new"
+    ]
+   }
+  },
+  {
+   "name": "G15 stop needs evidence and reports the open frontier",
+   "passed": true,
+   "info": {
+    "class": "partial_unresolved_or_blocked"
+   }
+  },
+  {
+   "name": "G16 the audit detects autonomous calls, extra calls and missing image acknowledgement (mutants)",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G17 the real CLI and local socket service: permissions, refusals, idle wait, end, audit",
+   "passed": true,
+   "info": {
+    "run": "me-20261028T081255-5711d2ba"
+   }
+  },
+  {
+   "name": "G18 the agent module does not use the DFS loop; the runtime explorer is unchanged",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G20 keepalive is a read-only observation, not an action; a lost engine session ends the session as resumable",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G21 link drops: read-only calls recover (bounded); a sent action is never retried",
+   "passed": true,
+   "info": {
+    "recoveries": 5
+   }
+  },
+  {
+   "name": "G22 an unexpected error never crashes the service; a truncated HTTP read is a link error",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G23 a crash mid-request leaves a started record, so a delivered action is never untraceable",
+   "passed": true,
+   "info": {
+    "incidents": 1
+   }
+  },
+  {
+   "name": "G24 typing into a field inside a scroll container reports the observed text (found by its stable key)",
+   "passed": true,
+   "info": {
+    "observed": "ME-test-1"
+   }
+  },
+  {
+   "name": "G25 SIGTERM ends the service as an interrupted, resumable partial; resume reloads the memory (CLI)",
+   "passed": true,
+   "info": {
+    "resumed_states": 1
+   }
+  },
+  {
+   "name": "G26 restore across a tab bar: recorded-tap route or inferred control, never an untrusted BACK chain; stack apps keep BACK",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G27 an idle session re-opens an engine session that must be recycled; a failed re-open ends it resumable",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "G19 progressive reference loading: concise SKILL.md routes, details live in on-demand references",
+   "passed": true,
+   "info": {
+    "skill_md_lines": 95
+   }
+  }
+ ]
+}

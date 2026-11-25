@@ -1,0 +1,47 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0011",
+ "ts": "2026-10-22T06:10:11-0400",
+ "action": {
+  "action_id": "A0013",
+  "type": "tap",
+  "element": {
+   "key": "190b38af576bda29",
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Form dialog",
+   "label": "Form dialog",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0005"
+ },
+ "from_capture": "C0011",
+ "to_capture": "C0012",
+ "outcome": "new_state",
+ "kind": [
+  "window_main_to_dialog"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

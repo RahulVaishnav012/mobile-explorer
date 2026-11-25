@@ -1,0 +1,128 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0004",
+ "ts": "2026-10-22T05:48:03-0400",
+ "source": "simulated",
+ "device": {
+  "model": "simulated",
+  "android_release": "n/a",
+  "sdk": "n/a",
+  "abi": "n/a",
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "popup_menu",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "signals": [
+   "partial_window",
+   "list_or_popup_class"
+  ],
+  "bounds": [
+   530,
+   77,
+   981,
+   253
+  ],
+  "basis": "partial-size sole window: partial_window, list_or_popup_class"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 2,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Settings",
+   "desc": "",
+   "bounds": [
+    530,
+    77,
+    981,
+    165
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "8aa7b7f85d"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "About",
+   "desc": "",
+   "bounds": [
+    530,
+    165,
+    981,
+    253
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "dea6a25788"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "bbc9d61eb2d4858f",
+  "l2": "93dabdc184bd3071",
+  "l3": "86709bd1f1e1975c",
+  "content_outside": "a1fbb134c599c05b",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "popup_menu",
+   "keyboard": "hidden",
+   "structure": "c3674069501d64f9",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0004.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0004.xml",
+   "sha256": "59a8286e23dacd95be8dacc504c7539daa2c82964264e19e1e7787dc0041cdb6",
+   "bytes": 1489
+  }
+ },
+ "note": null
+}

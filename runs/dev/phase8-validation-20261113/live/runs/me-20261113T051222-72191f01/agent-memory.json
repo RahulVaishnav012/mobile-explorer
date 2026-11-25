@@ -1,0 +1,67 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261113T051222-72191f01",
+ "package": "me.fixture.authlab",
+ "mode": "agent_led",
+ "updated": "2026-11-13T05:14:45-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 7,
+ "decisions": 6,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": {
+  "reason": "Password reset observed; ending the session",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "at": "2026-11-13T05:14:45-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Password reset observed; ending the session",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.authlab.reset.json",
+  "target": "me.fixture.authlab",
+  "deny_pattern": "",
+  "dialog_actions": null,
+  "control_actions": null,
+  "auth_flow": [
+   {
+    "id": "authlab-reset",
+    "account": "acct-fixture-1",
+    "serial": "emulator-5554",
+    "fields": [
+     "reset-email",
+     "reset-code",
+     "reset-password"
+    ],
+    "controls": [
+     {
+      "kind": "submit",
+      "label": "Apply reset",
+      "max_taps": 1,
+      "screen_desc": null,
+      "screen_texts": []
+     }
+    ]
+   }
+  ]
+ }
+}

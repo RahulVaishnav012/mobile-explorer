@@ -1,0 +1,47 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-10-23T06:57:29-0400",
+ "action": {
+  "action_id": "A0001",
+  "type": "tap",
+  "element": {
+   "key": "8e6d1d27727716d6",
+   "class": "android.widget.EditText",
+   "resource_id": "id/nick",
+   "text": "",
+   "label": "Nickname",
+   "desc": "Nickname",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0002"
+ },
+ "from_capture": "C0001",
+ "to_capture": "C0002",
+ "outcome": "new_state",
+ "kind": [
+  "keyboard_hidden_to_shown"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed difference in keyboard state: hidden vs shown"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

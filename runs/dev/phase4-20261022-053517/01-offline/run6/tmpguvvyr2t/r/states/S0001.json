@@ -1,0 +1,188 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "c20a03a113e817ab",
+ "fingerprint": "c20a03a113e817ab",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "c20a03a113e817ab"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Start",
+   "label": "Start",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "f0691dd703"
+  },
+  {
+   "class": "android.widget.HorizontalScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "Card 1 Card 2 Card 3",
+   "desc": "",
+   "bounds": [
+    0,
+    240,
+    1080,
+    480
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "6e9cb5de02"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 1",
+   "label": "Card 1",
+   "desc": "",
+   "bounds": [
+    20,
+    260,
+    340,
+    460
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "ebcaa0f5e3"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 2",
+   "label": "Card 2",
+   "desc": "",
+   "bounds": [
+    360,
+    260,
+    680,
+    460
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "43fa9271f7"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/card",
+   "text": "Card 3",
+   "label": "Card 3",
+   "desc": "",
+   "bounds": [
+    700,
+    260,
+    1020,
+    460
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "210f28a7d1"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0003"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "d31f9941258fbab6",
+  "l2": "c45833253994637c",
+  "l3": "78e2be968a890467",
+  "content_outside": "8c26a9ddca42d97a",
+  "viewport": "5b2f9f07cab9a53e",
+  "order": "a815abb3d7c0baad",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "349664c91935aedb",
+   "containers": 1,
+   "viewport_items": 3
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.HorizontalScrollView|id/list|0",
+   "axis": "horizontal",
+   "stop": "engine_end",
+   "resolved": true,
+   "viewports": 3,
+   "gestures": 2,
+   "stall_k": 3,
+   "back": "left",
+   "fwd": "right"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 38,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ }
+}

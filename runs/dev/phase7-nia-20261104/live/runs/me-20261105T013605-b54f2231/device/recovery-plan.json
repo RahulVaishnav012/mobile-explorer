@@ -1,0 +1,31 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "device-behavior",
+ "scenario": "background-foreground",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-05T01:36:10-0500",
+ "dry_run": false,
+ "not_touched": [
+  "airplane mode",
+  "host networking",
+  "ssh configuration",
+  "unrelated settings"
+ ],
+ "not_restorable_by_tool": [
+  "app state lost when the process stops"
+ ],
+ "original": {
+  "foreground": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "is_target_app": true
+  }
+ },
+ "planned_commands": [
+  "input keyevent KEYCODE_HOME",
+  "am start -W -n <launcher activity of com.google.samples.apps.nowinandroid.demo.debug>"
+ ],
+ "recovery_commands": [],
+ "note": "no setting changes; the app is started again"
+}

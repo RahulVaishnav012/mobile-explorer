@@ -1,0 +1,118 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-10-28T08:32:20-0400",
+ "run_id": "me-20261028T083220-e320d036",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase5-6-20261028-batch/01-offline/offline-all-final/report/tmpnmk7gggo/me-20261028T083220-e320d036",
+ "is_exploration": true,
+ "kind": "exploration",
+ "mode": "runtime-led depth-first search",
+ "engine": "simulated",
+ "status": "partial",
+ "termination": {
+  "reason": "budget_actions",
+  "detail": "budget {'max_depth': None, 'max_actions': 2, 'max_states': None, 'max_seconds': None}"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.sim.app",
+  "launch_activity": null,
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": null,
+  "android_release": null,
+  "sdk_level": null,
+  "model": null,
+  "abi": null,
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-10-28T08:32:20-0400",
+  "finished_at": "2026-10-28T08:32:20-0400",
+  "duration_s": 0
+ },
+ "numbers": {
+  "states_discovered": 2,
+  "transitions_attempted": 2,
+  "transitions_completed": 2,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 3,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 11,
+  "containers_scanned": 1
+ },
+ "outcomes": {
+  "new_state": 1,
+  "known_state": 1,
+  "skipped_budget": 3
+ },
+ "skipped_by_outcome": {
+  "skipped_budget": 3
+ },
+ "recovery": {
+  "restores": 1,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "direct": 1
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 4,
+  "blocked": 0
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".Home",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Alpha",
+    "Beta"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".Alpha",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "Go home"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "run.log": 110
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "The run was stopped by: budget_actions (budget {'max_depth': None, 'max_actions': 2, 'max_states': None, 'max_seconds': None}). Eligible actions remain.",
+  "4 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": null,
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null
+}

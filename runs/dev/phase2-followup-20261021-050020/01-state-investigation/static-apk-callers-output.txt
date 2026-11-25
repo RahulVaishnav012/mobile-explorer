@@ -1,0 +1,62 @@
+## who references the helper class b3nac.injuredandroid.j (smali type Lb3nac/injuredandroid/j;)
+  b3nac.injuredandroid.CSPBypassActivity : 1 reference(s)
+  b3nac.injuredandroid.AssemblyActivity : 1 reference(s)
+  b3nac.injuredandroid.RCEActivity : 1 reference(s)
+  b3nac.injuredandroid.FlagSevenSqliteActivity : 8 reference(s)
+  b3nac.injuredandroid.DeepLinkActivity : 1 reference(s)
+  b3nac.injuredandroid.FlagEightLoginActivity : 1 reference(s)
+  b3nac.injuredandroid.FlagEighteenActivity : 1 reference(s)
+  b3nac.injuredandroid.FlagNineFirebaseActivity : 1 reference(s)
+  b3nac.injuredandroid.FlagSeventeenActivity : 1 reference(s)
+  b3nac.injuredandroid.FlagTenUnicodeActivity : 4 reference(s)
+  b3nac.injuredandroid.j : 12 reference(s)
+  b3nac.injuredandroid.FlagFourActivity : 4 reference(s)
+  b3nac.injuredandroid.FlagOneLoginActivity : 4 reference(s)
+  b3nac.injuredandroid.FlagSixLoginActivity : 4 reference(s)
+  b3nac.injuredandroid.FlagThreeActivity : 4 reference(s)
+  b3nac.injuredandroid.FlagFiveReceiver : 4 reference(s)
+  b3nac.injuredandroid.j$a : 2 reference(s)
+  b3nac.injuredandroid.AssemblyActivity$b : 3 reference(s)
+  b3nac.injuredandroid.CSPBypassActivity$d : 3 reference(s)
+  b3nac.injuredandroid.DeepLinkActivity$c : 3 reference(s)
+  b3nac.injuredandroid.FlagEightLoginActivity$c : 3 reference(s)
+  b3nac.injuredandroid.FlagEighteenActivity$b : 3 reference(s)
+  b3nac.injuredandroid.FlagNineFirebaseActivity$b : 3 reference(s)
+  b3nac.injuredandroid.FlagSevenSqliteActivity$b : 3 reference(s)
+  b3nac.injuredandroid.FlagSevenSqliteActivity$c : 3 reference(s)
+  b3nac.injuredandroid.FlagSeventeenActivity$b : 3 reference(s)
+  b3nac.injuredandroid.RCEActivity$b : 3 reference(s)
+  b3nac.injuredandroid.FlagTwelveProtectedActivity : 4 reference(s)
+  b3nac.injuredandroid.b25lActivity : 4 reference(s)
+## what class j does (method names/signatures only)
+.field private static i:Landroid/content/Context;
+.field public static final j:Lb3nac/injuredandroid/j$a;
+.field private final f:Ljava/lang/String;
+.field private g:La/o/a/b;
+.field private final h:Landroid/content/SharedPreferences;
+.method static constructor <clinit>()V
+.method public constructor <init>()V
+.method public static final synthetic a(Landroid/content/Context;)V
+.method public final b(Landroid/content/Context;Ljava/lang/String;Z)V
+.method public final c(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+.method public final d(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+## SettingsActivity / FlagsOverview: methods touching encrypted prefs
+ [SettingsActivity]
+.method public constructor <init>()V
+.method static synthetic F(Landroid/widget/CompoundButton;Z)V
+.method public clearFlags(Landroid/view/View;)V
+    const-string v2, "b3nac.injuredandroid.encrypted"
+.method protected onCreate(Landroid/os/Bundle;)V
+ [FlagsOverview]
+.method static constructor <clinit>()V
+.method public constructor <init>()V
+    const-string v0, "b3nac.injuredandroid.encrypted"
+.method private final F()V
+    const-string v1, "MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)"
+.method public final G(Z)V
+.method public final H(Z)V
+.method public final I(Z)V
+.method public final J(Z)V
+.method public final K(Z)V
+.method public final L(Z)V
+.method public final M(Z)V

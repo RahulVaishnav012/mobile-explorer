@@ -1,0 +1,184 @@
+{
+ "schema": "me.network.correlation/1",
+ "record": "NW-5dc19e0b",
+ "run": "me-20261123T022618-af278573",
+ "parameters": {
+  "lookback_s": 10.0,
+  "settle_s": 3.0,
+  "device_clock_offset_s": null,
+  "min_repeats": 3
+ },
+ "action_time_meaning": "an action's time is when its record was written, after the gesture and the capture; the window reaches back by `lookback_s` (not before the previous action) and forward by `settle_s`",
+ "actions": [
+  {
+   "action": "A0001",
+   "label": "GET item",
+   "type": "tap",
+   "outcome": "no_change",
+   "window": {
+    "start": 1795418864.0,
+    "end": 1795418877.0
+   },
+   "events": [],
+   "note": "no event observed in the window; this is not evidence that no request was made"
+  }
+ ],
+ "events": [
+  {
+   "event": "N0001",
+   "source": "proxy",
+   "kind": "http_failure",
+   "destination": "clientservices.googleapis.com:80",
+   "time_basis": "capture_host_clock",
+   "host_time": 1795418827.977,
+   "classification": "before_first_action",
+   "actions": [],
+   "reasons": [
+    "before the first action window: app launch or earlier activity, not a UI action"
+   ],
+   "confidence": null
+  },
+  {
+   "event": "N0002",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "destination": "netlab.test:18081",
+   "time_basis": "capture_host_clock",
+   "host_time": 1795418854.562,
+   "classification": "before_first_action",
+   "actions": [],
+   "reasons": [
+    "before the first action window: app launch or earlier activity, not a UI action"
+   ],
+   "confidence": null
+  },
+  {
+   "event": "N0003",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "destination": "127.0.0.1:18081",
+   "time_basis": "capture_host_clock",
+   "host_time": 1795418854.564,
+   "classification": "before_first_action",
+   "actions": [],
+   "reasons": [
+    "before the first action window: app launch or earlier activity, not a UI action"
+   ],
+   "confidence": null
+  },
+  {
+   "event": "N0004",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "host_time": 1795418855.054,
+   "classification": "before_first_action",
+   "actions": [],
+   "reasons": [
+    "before the first action window: app launch or earlier activity, not a UI action"
+   ],
+   "confidence": null
+  },
+  {
+   "event": "N0005",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "destination": "127.0.0.1:18080",
+   "time_basis": "host_clock",
+   "host_time": 1795418855.424,
+   "classification": "before_first_action",
+   "actions": [],
+   "reasons": [
+    "before the first action window: app launch or earlier activity, not a UI action"
+   ],
+   "confidence": null
+  }
+ ],
+ "repeated_or_background": [
+  {
+   "destination": "clientservices.googleapis.com:80",
+   "occurrences": 1,
+   "events": [
+    "N0001"
+   ],
+   "outside_action_windows": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "inferred from timing"
+  },
+  {
+   "destination": "netlab.test:18081",
+   "occurrences": 1,
+   "events": [
+    "N0002",
+    "N0004"
+   ],
+   "outside_action_windows": 2,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "inferred from timing"
+  },
+  {
+   "destination": "127.0.0.1:18081",
+   "occurrences": 1,
+   "events": [
+    "N0003"
+   ],
+   "outside_action_windows": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "inferred from timing"
+  },
+  {
+   "destination": "127.0.0.1:18080",
+   "occurrences": 1,
+   "events": [
+    "N0005"
+   ],
+   "outside_action_windows": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "inferred from timing"
+  }
+ ],
+ "idle_seconds_observed": 53.8,
+ "counts": {
+  "before_first_action": 5
+ },
+ "meaning": "Events are observed facts (see the record). Links, background labels and periodicity are inferred from timing; confidence is never high without a source that names the action.",
+ "limitations": [
+  "Linked is a candidate, not a cause: an unrelated request in the same window gets the same link.",
+  "Clock error between sources is added to each window; coarse clocks widen it."
+ ],
+ "expectations": [
+  {
+   "id": "e1_known_action_known_request",
+   "verdict": "not_observed",
+   "matches": [],
+   "ambiguous_matches": [],
+   "actions_considered": [
+    "A0001"
+   ],
+   "meaning": "not_observed means no matching event was seen in the window of the action; it does not mean the request did not happen"
+  },
+  {
+   "id": "e2_control_wrong_destination",
+   "verdict": "not_observed",
+   "matches": [],
+   "ambiguous_matches": [],
+   "actions_considered": [
+    "A0001"
+   ],
+   "meaning": "not_observed means no matching event was seen in the window of the action; it does not mean the request did not happen"
+  },
+  {
+   "id": "e3_control_action_never_performed",
+   "verdict": "no_action_matched",
+   "matches": [],
+   "ambiguous_matches": [],
+   "actions_considered": [],
+   "meaning": "not_observed means no matching event was seen in the window of the action; it does not mean the request did not happen"
+  }
+ ]
+}

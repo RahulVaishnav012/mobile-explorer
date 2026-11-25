@@ -1,0 +1,57 @@
+{
+ "schema": "me.workflow-compare/1",
+ "workflow": "W-64c832bb",
+ "new_run": "me-20261113T050628-1dc60cc0",
+ "verdict": "reproduced",
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "match": true,
+   "differences": [],
+   "to_family": "841a1a965129693d"
+  },
+  {
+   "n": 2,
+   "action": "A0002",
+   "match": true,
+   "differences": [],
+   "to_family": null
+  },
+  {
+   "n": 3,
+   "action": "A0003",
+   "match": true,
+   "differences": [],
+   "to_family": "f1b1050385ab41cb"
+  }
+ ],
+ "postconditions": {
+  "state": "S0003",
+  "checked": [
+   {
+    "text": "Signed in",
+    "expected": "visible",
+    "ok": true
+   },
+   {
+    "text": "Welcome back",
+    "expected": "visible",
+    "ok": true
+   },
+   {
+    "text": "Login succeeded",
+    "expected": "visible",
+    "ok": true
+   },
+   {
+    "text": "Signed out",
+    "expected": "absent",
+    "ok": true
+   }
+  ],
+  "ok": true
+ },
+ "first_divergence": null,
+ "meaning": "reproduced = every step matched in order and every postcondition holds on the new final screen; partial = either the steps or the postconditions failed; diverged = both failed. A reproduction shows this sequence was repeated once, nothing more."
+}

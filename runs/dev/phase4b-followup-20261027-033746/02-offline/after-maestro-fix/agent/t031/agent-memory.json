@@ -1,0 +1,58 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t031",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-27T07:47:52-0400",
+ "engine": "engine",
+ "final": false,
+ "current_state": "S0001",
+ "version": 1,
+ "decisions": 3,
+ "refusals": [
+  {
+   "rule": "evidence_required",
+   "detail": "name existing state ids or capture ids that support the reason (comma separated)",
+   "action": "stop",
+   "element": null,
+   "at": "2026-10-27T07:47:52-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "evidence_required",
+   "detail": "name existing state ids or capture ids that support the reason (comma separated)",
+   "action": "stop",
+   "element": null,
+   "at": "2026-10-27T07:47:52-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|id/list|0": [
+   0,
+   0
+  ]
+ },
+ "stop": {
+  "reason": "the visible controls were tried; the list below was not scrolled",
+  "evidence": [
+   "S0001"
+  ],
+  "at": "2026-10-27T07:47:52-0400"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "the visible controls were tried; the list below was not scrolled",
+  "evidence": [
+   "S0001"
+  ]
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

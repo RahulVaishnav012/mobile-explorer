@@ -1,0 +1,50 @@
+PASS mitmdump available and listen port free 
+PASS managed proxy started 
+PASS curl large_text_http 
+PASS curl large_gzip_http 
+PASS curl binary_http 
+PASS curl binary_upload_http 
+PASS curl large_gzip_https 
+PASS curl binary_https 
+PASS curl sensitive_http 
+PASS curl redirect_followed 
+PASS large_text_http: state complete 
+PASS large_text_http: host-computed length equals the server's byte count 
+PASS large_text_http: host-computed file hash equals the fixture server's own logged hash 
+PASS large_text_http: and equals the deterministic local recomputation 
+PASS large_text_http: and equals the bytes curl received 
+PASS large_gzip_http: state complete 
+PASS large_gzip_http: host-computed length equals the server's byte count 
+PASS large_gzip_http: host-computed file hash equals the fixture server's own logged hash 
+PASS large_gzip_http: and equals the bytes curl received 
+PASS large_gzip_http: decoded copy separate and equals the uncompressed truth 
+PASS large_gzip_http: content-encoding recorded 
+PASS binary_http: state complete 
+PASS binary_http: host-computed length equals the server's byte count 
+PASS binary_http: host-computed file hash equals the fixture server's own logged hash 
+PASS binary_http: and equals the deterministic local recomputation 
+PASS binary_http: and equals the bytes curl received 
+PASS large_gzip_https: state complete 
+PASS large_gzip_https: host-computed length equals the server's byte count 
+PASS large_gzip_https: host-computed file hash equals the fixture server's own logged hash 
+PASS large_gzip_https: and equals the bytes curl received 
+PASS large_gzip_https: decoded copy separate and equals the uncompressed truth 
+PASS large_gzip_https: content-encoding recorded 
+PASS binary_https: state complete 
+PASS binary_https: host-computed length equals the server's byte count 
+PASS binary_https: host-computed file hash equals the fixture server's own logged hash 
+PASS binary_https: and equals the deterministic local recomputation 
+PASS binary_https: and equals the bytes curl received 
+PASS binary upload: request body complete, length and hash equal what the server received 
+PASS binary upload: host-computed hash of protected request body 
+PASS redirect and its target are two exchanges 
+PASS empty redirect body recorded as empty, not omitted 
+PASS protected exchange keeps the credentials and the query value 
+PASS redacted export holds none of the synthetic secrets 
+PASS client-left-early exchange is not labelled complete 
+PASS addon summary: capture not incomplete, manifest hash present 
+PASS manifest hash in the redacted summary equals the host-computed hash 
+PASS protected files are 0600 and directories 0700 
+PASS no CA private key in the protected evidence 
+48 passed, 0 failed
+exit=0

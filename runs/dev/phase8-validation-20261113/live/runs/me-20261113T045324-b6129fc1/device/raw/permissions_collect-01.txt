@@ -1,0 +1,139 @@
+@@props
+ro.build.version.sdk=29
+@@dumpsys_package
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        adb3632 me.fixture.authlab/.MainActivity filter 6922c79
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Key Set Manager:
+  [me.fixture.authlab]
+      Signing KeySets: 124
+
+Packages:
+  Package [me.fixture.authlab] (6857f83):
+    userId=10157
+    pkg=Package{6036500 me.fixture.authlab}
+    codePath=/data/app/me.fixture.authlab-CPgnfJeoB1apb7uPtz0Bpg==
+    resourcePath=/data/app/me.fixture.authlab-CPgnfJeoB1apb7uPtz0Bpg==
+    legacyNativeLibraryDir=/data/app/me.fixture.authlab-CPgnfJeoB1apb7uPtz0Bpg==/lib
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    versionCode=1 minSdk=24 targetSdk=29
+    versionName=1.0
+    splits=[base]
+    apkSigningVersion=3
+    applicationInfo=ApplicationInfo{6383139 me.fixture.authlab}
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE ]
+    dataDir=/data/user/0/me.fixture.authlab
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-11-13 15:23:16
+    firstInstallTime=2026-11-13 15:23:16
+    lastUpdateTime=2026-11-13 15:23:16
+    signatures=PackageSignatures{2837e version:3, signatures:[342e5e7], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    User 0: ceDataInode=123458 installed=true hidden=false suspended=false stopped=true notLaunched=true enabled=0 instant=false virtual=false
+      runtime permissions:
+
+Package Changes:
+  Sequence number=5
+  User 0:
+    seq=3, package=com.google.android.gms
+    seq=4, package=me.fixture.authlab
+
+
+Dexopt state:
+  [me.fixture.authlab]
+    path: /data/app/me.fixture.authlab-CPgnfJeoB1apb7uPtz0Bpg==/base.apk
+      x86_64: [status=speed-profile] [reason=install]
+
+
+Compiler stats:
+  [me.fixture.authlab]
+     base.apk - 146
+
+Active APEX packages:
+
+
+Inactive APEX packages:
+
+
+Factory APEX packages:
+
+
+  APEX session state:
+@@dangerous
+Dangerous Permissions:
+
+group:com.google.android.gms.permission.CAR_INFORMATION
+  permission:com.google.android.gms.permission.CAR_VENDOR_EXTENSION
+  permission:com.google.android.gms.permission.CAR_MILEAGE
+  permission:com.google.android.gms.permission.CAR_FUEL
+
+group:android.permission-group.CONTACTS
+
+group:android.permission-group.PHONE
+
+group:android.permission-group.CALENDAR
+
+group:android.permission-group.CALL_LOG
+
+group:android.permission-group.CAMERA
+
+group:android.permission-group.UNDEFINED
+  permission:android.permission.READ_SMS
+  permission:android.permission.READ_CALENDAR
+  permission:android.permission.READ_CALL_LOG
+  permission:android.permission.ACCESS_FINE_LOCATION
+  permission:android.permission.ANSWER_PHONE_CALLS
+  permission:android.permission.RECEIVE_WAP_PUSH
+  permission:android.permission.BODY_SENSORS
+  permission:android.permission.READ_PHONE_NUMBERS
+  permission:android.permission.RECEIVE_MMS
+  permission:android.permission.RECEIVE_SMS
+  permission:android.permission.READ_EXTERNAL_STORAGE
+  permission:android.permission.ACCESS_COARSE_LOCATION
+  permission:android.permission.READ_PHONE_STATE
+  permission:android.permission.SEND_SMS
+  permission:android.permission.CALL_PHONE
+  permission:android.permission.WRITE_CONTACTS
+  permission:android.permission.ACCEPT_HANDOVER
+  permission:android.permission.CAMERA
+  permission:android.permission.WRITE_CALENDAR
+  permission:android.permission.WRITE_CALL_LOG
+  permission:android.permission.USE_SIP
+  permission:android.permission.PROCESS_OUTGOING_CALLS
+  permission:android.permission.READ_CELL_BROADCASTS
+  permission:android.permission.GET_ACCOUNTS
+  permission:android.permission.WRITE_EXTERNAL_STORAGE
+  permission:android.permission.ACTIVITY_RECOGNITION
+  permission:android.permission.RECORD_AUDIO
+  permission:android.permission.READ_CONTACTS
+  permission:android.permission.ACCESS_BACKGROUND_LOCATION
+  permission:android.permission.ACCESS_MEDIA_LOCATION
+  permission:com.android.voicemail.permission.ADD_VOICEMAIL
+
+group:android.permission-group.ACTIVITY_RECOGNITION
+
+group:android.permission-group.SENSORS
+
+group:android.permission-group.LOCATION
+  permission:com.google.android.gms.permission.CAR_SPEED
+
+group:android.permission-group.STORAGE
+
+group:android.permission-group.MICROPHONE
+
+group:android.permission-group.SMS
+
+ungrouped:
+  permission:com.google.android.providers.talk.permission.WRITE_ONLY
+  permission:com.google.android.providers.talk.permission.READ_ONLY
+@@appops
+No operations.
+@@notifications
+@@end

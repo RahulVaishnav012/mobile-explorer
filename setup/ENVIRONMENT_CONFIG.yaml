@@ -1,0 +1,257 @@
+# Mobile Explorer (ME) - environment configuration TEMPLATE
+#
+# How to use
+#   * This file holds PORTABLE DEFAULTS plus a clearly separated `observed_current_environment`
+#     block (what was seen on the original dev setup). Copy it to a user-specific override
+#     (e.g. setup/ENVIRONMENT_CONFIG.local.yaml, git-ignored, never committed) and edit the
+#     override on a new machine. Core ME code must read values from config/env/discovery and
+#     must never hardcode serials, AVD names, API levels, ABIs, hostnames or SDK paths.
+#   * Value conventions:  null = not set / use discovery;  unknown = not inspected;
+#     pending_verification = believed but not yet proven by evidence.
+#   * Resolution order (highest wins): CLI flag > environment variable (ME_*) >
+#     local override file > this file > discovery at runtime.   [PROPOSED - not implemented]
+#   * NEVER put passwords, passphrases, private keys or tokens in this file.
+#
+# Last reviewed: 2026-10-13. Verified facts cite evidence in MOBILE_EXPLORER_PROGRESS.md (EV-xxx).
+
+schema_version: 1
+config_last_reviewed: "2026-10-13"
+
+project:
+  name: "Mobile Explorer"
+  short_name: ME
+  # Absolute root is machine-specific; resolve at runtime from ME_PROJECT_ROOT or the
+  # location of this file. Observed value is recorded in observed_current_environment.
+  root: "${ME_PROJECT_ROOT}"
+  independent_of: ["Site Explorer"]       # ADR-ME-001: no shared core
+  progress_tracker: "MOBILE_EXPLORER_PROGRESS.md"   # relative to project root; canonical
+
+paths:                                      # all relative to project root unless absolute
+  setup_docs: "setup/"
+  skill_dir: "mobile-explorer/"             # PLANNED (Phase 1); does not exist yet
+  skill_layout: ["SKILL.md", "scripts/", "reference/"]   # ADR-ME-007
+  runtime_runs_dir: "runs/"                 # ADR-ME-003: outside skill dir
+  run_dir_pattern: "runs/<run-id>/"
+  evidence_dirs_created_on_demand: [device, apk, states, screenshots, hierarchy, actions, logs, network, storage, static-analysis, qa, reports]
+  local_overrides_file: "setup/ENVIRONMENT_CONFIG.local.yaml"   # not committed
+
+platform_support:
+  development_machine_os_families:
+    verified: ["Kali GNU/Linux Rolling 2026.2 (x86_64)"]
+    expected_compatible_unverified: ["Debian/Ubuntu-family Linux (x86_64)"]
+    unsupported_or_untested: ["macOS", "Windows", "arm64 hosts"]
+  execution_host_os_families:
+    verified: ["Kali GNU/Linux Rolling 2026.1 (x86_64)"]
+    expected_compatible_unverified: ["Debian/Ubuntu-family Linux (x86_64) with KVM"]
+    unsupported_or_untested: ["macOS", "Windows", "arm64 hosts"]
+
+development_machine:
+  role: "Runs Claude Code/Codex, the ME skill, local runner, orchestration, evidence and reports"
+  user: "${ME_DEV_USER}"                    # do not assume same username as the host
+  required_runtimes:
+    python: {required: true,  min_version: "3.10", observed: "3.13.12", note: "min_version is a PROPOSED floor, not tested"}
+    pyyaml: {required: false, observed: "6.0.3", note: "only needed to parse this file with Python; any YAML parser works"}
+    openssh_client: {required: true, observed: pending_verification}
+    jq: {required: false, observed: "1.8.1"}
+  optional_local_android_tools:               # a local SDK exists on the dev VM; whether ME uses it is undecided
+    sdk_present_observed: true
+    use_in_me: pending_decision
+
+execution_host:
+  role: "Runs Android SDK, ADB, KVM-accelerated emulator (or attached device), target APK, selected UI engine"
+  ssh:
+    alias: "${ME_SSH_ALIAS}"                # observed: mobile-explorer-host (defined in ~/.ssh/config)
+    hostname: "${ME_HOST_ADDRESS}"          # not hardcoded; may change (DHCP)
+    user: "${ME_HOST_USER}"
+    auth: "public-key; key may be passphrase-protected and supplied via ssh-agent"   # TS-001
+    identity_file: "${ME_SSH_IDENTITY_FILE}"  # path only; key material never stored here
+    host_key_checking: strict               # do NOT disable (setup/DECISIONS.md ADR-ME-012)
+    batch_mode: true                        # runner must never prompt
+    connect_timeout_seconds: 10
+    server_alive_interval_seconds: pending_verification
+  os_expected: "Linux"
+  hardware_acceleration:
+    required_for_emulator: true             # emulator without accel is impractically slow; not tested here
+    method: "KVM (/dev/kvm)"
+    user_must_be_in_group: "kvm"
+    other_accelerators: unknown             # HAXM/WHPX/HVF not evaluated
+
+android_sdk:
+  root: "${ANDROID_SDK_ROOT}"               # override per machine; observed value below
+  discover_order: ["ME_ANDROID_SDK_ROOT", "ANDROID_SDK_ROOT", "ANDROID_HOME", "~/Android/Sdk"]
+  executables:                              # relative to sdk root
+    adb: "platform-tools/adb"
+    emulator: "emulator/emulator"
+    avdmanager: "cmdline-tools/latest/bin/avdmanager"
+    sdkmanager: "cmdline-tools/latest/bin/sdkmanager"
+    aapt: "build-tools/<version>/aapt"
+  absolute_paths_required_in_remote_commands: true   # non-interactive SSH had no ANDROID_* env (TS-006)
+  required_components:
+    platform_tools:   {mandatory_phase0: true,  observed: "37.0.0", adb_version: "1.0.41 (37.0.0-14910828)"}
+    emulator:         {mandatory_phase0: "only if using an emulator", observed: "36.4.9.0"}
+    cmdline_tools:    {mandatory_phase0: false, observed: "12.0 (latest)", note: "needed for avdmanager/sdkmanager"}
+    build_tools:      {mandatory_phase0: false, observed: ["34.0.0", "36.1.0", "37.0.0-rc2"], note: "aapt/aapt2 for APK metadata; needed from APK-inspection checks"}
+    platforms:        {mandatory_phase0: false, observed: ["android-28", "android-29", "android-30", "android-34"]}
+    system_images:    {mandatory_phase0: "only if creating AVDs; existing AVD/device may be used", observed_installed: ["android-29;google_apis;x86_64", "android-30;google_apis;x86_64", "android-30;google_apis_playstore;x86", "android-34;google_apis;x86_64"]}
+  known_tool_warnings: ["sdkmanager: 'SDK XML version 4 vs 3' warning observed; impact unknown (TS-005)"]
+
+java:
+  required: pending_verification            # needed by sdkmanager/avdmanager and possibly the UI engine
+  observed_dev: "openjdk 25.0.3"
+  observed_host: "openjdk 25.0.3-ea"
+  compatibility_with_cmdline_tools_12: "worked for avdmanager list and sdkmanager --list_installed on host"
+
+device_policy:
+  # ME must work with ANY compatible emulator or physical device.
+  discovery_command: "<adb> devices -l"
+  selection:
+    mode: "explicit_or_single"              # use ME_DEVICE_SERIAL if set; else auto-select only if exactly one ready device; else stop and ask
+    serial: "${ME_DEVICE_SERIAL}"           # null by default
+    never_hardcode: [serial, avd_name, api_level, abi, model, android_version]
+  supported_targets:
+    emulator_x86_64: "verified (one device)"
+    other_emulator_abis: unverified
+    physical_device: unverified
+  readiness_checks:
+    - "adb state == device"
+    - "getprop sys.boot_completed == 1"
+    - "getprop init.svc.bootanim == stopped"
+  capability_discovery: ["ro.build.version.release", "ro.build.version.sdk", "ro.product.cpu.abi", "ro.product.model", "ro.debuggable"]
+  protected_resources:                      # see DECISIONS.md ADR-ME-010
+    - {serial: "observed:emulator-5554", reason: "only emulator available; started by a host-side boot script (not part of ME)", rule: "do not stop, restart, wipe, reconfigure, clear data or uninstall apps without explicit approval"}
+
+ui_automation:
+  selected_engine: "appium_uiautomator2"    # ADR-ME-014 (LOCKED, owner-confirmed 2026-10-13); evidence EV-026..EV-029
+  selection_status: "selected_primary"
+  retained_engines: ["maestro", "mobile_mcp"]   # ADR-ME-015: stay installed; never removed by routine cleanup
+  engine_adapters: "separate from core exploration logic (ADR-ME-015); not yet implemented"
+  exclusive_device_sessions: true           # one engine per device at a time; session lock + daemon/forward cleanup
+  skill_integration_comparison: "planned for Phase 4+ (all three engines via Claude Code); results kept separate from Phase 0 evidence"
+  protected_from_cleanup: ["~/me-engines/ (3 engines)", "~/me-engines/backup/", "~/.maestro/", "device packages io.appium.settings, io.appium.uiautomator2.server(+.test)"]
+  candidates:
+    mobile_mcp:   {installed_dev: false, installed_host: true,  version: "1.0.10", evaluated: true, scenarios_passed: "24/24", run_via: "stdio over ssh (node mcp-server-mobile)"}
+    maestro:      {installed_dev: false, installed_host: true,  version: "cli-2.11.0", evaluated: true, scenarios_passed: "24/24 (attempt 2; attempt 1 15/24 flow bug)", java_for_run: "21", run_via: "ssh + maestro CLI on host"}
+    appium_uiautomator2:
+      installed_dev: true
+      installed_host: true
+      appium_version_host: "3.8.0"
+      uiautomator2_driver_host: "8.7.0"
+      appium_version_dev: "3.8.0"            # present on dev VM, unused by the baseline
+      evaluated: true
+      scenarios_passed: "24/24"
+      run_via: "server on host 127.0.0.1:4723, reached through an ssh local forward"
+      note: "device footprint: adds io.appium.settings, io.appium.uiautomator2.server(+.test)"
+  placement: "execution host, isolated under ${ME_ENGINES_DIR:-~/me-engines}"   # ADR-ME-013
+  host_engine_root: "~/me-engines"           # appium/, appium-home/, maestro/, mobile-mcp/, downloads/, backup/
+  one_ui_automation_client_per_device: true  # concurrent engines conflict (OBS-004, TS-012)
+  mobile_mcp_exposes_install_uninstall_tools: true   # needs an allow-list before agent use
+
+timeouts_seconds:                           # PROPOSED defaults for the future runner; local ssh timeout behaviour verified (EV-013)
+  ssh_connect: 10
+  simple_command: 30
+  screenshot: 30
+  boot_wait: 300
+  apk_install: 120
+  default_remote_command: 60
+  remote_cleanup_grace: 5
+  runner_deadman_grace: 5                    # remote limit = runner timeout + this (validated EV-037: remote ended at 12.6 s for T=6)
+  runner_kill_grace: 3                       # `timeout -k` and reap TERM->KILL grace
+  device_lock_lease_margin: 10               # lock lease = runner timeout + this
+  note: "runner values validated for the Phase 0 prototype only (EV-037); the other values remain proposals"
+
+runner:                                      # Phase 0 prototype (ADR-ME-016); lives in phase0-tools/, NOT the skill
+  implementation: "phase0-tools/me_runner.py (+ engine_appium.py); stdlib-only Python 3"
+  status: "validated_prototype"              # run6 19/19 (EV-046) after OBS-015/016 fixes; to be promoted/re-validated in Phase 1
+  required_env: ["ME_SSH_ALIAS", "ME_ANDROID_SDK_ROOT"]
+  optional_env: ["ME_ENGINES_DIR", "ME_JAVA_HOME", "ME_DEVICE_SERIAL"]
+  remote_state_dir: "$HOME/.me-runs"         # per-run dirs (rc/pid/logs); not pruned yet (OBS-013)
+  device_lock_dir: "$HOME/.me-locks"         # <serial>/meta ; flock files .<serial>.flock are intentional; advisory among ME runs (OBS-009)
+  lease_s: 30                                # heartbeat-renewed lease (EV-046 T6/T14/T18)
+  heartbeat_s: 5
+  daemon_max_lifetime_s: 1800                # the RUNNER's default for layer 2; the Phase 1 skill overrides it for Appium with ME_APPIUM_DAEMON_MAX_SECONDS (default 86400, valid 60-86400)
+  stale_takeover: "reap stale run by ME_RUN_ID, then take over; fail closed on ambiguity (stale_owner_ambiguous)"
+  ownership_marker: "ME_RUN_ID"              # env var inherited by every run-owned remote process
+  statuses: [ok, nonzero_exit, timeout, remote_timeout_ambiguous, ssh_disconnect, cancelled, device_busy, stale_owner_ambiguous, runner_error]
+  ssh_options: ["BatchMode=yes", "ConnectTimeout=10", "ServerAliveInterval=3", "ServerAliveCountMax=2"]
+  validation_command: "ME_SSH_ALIAS=<alias> ME_ANDROID_SDK_ROOT=<sdk> ME_TEST_OUT=<dir> ME_TARGET_PACKAGE=<pkg> ME_TARGET_ACTIVITY=<activity> python3 -I phase0-tools/test_runner_ac01.py"
+
+skill:                                       # Phase 1 (ADR-ME-017, proposed)
+  dir: "mobile-explorer/"                    # SKILL.md, scripts/, reference/ ; invoked by path, not installed under .claude/skills
+  status: "implemented; offline-validated (EV-050); host-dependent validation pending (OBS-022)"
+  cli: "python3 -B mobile-explorer/scripts/me.py {doctor|devices|select|explore}"
+  config_sources: "CLI > env (ME_SSH_ALIAS, ME_ANDROID_SDK_ROOT, ME_ENGINES_DIR, ME_JAVA_HOME, ME_DEVICE_SERIAL, ME_RUNS_DIR, ME_APPIUM_*_PORT) > JSON file (ME_CONFIG_FILE) > defaults"
+  runs_dir: "<cwd>/runs unless ME_RUNS_DIR; must be outside the skill directory"
+  tests: "tests/phase1/ (offline suite, host-dependent suite, runner regression harness)"
+
+evidence:
+  run_id_pattern: "<phase>-<YYYY-MM-DD>[-n]"   # observed: phase0-2026-10-13
+  screenshot_name_pattern: "<serial>-<YYYYmmddTHHMMSS%z>.png"
+  integrity_checks: ["PNG signature", "IEND chunk", "image decode", "sha256 recorded"]
+  redact: ["credentials", "tokens", "private keys", "personal data in app screenshots/logs"]
+
+environment_variables:                      # all optional overrides; none required to contain secrets
+  ME_PROJECT_ROOT: "project root"
+  ME_SSH_ALIAS: "ssh alias for execution host"
+  ME_HOST_ADDRESS: "host name/IP (prefer defining in ~/.ssh/config)"
+  ME_HOST_USER: "remote username"
+  ME_SSH_IDENTITY_FILE: "path to private key (path only)"
+  ME_ANDROID_SDK_ROOT: "SDK root on execution host"
+  ME_DEVICE_SERIAL: "explicit device serial"
+  ANDROID_SDK_ROOT: "standard Android variable"
+  ANDROID_HOME: "legacy Android variable"
+  ANDROID_AVD_HOME: "AVD definitions dir; needed to see AVDs outside ~/.android/avd (TS-003)"
+  JAVA_HOME: "JDK location"
+  SSH_AUTH_SOCK: "ssh-agent socket; must be inherited by the process running Claude Code (TS-001)"
+  implemented_by_code: false                 # no ME code reads these yet
+
+network:
+  dev_to_host: "TCP 22 (SSH)"
+  host_to_internet: "needed only to install/update SDK packages or engines"
+  adb_server_port_on_host: "5037 (local to host; not exposed)"
+  emulator_ports_on_host: "5554/5555 (local to host; not exposed)"
+  firewall_changes_required: false           # none made or required so far
+  no_inbound_exposure_of_adb: true           # ADB must not be exposed to untrusted networks
+
+validation:
+  checklist: "setup/VALIDATION_CHECKLIST.md"
+  scripts: []                                # none exist yet; do not reference scripts that do not exist
+  yaml_parse_check: "python3 -c \"import yaml,sys; yaml.safe_load(open(sys.argv[1]))\" setup/ENVIRONMENT_CONFIG.yaml"
+
+known_compatibility_limitations:
+  - "Only one environment (Kali 2026.1 host, x86_64 KVM emulator, Android 10/API 29) has been exercised."
+  - "Physical devices, arm64 hosts/images, other Android versions: unverified."
+  - "No UI engine has been evaluated; engine/Android-version compatibility unknown."
+  - "Runner (Phase 0 prototype) validated for timeouts/cleanup/stale takeover/device binding within limits (EV-046); residuals OBS-020; real network drops and long sessions not validated."
+  - "Dev VM and execution host both report hostname 'kali' - always address by SSH alias."
+
+# ---------------------------------------------------------------------------
+# OBSERVED CURRENT ENVIRONMENT (environment-specific, NOT portable defaults)
+# Inspection date: 2026-10-13. Source: Phase 0 evidence + setup inspection. See ENVIRONMENT_INVENTORY.md
+# ---------------------------------------------------------------------------
+observed_current_environment:
+  inspected: "2026-10-13"
+  project_root: "/home/kali/Desktop/Mobile Exploration"
+  dev_machine: {os: "Kali GNU/Linux Rolling 2026.2", kernel: "6.19.14+kali-amd64", arch: x86_64}
+  execution_host:
+    os: "Kali GNU/Linux Rolling 2026.1"
+    kernel: "6.19.14+kali-amd64"
+    arch: x86_64
+    cpus: 8
+    ssh_alias: "mobile-explorer-host"
+    ssh_user: "kali"
+    sdk_root: "/home/kali/Android/Sdk"
+    adb: "/home/kali/Android/Sdk/platform-tools/adb"
+    emulator: "/home/kali/Android/Sdk/emulator/emulator"
+    default_avd_home: "/home/kali/.android/avd"
+    avds_in_default_home: ["Android_10_API_29", "Pixel_7", "<one more AVD, Android 11; name in runs/phase0-2026-10-13/device/host-inventory.txt>"]
+    running_emulator:
+      serial: "emulator-5554"
+      avd: "<name in runs/phase0-2026-10-13/device/emulator-identity.txt>"   # discovered at runtime; never hardcoded (ADR-ME-009)
+      avd_home_used_by_process: "/home/kali/.config/.android/avd"
+      android_release: "10"
+      api_level: 29
+      abi: x86_64
+      build_type: userdebug
+      started_by: "host-side emulator boot script (only boots the emulator; unrelated to ME)"
+      protected: true
+    kvm: "usable (emulator -accel-check)"

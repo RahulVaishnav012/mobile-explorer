@@ -1,0 +1,49 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261023T065804-3e42a2f0",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-10-23T06:58:55-0400",
+ "engine": "appium",
+ "final": false,
+ "current_state": "S0001",
+ "version": 2,
+ "decisions": 0,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView||0": [
+   0,
+   0
+  ]
+ },
+ "stop": null,
+ "termination": {
+  "reason": "client_end",
+  "detail": "restart the app so the typing check starts from an empty field"
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  }
+ },
+ "policy": {
+  "file": "setup/policies/com.wdiodemoapp.json",
+  "target": "com.wdiodemoapp",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "dialog_actions": null
+ }
+}

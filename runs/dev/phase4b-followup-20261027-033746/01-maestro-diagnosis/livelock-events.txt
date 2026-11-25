@@ -1,0 +1,39 @@
+10-27 13:16:39.765 I/adbd    ( 1815): opening control endpoint /dev/usb-ffs/adb/ep0
+10-27 13:16:39.905 I/adbd    ( 1815): UsbFfsConnection constructed
+10-27 13:16:40.102 I/livelock( 1913): started
+10-27 13:16:40.103 W/livelock( 1913): [khungtaskd] not configurable
+10-27 13:16:40.105 I/livelock( 1913): ro.config.low_ram=false
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.sysrq_t=true
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.enable=true
+10-27 13:16:40.105 I/livelock( 1913): ro.khungtask.enable=true
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.mlockall=true
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.killtest=true
+10-27 13:16:40.105 I/livelock( 1913): ro.khungtask.timeout=720s
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.timeout_ms=600.000s
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.D.timeout_ms=600.000s
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.Z.timeout_ms=600.000s
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.stack.timeout_ms=600.000s
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.check_ms=120.000s
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.stack=wait_on_page_bit_killable,bit_wait_io,__get_user_pages,cma_alloc
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.blacklist.process.stack=llkd,lmkd.llkd,apexd,ueventd,keystore,init
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.blacklist.process=[watchdog/3],[watchdog/2],[watchdog/1],[watchdogd/0],2,[watchdogd],llkd,lmkd,[khungtaskd],[kthreadd],init,1,watchdogd,1913,0
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.blacklist.parent=[kthreadd],2,0,adbd&[setsid]
+10-27 13:16:40.105 I/livelock( 1913): ro.llk.blacklist.uid=
+10-27 13:16:40.668 I/adbd    ( 1815): adbd listening on port 5555
+10-27 13:16:40.671 I/adbd    ( 1815): UsbFfs: connection terminated: monitor thread finished
+10-27 13:16:40.671 I/adbd    ( 1815): UsbFfs: already offline
+10-27 13:16:40.672 I/adbd    ( 1815): destroying transport UsbFfs
+10-27 13:16:40.673 I/adbd    ( 1815): UsbFfsConnection being destroyed
+10-27 13:16:40.869 I/adbd    ( 1815): opening control endpoint /dev/usb-ffs/adb/ep0
+10-27 13:16:40.875 I/adbd    ( 1815): UsbFfsConnection constructed
+10-27 16:42:36.285 W/livelock( 1913): Z 600.000s 1815->7363->7363 [sh] [kill]
+10-27 16:42:36.285 I/livelock( 1913): Killing '/system/bin/adbd' (1815) to check forward scheduling progress in Z state for '[sh]' (7363)
+10-27 16:42:36.521 I/adbd    ( 8436): opening control endpoint /dev/usb-ffs/adb/ep0
+10-27 16:42:36.526 I/adbd    ( 8436): UsbFfsConnection constructed
+10-27 16:42:37.518 I/adbd    ( 8436): adbd listening on port 5555
+10-27 16:42:37.519 I/adbd    ( 8436): UsbFfs: connection terminated: monitor thread finished
+10-27 16:42:37.520 I/adbd    ( 8436): UsbFfs: already offline
+10-27 16:42:37.520 I/adbd    ( 8436): destroying transport UsbFfs
+10-27 16:42:37.520 I/adbd    ( 8436): UsbFfsConnection being destroyed
+10-27 16:42:37.589 I/adbd    ( 8436): opening control endpoint /dev/usb-ffs/adb/ep0
+10-27 16:42:37.600 I/adbd    ( 8436): UsbFfsConnection constructed

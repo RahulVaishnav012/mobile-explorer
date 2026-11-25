@@ -1,0 +1,232 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-13T05:04:58-0500",
+ "run_id": "me-20261113T050149-a8fa9d38",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "completed",
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Login success, gated access, booking workflow, logout and loss of access observed; ending the session",
+  "evidence": [
+   "S0003",
+   "S0004",
+   "S0006",
+   "S0001"
+  ]
+ },
+ "result_class": "partial_unresolved_or_blocked",
+ "completeness": "partial",
+ "application": {
+  "package": "me.fixture.authlab",
+  "launch_activity": "me.fixture.authlab.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "android_release": "10",
+  "sdk_level": "29",
+  "model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-13T05:01:49-0500",
+  "finished_at": "2026-11-13T05:04:58-0500",
+  "duration_s": 189
+ },
+ "numbers": {
+  "states_discovered": 6,
+  "transitions_attempted": 10,
+  "transitions_completed": 9,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {
+  "new_state": 5,
+  "input_unverified": 1,
+  "no_change": 2,
+  "known_state": 2
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 17,
+  "open_frontier_by_status": {
+   "pending": 17
+  },
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": true
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "<value of the field 'input-email' not shown: an account value was typed>",
+    "<value of the field 'input-password' not shown: an account value was typed>",
+    "Login",
+    "Sign up",
+    "Forgot password",
+    "My bookings"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "<value of the field 'input-email' not shown: an account value was typed>",
+    "<value of the field 'input-password' not shown: an account value was typed>",
+    "Login",
+    "Sign up",
+    "Forgot password",
+    "My bookings"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0003",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "My bookings",
+    "Logout",
+    "Settings"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0004",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0004.png",
+   "state_file": "states/S0004.json",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": [
+    "New booking",
+    "Logout",
+    "Back"
+   ]
+  },
+  {
+   "id": "S0005",
+   "depth": 4,
+   "parent": "S0004",
+   "via_action": "A0005",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0005.png",
+   "state_file": "states/S0005.json",
+   "hierarchy": "hierarchy/S0005.xml",
+   "clickable_labels": [
+    "Add item: Seat",
+    "Confirm booking",
+    "Cancel"
+   ]
+  },
+  {
+   "id": "S0006",
+   "depth": 5,
+   "parent": "S0005",
+   "via_action": "A0007",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0006.png",
+   "state_file": "states/S0006.json",
+   "hierarchy": "hierarchy/S0006.xml",
+   "clickable_labels": [
+    "New booking",
+    "Logout",
+    "Back"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 38,
+  "device-logcat.txt": 41414,
+  "events.jsonl": 4524
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "17 candidate action(s) were left open: pending.",
+  "Account values were typed by reference during this run (accounts: acct-fixture-1). The screens showed them where the app does not mask them, so the raw screenshots, hierarchy and state files of this run are sensitive: share a redacted `workflow export`, not this run.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 11,
+  "images_acknowledged": 10,
+  "summary": {
+   "termination": {
+    "reason": "agent_stop",
+    "detail": "Login success, gated access, booking workflow, logout and loss of access observed; ending the session",
+    "evidence": [
+     "S0003",
+     "S0004",
+     "S0006",
+     "S0001"
+    ]
+   },
+   "result_class": "partial_unresolved_or_blocked",
+   "exploration_complete": false,
+   "states": 6,
+   "decisions": 11,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 17,
+   "unresolved_coverage": 0,
+   "resumable": false,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

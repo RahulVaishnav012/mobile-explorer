@@ -1,0 +1,222 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new"
+  },
+  {
+   "from": "S0001",
+   "action": "A0003",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "4e0e656eab23d57f"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "d8688181bf4066a6"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 1,
+   "family": "a7e0bab5fdeee6e3"
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 1
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  }
+ ],
+ "backtracks": 2,
+ "restores": 3,
+ "max_depth_seen": 1,
+ "skipped": [],
+ "counts": {
+  "states": 3,
+  "actions_attempted": 3,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 2,
+   "left_app": 1
+  },
+  "backtracks": 2,
+  "restores": 3,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+  },
+  "strategy": "family",
+  "families": 3,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 2,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 3
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "4e0e656eab23d57f": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/btn|Next",
+    "android.widget.Button|id/btn|Open dialog",
+    "android.widget.Button|id/btn|Open perms"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 7,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "d8688181bf4066a6": {
+   "state": "S0002",
+   "labels": [],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 2,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "a7e0bab5fdeee6e3": {
+   "state": "S0003",
+   "labels": [],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 2,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [
+  {
+   "state": "S0001",
+   "where": "after_tap",
+   "window_package": "com.google.android.permissioncontroller",
+   "permission_dialog": true,
+   "action": "A0002",
+   "t": "2026-10-22T05:53:35-0400"
+  },
+  {
+   "state": "S0001",
+   "where": "restore",
+   "window_package": "com.google.android.permissioncontroller",
+   "permission_dialog": true,
+   "action": null,
+   "t": "2026-10-22T05:53:35-0400"
+  }
+ ],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null
+ },
+ "completeness": "graph_exhausted",
+ "note": "an exhausted graph is not complete application coverage"
+}

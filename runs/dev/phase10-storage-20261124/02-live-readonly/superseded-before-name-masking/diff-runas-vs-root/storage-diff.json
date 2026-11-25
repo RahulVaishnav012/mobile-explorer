@@ -1,0 +1,38 @@
+{
+ "schema": "me.storage-diff/1",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "before": {
+  "label": "live-run-as",
+  "series": "nia-live-20261124b",
+  "completeness": "complete"
+ },
+ "after": {
+  "label": "live-root2",
+  "series": "nia-live-20261124b",
+  "completeness": "complete"
+ },
+ "references": [],
+ "files": {
+  "added": [],
+  "removed": [],
+  "changed": []
+ },
+ "databases": [],
+ "preferences": [],
+ "counts": {
+  "files_added": 0,
+  "files_removed": 0,
+  "files_changed": 0,
+  "files_changed_outside_volatile_areas": 0,
+  "databases_changed": 0,
+  "preference_files_changed": 0
+ },
+ "evidence_completeness": {
+  "state": "partial",
+  "notes": [
+   "the snapshots used different access methods for private storage"
+  ]
+ },
+ "interpretation": "A change between two snapshots shows what differs, not which action caused it; link the diff to the workflow, state or action that was exercised (references).",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows). Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host)."
+}

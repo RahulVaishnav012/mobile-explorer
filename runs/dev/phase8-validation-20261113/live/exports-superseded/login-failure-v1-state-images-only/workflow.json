@@ -1,0 +1,265 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-575c0d89",
+ "name": "login failure",
+ "kind": "auth_failure",
+ "package": "me.fixture.authlab",
+ "created_at": "2026-11-13T07:09:44-0500",
+ "source": {
+  "run": "me-20261113T050006-2290a7e8",
+  "actions": [
+   "A0001",
+   "A0002",
+   "A0003"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "71572e4b132dc3c985db5b131496296d2b3a3ac82318de716c070cf4c0983d1d"
+ },
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true,
+  "note": "a reference only: credentials are never stored in a workflow record"
+ },
+ "preconditions": {
+  "state": "S0001",
+  "family": "a083473e026b8e65",
+  "activity": ".MainActivity",
+  "visible_texts": [
+   "AuthLab",
+   "Signed out",
+   "message",
+   "Email",
+   "input-email",
+   "Password",
+   "input-password",
+   "Login",
+   "Sign up",
+   "Forgot password",
+   "My bookings",
+   "Settings"
+  ],
+  "auth_state": {
+   "state": "anonymous",
+   "evidence_texts": [
+    "Signed out"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "declared_by_claude": [
+   "the account exists",
+   "signed out",
+   "the password typed is deliberately wrong"
+  ],
+  "signals": [
+   "login_form",
+   "registration_form",
+   "password_reset"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "type": "input",
+   "outcome": "new_state",
+   "from_state": "S0001",
+   "to_state": "S0002",
+   "element": {
+    "label": "Email",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "desc": "input-email",
+    "key": "c5c960c12a5a5354"
+   },
+   "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+   "t": "2026-11-13T05:00:38-0500",
+   "input": {
+    "rule": "account:email",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-email",
+     "text": "Email",
+     "label": "Email"
+    },
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_EMAIL",
+    "account": "acct-fixture-1"
+   },
+   "seconds_since_previous_step": null,
+   "from_family": "a083473e026b8e65",
+   "to_family": "841a1a965129693d"
+  },
+  {
+   "n": 2,
+   "action": "A0002",
+   "type": "input",
+   "outcome": "input_unverified",
+   "from_state": "S0002",
+   "to_state": null,
+   "element": {
+    "label": "Password",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "desc": "input-password",
+    "key": "1cce88a798aadf18"
+   },
+   "reason": "typed '<redacted>'; observed field text '<redacted:masked_password>'; keyboard shown",
+   "t": "2026-11-13T05:00:56-0500",
+   "input": {
+    "rule": "account:password",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-password",
+     "text": "Password",
+     "label": "Password"
+    },
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_PW_WRONG",
+    "account": "acct-fixture-1"
+   },
+   "seconds_since_previous_step": 18,
+   "from_family": "841a1a965129693d",
+   "to_family": null
+  },
+  {
+   "n": 3,
+   "action": "A0003",
+   "type": "tap",
+   "outcome": "known_state",
+   "from_state": "S0002",
+   "to_state": "S0001",
+   "element": {
+    "label": "Login",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "a3ef998b1a5d3a88"
+   },
+   "reason": "Submit the login with the wrong password to observe the authentication failure (named submit control)",
+   "t": "2026-11-13T05:01:10-0500",
+   "seconds_since_previous_step": 14,
+   "from_family": "841a1a965129693d",
+   "to_family": "a083473e026b8e65"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0001",
+   "from": "S0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0002",
+   "from": "S0002",
+   "to": null,
+   "outcome": "input_unverified"
+  },
+  {
+   "action": "A0003",
+   "from": "S0002",
+   "to": "S0001",
+   "outcome": "known_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0001",
+  "family": "a083473e026b8e65",
+  "expect_texts": [
+   "Login failed: invalid email or password",
+   "Signed out"
+  ],
+  "expect_absent": [
+   "Welcome back"
+  ],
+  "observed_in": "S0001",
+  "observed_capture": "C0005",
+  "auth_state": {
+   "state": "failed",
+   "evidence_texts": [
+    "Login failed: invalid email or password",
+    "Signed out"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "signals": [
+   "login_form",
+   "registration_form",
+   "password_reset",
+   "auth_error"
+  ],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [
+  {
+   "kind": "gated_navigation",
+   "action": "A0001",
+   "control": "Email",
+   "from_state": "S0001",
+   "gate_state": "S0002",
+   "signals": [
+    "login_form",
+    "registration_form",
+    "password_reset"
+   ],
+   "basis": "inferred: the action led to a screen that asks for authentication although the control is not a login control"
+  }
+ ],
+ "source_coverage": {
+  "states_recorded": 2,
+  "candidate_actions": {
+   "explored": 4,
+   "excluded_by_policy_or_safety": 2,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 9,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001",
+   "S0002"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0001.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0001.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": null,
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export",
+  "account values were typed by reference; the source run's hierarchy files may show non-password values: use `workflow export`"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {
+   "masked_password": 1
+  },
+  "secret_values_given": 5,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

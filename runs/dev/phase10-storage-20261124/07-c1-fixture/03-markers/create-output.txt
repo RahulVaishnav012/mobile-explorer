@@ -1,0 +1,15 @@
+PASS root verified by the bounded probe | uid=0 verified through `su -c id`
+PASS the fixture app process is not running | {'running': False, 'uid': 10195, 'data_dir_inode': ['139853'], 'same_dir_as_user0_path': True, 'current_user': '0'}
+PASS data directory exists, user 0, same directory as /data/user/0 | {'running': False, 'uid': 10195, 'data_dir_inode': ['139853'], 'same_dir_as_user0_path': True, 'current_user': '0'}
+PASS target name is unused: me-c1-ae7d56b3.txt
+PASS target name is unused: me-c1-ae7d56b3.db
+PASS target name is unused: me-c1-ae7d56b3.db-journal
+PASS target name is unused: me-c1-ae7d56b3.db-wal
+PASS target name is unused: me-c1-ae7d56b3.db-shm
+PASS host-built database is valid (integrity_check ok, 1 table, 5 rows) | {'marker_rows': 5}
+PASS upload through the restore route (adb shell, root form, tar -xf -) exit 0
+PASS me-c1-ae7d56b3.txt: device sha256 and length equal the host values
+PASS me-c1-ae7d56b3.txt: owner 10195:10195, mode 600, label equals the data directory's | {'type': 'regular file', 'size': 241, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': ''}
+PASS me-c1-ae7d56b3.db: device sha256 and length equal the host values
+PASS me-c1-ae7d56b3.db: owner 10195:10195, mode 600, label equals the data directory's | {'type': 'regular file', 'size': 12288, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': ''}
+created

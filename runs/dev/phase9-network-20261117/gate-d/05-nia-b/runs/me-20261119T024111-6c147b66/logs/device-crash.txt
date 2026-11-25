@@ -1,0 +1,180 @@
+# logcat crash buffer, last 300 lines
+--------- beginning of crash
+11-19 11:57:36.149  1927  2058 F libc    : Fatal signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x76894dbb5573 in tid 2058 (BG Thread #0), pid 1927 (earchbox:search)
+11-19 11:57:37.211  2902  2902 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:57:37.211  2902  2902 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:57:37.211  2902  2902 F DEBUG   : Revision: '0'
+11-19 11:57:37.211  2902  2902 F DEBUG   : ABI: 'x86_64'
+11-19 11:57:37.212  2902  2902 F DEBUG   : Timestamp: 2026-11-19 11:57:36.513937868+0530
+11-19 11:57:37.212  2902  2902 F DEBUG   : Process uptime: 9s
+11-19 11:57:37.212  2902  2902 F DEBUG   : Cmdline: com.google.android.googlequicksearchbox:search
+11-19 11:57:37.212  2902  2902 F DEBUG   : pid: 1927, tid: 2058, name: BG Thread #0  >>> com.google.android.googlequicksearchbox:search <<<
+11-19 11:57:37.212  2902  2902 F DEBUG   : uid: 10132
+11-19 11:57:37.212  2902  2902 F DEBUG   : signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x000076894dbb5573
+11-19 11:57:37.212  2902  2902 F DEBUG   :     rax 0000000000000000  rbx 0000000000000003  rcx d3b25a73993be9b4  rdx 0000000000000000
+11-19 11:57:37.212  2902  2902 F DEBUG   :     r8  ffffffffffffffff  r9  00007ffc31a470a0  r10 00000000000057c4  r11 0000000000000217
+11-19 11:57:37.212  2902  2902 F DEBUG   :     r12 000076893fb424aa  r13 0000768944d9d344  r14 00007689d31520b0  r15 0000000000000000
+11-19 11:57:37.212  2902  2902 F DEBUG   :     rdi 0000768952646f20  rsi 0000000000000000
+11-19 11:57:37.212  2902  2902 F DEBUG   :     rbp 0000768944d9d230  rsp 0000768944d9d080  rip 000076894dbb5573
+11-19 11:57:37.212  2902  2902 F DEBUG   : 34 total frames
+11-19 11:57:37.212  2902  2902 F DEBUG   : backtrace:
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #00 pc 00000000028a2573  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #01 pc 00000000028a0377  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (Java_J_N_M81WqFvs+87) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #02 pc 0000000000391a4b  /apex/com.android.art/lib64/libart.so (art_quick_generic_jni_trampoline+219) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #03 pc 000000000036ec95  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #04 pc 00000000001824aa  /data/app/~~9jmTap6LRTJTGqi2rVRRyQ==/com.google.android.webview-W57NKP5l_KO94MZ1yKKIKQ==/WebViewGoogle.apk (gP.d+210)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #05 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #06 pc 000000000018239e  /data/app/~~9jmTap6LRTJTGqi2rVRRyQ==/com.google.android.webview-W57NKP5l_KO94MZ1yKKIKQ==/WebViewGoogle.apk (gP.b+38)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #07 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #08 pc 00000000000f05ee  /data/app/~~9jmTap6LRTJTGqi2rVRRyQ==/com.google.android.webview-W57NKP5l_KO94MZ1yKKIKQ==/WebViewGoogle.apk (ta.<init>+18)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #09 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #10 pc 000000000026df8a  /data/app/~~9jmTap6LRTJTGqi2rVRRyQ==/com.google.android.webview-W57NKP5l_KO94MZ1yKKIKQ==/WebViewGoogle.apk (com.android.webview.chromium.WebViewChromiumFactoryProvider.getCookieManager+26)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #11 pc 00000000007acc5a  /system/framework/x86_64/boot-framework.oat (android.webkit.CookieManager.getInstance+74) (BuildId: e4c2202f7e80276bcdbfa046249d896342205aa9)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #12 pc 000000000036ec95  /apex/com.android.art/lib64/libart.so (nterp_helper+165) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #13 pc 0000000000437b1a  /product/priv-app/Velvet/Velvet.apk (com.google.android.libraries.web.webview.i.a.a.a.invokeSuspend+10)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #14 pc 000000000036fa88  /apex/com.android.art/lib64/libart.so (nterp_helper+3736) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #15 pc 00000000000da95e  /product/priv-app/Velvet/Velvet.apk (i.c.b.a.a.resumeWith+26)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #16 pc 00000000003707e5  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #17 pc 0000000000147c9c  /product/priv-app/Velvet/Velvet.apk (kotlinx.coroutines.bk.run+216)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #18 pc 00000000003707e5  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #19 pc 0000000000504188  /product/priv-app/Velvet/Velvet.apk (com.google.apps.tiktok.coroutines.f.run+4)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #20 pc 00000000003707e5  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #21 pc 00000000003bcef0  /product/priv-app/Velvet/Velvet.apk (com.google.android.libraries.i.ae.run+4)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #22 pc 00000000002f2a29  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor.runWorker+857) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #23 pc 00000000002ef4f4  /system/framework/x86_64/boot.oat (java.util.concurrent.ThreadPoolExecutor$Worker.run+68) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #24 pc 000000000037084a  /apex/com.android.art/lib64/libart.so (nterp_helper+7258) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #25 pc 00000000003c058a  /product/priv-app/Velvet/Velvet.apk (com.google.android.libraries.i.k.run+14)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #26 pc 00000000003707e5  /apex/com.android.art/lib64/libart.so (nterp_helper+7157) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #27 pc 00000000003c0a5e  /product/priv-app/Velvet/Velvet.apk (com.google.android.libraries.i.p.run+46)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #28 pc 0000000000175324  /system/framework/x86_64/boot.oat (java.lang.Thread.run+84) (BuildId: c78b6b6270062f2e659e76e5f8dac6d757f47ca6)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #29 pc 00000000003784c4  /apex/com.android.art/lib64/libart.so (art_quick_invoke_stub+756) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #30 pc 00000000003c535c  /apex/com.android.art/lib64/libart.so (art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)+204) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #31 pc 0000000000853176  /apex/com.android.art/lib64/libart.so (art::Thread::CreateCallback(void*)+1510) (BuildId: b6dc79e02101ea00827a35a55ab6597a)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #32 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+11-19 11:57:37.212  2902  2902 F DEBUG   :       #33 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
+11-19 11:59:04.715  3956  4037 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4037 (CompositorGpuTh), pid 3956 (ileged_process0)
+11-19 11:59:05.074  4629  4629 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:59:05.074  4629  4629 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:59:05.074  4629  4629 F DEBUG   : Revision: '0'
+11-19 11:59:05.074  4629  4629 F DEBUG   : ABI: 'x86_64'
+11-19 11:59:05.074  4629  4629 F DEBUG   : Timestamp: 2026-11-19 11:59:04.820517544+0530
+11-19 11:59:05.074  4629  4629 F DEBUG   : Process uptime: 83s
+11-19 11:59:05.074  4629  4629 F DEBUG   : Cmdline: com.android.chrome:privileged_process0
+11-19 11:59:05.074  4629  4629 F DEBUG   : pid: 3956, tid: 4037, name: CompositorGpuTh  >>> com.android.chrome:privileged_process0 <<<
+11-19 11:59:05.074  4629  4629 F DEBUG   : uid: 10149
+11-19 11:59:05.074  4629  4629 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+11-19 11:59:05.074  4629  4629 F DEBUG   : Cause: null pointer dereference
+11-19 11:59:05.074  4629  4629 F DEBUG   :     rax 00007689403d8698  rbx 0000768942b90de0  rcx 0000000000000010  rdx 0000768942b90d0c
+11-19 11:59:05.074  4629  4629 F DEBUG   :     r8  0000768c5a2286b0  r9  0000000000040006  r10 0000000000000001  r11 0000000000000000
+11-19 11:59:05.074  4629  4629 F DEBUG   :     r12 0000768942b90d0c  r13 00007689401976a0  r14 0000768a031530b0  r15 0000768942b90d20
+11-19 11:59:05.074  4629  4629 F DEBUG   :     rdi 0000768a031530b0  rsi 0000768942b90d20
+11-19 11:59:05.074  4629  4629 F DEBUG   :     rbp 0000000000000010  rsp 0000768942b90cf8  rip 0000000000000000
+11-19 11:59:05.074  4629  4629 F DEBUG   : 2 total frames
+11-19 11:59:05.074  4629  4629 F DEBUG   : backtrace:
+11-19 11:59:05.074  4629  4629 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-19 11:59:05.074  4629  4629 F DEBUG   :       #01 pc 000000000599d5f6  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:59:06.099  4647  4677 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4677 (CompositorGpuTh), pid 4647 (ileged_process1)
+11-19 11:59:06.385  4711  4711 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:59:06.385  4711  4711 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:59:06.385  4711  4711 F DEBUG   : Revision: '0'
+11-19 11:59:06.385  4711  4711 F DEBUG   : ABI: 'x86_64'
+11-19 11:59:06.385  4711  4711 F DEBUG   : Timestamp: 2026-11-19 11:59:06.185761265+0530
+11-19 11:59:06.385  4711  4711 F DEBUG   : Process uptime: 2s
+11-19 11:59:06.385  4711  4711 F DEBUG   : Cmdline: com.android.chrome:privileged_process1
+11-19 11:59:06.385  4711  4711 F DEBUG   : pid: 4647, tid: 4677, name: CompositorGpuTh  >>> com.android.chrome:privileged_process1 <<<
+11-19 11:59:06.385  4711  4711 F DEBUG   : uid: 10149
+11-19 11:59:06.385  4711  4711 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+11-19 11:59:06.385  4711  4711 F DEBUG   : Cause: null pointer dereference
+11-19 11:59:06.385  4711  4711 F DEBUG   :     rax 00007689405d8698  rbx 0000768940b9fde0  rcx 0000000000000010  rdx 0000768940b9fd0c
+11-19 11:59:06.385  4711  4711 F DEBUG   :     r8  00007ffc31a47080  r9  00007ffc31a470b0  r10 000000000000e592  r11 000000000000008f
+11-19 11:59:06.385  4711  4711 F DEBUG   :     r12 0000768940b9fd0c  r13 00007689403976a0  r14 0000768a03152010  r15 0000768940b9fd20
+11-19 11:59:06.385  4711  4711 F DEBUG   :     rdi 0000768a03152010  rsi 0000768940b9fd20
+11-19 11:59:06.385  4711  4711 F DEBUG   :     rbp 0000000000000010  rsp 0000768940b9fcf8  rip 0000000000000000
+11-19 11:59:06.385  4711  4711 F DEBUG   : 2 total frames
+11-19 11:59:06.385  4711  4711 F DEBUG   : backtrace:
+11-19 11:59:06.385  4711  4711 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-19 11:59:06.385  4711  4711 F DEBUG   :       #01 pc 000000000599d5f6  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:59:07.276  4720  4752 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4752 (CompositorGpuTh), pid 4720 (ileged_process2)
+11-19 11:59:07.500  4761  4761 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:59:07.500  4761  4761 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:59:07.500  4761  4761 F DEBUG   : Revision: '0'
+11-19 11:59:07.500  4761  4761 F DEBUG   : ABI: 'x86_64'
+11-19 11:59:07.500  4761  4761 F DEBUG   : Timestamp: 2026-11-19 11:59:07.335224048+0530
+11-19 11:59:07.500  4761  4761 F DEBUG   : Process uptime: 2s
+11-19 11:59:07.500  4761  4761 F DEBUG   : Cmdline: com.android.chrome:privileged_process2
+11-19 11:59:07.500  4761  4761 F DEBUG   : pid: 4720, tid: 4752, name: CompositorGpuTh  >>> com.android.chrome:privileged_process2 <<<
+11-19 11:59:07.500  4761  4761 F DEBUG   : uid: 10149
+11-19 11:59:07.500  4761  4761 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+11-19 11:59:07.500  4761  4761 F DEBUG   : Cause: null pointer dereference
+11-19 11:59:07.500  4761  4761 F DEBUG   :     rax 00007689419a2698  rbx 000076894284ede0  rcx 0000000000000010  rdx 000076894284ed0c
+11-19 11:59:07.500  4761  4761 F DEBUG   :     r8  00007ffc31a47080  r9  00007ffc31a470b0  r10 000000000000e804  r11 0000000000000091
+11-19 11:59:07.501  4761  4761 F DEBUG   :     r12 000076894284ed0c  r13 00007689417616a0  r14 0000768a0314e9d0  r15 000076894284ed20
+11-19 11:59:07.501  4761  4761 F DEBUG   :     rdi 0000768a0314e9d0  rsi 000076894284ed20
+11-19 11:59:07.501  4761  4761 F DEBUG   :     rbp 0000000000000010  rsp 000076894284ecf8  rip 0000000000000000
+11-19 11:59:07.501  4761  4761 F DEBUG   : 2 total frames
+11-19 11:59:07.501  4761  4761 F DEBUG   : backtrace:
+11-19 11:59:07.501  4761  4761 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-19 11:59:07.501  4761  4761 F DEBUG   :       #01 pc 000000000599d5f6  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:59:08.363  4770  4800 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4800 (CompositorGpuTh), pid 4770 (ileged_process3)
+11-19 11:59:08.589  4808  4808 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:59:08.589  4808  4808 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:59:08.589  4808  4808 F DEBUG   : Revision: '0'
+11-19 11:59:08.589  4808  4808 F DEBUG   : ABI: 'x86_64'
+11-19 11:59:08.589  4808  4808 F DEBUG   : Timestamp: 2026-11-19 11:59:08.421659955+0530
+11-19 11:59:08.590  4808  4808 F DEBUG   : Process uptime: 2s
+11-19 11:59:08.590  4808  4808 F DEBUG   : Cmdline: com.android.chrome:privileged_process3
+11-19 11:59:08.590  4808  4808 F DEBUG   : pid: 4770, tid: 4800, name: CompositorGpuTh  >>> com.android.chrome:privileged_process3 <<<
+11-19 11:59:08.590  4808  4808 F DEBUG   : uid: 10149
+11-19 11:59:08.590  4808  4808 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+11-19 11:59:08.590  4808  4808 F DEBUG   : Cause: null pointer dereference
+11-19 11:59:08.590  4808  4808 F DEBUG   :     rax 00007689411d8698  rbx 0000768943bc6de0  rcx 0000000000000010  rdx 0000768943bc6d0c
+11-19 11:59:08.590  4808  4808 F DEBUG   :     r8  00007ffc31a47080  r9  00007ffc31a470b0  r10 000000000000ea0a  r11 0000000000000092
+11-19 11:59:08.590  4808  4808 F DEBUG   :     r12 0000768943bc6d0c  r13 0000768940f976a0  r14 0000768a03152010  r15 0000768943bc6d20
+11-19 11:59:08.590  4808  4808 F DEBUG   :     rdi 0000768a03152010  rsi 0000768943bc6d20
+11-19 11:59:08.590  4808  4808 F DEBUG   :     rbp 0000000000000010  rsp 0000768943bc6cf8  rip 0000000000000000
+11-19 11:59:08.590  4808  4808 F DEBUG   : 2 total frames
+11-19 11:59:08.590  4808  4808 F DEBUG   : backtrace:
+11-19 11:59:08.590  4808  4808 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-19 11:59:08.590  4808  4808 F DEBUG   :       #01 pc 000000000599d5f6  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:59:09.498  4817  4847 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4847 (CompositorGpuTh), pid 4817 (ileged_process4)
+11-19 11:59:09.694  4863  4863 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:59:09.694  4863  4863 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:59:09.694  4863  4863 F DEBUG   : Revision: '0'
+11-19 11:59:09.694  4863  4863 F DEBUG   : ABI: 'x86_64'
+11-19 11:59:09.694  4863  4863 F DEBUG   : Timestamp: 2026-11-19 11:59:09.548446920+0530
+11-19 11:59:09.694  4863  4863 F DEBUG   : Process uptime: 2s
+11-19 11:59:09.694  4863  4863 F DEBUG   : Cmdline: com.android.chrome:privileged_process4
+11-19 11:59:09.694  4863  4863 F DEBUG   : pid: 4817, tid: 4847, name: CompositorGpuTh  >>> com.android.chrome:privileged_process4 <<<
+11-19 11:59:09.694  4863  4863 F DEBUG   : uid: 10149
+11-19 11:59:09.694  4863  4863 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+11-19 11:59:09.694  4863  4863 F DEBUG   : Cause: null pointer dereference
+11-19 11:59:09.694  4863  4863 F DEBUG   :     rax 00007689403d8698  rbx 0000768940a2ede0  rcx 0000000000000010  rdx 0000768940a2ed0c
+11-19 11:59:09.694  4863  4863 F DEBUG   :     r8  00007ffc31a47080  r9  00007ffc31a470b0  r10 000000000000ec42  r11 0000000000000093
+11-19 11:59:09.694  4863  4863 F DEBUG   :     r12 0000768940a2ed0c  r13 00007689401976a0  r14 0000768a03152010  r15 0000768940a2ed20
+11-19 11:59:09.694  4863  4863 F DEBUG   :     rdi 0000768a03152010  rsi 0000768940a2ed20
+11-19 11:59:09.694  4863  4863 F DEBUG   :     rbp 0000000000000010  rsp 0000768940a2ecf8  rip 0000000000000000
+11-19 11:59:09.694  4863  4863 F DEBUG   : 2 total frames
+11-19 11:59:09.694  4863  4863 F DEBUG   : backtrace:
+11-19 11:59:09.694  4863  4863 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-19 11:59:09.694  4863  4863 F DEBUG   :       #01 pc 000000000599d5f6  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)
+11-19 11:59:10.569  4871  4902 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4902 (CompositorGpuTh), pid 4871 (ileged_process0)
+11-19 11:59:10.798  4911  4911 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+11-19 11:59:10.798  4911  4911 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+11-19 11:59:10.798  4911  4911 F DEBUG   : Revision: '0'
+11-19 11:59:10.798  4911  4911 F DEBUG   : ABI: 'x86_64'
+11-19 11:59:10.798  4911  4911 F DEBUG   : Timestamp: 2026-11-19 11:59:10.636740550+0530
+11-19 11:59:10.798  4911  4911 F DEBUG   : Process uptime: 2s
+11-19 11:59:10.798  4911  4911 F DEBUG   : Cmdline: com.android.chrome:privileged_process0
+11-19 11:59:10.798  4911  4911 F DEBUG   : pid: 4871, tid: 4902, name: CompositorGpuTh  >>> com.android.chrome:privileged_process0 <<<
+11-19 11:59:10.798  4911  4911 F DEBUG   : uid: 10149
+11-19 11:59:10.798  4911  4911 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000000
+11-19 11:59:10.798  4911  4911 F DEBUG   : Cause: null pointer dereference
+11-19 11:59:10.798  4911  4911 F DEBUG   :     rax 00007689401d8698  rbx 0000768943380de0  rcx 0000000000000010  rdx 0000768943380d0c
+11-19 11:59:10.798  4911  4911 F DEBUG   :     r8  00007ffc31a47080  r9  00007ffc31a470b0  r10 000000000000ee3a  r11 0000000000000094
+11-19 11:59:10.798  4911  4911 F DEBUG   :     r12 0000768943380d0c  r13 000076893ff976a0  r14 0000768a0314d0e0  r15 0000768943380d20
+11-19 11:59:10.798  4911  4911 F DEBUG   :     rdi 0000768a0314d0e0  rsi 0000768943380d20
+11-19 11:59:10.798  4911  4911 F DEBUG   :     rbp 0000000000000010  rsp 0000768943380cf8  rip 0000000000000000
+11-19 11:59:10.798  4911  4911 F DEBUG   : 2 total frames
+11-19 11:59:10.798  4911  4911 F DEBUG   : backtrace:
+11-19 11:59:10.798  4911  4911 F DEBUG   :       #00 pc 0000000000000000  <unknown>
+11-19 11:59:10.798  4911  4911 F DEBUG   :       #01 pc 000000000599d5f6  /data/app/~~Cayyf8z3uOM3YfsK8jsEkg==/com.google.android.trichromelibrary_567263637-V-mtV15ms-rqrCt_oDVttw==/TrichromeLibrary.apk!libmonochrome_64.so (offset 0x89b000) (BuildId: 0808498ff97b3353fd7cdb68725c85232b4ce202)

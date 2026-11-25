@@ -1,0 +1,97 @@
+{
+ "schema": "me.api-inventory/1",
+ "endpoints": [
+  {
+   "endpoint": "E001",
+   "kind": "observed",
+   "method": "POST",
+   "scheme": "http",
+   "host": "netlab.test",
+   "port": 18081,
+   "path_pattern": "/api/items",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 0,
+   "status_codes": {
+    "none": 1
+   },
+   "failures": 1,
+   "timing_ms": null,
+   "content_types": [],
+   "decryption": {
+    "failed": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {
+    "A0002": [
+     "temporally_associated"
+    ]
+   },
+   "evidence_events": [
+    "N0021"
+   ],
+   "evidence_flows": [
+    "F0002"
+   ]
+  },
+  {
+   "endpoint": "E002",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "https",
+   "host": "netlab.test",
+   "port": 18443,
+   "path_pattern": "/api/items/43",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items/43"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 60.7,
+    "median": 60.7,
+    "max": 60.7
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {
+    "A0001": [
+     "temporally_associated"
+    ]
+   },
+   "evidence_events": [
+    "N0010"
+   ],
+   "evidence_flows": [
+    "F0001"
+   ]
+  }
+ ],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

@@ -1,0 +1,141 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.lint",
+    "module": "lint-model",
+    "version": "30.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "lint-model-30.0.0-beta02.jar",
+          "url": "lint-model-30.0.0-beta02.jar",
+          "size": 157197,
+          "sha512": "45f6d8e0d535cc2b06265fc4adc6b159f3fd407872a8c9b4c75031bccb23fc9c1e8a0a199826fe290c7ff184260538eb322dd6fa513a7a0c74b74811cf5395e6",
+          "sha256": "26e46eb1112471de57c42fca03a3375810277b12b09accf6c125fa54e06ec605",
+          "sha1": "dfc6a97a66abf5154181c8298f65ad52ec5f7103",
+          "md5": "a9ca8c541f5d92f6622d7518ac8e3f2a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools",
+          "module": "common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools",
+          "module": "sdk-common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.build",
+          "module": "builder-model",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.4.32"
+          }
+        },
+        {
+          "group": "net.sf.kxml",
+          "module": "kxml2",
+          "version": {
+            "requires": "2.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "lint-model-30.0.0-beta02.jar",
+          "url": "lint-model-30.0.0-beta02.jar",
+          "size": 157197,
+          "sha512": "45f6d8e0d535cc2b06265fc4adc6b159f3fd407872a8c9b4c75031bccb23fc9c1e8a0a199826fe290c7ff184260538eb322dd6fa513a7a0c74b74811cf5395e6",
+          "sha256": "26e46eb1112471de57c42fca03a3375810277b12b09accf6c125fa54e06ec605",
+          "sha1": "dfc6a97a66abf5154181c8298f65ad52ec5f7103",
+          "md5": "a9ca8c541f5d92f6622d7518ac8e3f2a"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lint-model-30.0.0-beta02-javadoc.jar",
+          "url": "lint-model-30.0.0-beta02-javadoc.jar",
+          "size": 261,
+          "sha512": "87f08d00b7fc6251c05e6db519b5cbf5a784367356243341bc9f86bef2cdb2d0e4ee30564ef8a9a09ac53fd0cec1b332653432707401b7bb74c33431b0352711",
+          "sha256": "720872420844476a7c622d8f1dafb818979c2beb42a5be5f4277bef70809bba0",
+          "sha1": "696efd13bd70f0e2fc7f43323fcd8454f7752303",
+          "md5": "4ba401a3bbb034e174feb82cb049baa4"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lint-model-30.0.0-beta02-sources.jar",
+          "url": "lint-model-30.0.0-beta02-sources.jar",
+          "size": 39094,
+          "sha512": "3c46415044a4dc16ad717079bf6ed8a3878be7ab8422f58dc37e2633e1ae948118485afd94d8b85e40d80f4a004a86d9ff18a1958753509de8dc9233b4f48c55",
+          "sha256": "ea5519f249a0fccde1c66620dccf1dab6f5f4adf990b4f138d988d058ebeacec",
+          "sha1": "8afcddfb14836410f6311e61a1d267e4337beb74",
+          "md5": "111d1331d807587f05087b563264341a"
+        }
+      ]
+    }
+  ]
+}

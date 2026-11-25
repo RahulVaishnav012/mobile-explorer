@@ -1,0 +1,6 @@
+mutant [authorization not enforced]: caught by ['t_authorization', 't_cli_refusals_before_host']
+mutant [stale backup not detected]: caught by ['t_backup_and_gates']
+mutant [backup verification skipped]: caught by ['t_backup_and_gates']
+mutant [owner mapping disabled]: caught by ['t_compare_and_mapping', 't_reset_and_restore', 't_fix_script']
+mutant [protected packages allowed]: caught by ['t_protected', 't_cli_refusals_before_host']
+all mutants caught: True

@@ -1,0 +1,132 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "60067953532a97cd",
+ "fingerprint": "60067953532a97cd",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "60067953532a97cd"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Safe nav",
+   "label": "Safe nav",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "9f78645231"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "Item 1 Item 2 Item 3 Item 4",
+   "desc": "",
+   "bounds": [
+    0,
+    240,
+    1080,
+    920
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "782f6a0e92"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0003",
+  "C0004"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "b160bc5b7d3ecc2a",
+  "l2": "5a6ab085828d5aae",
+  "l3": "d601a5a4bd0ac6aa",
+  "content_outside": "5f778ae11e04c277",
+  "viewport": "c7047c8399737d05",
+  "order": "7290ab8efdb8a04f",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "6224e34de5f280d0",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "vertical",
+   "stop": "engine_end",
+   "resolved": true,
+   "viewports": 4,
+   "gestures": 3,
+   "stall_k": 3,
+   "back": "up",
+   "fwd": "down"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 19,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ }
+}

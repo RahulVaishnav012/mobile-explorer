@@ -1,0 +1,71 @@
+{
+ "mode": "proxy",
+ "capture_host": "execution",
+ "proxy": {
+  "confdir": "$HOME/me-engines/mitmproxy-conf",
+  "mitmdump": "$HOME/me-engines/mitmproxy/bin/mitmdump",
+  "port": 18080,
+  "device_endpoint": "127.0.0.1:18080",
+  "device_route": "adb_reverse",
+  "reverse": {
+   "device_port": 18080
+  },
+  "ssl_verify_upstream_trusted_ca": "$HOME/me-engines/netlab-server/server-cert.pem",
+  "map_remote": [],
+  "connection_strategy": "lazy",
+  "upstream_cert": false,
+  "route_upstream": [
+   {
+    "from_host": "netlab.test",
+    "from_port": 18081,
+    "to_host": "127.0.0.1",
+    "to_port": 18081
+   },
+   {
+    "from_host": "netlab.test",
+    "from_port": 18443,
+    "to_host": "127.0.0.1",
+    "to_port": 18443
+   }
+  ],
+  "passthrough_ports": [
+   18443
+  ]
+ },
+ "https": {
+  "provisioning": "system",
+  "mode": "passthrough"
+ },
+ "bodies": {
+  "enabled": true,
+  "max_encoded_bytes": 262144,
+  "max_decoded_bytes": 262144,
+  "aggregate_bytes": 16777216
+ },
+ "raw": {
+  "retain": false
+ },
+ "drop_hosts": [
+  "(^|\\.)1rivet\\.com$",
+  "(^|\\.)forge-d\\.com$"
+ ],
+ "allowed_upstream": [
+  "^127\\.0\\.0\\.1$"
+ ],
+ "request_id_header": "x-netlab-request-id",
+ "poll_seconds": 5,
+ "preauthorized": {
+  "proxy_change": {
+   "serial": "emulator-5556",
+   "endpoint": "127.0.0.1:18080",
+   "allow_alternate_port": true
+  }
+ },
+ "fallback": {
+  "after_tls_failures": 3,
+  "tls_failure_hosts": [
+   "^netlab\\.test$"
+  ]
+ },
+ "start_order": "after_engine"
+}

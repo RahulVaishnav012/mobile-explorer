@@ -1,0 +1,29 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "device-behavior",
+ "scenario": "network",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-05T01:36:43-0500",
+ "dry_run": false,
+ "not_touched": [
+  "airplane mode",
+  "host networking",
+  "ssh configuration",
+  "unrelated settings"
+ ],
+ "not_restorable_by_tool": [
+  "app state lost when the process stops"
+ ],
+ "original": {
+  "wifi_on": 1,
+  "mobile_data": 0
+ },
+ "planned_commands": [
+  "svc wifi disable"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5554 shell svc wifi enable"
+ ],
+ "note": "Wi-Fi only: mobile data and airplane mode are never changed (mobile data is recorded and verified unchanged); a Wi-Fi that was originally off stays off"
+}

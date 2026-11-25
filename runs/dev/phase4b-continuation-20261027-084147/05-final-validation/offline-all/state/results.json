@@ -1,0 +1,156 @@
+{
+ "results": [
+  {
+   "name": "Q1 fingerprint levels include and exclude exactly what is documented",
+   "passed": true,
+   "info": {
+    "included_in_L1": "package, activity, window kind, observed keyboard, structural fields",
+    "excluded": "window ids, bounds, focus, selection, other-package windows, text"
+   }
+  },
+  {
+   "name": "Q2 pair classes on real screens (structural, content-only, equivalent, unknown)",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q3 labelled-pair validation; false merges and false splits reported",
+   "passed": true,
+   "info": {
+    "curated": 29,
+    "false_merges": 0,
+    "false_splits": 0,
+    "other": [],
+    "archived_states": 186,
+    "archived_false_splits": 0,
+    "archived_false_merges": 0
+   }
+  },
+  {
+   "name": "Q4 overlay, keyboard, other-package detection with basis and observed/inferred marking; unknown when unsupported",
+   "passed": true,
+   "info": {
+    "dialog": {
+     "kind": "dialog",
+     "marking": "inferred",
+     "confidence": "strong",
+     "signals": [
+      "alert_panel_ids:button1",
+      "partial_window"
+     ],
+     "bounds": [
+      150,
+      700,
+      930,
+      1200
+     ],
+     "basis": "partial-size sole window: alert_panel_ids:button1, partial_window"
+    },
+    "bottom_sheet": "bottom_sheet",
+    "unknown_window_when_display_missing": true
+   }
+  },
+  {
+   "name": "Q5 captures keep their own evidence, even when equivalent",
+   "passed": true,
+   "info": {
+    "captures": 4,
+    "all_equivalent": true
+   }
+  },
+  {
+   "name": "Q6 explore writes me.state/2, captures and transitions; DFS decisions unchanged",
+   "passed": true,
+   "info": {
+    "states": 6,
+    "captures": 14,
+    "transitions": 13
+   }
+  },
+  {
+   "name": "Q7 default exploration stays uncapped; no cap introduced by the new modules",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q8 observe: scroll gestures, keyboard focus, every gesture recorded; nothing typed",
+   "passed": true,
+   "info": {
+    "gestures": 5,
+    "keyboard_after_focus": "shown"
+   }
+  },
+  {
+   "name": "Q9 observe: no scroll container or unsupported engine -> unknown, never invented",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q10 observe safety: destructive, risky, input, deny pattern, focus permission, one focus, no typing step",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q11 CLI observe and read-only compare-states (v2, v1, bare XML)",
+   "passed": true,
+   "info": {
+    "compare_v1": "structural",
+    "compare_xml": "content-only"
+   }
+  },
+  {
+   "name": "Q12 historical v1 records readable through their preserved hierarchy",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q13 portability: replay on other display sizes; metadata; nothing hardcoded (offline only)",
+   "passed": true,
+   "info": {
+    "offline_replays": [
+     {
+      "scale": 0.67,
+      "display": [
+       723,
+       1358
+      ],
+      "class": "equivalent"
+     },
+     {
+      "scale": 1.0,
+      "display": [
+       1080,
+       2028
+      ],
+      "class": "equivalent"
+     },
+     {
+      "scale": 1.33,
+      "display": [
+       1436,
+       2697
+      ],
+      "class": "equivalent"
+     }
+    ],
+    "note": "offline validation only; no second device or AVD (D6)"
+   }
+  },
+  {
+   "name": "Q14 Appium adapter commands for keyboard, scroll and device info (recording stub)",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "Q15 mutation checks: broken fingerprint rules are caught",
+   "passed": true,
+   "info": {
+    "bounds_in_L1": true,
+    "text_in_L1": true,
+    "window_id_in_L1": true,
+    "keyboard_unknown_as_shown": true,
+    "no_activity": true
+   }
+  }
+ ]
+}

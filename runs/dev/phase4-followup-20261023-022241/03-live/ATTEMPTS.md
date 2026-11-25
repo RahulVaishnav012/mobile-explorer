@@ -1,0 +1,3 @@
+- 02:49 FU-WD-dfs1 aborted: Appium connection dropped (host link, engine_failure rc=70) after 20 actions. Kept as a failed attempt; not counted toward AC-4.6.
+- 03:02 FU-WD-dfs2 also failed: Connection reset by peer (rc=70) after 27 actions. Kept as a failed attempt; not counted.
+- ~03:27 Owner ordered a stop. Suite drivers killed, FU-WD-dfs3 interrupted with SIGINT, engine suite never started. No device runs until the owner instructs.

@@ -1,0 +1,117 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "d2dab8c69423e78a",
+ "fingerprint": "d2dab8c69423e78a",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "d2dab8c69423e78a"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0002",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    615,
+    1120,
+    799,
+    1219
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6d2980efd4"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "label": "OK",
+   "desc": "",
+   "bounds": [
+    799,
+    1120,
+    964,
+    1219
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c005ead78b"
+  }
+ ],
+ "captures": [
+  "C0006"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "2f2e7ca08581ae64",
+  "l2": "fcc933f0589f1be9",
+  "l3": "cf08550a86d8d44a",
+  "content_outside": "94120791ff195156",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "72bcabcaaa84c1b6",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2,buttonPanel",
+   "partial_window"
+  ],
+  "bounds": [
+   28,
+   787,
+   964,
+   1219
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,buttonPanel, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 6,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ }
+}

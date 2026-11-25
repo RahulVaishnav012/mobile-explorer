@@ -1,0 +1,229 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "4e0e656eab23d57f",
+ "fingerprint": "4e0e656eab23d57f",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "4e0e656eab23d57f"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Open dialog",
+   "label": "Open dialog",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "93d4d1ad2c"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Open perms",
+   "label": "Open perms",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6b1d6f572c"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Next",
+   "label": "Next",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "558c3d2ff5"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0003",
+  "C0004",
+  "C0005",
+  "C0008"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "4a215edb84356645",
+  "l2": "7a6f74adbe2f6604",
+  "l3": "a4d65158fc5c838e",
+  "content_outside": "267eef22ed79f656",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "d26cad131911931e",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 27,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "Open dialog",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Open dialog",
+    "label": "Open dialog",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "d0c07e72c2eafd01",
+   "label": "Open perms",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "left_app",
+   "reason": "foreground became com.google.android.permissioncontroller (permission dialog; not operated)",
+   "aid": "A0005",
+   "to": null,
+   "effect": "left_app",
+   "el": {
+    "key": "d0c07e72c2eafd01",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Open perms",
+    "label": "Open perms",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "fa5467959385d6e0",
+   "label": "Next",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0006",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "fa5467959385d6e0",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Next",
+    "label": "Next",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

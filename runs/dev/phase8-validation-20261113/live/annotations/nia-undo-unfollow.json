@@ -1,0 +1,4 @@
+{"expect_texts": ["NOT FOLLOWING", "Compose", "Bookmark"], "expect_absent": ["Unbookmark"],
+ "auth_state_before": {"state": "unknown", "evidence_texts": []}, "auth_state_after": {"state": "unknown", "evidence_texts": []},
+ "preconditions": ["Saved tab open, empty ('No saved updates'), Compose still followed (end of record nia-undo-bookmark)", "pre-existing: topic UI followed before these sessions"],
+ "notes": "part 2 of the undo session (run ...T022519-cee087bc, actions A0002-A0003): Interests tab returned to the Compose topic page (the tab's back stack), then Compose was unfollowed. One refused stale-screen request between the parts changed nothing on the device (not an action)."}

@@ -1,0 +1,117 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "device-state",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [
+   8385
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0,
+   "app_requested_orientation": "SCREEN_ORIENTATION_NOSENSOR",
+   "user_rotation_mode": "USER_ROTATION_FREE",
+   "window_user_rotation_degrees": 0,
+   "fixed_to_user_rotation": false
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.google.android.apps.nexuslauncher",
+   "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "is_target_app": false
+  },
+  "process": {
+   "pids": [
+    8385
+   ],
+   "running": true
+  },
+  "visible_texts": 3,
+  "screen_dump_available": true,
+  "artifact_file": "device/device-state.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [
+   8385
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.41
+  },
+  {
+   "step": "device_state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 4.41
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  }
+ ],
+ "checks": [
+  {
+   "check": "device_state_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

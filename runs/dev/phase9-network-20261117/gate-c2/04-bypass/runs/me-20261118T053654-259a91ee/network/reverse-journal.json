@@ -1,0 +1,74 @@
+{
+ "schema": "me.reverse-journal/1",
+ "run_id": "me-20261118T053654-259a91ee",
+ "serial": "emulator-5556",
+ "owner": "me",
+ "status": "restored",
+ "before": {},
+ "requested": [
+  [
+   18080,
+   18080
+  ],
+  [
+   18081,
+   18081
+  ]
+ ],
+ "created": [
+  [
+   18080,
+   18080
+  ],
+  [
+   18081,
+   18081
+  ]
+ ],
+ "resolved": {
+  "18080": 18080,
+  "18081": 18081
+ },
+ "created_at": "2026-11-18T05:37:23-0500",
+ "steps": [
+  {
+   "step": "reverse",
+   "t": 1794998246.669,
+   "device_port": 18080,
+   "host_port": 18080,
+   "requested_device_port": 18080,
+   "ok": true,
+   "output": "18080"
+  },
+  {
+   "step": "reverse",
+   "t": 1794998251.128,
+   "device_port": 18081,
+   "host_port": 18081,
+   "requested_device_port": 18081,
+   "ok": true,
+   "output": "18081"
+  },
+  {
+   "step": "restore",
+   "t": 1794998396.712,
+   "removed": [
+    [
+     18080,
+     18080
+    ],
+    [
+     18081,
+     18081
+    ]
+   ],
+   "conflicts": [],
+   "remaining_created": []
+  }
+ ],
+ "after": {
+  "18080": 18080,
+  "18081": 18081
+ },
+ "after_restore": {}
+}

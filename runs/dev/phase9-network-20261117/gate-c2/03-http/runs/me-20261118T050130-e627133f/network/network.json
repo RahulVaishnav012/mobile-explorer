@@ -1,0 +1,595 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "me.fixture.netlab",
+ "collected_at": "2026-11-18T05:07:36-0500",
+ "clock": {
+  "offset_s": -0.891,
+  "uncertainty_s": 1.499,
+  "samples": 129,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 1.0001
+ },
+ "observation": {
+  "host_start": 1794997128.4771025,
+  "host_end": 1794997397.243,
+  "sample_count": 129,
+  "app_pids": [
+   14654
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "d88aadab8dda6dd4bbc6046a087a0ee0c57ecd7da2b44311f4fab074728e61e9",
+   "bytes": 702886,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 129,
+   "interval_s": "2",
+   "uid": 10200
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "0d724297fbc19f424f85e688951395c537dcbb26da0218227562c9cd3e0b0e4c",
+   "bytes": 5363,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 42,
+   "parsed": 0,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "48acb0a9f1f1d1e361d18204cc73fd79635e655c9bed8cee7db3736dddf71e97",
+   "bytes": 6829,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 5,
+   "connections": 58
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "collected"
+ },
+ "events": [
+  {
+   "source": "proxy",
+   "kind": "http_failure",
+   "t": 1794997216.4398756,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0001",
+   "raw_id_hash": "6c30dcf32a30",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "connectivitycheck.gstatic.com",
+     "port": 80
+    },
+    "method": "GET",
+    "path": "/generate_204",
+    "query_names": [],
+    "status": null,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent"
+     ],
+     "response": []
+    },
+    "decryption": "failed",
+    "request_bytes": 0,
+    "response_bytes": null,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {}
+    },
+    "content_type": null,
+    "failure": "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0001"
+   },
+   "client": [
+    "127.0.0.1",
+    38751
+   ],
+   "id": "N0001"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_failure",
+   "t": 1794997216.4676166,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0002",
+   "raw_id_hash": "0c4e5d2e9595",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "play.googleapis.com",
+     "port": 80
+    },
+    "method": "GET",
+    "path": "/generate_204",
+    "query_names": [],
+    "status": null,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent"
+     ],
+     "response": []
+    },
+    "decryption": "failed",
+    "request_bytes": 0,
+    "response_bytes": null,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {}
+    },
+    "content_type": null,
+    "failure": "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0002"
+   },
+   "client": [
+    "127.0.0.1",
+    52699
+   ],
+   "id": "N0002"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_failure",
+   "t": 1794997220.7703073,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0003",
+   "raw_id_hash": "7e4667c1f28c",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "connectivitycheck.gstatic.com",
+     "port": 80
+    },
+    "method": "GET",
+    "path": "/generate_204",
+    "query_names": [],
+    "status": null,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent"
+     ],
+     "response": []
+    },
+    "decryption": "failed",
+    "request_bytes": 0,
+    "response_bytes": null,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {}
+    },
+    "content_type": null,
+    "failure": "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0003"
+   },
+   "client": [
+    "127.0.0.1",
+    38017
+   ],
+   "id": "N0003"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_failure",
+   "t": 1794997220.7819722,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0004",
+   "raw_id_hash": "2b53fed22783",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "play.googleapis.com",
+     "port": 80
+    },
+    "method": "GET",
+    "path": "/generate_204",
+    "query_names": [],
+    "status": null,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent"
+     ],
+     "response": []
+    },
+    "decryption": "failed",
+    "request_bytes": 0,
+    "response_bytes": null,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {}
+    },
+    "content_type": null,
+    "failure": "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0004"
+   },
+   "client": [
+    "127.0.0.1",
+    56523
+   ],
+   "id": "N0004"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1794997235.7059252,
+   "t_end": 1794997235.7116456,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0005",
+   "raw_id_hash": "7b52cc45b7d2",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "status": 200,
+    "duration_ms": 5.7,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "set-cookie"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 0,
+    "response_bytes": 102,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 102,
+      "encoded_bytes_stored": 102,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 102,
+      "text_bytes": 89
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-4nfuv9x3t-1",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0005"
+   },
+   "client": [
+    "127.0.0.1",
+    36645
+   ],
+   "id": "N0005"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1794997235.708559,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": null,
+     "ip": "127.0.0.1",
+     "port": 18081
+    },
+    "decryption": "metadata_only"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0006"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1794997235.767,
+   "t_end": 1794997397.243,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.065,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18080,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "CLOSE_WAIT",
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 1,
+    "samples_seen": 78,
+    "present_in_first_sample": false
+   },
+   "id": "N0007"
+  }
+ ],
+ "mentions": [],
+ "summary": {
+  "events": 7,
+  "by_kind": {
+   "connection_seen": 2,
+   "http_exchange": 1,
+   "http_failure": 4
+  },
+  "destinations": {
+   "connectivitycheck.gstatic.com:80": {
+    "events": 2,
+    "kinds": {
+     "http_failure": 2
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [],
+    "failures": [
+     "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+    ]
+   },
+   "play.googleapis.com:80": {
+    "events": 2,
+    "kinds": {
+     "http_failure": 2
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [],
+    "failures": [
+     "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+    ]
+   },
+   "netlab.test:18081": {
+    "events": 1,
+    "kinds": {
+     "http_exchange": 1
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": []
+   },
+   "127.0.0.1:18081": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   },
+   "127.0.0.1:18080": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   }
+  },
+  "mentions": 0,
+  "repeated": [
+   {
+    "destination": "connectivitycheck.gstatic.com:80",
+    "occurrences": 2,
+    "median_interval_s": 4.33,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "play.googleapis.com:80",
+    "occurrences": 2,
+    "median_interval_s": 4.31,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   }
+  ]
+ },
+ "capabilities": {
+  "destination_host": [
+   "proxy"
+  ],
+  "destination_ip": [
+   "proxy",
+   "sockets"
+  ],
+  "port": [
+   "proxy",
+   "sockets"
+  ],
+  "method": [
+   "proxy"
+  ],
+  "path": [
+   "proxy"
+  ],
+  "status": [
+   "proxy"
+  ],
+  "timing": [
+   "proxy"
+  ],
+  "bytes": [
+   "proxy"
+  ],
+  "failure": [
+   "proxy"
+  ]
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-adf1ffd9",
+ "attribution": {
+  "N0001": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0002": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0003": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0004": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0005": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0006": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  }
+ }
+}

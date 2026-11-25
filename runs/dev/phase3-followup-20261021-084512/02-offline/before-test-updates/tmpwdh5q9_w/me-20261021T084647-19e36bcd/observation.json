@@ -1,0 +1,49 @@
+{
+ "schema": "me.observation/1",
+ "steps": [
+  {
+   "step": "initial",
+   "capture": "C0001"
+  },
+  {
+   "step": "scroll-down:end",
+   "gestures": [
+    {
+     "capture": "C0002",
+     "transition": "T0001",
+     "class": "viewport-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0003",
+     "transition": "T0002",
+     "class": "viewport-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0004",
+     "transition": "T0003",
+     "class": "viewport-only",
+     "effective": true,
+     "can_scroll_more": false
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "step": "tap:Menu",
+   "capture": "C0005",
+   "transition": "T0004",
+   "status": "ok"
+  },
+  {
+   "step": "back",
+   "capture": "C0006",
+   "transition": "T0005",
+   "status": "ok"
+  }
+ ],
+ "stopped": null
+}

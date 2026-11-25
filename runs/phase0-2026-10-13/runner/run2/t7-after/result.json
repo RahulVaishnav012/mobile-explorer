@@ -1,0 +1,47 @@
+{
+ "run_id": "me-20261013T083311-fb8c5de8",
+ "exec_index": 1,
+ "status": "ok",
+ "exit_code": 0,
+ "stdout": "now_free\n",
+ "stderr": "",
+ "elapsed_s": 0.413,
+ "timeout_s": 10.0,
+ "remote_limit_s": 15,
+ "cleanup": null,
+ "events": [
+  {
+   "t": 1791894791.875,
+   "kind": "lock_acquire",
+   "serial": "emulator-5554",
+   "engine": "maestro",
+   "result": "ACQUIRED"
+  },
+  {
+   "t": 1791894791.875,
+   "kind": "exec_start",
+   "idx": 1,
+   "timeout_s": 10.0
+  },
+  {
+   "t": 1791894792.288,
+   "kind": "exec_end",
+   "idx": 1,
+   "status": "ok",
+   "exit_code": 0
+  },
+  {
+   "t": 1791894792.917,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261013T083311-fb8c5de8 found=0 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791894793.158,
+   "kind": "lock_release",
+   "serial": "emulator-5554",
+   "result": "RELEASED"
+  }
+ ]
+}

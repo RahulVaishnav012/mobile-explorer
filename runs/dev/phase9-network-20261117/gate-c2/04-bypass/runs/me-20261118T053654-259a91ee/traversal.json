@@ -1,0 +1,263 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "e0ad6d293a6e5358"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "c5c960c12a5a5354",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "1cce88a798aadf18",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "3fc0452a2231039e",
+   "reason": "skipped_input"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 3,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "no_change": 3
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "client_end",
+   "detail": "ended by the client"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 4,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 6,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "e0ad6d293a6e5358": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||GET ignoring proxy",
+    "android.widget.Button||GET item",
+    "android.widget.Button||GET large",
+    "android.widget.Button||GET large gzip",
+    "android.widget.Button||GET missing",
+    "android.widget.Button||GET sensitive",
+    "android.widget.Button||HTTPS GET item",
+    "android.widget.Button||HTTPS POST item",
+    "android.widget.Button||POST item",
+    "android.widget.EditText||",
+    "android.widget.EditText||",
+    "android.widget.EditText||"
+   ],
+   "variants": {
+    "distinct_content_variants": 4,
+    "observations": 8,
+    "changed_observations": 5,
+    "first": {
+     "t": "2026-11-18T05:38:25-0500",
+     "values": {
+      "TextView#13": "GET http://netlab.test:18081/api/items/42 -> 200 (102 bytes) id=nl-5d59ki5a8-14"
+     }
+    },
+    "last": {
+     "t": "2026-11-18T05:39:32-0500",
+     "values": {
+      "TextView#13": "GET https://netlab.test:18443/api/items/43 -> 200 (102 bytes) id=nl-5e20qaxev-16"
+     }
+    },
+    "sample": [
+     {
+      "t": "2026-11-18T05:38:25-0500",
+      "values": {
+       "TextView#13": "GET http://netlab.test:18081/api/items/42 -> 200 (102 bytes) id=nl-5d59ki5a8-14"
+      }
+     },
+     {
+      "t": "2026-11-18T05:38:40-0500",
+      "values": {
+       "TextView#13": "GET http://netlab.test:18081/api/items/42 -> 200 (102 bytes) id=nl-5d59ki5a8-14"
+      }
+     },
+     {
+      "t": "2026-11-18T05:38:46-0500",
+      "values": {
+       "TextView#13": "GET http://127.0.0.1:18081/api/items/44 -> 200 (102 bytes) id=nl-5dhq17lm4-15"
+      }
+     },
+     {
+      "t": "2026-11-18T05:39:22-0500",
+      "values": {
+       "TextView#13": "GET http://127.0.0.1:18081/api/items/44 -> 200 (102 bytes) id=nl-5dhq17lm4-15"
+      }
+     },
+     {
+      "t": "2026-11-18T05:39:32-0500",
+      "values": {
+       "TextView#13": "GET https://netlab.test:18443/api/items/43 -> 200 (102 bytes) id=nl-5e20qaxev-16"
+      }
+     }
+    ],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "1fc7744e8d463619",
+   "type": "tap",
+   "label": "POST item",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "GET sensitive",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "GET large",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "GET large gzip",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "GET missing",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "122d2c99b212c3ed",
+   "type": "tap",
+   "label": "HTTPS POST item",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

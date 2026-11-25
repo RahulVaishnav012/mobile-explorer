@@ -1,0 +1,95 @@
+== host time
+2026-11-18T07:12:30Z
+ 12:42:30 up 47 min,  2 users,  load average: 1.02, 1.30, 1.23
+== emulator processes
+   5329       30:39 /home/kali/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64 -avd ME_Android14_API34 -port 5556 -no-snapshot-load -no-boot-anim
+== adb devices
+emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+
+== avd identity
+ME_Android14_API34
+OK
+== props
+ro.build.version.release=14
+ro.build.version.sdk=34
+ro.build.version.security_patch=2023-09-05
+ro.build.type=userdebug
+ro.build.tags=dev-keys
+ro.debuggable=1
+ro.secure=1
+ro.boot.verifiedbootstate=
+ro.boot.veritymode=enforcing
+ro.product.model=sdk_gphone64_x86_64
+sys.boot_completed=1
+ro.boot.qemu.avd_name=ME_Android14_API34
+== proxy settings
+http_proxy=null
+global_http_proxy_host=null
+global_http_proxy_port=null
+global_http_proxy_exclusion_list=null
+global_proxy_pac_url=null
+== root
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+== selinux
+Enforcing
+== mounts (system, apex, cacerts)
+/dev/block/dm-5 on / type ext4 (ro,seclabel,relatime)
+/dev/block/dm-28 on /apex/com.android.conscrypt@340818082 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-28 on /apex/com.android.conscrypt type ext4 (ro,dirsync,seclabel,nodev,noatime)
+== system partition rw?
+touch: '/system/.me_probe': Read-only file system
+not-writable
+== conscrypt apex
+drwxr-xr-x 8 system system 4096 1970-01-01 05:30 /apex/com.android.conscrypt
+drwxr-xr-x 2 root   shell  4096 1970-01-01 05:30 /apex/com.android.conscrypt/cacerts
+com.android.conscrypt
+com.android.conscrypt@340818082
+134
+== system cacerts dir
+drwxr-xr-x 2 root root u:object_r:system_security_cacerts_file:s0  4096 2024-07-12 00:01 /system/etc/security/cacerts
+134
+total 944
+-rw-r--r-- 1 root root u:object_r:system_security_cacerts_file:s0  2886 2024-07-12 00:01 01419da9.0
+-rw-r--r-- 1 root root u:object_r:system_security_cacerts_file:s0  2929 2024-07-12 00:01 04f60c28.0
+== user cacerts
+total 12
+drwxr-x--- 2 system everybody u:object_r:misc_user_data_file:s0  4096 2026-11-17 15:35 .
+drwxrwx--x 3 root   root      u:object_r:misc_user_data_file:s0  4096 2026-11-17 15:35 ..
+ls: /data/misc/user/0/cacerts-added: No such file or directory
+== apex package info
+package:com.google.android.conscrypt
+== cacerts apex mountns
+/dev/block/dm-28 /apex/com.android.conscrypt@340818082 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-28 /apex/com.android.conscrypt ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+== zygote mount namespaces (does the apex bind mount propagate?)
+zygote 363
+mnt:[4026532961]
+init
+mnt:[4026532378]
+== overlay/other
+== packages not-system
+package:me.fixture.statelab
+package:me.fixture.authlab
+package:io.appium.settings
+package:io.appium.uiautomator2.server.test
+package:io.appium.uiautomator2.server
+package:com.google.samples.apps.nowinandroid.demo.debug
+package:com.wdiodemoapp
+package:b3nac.injuredandroid
+== host ports and tools
+22 3389 5037 5556 5557 6402 11434 40611 41737 43487 45771 
+appium
+appium-home
+appium.pid
+appium-server.log
+backup
+downloads
+flows
+maestro
+maestro-results
+maestro_runner_remote.sh
+me_pk_before_engines.txt
+mobile-mcp
+Python 3.13.12
+no-mitmdump

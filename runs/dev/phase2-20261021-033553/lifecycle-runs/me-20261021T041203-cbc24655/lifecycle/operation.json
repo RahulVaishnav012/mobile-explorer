@@ -1,0 +1,44 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "backup-verify",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "outcome": "ok",
+ "steps": [
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.31
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.26
+  }
+ ],
+ "checks": [],
+ "result": {
+  "manifest": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json",
+  "tar_sha256": "43e62aab7e69f5a415317b90868c31b2195910baa4b4b8b3d15c7dfd79a4f235",
+  "tar_bytes": 6656,
+  "members": 8,
+  "inventory_digest": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396"
+ },
+ "intended": {
+  "apk_set": null,
+  "mode": null,
+  "backup": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json",
+  "from_installed": null
+ }
+}

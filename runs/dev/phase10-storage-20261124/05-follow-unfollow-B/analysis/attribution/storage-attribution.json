@@ -1,0 +1,110 @@
+{
+ "schema": "me.storage-attribution/1",
+ "windows": {
+  "control": "B0-before-idle->B1-before-following",
+  "action": "B1-before-following->B2-after-follow-confirmed",
+  "reverse": "B2-after-follow-confirmed->B3-after-unfollow-confirmed",
+  "net": "B1-before-following->B3-after-unfollow-confirmed"
+ },
+ "units": [
+  {
+   "unit": {
+    "kind": "file",
+    "area_or_path": "files/datastore",
+    "target": "mtime"
+   },
+   "category": "directory_metadata",
+   "confidence": "none",
+   "basis": "directory_metadata: a class that changes with background activity or on any run"
+  },
+  {
+   "unit": {
+    "kind": "file",
+    "area_or_path": "files/datastore/user_preferences.pb",
+    "target": "content_or_metadata"
+   },
+   "category": "app_state_candidate",
+   "confidence": "moderate",
+   "basis": "not changed in the idle control window; changed by the action window; changed again by the reverse window; back at its pre-action value over both. Consistent with the action, not proven"
+  },
+  {
+   "unit": {
+    "kind": "file",
+    "area_or_path": "files/datastore/user_preferences.pb",
+    "target": "mtime"
+   },
+   "category": "timestamp_only",
+   "confidence": "none",
+   "basis": "timestamp_only: a class that changes with background activity or on any run"
+  },
+  {
+   "unit": {
+    "kind": "file",
+    "area_or_path": "shared_prefs",
+    "target": "mtime"
+   },
+   "category": "directory_metadata",
+   "confidence": "none",
+   "basis": "directory_metadata: a class that changes with background activity or on any run"
+  },
+  {
+   "unit": {
+    "kind": "file",
+    "area_or_path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+    "target": "content_or_metadata"
+   },
+   "category": "background_telemetry",
+   "confidence": "none",
+   "basis": "background_telemetry: a class that changes with background activity or on any run"
+  },
+  {
+   "unit": {
+    "kind": "file",
+    "area_or_path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+    "target": "mtime"
+   },
+   "category": "background_telemetry",
+   "confidence": "none",
+   "basis": "background_telemetry: a class that changes with background activity or on any run"
+  },
+  {
+   "unit": {
+    "kind": "pref",
+    "area_or_path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+    "target": "fire-global"
+   },
+   "category": "background_telemetry",
+   "confidence": "none",
+   "basis": "background_telemetry: a class that changes with background activity or on any run"
+  }
+ ],
+ "counts": {
+  "action_window_units": 7,
+  "by_confidence": {
+   "none": 6,
+   "moderate": 1
+  },
+  "control_window_units": 0,
+  "reverse_window_units": 6,
+  "net_units": 9
+ },
+ "control_window_units_sample": [],
+ "interpretation": "No unit is attributed to the action by timing alone. `moderate` means: absent from an idle control window, changed by the action window, changed again by the reverse window and back at its pre-action value. Even `moderate` is consistent with the action, not proven. `low` is timing with at most a partial reversal; `none` is background or volatile. One control window is a sample of background drift, not a bound on it.",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host).",
+ "references": [
+  {
+   "kind": "action",
+   "id": "A0002",
+   "source": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "resolved": true,
+   "detail": "actions/actions.jsonl in the run"
+  },
+  {
+   "kind": "action",
+   "id": "A0003",
+   "source": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "resolved": true,
+   "detail": "actions/actions.jsonl in the run"
+  }
+ ]
+}

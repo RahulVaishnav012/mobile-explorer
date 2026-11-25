@@ -1,0 +1,58 @@
+host now: Wednesday 28 October 2026 10:35:26 AM IST
+total 228
+drwxrwxr-x  4 kali kali 4096 Oct 23 11:53 ..
+drwxrwxr-x  3 kali kali 4096 Oct 13 16:24 2026-10-13_162405
+drwxrwxr-x 57 kali kali 4096 Oct 13 16:24 .
+--- device logcat (maestro, livelock, uiautomation, crash) 10:30-10:40 device time
+10-28 10:32:03.761 I/ActivityManager( 1994): Force stopping dev.mobile.maestro appid=10170 user=-1: deletePackageX
+10-28 10:32:03.902 I/ActivityManager( 1994): Force stopping dev.mobile.maestro appid=10170 user=0: pkg removed
+10-28 10:32:03.935 E/PackageManager( 1994): failed to find package dev.mobile.maestro
+10-28 10:32:03.935 E/OverlayManager( 1994): Failed to change enabled overlays for dev.mobile.maestro user 0
+10-28 10:32:03.941 I/GeofencerStateMachine( 2580): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=dev.mobile.maestro]
+10-28 10:32:04.007 I/ConditionProviders( 1994): Disallowing condition provider dev.mobile.maestro
+10-28 10:32:04.010 D/WifiConfigManager( 1994): Remove all networks for app ApplicationInfo{3a7fd0f dev.mobile.maestro}
+10-28 10:32:04.074 E/WorkSourceUtil( 2735): Could not find package: dev.mobile.maestro
+10-28 10:32:04.076 E/PasspointManager( 1994): No app ops listener found for dev.mobile.maestro
+10-28 10:32:04.095 I/InputMethodManagerService( 1994): Input method uninstalled, disabling: ComponentInfo{dev.mobile.maestro/dev.mobile.maestro.input.MaestroInputMethodService}
+10-28 10:32:04.441 I/MediaProvider( 3019): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-28 10:32:04.444 I/MediaProvider( 3019): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-28 10:32:04.523 V/BackupManagerService( 1994): restoreAtInstall pkg=dev.mobile.maestro token=1 restoreSet=0
+10-28 10:32:04.786 I/ActivityManager( 1994): Force stopping dev.mobile.maestro.test appid=10171 user=-1: deletePackageX
+10-28 10:32:05.090 I/ActivityManager( 1994): Force stopping dev.mobile.maestro.test appid=10171 user=0: pkg removed
+10-28 10:32:05.111 E/PackageManager( 1994): failed to find package dev.mobile.maestro.test
+10-28 10:32:05.111 E/OverlayManager( 1994): Failed to change enabled overlays for dev.mobile.maestro.test user 0
+10-28 10:32:05.146 I/GeofencerStateMachine( 2580): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=dev.mobile.maestro.test]
+10-28 10:32:05.168 I/MediaProvider( 3019): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro.test flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-28 10:32:05.169 I/MediaProvider( 3019): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro.test flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-28 10:32:05.199 E/WorkSourceUtil( 2735): Could not find package: dev.mobile.maestro.test
+10-28 10:32:05.200 D/WifiConfigManager( 1994): Remove all networks for app ApplicationInfo{7e2e0f1 dev.mobile.maestro.test}
+10-28 10:32:05.206 I/ConditionProviders( 1994): Disallowing condition provider dev.mobile.maestro.test
+10-28 10:32:05.249 E/PasspointManager( 1994): No app ops listener found for dev.mobile.maestro.test
+10-28 10:32:05.405 V/BackupManagerService( 1994): restoreAtInstall pkg=dev.mobile.maestro.test token=2 restoreSet=0
+10-28 10:32:05.901 I/ActivityManager( 1994): Force stopping dev.mobile.maestro appid=10172 user=0: start instr
+10-28 10:32:05.915 I/ActivityManager( 1994): Start proc 5790:dev.mobile.maestro/u0a172 for added application dev.mobile.maestro
+10-28 10:32:06.664 W/.mobile.maestr( 5790): Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;IL
+10-28 10:32:06.664 W/.mobile.maestr( 5790): Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandr
+10-28 10:32:06.758 I/TestRunner( 5790): started: grpcServer(dev.mobile.maestro.MaestroDriverService)
+10-28 10:32:07.044 D/Maestro ( 5790): Started listening to accessibility events
+10-28 10:32:07.240 W/grpc-nio-boss-E( 5790): type=1400 audit(0.0:16): avc: denied { read } for name="somaxconn" dev="proc" ino=59655 scontext=u:r:untrusted_app:s0:c172,c256,c512,c768 tcontext=u:object_r:proc_net:s0 tclass=file per
+10-28 10:32:08.393 I/chatty  ( 5790): uid=10172(dev.mobile.maestro) identical 1 line
+10-28 10:32:11.390 D/Maestro ( 5790): Requesting view hierarchy
+10-28 10:32:11.766 I/Maestro ( 5790): Null child 1/2, parent: android.view.accessibility.AccessibilityNodeInfo@80006cc5; boundsInParent: Rect(0, 0 - 1080, 2160); boundsInScreen: Rect(0, 0 - 1080, 2160); packageName: com.wdiodemoap
+10-28 10:32:11.797 I/Maestro ( 5790): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6d8f4; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.sys
+10-28 10:32:11.797 I/Maestro ( 5790): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6dcb5; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.sys
+10-28 10:32:11.797 I/Maestro ( 5790): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6e076; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.sys
+10-28 10:32:11.797 I/Maestro ( 5790): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6e437; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.sys
+10-28 10:32:11.897 I/Maestro ( 5790): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@241fd; boundsInParent: Rect(0, 0 - 0, 66); boundsInScreen: Rect(540, 0 - 540, 66); packageName: com.android.systemui;
+--- host kernel/oom
+[ 1034.194169] pcieport 0000:01:00.2: PCIe Bus Error: severity=Correctable, type=Data Link Layer, (Receiver ID)
+[ 1034.194174] pcieport 0000:01:00.2:   device [1022:43b0] error status/mask=00000040/00002000
+[ 1034.194181] pcieport 0000:01:00.2:    [ 6] BadTLP                
+10-28 10:34:17.025 I/NetworkManagementSocketTagger( 2580): tagSocketFd(-1, 536871943, -1) failed with errno-9
+10-28 10:34:17.030 I/NetworkManagementSocketTagger( 2580): tagSocketFd(-1, 536871943, -1) failed with errno-9
+10-28 10:34:18.062 I/NetworkManagementSocketTagger( 2580): tagSocketFd(-1, 536871943, -1) failed with errno-9
+--- zombies / adbd now
+ 1818     1 S 10:26:58 adbd
+ 5790  1742 S 10:32:05 dev.mobile.maestro
+package:dev.mobile.maestro.test
+package:dev.mobile.maestro

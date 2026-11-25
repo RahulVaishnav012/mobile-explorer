@@ -1,0 +1,16 @@
+## timeout test (local timeout 5s vs remote sleep 30)
+local_exit=124 (124 = local timeout) elapsed=s
+stdout: START_1791882695
+stderr: 
+255223 zsh -c echo START_1791882695; sleep 30; echo END_1791882695
+255224 sleep 30
+255380 zsh -c pgrep -af "sleep 30" || echo none; /home/kali/Android/Sdk/platform-tools/adb devices | sed -n 2p; pgrep -c qemu-system
+emulator-5554	device
+1
+run2: local_exit=124 elapsed_ms=5006 stdout=[START_1791882710] stderr=[]
+local ssh clients matching marker: 0
+remote after 35s (marker 1791882710):
+remote_sleep_gone
+emulator-5554	device
+1
+exit=0 elapsed_ms=3496

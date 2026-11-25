@@ -1,0 +1,17 @@
+01-backup-reverify-before-destructive: exit=0 status=ok checks=0 failed=[] attempts=1
+02-status-before-destructive: exit=0 status=ok checks=0 failed=[] attempts=1
+03-reset-1: exit=0 status=ok checks=6 failed=[] attempts=1
+04-restore-1: exit=0 status=ok checks=12 failed=[] attempts=1
+05-reset-2: attempt 1 hit a link failure before any harmful step; retrying
+05-reset-2: exit=0 status=ok checks=6 failed=[] attempts=2
+06-restore-2: attempt 1 hit a link failure before any harmful step; retrying
+06-restore-2: exit=0 status=ok checks=12 failed=[] attempts=2
+07-backup-after-restore-1: exit=0 status=ok checks=7 failed=[] attempts=1
+08-reinstall-clean: exit=0 status=ok checks=11 failed=[] attempts=1
+09-restore-after-reinstall: exit=0 status=ok checks=12 failed=[] attempts=1
+10-backup-final-after-restore: exit=0 status=ok checks=7 failed=[] attempts=1
+11-reinstall-replace: exit=0 status=ok checks=6 failed=[] attempts=1
+12-launch-final: exit=0 status=ok checks=2 failed=[] attempts=1
+13-stop-final: exit=0 status=ok checks=2 failed=[] attempts=1
+14-status-final: exit=0 status=ok checks=0 failed=[] attempts=1
+STAGE B COMPLETE

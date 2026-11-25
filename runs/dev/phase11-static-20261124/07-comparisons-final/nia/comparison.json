@@ -1,0 +1,2333 @@
+{
+ "counts_by_state": {
+  "runtime_only": 1,
+  "static_and_runtime": 61,
+  "static_only": 285
+ },
+ "coverage": {
+  "analysed": 1,
+  "installed": 1,
+  "note": "as many files were analysed as the runtime record lists",
+  "state": "complete_as_supplied"
+ },
+ "created": "2026-11-24T03:14:50-0500",
+ "identity": {
+  "basis": "the runtime inventory's APK sha256 equals the sha256 of a supplied APK file and the signers agree",
+  "relation": "verified_same_build",
+  "runtime_basis": "platform inventory (me.platform/1)"
+ },
+ "interpretation": "static_only means the APK contains it and this runtime evidence does not show it; it does not mean unused. runtime_only means this runtime evidence shows it and the supplied APK files do not contain it; it does not mean absent from the app (other APKs, other apps, system components, run-time construction). A qualified comparison is only as good as its stated basis.",
+ "limitations": [
+  "Static presence is not runtime use: an item found in the APK may be unused, conditional or unreachable, and an item not found may be built at run time, hidden by obfuscation, packed or loaded from elsewhere. `static_only` never means unused; `runtime_only` never means absent from the app.",
+  "A URL string found in the APK is an exact observed string, not an API and not a request that was made; an inferred endpoint pattern is a guess from the shape of a string; host-like and IP-like strings are heuristic candidates (a dotted name or four numbers may not be an address).",
+  "A package prefix that matches the external signature file is a candidate; it becomes `corroborated` only with a second kind of evidence (a version file or a native library), and even then it is evidence, not a verified dependency list.",
+  "Obfuscation and shrinking hide names; reflection, dynamic code loading, strings assembled at run time, encrypted or packed assets and native code are not resolved; native libraries and bundles (Hermes, Flutter) are only string-scanned.",
+  "The manifest analysed is the one in the supplied APK files; components registered at run time are not enumerated; resources are what aapt2 exposes (default configuration for values).",
+  "Only the supplied files are analysed: base-APK analysis is not the whole installed application when splits exist, and the comparison states which installed APK paths had no supplied file."
+ ],
+ "overall_state": "comparable",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+ "qualified": false,
+ "schema": "me.static-comparison/1",
+ "sections": {
+  "activities_vs_exploration": {
+   "basis": "exploration run me-20261123T041507-1639c46c",
+   "items": [
+    {
+     "item": "androidx.activity.ComponentActivity",
+     "state": "static_only"
+    },
+    {
+     "item": "androidx.compose.ui.tooling.PreviewActivity",
+     "state": "static_only"
+    },
+    {
+     "item": "com.google.android.gms.common.api.GoogleApiActivity",
+     "state": "static_only"
+    },
+    {
+     "item": "com.google.android.gms.oss.licenses.OssLicensesActivity",
+     "state": "static_only"
+    },
+    {
+     "item": "com.google.android.gms.oss.licenses.OssLicensesMenuActivity",
+     "state": "static_only"
+    },
+    {
+     "item": "com.google.samples.apps.nowinandroid.MainActivity",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "com.google.samples.apps.nowinandroid.uitesthiltmanifest.HiltComponentActivity",
+     "state": "static_only"
+    }
+   ],
+   "note": "only the activities this exploration reached; not a coverage claim"
+  },
+  "components_vs_platform_inventory": {
+   "basis": "the platform inventory is derived from the installed base manifest; agreement is expected, differences point at splits or a different build",
+   "items": [
+    {
+     "item": "androidx.activity.ComponentActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "7bd64b1ca290aae3",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:182:activity"
+     }
+    },
+    {
+     "item": "androidx.compose.ui.tooling.PreviewActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "874d73c23b100d1d",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:186:activity"
+     }
+    },
+    {
+     "item": "androidx.profileinstaller.ProfileInstallReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "d9106df8d4d98e44",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:325:receiver"
+     }
+    },
+    {
+     "item": "androidx.room.MultiInstanceInvalidationService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "96135d66b4bc421d",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:316:service"
+     }
+    },
+    {
+     "item": "androidx.startup.InitializationProvider",
+     "kind": "provider",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "b91341fb1321dca7",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:190:provider"
+     }
+    },
+    {
+     "item": "androidx.tracing.perfetto.StartupTracingConfigStoreIsEnabledGate",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "ea0f21af283931af",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:358:receiver"
+     }
+    },
+    {
+     "item": "androidx.tracing.perfetto.TracingReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "951761276e2571f2",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:344:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "23d77b9f63120dba",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:236:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "c59890108dd7efeb",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:246:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "a3c0876a71f73ceb",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:266:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "8ca38e5d412105c0",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:256:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "5603754e3b6fde1d",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:286:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "f4a527ffbdcf4e29",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:275:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "3780264a37939040",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:214:service"
+     }
+    },
+    {
+     "item": "androidx.work.impl.background.systemjob.SystemJobService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "9a6b2aed5ccc9dca",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:219:service"
+     }
+    },
+    {
+     "item": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "f86b31214d29ffe2",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:295:receiver"
+     }
+    },
+    {
+     "item": "androidx.work.impl.foreground.SystemForegroundService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "45056e2d243d9955",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:225:service"
+     }
+    },
+    {
+     "item": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "ccf6577983284c98",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:231:receiver"
+     }
+    },
+    {
+     "item": "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "b2b2f3a61bc9f913",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:365:service"
+     }
+    },
+    {
+     "item": "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "cba4992e3b899bd9",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:378:receiver"
+     }
+    },
+    {
+     "item": "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "34607329fcfd2e6b",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:372:service"
+     }
+    },
+    {
+     "item": "com.google.android.gms.common.api.GoogleApiActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "5fbb4a06aab642b6",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:165:activity"
+     }
+    },
+    {
+     "item": "com.google.android.gms.measurement.AppMeasurementJobService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "8295415e78c9d3fb",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:159:service"
+     }
+    },
+    {
+     "item": "com.google.android.gms.measurement.AppMeasurementReceiver",
+     "kind": "receiver",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "17dadf38490d6eb0",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:149:receiver"
+     }
+    },
+    {
+     "item": "com.google.android.gms.measurement.AppMeasurementService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "65875fd26fad4512",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:155:service"
+     }
+    },
+    {
+     "item": "com.google.android.gms.oss.licenses.OssLicensesActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "36f8544edba10ddf",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:97:activity"
+     }
+    },
+    {
+     "item": "com.google.android.gms.oss.licenses.OssLicensesMenuActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "4fabc9dc23184574",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:93:activity"
+     }
+    },
+    {
+     "item": "com.google.firebase.components.ComponentDiscoveryService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "601401450dfedf46",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:101:service"
+     }
+    },
+    {
+     "item": "com.google.firebase.provider.FirebaseInitProvider",
+     "kind": "provider",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "35cedf686a41acf8",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:175:provider"
+     }
+    },
+    {
+     "item": "com.google.firebase.sessions.SessionLifecycleService",
+     "kind": "service",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "de59603766aca781",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:170:service"
+     }
+    },
+    {
+     "item": "com.google.samples.apps.nowinandroid.MainActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "2009566a86b12376",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:54:activity"
+     }
+    },
+    {
+     "item": "com.google.samples.apps.nowinandroid.uitesthiltmanifest.HiltComponentActivity",
+     "kind": "activity",
+     "state": "static_and_runtime",
+     "static_ref": {
+      "apk": "base.apk",
+      "digest": "bcfd94fcb12aea17",
+      "entry": "AndroidManifest.xml",
+      "kind": "manifest",
+      "locator": "line:90:activity"
+     }
+    }
+   ]
+  },
+  "hosts_vs_runtime_network": {
+   "basis": "network record NW-4669c1d4",
+   "items": [
+    {
+     "item": "1.bp.blogspot.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "adbackstage.libsyn.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "android-developers.googleblog.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "android.googlesource.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "app-measurement.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "assets.libsyn.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "blogger.googleusercontent.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "console.firebase.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "debug.firebase.analytics.app",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "heuristic_candidate"
+    },
+    {
+     "item": "developers.googleblog.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "example.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "firebase-settings.crashlytics.com",
+     "runtime_events": 6,
+     "state": "static_and_runtime",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "firebase.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "firebaseinstallations.googleapis.com",
+     "runtime_events": 2,
+     "state": "static_and_runtime",
+     "static_basis": "heuristic_candidate"
+    },
+    {
+     "item": "firebaseremoteconfig.googleapis.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "firebaseremoteconfigrealtime.googleapis.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "firebasestorage.googleapis.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "github.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "goo.gl",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "goo.gle",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "google-analytics.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "heuristic_candidate"
+    },
+    {
+     "item": "google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "i.ytimg.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "i3.ytimg.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "localhost",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "medium.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "miro.medium.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "opengraph.githubassets.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "pagead2.googlesyndication.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "plus.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "policies.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "r.android.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "services.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "ssl-static.libsyn.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "support.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "user.home",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "heuristic_candidate"
+    },
+    {
+     "item": "www.example.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "www.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "www.googleadservices.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "www.googleapis.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "www.gstatic.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "www.nowinandroid.apps.samples.google.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "www.youtube.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "youtrack.jetbrains.com",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "youtu.be",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    }
+   ],
+   "note": "a runtime host may belong to another app, the system or a component outside the supplied files (the capture proxy is device-wide); a static host may be unused, conditional or built from parts; exact URL strings are not APIs"
+  },
+  "library_storage_vs_runtime_storage": {
+   "basis": "storage snapshot names matched against the library signatures' storage patterns",
+   "items": [
+    {
+     "item": "AndroidX Core / AppCompat",
+     "state": "static_only",
+     "static_confidence": "corroborated",
+     "storage_patterns": 0
+    },
+    {
+     "item": "AndroidX Activity / Fragment",
+     "state": "static_only",
+     "static_confidence": "corroborated",
+     "storage_patterns": 0
+    },
+    {
+     "item": "AndroidX Lifecycle",
+     "state": "static_only",
+     "static_confidence": "corroborated",
+     "storage_patterns": 0
+    },
+    {
+     "item": "AndroidX Room",
+     "state": "static_and_runtime",
+     "static_confidence": "corroborated",
+     "storage_patterns": 1
+    },
+    {
+     "item": "AndroidX WorkManager",
+     "state": "static_and_runtime",
+     "static_confidence": "corroborated",
+     "storage_patterns": 2
+    },
+    {
+     "item": "AndroidX DataStore",
+     "state": "static_and_runtime",
+     "static_confidence": "corroborated",
+     "storage_patterns": 1
+    },
+    {
+     "item": "AndroidX Compose UI",
+     "state": "static_only",
+     "static_confidence": "corroborated",
+     "storage_patterns": 0
+    },
+    {
+     "item": "AndroidX Startup / ProfileInstaller",
+     "state": "static_and_runtime",
+     "static_confidence": "corroborated",
+     "storage_patterns": 1
+    },
+    {
+     "item": "AndroidX Graphics Path",
+     "state": "static_only",
+     "static_confidence": "corroborated",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Kotlin standard library",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Kotlinx coroutines",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Kotlinx serialization / datetime",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "OkHttp / Okio",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Retrofit",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Coil / Glide / Picasso",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Dagger / Hilt / javax.inject",
+     "state": "static_only",
+     "static_confidence": "corroborated",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Firebase Crashlytics",
+     "state": "static_and_runtime",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 1
+    },
+    {
+     "item": "Firebase Analytics / Google Analytics",
+     "state": "static_and_runtime",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 1
+    },
+    {
+     "item": "Firebase Performance",
+     "state": "static_and_runtime",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 2
+    },
+    {
+     "item": "Firebase Installations / Sessions / Heartbeat",
+     "state": "static_and_runtime",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 3
+    },
+    {
+     "item": "Firebase Remote Config",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Firebase core / components",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Google Play services (gms, all components)",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    },
+    {
+     "item": "Google Data Transport",
+     "state": "static_and_runtime",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 1
+    },
+    {
+     "item": "Protocol Buffers",
+     "state": "static_only",
+     "static_confidence": "prefix_only",
+     "storage_patterns": 0
+    }
+   ],
+   "note": "a name match shows a storage artifact consistent with the library; not proof"
+  },
+  "paths_vs_runtime_endpoints": {
+   "basis": "network record NW-4669c1d4 (observed endpoints of the API inventory)",
+   "items": [
+    {
+     "item": "/-9MiK78CFMLM/YQFurOq9AII/AAAAAAAAQ1A/{}/{}/{}.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/-FUmVUPThX8",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/-P4S1eEhqouE/YaaFy_bGD1I/AAAAAAAARNA/{}/s0/image1.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/-fJ6poHQrjM",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/1ANt65eoNhQ",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/Kotlin/kotlinx-datetime/issues",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/Kotlin/kotlinx-datetime/issues/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/Kotlin/llvm-project",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/NAOOOI",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/Z6iFhczA3NY",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/ZARz0pjm5YM",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/a",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/androiddevelopers/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/appstate",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/datastoremobile",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/drive",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/drive.appdata",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/drive.apps",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/drive.file",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/games",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/games.firstparty",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/games_lite",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/plus.login",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/plus.me",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/userinfo.email",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/auth/userinfo.profile",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/buildbot/tmp/crtbrand-03f109.o",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "exact_path_string"
+    },
+    {
+     "item": "/compose-feedback",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/devrel-devsite/prod/{}/android/images/lockup.svg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/docs/analytics",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/docs/android/kotlin-migration",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/docs/crashlytics/get-started",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/fb/forms/privacysandbox/fb/forms/getlogo/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/foryou",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/foryou/{linkedNewsResourceId",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/googlemaps/android-maps-compose",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/googleplay/thread/{}/dark-theme-test-now-included-in-pre-launch-report",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/a/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/241588700__38488906__148018.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/Android-KeyAttestation-Header.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/Android-New-policy-update-to-strengthen-Google-Play-soci",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/Android-using-performance-class-to-optimize-user-experie",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/{}.jpeg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/s1600/{}.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/w640-h190/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/w640-h192/Kotlin%20Header.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/w681-h202/{}.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/231491533__37260715__148018.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/AD%20Blog%20Social.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/Android-GoogleIOSpotlightPrivacyAndSecuri",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/Android-discountinuing-kotlin-synthetics-",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/Android-io-spotlight-modern-android-devel",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/Android-whats-new-with-android-for-cars",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/Android13_dpp.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/Compose%20Camp%203.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/WhasNewinPixelDevices_Social.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/image1.gif",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/image3.gif",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/image3.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/image4.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/unnamed%20%2816%29.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/unnamed.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/unnamed_%281%29.png.jpeg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/{}.0",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/{}.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/img/b/R29vZ2xl/{}/{}/{}.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/issue/KT-46465",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/issue/KT-55980",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/issue/KT-67202",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/k9Pdgiugleg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*1CDepdsU40_03H5K.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*1hkxEoydoX8GzK9N",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*8wsdb7Z7QxT1d4lM",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*ROW1i16idpH-rHO-.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*Tztd-PrhMpbWTXGC",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*WkRft2aAKv19MoIm.jpeg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*bux1xKYcB3A9pBFx",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*dIXjHF8_-47CvYTb.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*gfm9zG95iVoEX5Gu",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*qdkZp112bKTGtQIN",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/0*tgTI6u6xZZFHhvSc.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/{}.jpeg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/max/{}/{}.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/nia-app-feedback",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/p/assets/{}/{}/d/b/{}/{}.png",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/p/assets/{}/{}/e/{}/{}/ADB_188_Android_13.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/pagead/conversion/app/deeplink",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/pagead/gen_204",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/privacy",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/s",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/s/d",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/search",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/show/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/spi/v2/platforms/android/gmp/{}/settings",
+     "runtime_methods": [
+      "GET"
+     ],
+     "state": "static_and_runtime",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/support",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/support/guides/disable-analytics",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/support/privacy/init-options",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/toolchain/clang",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/toolchain/lld",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/toolchain/llvm",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/toolchain/llvm-project",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Wear.svg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/v0/b/now-in-android.appspot.com/o/{}.svg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/v1/projects/{}/namespaces/{}:fetch",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/v1/projects/{}/namespaces/{}:streamFetchInvalidations",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/-FUmVUPThX8/hqdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/-Fa99hpUsdk/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/-fJ6poHQrjM/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/07NUULjEJ5A/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/1ANt65eoNhQ/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/1ZOQ_-XPSv8/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/2gTCghy-dU4/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/2rtLdF9UFqg/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/4UXJTeb9Khg/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/6LsaP6oKxMY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/6vXZcg9g_Mo/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/8SFfffaB0CU/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/8gGXwOxHQjk/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/Ba70zmFZgk0/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/DYdHLqLVspY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/EOQB8PTLkpY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/EQ_btxhpRzU/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/GyglHvJ6LMY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/H6UxTnghkMw/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/HB_r9wn49Gc/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/Hw0Jeq42FNU/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/IRiEcVfJJko/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/MPwf5DklKp0/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/NKz5oT6kXI4/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/O0UwUF2DgQc/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/OAxJ2kWG4ZI/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/OE-tDh3d1F4/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/OYy41ceW59s/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/PMMY23F0CFg/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/RFv8GkLd5OY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/S10ci36lBJ4/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/SB4QlngQQW0/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/UvMIswgsJF8/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/VJItLXb7_V8/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/WL9h46CymlU/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/XtImpP23uhE/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/Z6iFhczA3NY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/ZARz0pjm5YM/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/_1yRVwhEv5I/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/_2BtE1P6MPE/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/cfak1jDKM_4/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/fodD6UHjLmw/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/gIhjCh3U88I/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/gb55CjH7NHY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/hY1HH-9efkg/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/hhdVMLG5Y10/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/j9VRzvDhTO0/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/k9Pdgiugleg/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/kyH01Lg4G1E/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/l0iBPh7k_HQ/hqdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/lwGtp0Yr0PE/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/m2gTnT2kCRQ/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/n8mubjwEVxQ/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/opGkUl8C-HM/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/p9VR8KbmzEE/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/pQdzFbmlvOo/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/pvdqeIM6mh0/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/r5AseKQh2ZE/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/t1_8WSEguDY/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/tG6hiQNMLmE/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/wq3Et-D9P5Y/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/vi/xghjqgj4peA/maxresdefault.jpg",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/watch",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/googlemaps/android-maps-compose",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/GGDS-recap-blog.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/airbnb-uses-jetpack-compose.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/android-dev-summit.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/announcing-compose-for-wear-os-beta.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/announcing-cross-device-SDK-Developer-Preview-for-Android.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/announcing-glance-tiles-for-wear-os.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/announcing-jetpack-glance-alpha-for-app.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/announcing-new-guide-to-android-app-modularization.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/architecture-mad-skills-series-wrap-up.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/building-apps-for-android-automotive-os.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/develop-watch-faces-with-stable-jetpack.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/developer-powered-cts-cts-d.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/discontinuing-kotlin-synthetics-for-views.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/expanding-plays-target-level-api-requirements-to-strengthen-user-security.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/first-preview-privacy-sandbox-android.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/googleplaygames.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/helping-users-discover-apps-for-all-their-devices-from-their-phone.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/helping-users-discover-quality-apps-on.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/implementing-dynamic-color-lessons-from.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/improving-app-performance-with-baseline.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/independent-versioning-of-Jetpack-Compose-libraries.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/introducing-health-connect.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/io22-spotlights-mad.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/jetpack-datastore-wrap-up.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/learn-jetpack-compose-at-compose-camp-near-you.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/material-you-coming-to-more-android.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/monitor-your-deep-links-in-one-place.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/new-android-basics-with-compose-course.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/new-google-play-sdk-index.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/notes-from-google-play-making-play-work.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/now-in-android-sample-app-alpha.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/play-developer-reporting-API.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/play-time-with-jetpack-compose.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/precise-improvements-how-tiktok-enhanced-its-social-experience-on-android.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/prepare-your-app-to-support-predictive-back-gestures.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/privacy-and-security-direction.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/rebuilding-our-guide-to-app-architecture.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/smule-adopts-googles-oboe-to-improve.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/the-new-google-pixel-watch-is-here.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/upgrading-android-attestation-remote.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/using-performance-class-to-optimize.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/wear-os-tiles-material-library-build-tiles-fast.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/whats-new-in-google-play.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/whats-new-in-jetpack-compose.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/whats-new-with-android-for-cars.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/whats-new-with-google-tv-android-tv-os.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "/{}/{}/{}.html",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "path_of_exact_url"
+    },
+    {
+     "item": "https://{}/{}/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "inferred_pattern"
+    },
+    {
+     "item": "/v1/projects/abc/installations",
+     "runtime_methods": [
+      "POST"
+     ],
+     "state": "runtime_only",
+     "static_basis": null
+    }
+   ],
+   "note": "path-level correspondence only: a static path string carries no host or method; a match shows that the path text exists in the APK and was requested at runtime, not that this code made the request"
+  },
+  "permissions_vs_permission_inventory": {
+   "basis": "permission inventory (me.permissions); it records the package name only, so the build comes from the identity above",
+   "items": [
+    {
+     "item": "android.permission.ACCESS_NETWORK_STATE",
+     "runtime_state": "granted",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.FOREGROUND_SERVICE",
+     "runtime_state": "granted",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.INTERNET",
+     "runtime_state": "granted",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.POST_NOTIFICATIONS",
+     "runtime_state": "not_granted_or_unreported",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.RECEIVE_BOOT_COMPLETED",
+     "runtime_state": "granted",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.WAKE_LOCK",
+     "runtime_state": "granted",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+     "runtime_state": "not_granted_or_unreported",
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "com.google.samples.apps.nowinandroid.demo.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+     "runtime_state": "granted",
+     "state": "static_and_runtime"
+    }
+   ]
+  },
+  "permissions_vs_platform_inventory": {
+   "items": [
+    {
+     "item": "android.permission.ACCESS_NETWORK_STATE",
+     "runtime_granted": true,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.FOREGROUND_SERVICE",
+     "runtime_granted": true,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.INTERNET",
+     "runtime_granted": true,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.POST_NOTIFICATIONS",
+     "runtime_granted": false,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.RECEIVE_BOOT_COMPLETED",
+     "runtime_granted": true,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "android.permission.WAKE_LOCK",
+     "runtime_granted": true,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+     "runtime_granted": null,
+     "state": "static_and_runtime"
+    },
+    {
+     "item": "com.google.samples.apps.nowinandroid.demo.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+     "runtime_granted": true,
+     "state": "static_and_runtime"
+    }
+   ]
+  },
+  "version": {
+   "runtime": {
+    "target_sdk": 36,
+    "version_code": 8,
+    "version_name": "0.1.2"
+   },
+   "static": {
+    "target_sdk": 36,
+    "version_code": 8,
+    "version_name": "0.1.2"
+   }
+  }
+ }
+}

@@ -1,0 +1,2538 @@
+{
+ "schema": "me.storage-persistence/1",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "policy": "storage-change-classes.generic.json",
+ "final_outcome_by_category": {
+  "volatile_cache": {
+   "persisted_unchanged": 25
+  },
+  "background_telemetry": {
+   "persisted_unchanged": 37,
+   "removed": 2
+  },
+  "app_state_candidate": {
+   "persisted_unchanged": 22
+  },
+  "database_sidecar": {
+   "persisted_unchanged": 2
+  }
+ },
+ "snapshots": [
+  {
+   "label": "A0-baseline-stopped",
+   "completeness": "complete"
+  },
+  {
+   "label": "A1-running-after-launch",
+   "completeness": "complete"
+  },
+  {
+   "label": "A2-after-force-stop",
+   "completeness": "complete"
+  },
+  {
+   "label": "A3-running-after-restart",
+   "completeness": "complete"
+  },
+  {
+   "label": "A2b-after-force-stop-repeat",
+   "completeness": "complete"
+  }
+ ],
+ "transitions": [
+  "action:launch",
+  "force_stop",
+  "restart",
+  "force_stop"
+ ],
+ "items": [
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/0ecfa90cfb27ba665df0b8ce5cde18a2ff8677fdb0ea23a59c372a30208e5068.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/0ecfa90cfb27ba665df0b8ce5cde18a2ff8677fdb0ea23a59c372a30208e5068.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/2216cf57f515bfb71c6dfa514829591c8c78db496eeccbff4b46342638b57be9.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/2216cf57f515bfb71c6dfa514829591c8c78db496eeccbff4b46342638b57be9.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/2ef476b88313a7afa87fa8d42d4239088e8a7637f2764b087b703fdf74bdbf8f.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/2ef476b88313a7afa87fa8d42d4239088e8a7637f2764b087b703fdf74bdbf8f.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/3c11ec461ab0c28cad670af6f867447570f4ae3940559fc68754da3bf5b0aaca.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/3c11ec461ab0c28cad670af6f867447570f4ae3940559fc68754da3bf5b0aaca.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/8ffcd63a1afa87e271e902c98d2d0083a199d662b1acfd8faec02bceded182f4.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/8ffcd63a1afa87e271e902c98d2d0083a199d662b1acfd8faec02bceded182f4.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/97a87e37188469f797149c0d9d50d9a4e4674f3285bc2c578a094f919e675cde.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/97a87e37188469f797149c0d9d50d9a4e4674f3285bc2c578a094f919e675cde.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/98c5afbcc1ecd39b882954ad8d01ef5486b5028add15245506a5510edb186ddb.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/98c5afbcc1ecd39b882954ad8d01ef5486b5028add15245506a5510edb186ddb.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/a7974734bc356268ad8005214ddd3cf2149e7e7c72764fe381fc48b3adb87ee0.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/a7974734bc356268ad8005214ddd3cf2149e7e7c72764fe381fc48b3adb87ee0.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/c7abf14f63260337c4e0b27d9f547f2244d4fbf517b7ee9ce9ad9173d6d25f1d.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/c7abf14f63260337c4e0b27d9f547f2244d4fbf517b7ee9ce9ad9173d6d25f1d.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/cba43716c2f7e0f5eb025f52c76e93f31f542d791dc0b2c4f02684527c236709.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/cba43716c2f7e0f5eb025f52c76e93f31f542d791dc0b2c4f02684527c236709.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/e32e2a2077f0818f4cb6b6d23cd548614d6bb0efaab08fd96a1a8ca7fa947557.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/e32e2a2077f0818f4cb6b6d23cd548614d6bb0efaab08fd96a1a8ca7fa947557.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/fecb2eb1055c705122c19b715392190127fec2e427e1d347a8609858ae370a0f.0",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/fecb2eb1055c705122c19b715392190127fec2e427e1d347a8609858ae370a0f.1",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "cache/image_cache/journal",
+   "category": "volatile_cache",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "databases/nia-database",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "databases/nia-database-shm",
+   "category": "database_sidecar",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "databases/nia-database-wal",
+   "category": "database_sidecar",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B04045A01C90001185FF2F7664FEECC/report",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "removed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "removed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "removed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "removed"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "files/PersistedInstallation.W0RFRkFVTFRd+WW91cjpBcHA6SWQ.json",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "files/datastore/firebase_session_Y29tLmdvb2dsZS5zYW1wbGVzLmFwcHMubm93aW5hbmRyb2lkLmRlbW8uZGVidWc=_data.preferences_pb",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "files/datastore/user_preferences.pb",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "files/profileInstalled",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb-shm",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb-wal",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "shared_prefs/com.google.android.gms.measurement.prefs.xml",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "shared_prefs/com.google.firebase.crashlytics.xml",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "file",
+   "area": "internal",
+   "item": "shared_prefs/frc_Your:App:Id_fireperf_settings.xml",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "files/datastore/firebase_session_Y29tLmdvb2dsZS5zYW1wbGVzLmFwcHMubm93aW5hbmRyb2lkLmRlbW8uZGVidWc=_data.preferences_pb#session_id",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml#fire-count",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml#fire-global",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml#last-used-date",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml#{name:8082c982ec79}",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "removed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "removed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "removed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "removed"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.android.gms.measurement.prefs.xml#allow_remote_dynamite",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.android.gms.measurement.prefs.xml#app_backgrounded",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.android.gms.measurement.prefs.xml#first_open_time",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.android.gms.measurement.prefs.xml#has_been_opened",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.android.gms.measurement.prefs.xml#use_service",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.firebase.crashlytics.xml#crashlytics.installation.id",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/com.google.firebase.crashlytics.xml#firebase.installation.id",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "pref",
+   "area": "internal",
+   "item": "shared_prefs/frc_Your:App:Id_fireperf_settings.xml#last_fetch_status",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#android_metadata",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#event_metadata",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#event_payloads",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#events",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#global_log_event_state",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#log_event_dropped",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/com.google.android.datatransport.events#transport_contexts",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#android_metadata",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#newsResourcesFts",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#newsResourcesFts_content",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#newsResourcesFts_docsize",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#newsResourcesFts_segdir",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#newsResourcesFts_segments",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#newsResourcesFts_stat",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#news_resources",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#news_resources_topics",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#recentSearchQueries",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#room_master_table",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topics",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topicsFts",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topicsFts_content",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topicsFts_docsize",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topicsFts_segdir",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_changed"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topicsFts_segments",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "databases/nia-database#topicsFts_stat",
+   "category": "app_state_candidate",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#Dependency",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#Preference",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#SystemIdInfo",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#WorkName",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#WorkProgress",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#WorkSpec",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#WorkTag",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#android_metadata",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  },
+  {
+   "kind": "table",
+   "area": "internal",
+   "item": "no_backup/androidx.work.workdb#room_master_table",
+   "category": "background_telemetry",
+   "across": [
+    {
+     "after_transition": "action:launch",
+     "to_snapshot": "A1-running-after-launch",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2-after-force-stop",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "restart",
+     "to_snapshot": "A3-running-after-restart",
+     "outcome": "persisted_unchanged"
+    },
+    {
+     "after_transition": "force_stop",
+     "to_snapshot": "A2b-after-force-stop-repeat",
+     "outcome": "persisted_unchanged"
+    }
+   ]
+  }
+ ],
+ "summary_by_transition": {
+  "action": {
+   "persisted_unchanged": 65,
+   "persisted_changed": 21,
+   "removed": 2
+  },
+  "force_stop": {
+   "persisted_unchanged": 155,
+   "persisted_changed": 17,
+   "removed": 4
+  },
+  "restart": {
+   "persisted_unchanged": 66,
+   "persisted_changed": 20,
+   "removed": 2
+  }
+ },
+ "references": [],
+ "evidence_completeness": {
+  "state": "complete",
+  "notes": []
+ },
+ "interpretation": "Persistence is what the snapshots show after the stated transitions; a transition that was not performed is not tested. `unknown` means the later snapshot could not show the item.",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host)."
+}

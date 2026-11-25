@@ -1,0 +1,131 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261028T073350-e812794f",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-28T07:33:50-0400",
+ "finished_at": "2026-10-28T07:35:18-0400",
+ "status": "partial",
+ "termination_reason": "recovery_failed",
+ "errors": [],
+ "engine": "appium",
+ "authorized": true,
+ "target": {
+  "package": "com.wdiodemoapp",
+  "activity": "com.wdiodemoapp.MainActivity"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "settle_seconds": 1.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase4b-continuation-20261027-084147/runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "appium",
+  "props": {
+   "ro.build.version.release": "10",
+   "ro.build.version.sdk": "29",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "Android SDK built for x86_64"
+  }
+ },
+ "counts": {
+  "states": 1,
+  "actions_attempted": 1,
+  "actions_skipped": 15,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "skipped_destructive": 10,
+   "failed": 1,
+   "skipped_unrestorable": 5
+  },
+  "backtracks": 0,
+  "restores": 2,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "recovery_failed",
+   "detail": "could not return before A0011: {'method': 'replay', 'back_presses': 6, 'ok': False, 'reason': 'the root screen could not be reached'}"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 3,
+  "containers_scanned": 1,
+  "unresolved_coverage": 1,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 1,
+  "retries": 1,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 5,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 2,
+   "back_presses": 8,
+   "replays": 2,
+   "app_exits": 7,
+   "activations": 6
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3"
+ },
+ "strategy": "family",
+ "exploration_settings": {
+  "auto_scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "policy": {
+   "file": "setup/policies/com.wdiodemoapp.json",
+   "target": "com.wdiodemoapp",
+   "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+   "dialog_actions": null
+  },
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "resume_from": null
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "schema": "me.storage-diff/1",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "before": {
+  "label": "B1-before-following",
+  "series": "nia-p10b-20261124",
+  "completeness": "complete"
+ },
+ "after": {
+  "label": "B3-after-unfollow-confirmed",
+  "series": "nia-p10b-20261124",
+  "completeness": "complete"
+ },
+ "references": [
+  {
+   "kind": "action",
+   "id": "A0002",
+   "source": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "resolved": true,
+   "detail": "actions/actions.jsonl in the run"
+  },
+  {
+   "kind": "action",
+   "id": "A0003",
+   "source": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "resolved": true,
+   "detail": "actions/actions.jsonl in the run"
+  }
+ ],
+ "files": {
+  "added": [],
+  "removed": [],
+  "changed": [
+   {
+    "area": "internal",
+    "path": "databases/com.google.android.datatransport.events",
+    "class": "sqlite_db",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "background_telemetry"
+   },
+   {
+    "area": "internal",
+    "path": "databases/com.google.android.datatransport.events-journal",
+    "class": "sqlite_sidecar",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "background_telemetry"
+   },
+   {
+    "area": "internal",
+    "path": "files/datastore",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   },
+   {
+    "area": "internal",
+    "path": "files/datastore/user_preferences.pb",
+    "class": "datastore",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "timestamp_only"
+   },
+   {
+    "area": "internal",
+    "path": "shared_prefs",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   },
+   {
+    "area": "internal",
+    "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+    "class": "shared_preferences",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "background_telemetry"
+   }
+  ]
+ },
+ "databases": [],
+ "preferences": [
+  {
+   "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "keys_added": [],
+   "keys_removed": [],
+   "type_changed": [],
+   "value_changed": [
+    "fire-global"
+   ],
+   "category": "background_telemetry"
+  }
+ ],
+ "policy": "storage-change-classes.generic.json",
+ "counts_by_category": {
+  "background_telemetry": 4,
+  "directory_metadata": 2,
+  "timestamp_only": 1
+ },
+ "counts": {
+  "files_added": 0,
+  "files_removed": 0,
+  "files_changed": 6,
+  "files_changed_outside_volatile_areas": 6,
+  "databases_changed": 0,
+  "preference_files_changed": 1
+ },
+ "evidence_completeness": {
+  "state": "complete",
+  "notes": []
+ },
+ "interpretation": "A change between two snapshots shows what differs, not which action caused it; link the diff to the workflow, state or action that was exercised (references).",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host)."
+}

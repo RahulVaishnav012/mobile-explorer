@@ -1,0 +1,199 @@
+{
+ "schema": "me.state/2",
+ "id": "S0006",
+ "family": "d3d1452fb6dd4641",
+ "fingerprint": "d3d1452fb6dd4641",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "d3d1452fb6dd4641"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+ "depth": 4,
+ "parent": "S0005",
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "searchTextField",
+   "text": "",
+   "label": "Search",
+   "desc": "",
+   "bounds": [
+    176,
+    110,
+    1036,
+    264
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "99898392f3"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "",
+   "text": "",
+   "label": "Back",
+   "desc": "",
+   "bounds": [
+    0,
+    121,
+    132,
+    253
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "4aadfb6efc"
+  }
+ ],
+ "captures": [
+  "C0008"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "fc1bf61625d551b2",
+  "l2": "93f8ab2447a7b7fc",
+  "l3": "d2ec2a731d8d9f6b",
+  "content_outside": "2c4b157437297c55",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "451a15cbd17639a0",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0006.png",
+ "hierarchy": "hierarchy/S0006.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "5324d1a93c8a2910",
+   "label": "Search",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "text input is off (no input policy)",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "5324d1a93c8a2910",
+    "class": "android.widget.EditText",
+    "resource_id": "searchTextField",
+    "text": "",
+    "label": "Search",
+    "desc": "",
+    "bounds": [
+     176,
+     110,
+     1036,
+     264
+    ]
+   },
+   "base": "5324d1a93c8a2910",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "91d9ded3c933434a",
+   "label": "Back",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "91d9ded3c933434a",
+    "class": "android.view.View",
+    "resource_id": "",
+    "text": "",
+    "label": "Back",
+    "desc": "",
+    "bounds": [
+     0,
+     121,
+     132,
+     253
+    ]
+   },
+   "base": "91d9ded3c933434a",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0006",
+   "to": "S0007",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "arrival": "observed_without_a_recorded_action",
+ "path": null
+}

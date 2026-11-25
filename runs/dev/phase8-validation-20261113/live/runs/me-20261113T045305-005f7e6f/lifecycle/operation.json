@@ -1,0 +1,70 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-fixture-authlab-20261113/lifecycle/apk"
+ },
+ "pre_state": null,
+ "result": {
+  "apk_set_dir": "/home/kali/.me-runs/me-fixture-authlab-20261113/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-fixture-authlab-20261113/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 16809,
+     "sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996",
+     "zip_ok": true,
+     "package": "me.fixture.authlab",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": null,
+     "launchable_activity": "me.fixture.authlab.MainActivity",
+     "permissions": [],
+     "target_sdk": 29,
+     "signature_verified": true,
+     "signer_sha256": [
+      "0b74d1fdd5bb493c5a91d4db4b639d3569a951698495108ddd1634e16cef2ceb"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "me.fixture.authlab",
+   "version_code": 1,
+   "version_name": "1.0",
+   "launchable_activity": "me.fixture.authlab.MainActivity",
+   "signer_sha256": [
+    "0b74d1fdd5bb493c5a91d4db4b639d3569a951698495108ddd1634e16cef2ceb"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.79
+  }
+ ],
+ "checks": [
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.authlab",
+   "observed": "me.fixture.authlab",
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

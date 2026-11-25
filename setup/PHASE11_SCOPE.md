@@ -1,0 +1,82 @@
+# Phase 11 scope and traceability: Static APK Analysis
+
+Status: **IN_PROGRESS** since 2026-11-24 (owner approval of the implementation scope, DEC-115; keep IN_PROGRESS, do not start Phase 12, do not mark COMPLETE without approval). Proposal: `setup/PHASE11_PROPOSAL.md`. WTCrew (`com.crewhubapp`) is excluded from static analysis and testing; its APK and its runtime records were not used. Dev evidence: `runs/dev/phase11-static-20261124/`.
+
+## 1. Owner decisions applied (2026-11-24)
+Existing installed tools first, no downloads, no new decompilers or installations. An existing DEX string extractor instead of a custom parser (so `baksmali list strings`, validated against the independent `dexdump -s`); apktool only where it materially helps (it did not: aapt2 decodes the manifest, the resource table and binary XML). Exact observed references kept apart from inferred patterns; URLs are not APIs, package prefixes are not verified dependencies; static-only never means unused, runtime-only never means absent. Static and runtime must be shown to refer to the same build or the comparison is qualified or not comparable; splits are analysed or reported as missing coverage. Values are masked; metadata sensitivity warnings stay. Read-only analysis of our fixtures and the demo build and comparison with their existing runtime evidence; no app is launched.
+
+## 2. Requirement to evidence
+| Original roadmap item | Implementation | Evidence | Open |
+|---|---|---|---|
+| Package and version | per-file identity, sha256, signer, zip integrity (`me_static_scan`: aapt2 badging, apksigner, zipfile) | F1; 4 real APKs; the demo build's hash `5a3ac7e9...` and signer `c09c11f0...` equal the Phase 6 inventory's | signer needs apksigner (recorded as unavailable otherwise) |
+| Manifest, permissions, components, intent filters | the Phase 6 parser reused (`me_platform.parse_manifest`); components with line references; meta-data shapes; network-security config (cleartext flags, domains, pin-set presence) | F2; ground truth: fixture SOURCE manifests equal the inventories (3 of 3); demo build 32 components and 8 permissions equal the platform inventory (61 comparison items agree) | merged manifest only; split manifests counted, not merged |
+| Resource and asset inventory, supported configuration decoding | zip classes, `aapt2 dump resources` (default-config string values by NAME and SHAPE, counts by type), `res/xml` network-security config, text assets scanned | F5; demo build 6 configuration keys (placeholder-shaped values, never printed), 2 assets | superseded by section 6 (all configurations, binary assets string-scanned) |
+| DEX and native string references with limitations | baksmali string table and defined classes; dexdump `-s` independent check; `strings` for native libraries; exact URLs, exact path strings, inferred endpoint patterns, heuristic host and IP candidates kept apart | F3, F4; independent check: demo build 15 of 15 DEX files, 411,816 strings, 385,815 printable strings compared, 0 mismatches; fixtures 177, 144 and 310 strings, 0 mismatches; netlab source string literals equal the extracted URLs and paths | custom parser not needed; Hermes, Flutter and packed code only string-scanned |
+| Libraries and dependencies (evidence-based, external generic signatures) | `setup/policies/static-library-signatures.generic.json` (47 generic entries after the expanded run); labels `corroborated`, `version_file_only`, `native_library_only`, `prefix_only`; unmatched version files, native libraries and class groups listed | F6; demo build 25 identified (10 corroborated by class prefix plus version file or native library, 15 prefix-only), 44 version files and 4,021 of 43,272 classes in short-name groups listed as unmatched or hinted | the signature list is small; a candidate is never a verified dependency |
+| Source reference per observation | `{apk, kind, entry, locator, digest}`; digest of the observed text, locator an index, line or offset | F7; `refs-check`: fixtures 13, 1 and 1 of 15 references resolved (all), (first run) demo build 120 of 375 checked, all 120 resolved, 0 unresolved, 255 NOT checked (a spread sample: first of each kind, then evenly spaced); superseded by section 6, where every reference was checked; wrong digests, locators, entries, files and kinds do not resolve and their reasons carry no content | superseded: section 6 checks every reference (`--all`) |
+| Static-versus-runtime comparison | identity gate first (`verified_same_build`, qualified forms, `different_build`, `package_mismatch`, `unknown`), split coverage, states `static_and_runtime`, `static_only`, `runtime_only`, `not_comparable`; sections for components, permissions, version, activities, hosts, paths, library storage | F8; demo build `verified_same_build` (hash and signer), coverage `complete_as_supplied` (1 APK path, 1 file), 61 items in both, 285 static-only, 1 runtime-only; netlab `qualified_package_name_only` (its runtime records carry no build identity), 3 in both, 5 static-only, 2 runtime-only; the demo APK against the netlab record is refused as `package_mismatch` | qualified comparisons are only as good as their stated basis; no real multi-split app was available |
+| Reports, validation, evidence integrity | `report.md`, counts-only `summary.json`, `integrity.json` hashes, `static validate` (structure, masking, source references, no "unused" claims), sealed run for `static-analyze` | F9, F11; the host operation ran (non-mutating steps only) and its run was sealed | outputs are not claimed safe to share |
+
+## 3. What the real analyses showed (facts, not claims about use)
+- **Demo build** (one `base.apk`, 36 MB, 15 DEX files, 8 native files, no network-security config): 228 exact URL strings, most of them content links inside the app's demo data (video, blog and image hosts), which are strings in the APK and not APIs; Firebase hosts appear as strings (Crashlytics settings, Installations, Analytics); the runtime comparison matched the Crashlytics settings host and path pattern and the Firebase Installations host, while the Installations path (`/v1/projects/.../installations`) was `runtime_only`: it is probably assembled at run time, which static strings do not show. A single exact path string and one inferred pattern were found. All other static hosts are `static_only`: not seen in that capture, which says nothing about use.
+- **Netlab fixture**: manifest, network-security config (cleartext allowed only for `netlab.test` and `127.0.0.1`, user trust anchors), three exact URL strings and the exact path strings equal the fixture's source; the runtime-only entries are Chrome and Google client traffic captured by the device-wide proxy, labelled `runtime_only`, not "absent".
+- **State and auth fixtures**: no permission, URL or library; manifests equal their sources.
+
+## 4. Honest notes
+- I did not write down predictions for the demo build's comparison before running it (the proposal said I would); the fixtures' expectations come from independent source parsing (`ground_truth_check.py`), not from my tool.
+- The demo build's analysis ran locally on a copy of the installed APK (hash equal to the device's); the host operation `static-analyze` ran on the netlab fixture's APK set on the execution host. Both use the same scanner.
+- apktool was not used and is not needed for what is supported; no decompiler was used.
+- Two defects found by real use and fixed: a format string such as `https://%s/...` was recorded as a host (now an inferred pattern), and static path patterns with placeholders did not match concrete runtime paths (segment-wise matching now).
+- Unsigned or invalid APK signatures are a finding (recorded in the limitations), not a scan failure.
+
+## 5. Remaining gaps
+No application with real split APKs was analysed (the split logic is covered by synthetic tests and the coverage statement); production apps other than the demo build, packed or encrypted APKs, and Hermes or Flutter bundles are untested; the library signature file is small; (see section 6 for the current boundaries); the comparison with runtime records that carry no build identity is at most qualified; and extracted names, hosts and paths can be sensitive (not claimed safe to share). Phase 11 is not marked COMPLETE.
+
+## 6. Expanded validation after the owner's compatibility request (2026-11-24, Phase 11 stays IN_PROGRESS)
+Authorization used: read-only static analysis of two owner-supplied APKs found on the host (`~/Downloads`; copies in `runs/dev/phase11-static-20261124/10-real-apks/00-inputs/`). Identity came from aapt2 and apksigner, not the file names; both builds' sha256 equal the APKs installed on the emulator (read-only survey). No installation, launch, permission change, data clear or runtime exploration. WTCrew and its evidence were not used. Expectations were written from independent tool output BEFORE the analysis (`10-real-apks/expectations/EXPECTATIONS.md`), and the first run confirmed three predicted gaps (Flutter not detected, root-level version files missed, default-only resources); all three were fixed in application-independent code.
+
+### 6.1 Real applications (one base APK each; static analysis only)
+| | InjuredAndroid | noor_academy (com.example.noor) |
+|---|---|---|
+| Signing | v1+v2 verified, 1 signer | v2 only, 1 signer |
+| Manifest | 35 components (31 activities, 2 providers, 1 receiver, 1 service), 5 permissions, 7 meta-data, network-security config resolved and decoded (cleartext allowed in the base configuration, no domain rules) | 7 components, 4 permissions (1 declared), uses-library entries, no network-security config |
+| Resources | 6 XML resources, 86 string-value configurations scanned (URL-bearing values only in the default configuration), 16 config keys (name, shape, length only) | 2 XML resources found only through the resource table (shortened paths `res/gX.xml`), 86 configurations, 0 config keys |
+| Code and native | 1 DEX (21,985 strings; dexdump independent check: 0 mismatches), 12 native files in 3 ABIs | 1 DEX (16,884 strings; 0 mismatches), 5 native files |
+| Bundle | Flutter detected (engine, app snapshot and flutter_assets; app strings are only string-scanned) | Flutter detected, same limits |
+| Libraries | 12 identified (9 corroborated, 2 prefix-only, 1 version-file-only); version files at the archive root were missed before and are now read | 9 (6, 1, 2) |
+| References | 50 exact URLs (dex, licence notice assets, native libraries, one resource), grouped by source class so engine and licence URLs are separate from application strings | 37 exact URLs (dex, native, assets), one exact path string |
+Results matched the written expectations except where a listed gap was predicted. React Native Hermes, Cordova, Unity and Xamarin detection exists and is tested only on synthetic archives; no real app with those formats was available, so they are untested on real apps.
+
+### 6.2 Real split APK validation: not possible with the installed set
+The read-only survey found no installed package with more than one APK file. No synthetic substitute was presented as real validation. Needed from the owner: an application delivered as a split set (a base APK plus `split_config.*` and/or feature splits) obtained from a trusted source (the vendor's own signed bundle, or the owner's own build, for example with bundletool for a device specification), installed on the emulator by the owner with `adb install-multiple`, after which `apk-info --from-installed` collects the complete set. Installed-path discovery cannot establish: feature modules not installed or on demand, configuration splits for other devices, asset packs, other users or profiles, instant modules, expansion files, or later updates. Split handling stays covered by synthetic tests and the explicit coverage statement only.
+
+### 6.3 Resource coverage (original requirement: resources and supported configuration decoding)
+Before: only the default configuration was read. Now: string values in every configuration with a `config` field and a configuration-aware source reference; XML resources discovered through the resource table (so shortened paths work), including configuration-specific files; raw resources and assets scanned. Boundary, stated in the inventory: plurals, arrays, styles, attributes and other value types are counted but not decoded; compiled XML other than the manifest, network-security config and listed XML is not walked; no multilingual product support was added. Finding for these two apps: the default-only restriction omitted nothing here (alternate configurations carried no URL or key values), but it would have in general.
+
+### 6.4 Source references: exact meaning of the earlier figure and the new result
+Earlier "120 of 375": 120 checked, 120 resolved, 0 unresolved, 255 not checked (a spread sample; kinds: asset text 70, dex string 20, manifest 22, native string 7, resource 1); the other 255 were NOT verified. Now `refs-check --all` reports total, checked, resolved, unresolved, not-checked, sampling and counts by kind. New runs: InjuredAndroid 159 of 159, noor 67 of 67, demo build 374 of 374, netlab 13 of 13, statelab 1 of 1, authlab 1 of 1 resolved; 0 unresolved, 0 not checked.
+
+### 6.5 Static versus runtime comparison
+No matching runtime evidence exists for either owner-supplied APK, so only static analysis is reported (no comparison manufactured). The demo build keeps `verified_same_build`; network observations are now classified `target_attributed`, `target_inferred`, `unattributed` and `known_background` (external generic pattern file); only attributed ones are compared, others are listed in `runtime_network_not_attributed` and never as runtime-only. Re-run result (demo build, background policy applied): 59 in both, 286 static-only, 1 runtime-only; the netlab fixture is `qualified_package_name_only` (3 in both, 5 static-only); the demo APK against the netlab record is `package_mismatch`.
+
+### 6.6 Defects found and fixed (all application-independent, none target-specific)
+1. Flutter and other bundles were not detected; added detection with an honest per-format statement of supported extraction.
+2. Resource XML at shortened paths was missed; resource-table-driven discovery.
+3. Resource strings were read from the default configuration only; all configurations now.
+4. Root-level `*.properties` and `*.version` files were missed (libraries under-identified).
+5. Badging parse required versionCode and versionName (manifest skipped for APKs lacking them); parsed independently.
+6. Binary assets and raw resources were not scanned; now string-scanned (media skipped and reported).
+7. Native-library noise (C++ build paths, vtable names, random runs) classified as paths; stricter rules including word-like segments; two remaining junk strings from the Flutter engine are now excluded and unit-tested (F4a).
+8. Network observations of the device-wide proxy were compared as if attributed; separated.
+9. The validator rejected the new `config` field (found because the first real run exited partial); fixed.
+10. refs-check reporting was ambiguous (sampling); now explicit.
+
+### 6.7 Checks run
+Phase 11 suite F1-F15 plus F4a: 16 passed, 0 failed. Privacy: values of nine sensitive-named resource strings were taken into protected temporary handling and searched for in all outputs of the two real runs, 0 occurrences (names and shapes only appear); `static validate` ok for both; integrity hashes of all six new runs match; no `__pycache__` in the skill directory; SKILL.md still 100 lines. Earlier superseded outputs are kept and labelled in their folders.
+
+### 6.8 Still missing, boundaries, and what is needed from the owner
+- Unsupported (designed boundary): decompilation, decoding of Dart snapshots, Hermes bytecode, compressed notice assets, plurals/arrays/styles; packers and encrypted code.
+- Untested: real split sets; real Hermes, Cordova, Unity and Xamarin apps; production apps with obfuscation at scale; apps with several DEX and non-default network-security configurations beyond the demo build.
+- Library signature list is small (22 and 35 version files unmatched in the two real apps).
+- Needed from the owner: one real split-delivered app (section 6.2); optionally one React Native (Hermes) and one Cordova or Unity APK from trusted sources.
+- No claim of perfect compatibility or of fully analysing any APK.

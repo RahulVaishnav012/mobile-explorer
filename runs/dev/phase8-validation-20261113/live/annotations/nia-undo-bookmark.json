@@ -1,0 +1,4 @@
+{"expect_texts": ["Saved", "No saved updates"], "expect_absent": ["Unbookmark"],
+ "auth_state_before": {"state": "unknown", "evidence_texts": []}, "auth_state_after": {"state": "unknown", "evidence_texts": []},
+ "preconditions": ["Saved tab open listing one item with control Unbookmark (end of record nia-follow-bookmark-saved, run ...T022257-94379497)", "pre-existing: topic UI followed before these sessions"],
+ "notes": "part 1 of the undo session (run ...T022519-cee087bc, action A0001). Parts 1 and 2 are separate records because a message bar on the Saved screen disappeared by itself between A0001 and A0002 (state S0002 became S0003 without an action); the builder correctly refuses to join them (steps_not_connected). Part 2: record nia-undo-unfollow."}

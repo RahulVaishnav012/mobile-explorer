@@ -1,0 +1,58 @@
+== identity
+emulator-5556	device
+
+avd=ME_Android14_API34
+serial_prop=EMULATOR36X4X9X0
+fingerprint=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+sdk=34
+current_user=0
+== package
+package:/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk
+    versionCode=1 minSdk=24 targetSdk=29
+    versionName=1.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    dataDir=/data/user/0/me.fixture.statelab
+    lastUpdateTime=2026-11-17 15:55:29
+    installerPackageName=null
+    signatures=PackageSignatures{fa27d03 version:3, signatures:[4e03bf6c], past signatures:[]}
+      firstInstallTime=2026-11-17 15:55:29
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+== process / foreground
+pid=
+Failed to write while dumping service activity: Broken pipe
+      topResumedActivity=ActivityRecord{bab470f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t114}
+== runtime grants
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+== data dirs
+-- /data/data/me.fixture.statelab
+drwx------ 4 u0_a195 u0_a195 u:object_r:app_data_file:s0:c195,c256,c512,c768  4096 2026-11-17 15:55 /data/data/me.fixture.statelab
+inode=139853 uid=10195 gid=10195 mode=700
+-- /data/user/0/me.fixture.statelab
+drwx------ 4 u0_a195 u0_a195 u:object_r:app_data_file:s0:c195,c256,c512,c768  4096 2026-11-17 15:55 /data/user/0/me.fixture.statelab
+inode=139853 uid=10195 gid=10195 mode=700
+-- /data/user_de/0/me.fixture.statelab
+drwx------ 4 u0_a195 u0_a195 u:object_r:app_data_file:s0:c195,c256,c512,c768  4096 2026-11-17 15:55 /data/user_de/0/me.fixture.statelab
+inode=278942 uid=10195 gid=10195 mode=700
+== data tree (type|size|mode|uid|gid|mtime|ctx|path)
+directory|4096|700|10195|10195|1794911129|u:object_r:app_data_file:s0:c195,c256,c512,c768|.
+directory|4096|2771|10195|20195|1794911159|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache
+directory|4096|2700|10195|20195|1794911159|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache/oat_primary
+directory|4096|2700|10195|20195|1794911159|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache/oat_primary/x86_64
+regular file|12288|600|10195|20195|1794911159|u:object_r:app_data_file:s0:c195,c256,c512,c768|./cache/oat_primary/x86_64/base.art
+directory|4096|2771|10195|20195|1794911129|u:object_r:app_data_file:s0:c195,c256,c512,c768|./code_cache
+== sha256 of regular files
+229e868784777627a25ab0fda81b1c7c90af65f2094e8a840cc76b9b80f33741  ./cache/oat_primary/x86_64/base.art
+== system-side
+jobs=0
+notification_channel_lines=0
+standby=20
+appops:
+Uid mode: POST_NOTIFICATION: ignore
+keystore2_entries=unknown (not enumerable on Android 14)

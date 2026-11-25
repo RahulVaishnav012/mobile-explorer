@@ -1,0 +1,1160 @@
+{
+ "schema": "me.api-inventory/1",
+ "counts": {
+  "observation_rows": 28,
+  "proxy_exchanges": 28,
+  "app_log_observations": 0,
+  "app_log_paired_with_a_proxy_exchange": 0,
+  "app_log_only": 0,
+  "exchanges": 28,
+  "distinct_resources": 21,
+  "endpoint_entries": 21,
+  "endpoint_entries_by_class": {
+   "api_like": 19,
+   "media_static": 2,
+   "unknown": 0
+  },
+  "business_apis": null
+ },
+ "definitions": {
+  "observation_rows": "every proxy exchange and every app-logged request considered, before reconciliation",
+  "exchanges": "proxy exchanges plus app-logged requests with no proxy exchange to pair with (a paired app-log row corroborates, it is not a second exchange)",
+  "distinct_resources": "different method + host + path (query ignored; %3A and ':' are the same)",
+  "endpoint_entries": "inventory rows: one per method + host + path pattern; a path becomes a pattern only when two or more values were seen",
+  "business_apis": "not determinable from traffic: an image URL or a repeated request is not a business API, and an entry count is not an API count (null = not counted)"
+ },
+ "endpoints": [
+  {
+   "endpoint": "E001",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "android-context-data.googleapis.com",
+   "port": 443,
+   "path_pattern": "/google.internal.android.location.kollektomat.v1.KollektomatService/Offer",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/google.internal.android.location.kollektomat.v1.KollektomatService/Offer"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 495.4,
+    "median": 495.4,
+    "max": 495.4
+   },
+   "content_types": [
+    "application/grpc"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0043"
+   ],
+   "evidence_flows": [
+    "F0028"
+   ]
+  },
+  {
+   "endpoint": "E002",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "android.apis.google.com",
+   "port": 443,
+   "path_pattern": "/c2dm/register3",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/c2dm/register3"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 155.8,
+    "median": 155.8,
+    "max": 155.8
+   },
+   "content_types": [
+    "text/plain"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0005"
+   ],
+   "evidence_flows": [
+    "F0002"
+   ]
+  },
+  {
+   "endpoint": "E003",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "android.googleapis.com",
+   "port": 443,
+   "path_pattern": "/auth/devicekey",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/auth/devicekey"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "400": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 293.7,
+    "median": 293.7,
+    "max": 293.7
+   },
+   "content_types": [
+    "text/html"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0041"
+   ],
+   "evidence_flows": [
+    "F0027"
+   ]
+  },
+  {
+   "endpoint": "E004",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "firebaseinstallations.googleapis.com",
+   "port": 443,
+   "path_pattern": "/v1/projects/crewhubapp-mobile-app/installations",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/v1/projects/crewhubapp-mobile-app/installations"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "403": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 109.6,
+    "median": 109.6,
+    "max": 109.6
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "declared_by_request": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0002"
+   ],
+   "evidence_flows": [
+    "F0001"
+   ]
+  },
+  {
+   "endpoint": "E005",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 2,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "www.google.com",
+   "port": 443,
+   "path_pattern": "/complete/search",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/complete/search"
+   ],
+   "query_param_names": [
+    "client",
+    "cp",
+    "dpr",
+    "gl",
+    "hl",
+    "nolsbt",
+    "oe",
+    "psi",
+    "q",
+    "xhr",
+    "xssi"
+   ],
+   "request_count": 2,
+   "response_count": 2,
+   "status_codes": {
+    "200": 2
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 306.9,
+    "median": 316.04999999999995,
+    "max": 325.2
+   },
+   "content_types": [
+    "application/x-protobuffer"
+   ],
+   "decryption": {
+    "decrypted": 2
+   },
+   "attribution": {
+    "unknown": 2
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0035",
+    "N0036"
+   ],
+   "evidence_flows": [
+    "F0024",
+    "F0025"
+   ]
+  },
+  {
+   "endpoint": "E006",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "www.google.com",
+   "port": 443,
+   "path_pattern": "/m/voice-search/down",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/m/voice-search/down"
+   ],
+   "query_param_names": [
+    "pair"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "400": 1
+   },
+   "failures": 1,
+   "timing_ms": null,
+   "content_types": [
+    "text/html"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0011"
+   ],
+   "evidence_flows": [
+    "F0005"
+   ]
+  },
+  {
+   "endpoint": "E007",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "www.googleapis.com",
+   "port": 443,
+   "path_pattern": "/androidantiabuse/v1/x/create",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/androidantiabuse/v1/x/create"
+   ],
+   "query_param_names": [
+    "alt",
+    "key"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 410.6,
+    "median": 410.6,
+    "max": 410.6
+   },
+   "content_types": [
+    "application/x-protobuf"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0039"
+   ],
+   "evidence_flows": [
+    "F0026"
+   ]
+  },
+  {
+   "endpoint": "E008",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/credit_card/card_holders/names",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/credit_card/card_holders/names"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 298.8,
+    "median": 298.8,
+    "max": 298.8
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0030"
+   ],
+   "evidence_flows": [
+    "F0021"
+   ]
+  },
+  {
+   "endpoint": "E009",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 3,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/credit_card/list-receipts",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/credit_card/list-receipts"
+   ],
+   "query_param_names": [
+    "crew_id",
+    "search"
+   ],
+   "request_count": 3,
+   "response_count": 3,
+   "status_codes": {
+    "200": 3
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 288.2,
+    "median": 349.5,
+    "max": 359.1
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 3
+   },
+   "attribution": {
+    "unknown": 3
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0025",
+    "N0027",
+    "N0028"
+   ],
+   "evidence_flows": [
+    "F0016",
+    "F0018",
+    "F0019"
+   ]
+  },
+  {
+   "endpoint": "E010",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/credit_card/payment_methods",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/credit_card/payment_methods"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 334.1,
+    "median": 334.1,
+    "max": 334.1
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0029"
+   ],
+   "evidence_flows": [
+    "F0020"
+   ]
+  },
+  {
+   "endpoint": "E011",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/credit_card/select_equipment_number",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/credit_card/select_equipment_number"
+   ],
+   "query_param_names": [
+    "is_real"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 1227.6,
+    "median": 1227.6,
+    "max": 1227.6
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0021"
+   ],
+   "evidence_flows": [
+    "F0012"
+   ]
+  },
+  {
+   "endpoint": "E012",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/inventory_counts/locations",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/inventory_counts/locations"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 5269.1,
+    "median": 5269.1,
+    "max": 5269.1
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0020"
+   ],
+   "evidence_flows": [
+    "F0011"
+   ]
+  },
+  {
+   "endpoint": "E013",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 2,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/jso/details/load_trips",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/jso/details/load_trips"
+   ],
+   "query_param_names": [
+    "crew_id",
+    "jso_status",
+    "role",
+    "scheduled_date",
+    "search",
+    "ticket_type",
+    "truck_code"
+   ],
+   "request_count": 2,
+   "response_count": 2,
+   "status_codes": {
+    "200": 2
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 618.1,
+    "median": 680.75,
+    "max": 743.4
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 2
+   },
+   "attribution": {
+    "unknown": 2
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0014",
+    "N0024"
+   ],
+   "evidence_flows": [
+    "F0008",
+    "F0015"
+   ]
+  },
+  {
+   "endpoint": "E014",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 4,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/jso/load_jsos_trips_stops",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/jso/load_jsos_trips_stops"
+   ],
+   "query_param_names": [
+    "crew_id",
+    "cursor",
+    "jso_status",
+    "limit",
+    "search",
+    "ticket_type"
+   ],
+   "request_count": 4,
+   "response_count": 4,
+   "status_codes": {
+    "200": 4
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 1245.9,
+    "median": 2812.3,
+    "max": 4316.3
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 4
+   },
+   "attribution": {
+    "unknown": 4
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0012",
+    "N0013",
+    "N0022",
+    "N0023"
+   ],
+   "evidence_flows": [
+    "F0006",
+    "F0007",
+    "F0013",
+    "F0014"
+   ]
+  },
+  {
+   "endpoint": "E015",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/list-managed-employees",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/list-managed-employees"
+   ],
+   "query_param_names": [
+    "user_id"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 484.8,
+    "median": 484.8,
+    "max": 484.8
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0026"
+   ],
+   "evidence_flows": [
+    "F0017"
+   ]
+  },
+  {
+   "endpoint": "E016",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/login",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/login"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 531.8,
+    "median": 531.8,
+    "max": 531.8
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0007"
+   ],
+   "evidence_flows": [
+    "F0003"
+   ]
+  },
+  {
+   "endpoint": "E017",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "POST",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/logout",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/logout"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 995.1,
+    "median": 995.1,
+    "max": 995.1
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0032"
+   ],
+   "evidence_flows": [
+    "F0023"
+   ]
+  },
+  {
+   "endpoint": "E018",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/user-details",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/user-details"
+   ],
+   "query_param_names": [],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 307.5,
+    "median": 307.5,
+    "max": 307.5
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0008"
+   ],
+   "evidence_flows": [
+    "F0004"
+   ]
+  },
+  {
+   "endpoint": "E019",
+   "kind": "observed",
+   "content_class": "api_like",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "yms-security-backoffice.actbi.com",
+   "port": 443,
+   "path_pattern": "/crewapi/wo/vendors",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/crewapi/wo/vendors"
+   ],
+   "query_param_names": [
+    "is_work_order"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 2844.7,
+    "median": 2844.7,
+    "max": 2844.7
+   },
+   "content_types": [
+    "application/json"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0031"
+   ],
+   "evidence_flows": [
+    "F0022"
+   ]
+  },
+  {
+   "endpoint": "E020",
+   "kind": "observed",
+   "content_class": "media_static",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "ymsbackofficestorage.blob.core.windows.net",
+   "port": 443,
+   "path_pattern": "/media-develop/crewapp/images/074eb672ed584ec59e06.jpg",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/media-develop/crewapp/images/074eb672ed584ec59e06.jpg"
+   ],
+   "query_param_names": [
+    "se",
+    "sig",
+    "sp",
+    "sr",
+    "sv"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 1364.7,
+    "median": 1364.7,
+    "max": 1364.7
+   },
+   "content_types": [
+    "image/jpeg"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0017"
+   ],
+   "evidence_flows": [
+    "F0009"
+   ]
+  },
+  {
+   "endpoint": "E021",
+   "kind": "observed",
+   "content_class": "media_static",
+   "sources": {
+    "proxy": 1,
+    "app_log_only": 0,
+    "app_log_corroborating_proxy_exchanges": 0
+   },
+   "corroborating_app_log_events": [],
+   "method": "GET",
+   "scheme": "https",
+   "host": "ymsbackofficestorage.blob.core.windows.net",
+   "port": 443,
+   "path_pattern": "/media-develop/crewapp/images/0f8be702a1d84dceb5fb.jpg",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/media-develop/crewapp/images/0f8be702a1d84dceb5fb.jpg"
+   ],
+   "query_param_names": [
+    "se",
+    "sig",
+    "sp",
+    "sr",
+    "sv"
+   ],
+   "request_count": 1,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1
+   },
+   "failures": 1,
+   "timing_ms": null,
+   "content_types": [
+    "image/jpeg"
+   ],
+   "decryption": {
+    "decrypted": 1
+   },
+   "attribution": {
+    "unknown": 1
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0018"
+   ],
+   "evidence_flows": [
+    "F0010"
+   ]
+  }
+ ],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

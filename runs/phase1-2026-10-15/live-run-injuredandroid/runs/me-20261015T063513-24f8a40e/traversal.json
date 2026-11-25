@@ -1,0 +1,294 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004",
+  "S0005",
+  "S0006",
+  "S0007",
+  "S0008"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0002",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0003",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0004",
+   "to": "S0004",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0007",
+   "to": "S0005",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0011",
+   "to": "S0006",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0013",
+   "to": "S0007",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0001",
+   "action": "A0017",
+   "to": "S0008",
+   "outcome": "new_state"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0004",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0004",
+   "depth": 1
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0005",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0005",
+   "depth": 1
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0006",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0006",
+   "depth": 1
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0007",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0007",
+   "depth": 1
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0008",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0008",
+   "depth": 1
+  }
+ ],
+ "backtracks": 5,
+ "restores": 6,
+ "max_depth_seen": 2,
+ "skipped": [
+  {
+   "state": "S0003",
+   "element": null,
+   "reason": "max_depth"
+  },
+  {
+   "state": "S0004",
+   "element": "0084ccb3a4",
+   "reason": "skipped_risky"
+  },
+  {
+   "state": "S0004",
+   "element": "990d7532b0",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0005",
+   "element": "234bdae54d",
+   "reason": "skipped_risky"
+  },
+  {
+   "state": "S0005",
+   "element": "f60441e568",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0007",
+   "element": "234bdae54d",
+   "reason": "skipped_risky"
+  },
+  {
+   "state": "S0007",
+   "element": "f60441e568",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0008",
+   "element": "234bdae54d",
+   "reason": "skipped_risky"
+  },
+  {
+   "state": "S0008",
+   "element": "f60441e568",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "481a62be50",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "5d26612d62",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "40f478b548",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "945e1d7891",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "447eb43569",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "1bc0c90a9e",
+   "reason": "skipped_budget"
+  }
+ ],
+ "counts": {
+  "states": 8,
+  "actions_attempted": 12,
+  "outcomes": {
+   "no_change": 5,
+   "new_state": 7,
+   "skipped_risky": 4,
+   "skipped_input": 4,
+   "skipped_budget": 6
+  },
+  "backtracks": 5,
+  "restores": 6,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "budget_actions",
+   "detail": "budget {'max_depth': 2, 'max_actions': 12, 'max_states': 10, 'max_seconds': 300.0}"
+  }
+ },
+ "termination": {
+  "reason": "budget_actions",
+  "detail": "budget {'max_depth': 2, 'max_actions': 12, 'max_states': 10, 'max_seconds': 300.0}"
+ },
+ "budget": {
+  "max_depth": 2,
+  "max_actions": 12,
+  "max_states": 10,
+  "max_seconds": 300.0
+ }
+}

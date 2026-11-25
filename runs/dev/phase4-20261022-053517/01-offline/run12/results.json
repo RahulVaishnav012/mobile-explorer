@@ -1,0 +1,136 @@
+{
+ "results": [
+  {
+   "name": "P1 off-screen controls found by automatic scrolling; gestures recorded; loops; completed graph is not complete coverage",
+   "passed": true,
+   "info": {
+    "states": 6,
+    "gestures": 39,
+    "without_scroll_states": 4
+   }
+  },
+  {
+   "name": "P2 stable action identity: repeated rows, shared resource ids, changing labels",
+   "passed": true,
+   "info": {
+    "repeat_rows_keys": 9
+   }
+  },
+  {
+   "name": "P3 stop reasons engine_end/repeated_viewport/stalled_discovery/gesture_limit/failure; unresolved coverage reported partial",
+   "passed": true,
+   "info": {
+    "gap": "stalled_discovery",
+    "stops": [
+     "engine_end",
+     "failure",
+     "gesture_limit",
+     "repeated_viewport",
+     "stalled_discovery",
+     "static"
+    ]
+   }
+  },
+  {
+   "name": "P4 horizontal containers, static containers",
+   "passed": true,
+   "info": {
+    "horizontal_states": 8,
+    "static": "static"
+   }
+  },
+  {
+   "name": "P5 changing content: counters never branch, values stay visible, new controls still found",
+   "passed": true,
+   "info": {
+    "home_variants": 13,
+    "clock_values_seen": 24
+   }
+  },
+  {
+   "name": "P6 variant memory bounded; approximations disclosed",
+   "passed": true,
+   "info": {
+    "sample": 5,
+    "discarded": 5007,
+    "lower_bound": ">= 50 (digest limit 50 reached; lower bound)"
+   }
+  },
+  {
+   "name": "P7 qualified and unknown comparisons recorded, not merged silently, not endless",
+   "passed": true,
+   "info": {
+    "qualified_merge": "qualified_merge",
+    "overlay_vs_unknown": "uncertain_new",
+    "no_metadata_states": 6
+   }
+  },
+  {
+   "name": "P8 viewport restored and target verified before an off-screen tap",
+   "passed": true,
+   "info": {
+    "verify_failures": 3
+   }
+  },
+  {
+   "name": "P9 recovery failure and interruption keep partial evidence",
+   "passed": true,
+   "info": {
+    "recovery_failed_states": 2,
+    "interrupted_states": 1
+   }
+  },
+  {
+   "name": "P10 defaults uncapped; safety unchanged for scroll-revealed controls; permission dialogs never operated; policy file",
+   "passed": true,
+   "info": {
+    "blocked": 2
+   }
+  },
+  {
+   "name": "P11 graph comparison across repeated runs",
+   "passed": true,
+   "info": {
+    "identical_runs": 3
+   }
+  },
+  {
+   "name": "P12 archived real hierarchies and record layout",
+   "passed": true,
+   "info": {
+    "real_families": 8,
+    "captures": 16
+   }
+  },
+  {
+   "name": "P13 the Phase 1 core stays available as --strategy v1",
+   "passed": false,
+   "error": "AssertionError: ",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 32, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 406, in t_v1_strategy_still_available\n    assert rc == 0 and body[\"counts\"].get(\"strategy\") == \"family\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "name": "P15 exploration core is engine-agnostic; adapters implement the UIEngine contract (item 3b: offline part)",
+   "passed": true,
+   "info": {
+    "engine_agnostic_imports": [
+     "hashlib",
+     "me_engine",
+     "me_explorer",
+     "me_run",
+     "me_state"
+    ]
+   }
+  },
+  {
+   "name": "P14 mutation checks: broken identity, family, stall, safety and coverage rules are caught",
+   "passed": true,
+   "info": {
+    "action_key_uses_label": true,
+    "family_uses_content": true,
+    "no_stall_rule": true,
+    "no_destructive_filter": true,
+    "unresolved_marked_resolved": true
+   }
+  }
+ ]
+}

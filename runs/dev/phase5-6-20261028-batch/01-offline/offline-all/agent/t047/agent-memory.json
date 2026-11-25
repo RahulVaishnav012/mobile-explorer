@@ -1,0 +1,36 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t047",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-28T08:13:03-0400",
+ "engine": "engine",
+ "final": false,
+ "current_state": "S0003",
+ "version": 3,
+ "decisions": 3,
+ "refusals": [
+  {
+   "rule": "restore_unavailable",
+   "detail": "the control that opened S0003 is still on it (a tab bar or similar), so BACK is not trusted to return to S0002; no recorded tap route and no matching control on this screen: choose the next step yourself",
+   "action": "restore",
+   "element": null,
+   "at": "2026-10-28T08:13:03-0400",
+   "state": "S0003"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": null,
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

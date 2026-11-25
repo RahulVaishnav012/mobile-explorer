@@ -1,0 +1,542 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "59053019112168db"
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "73d8c0b4297b7a99"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2,
+   "family": "9e60e2bde90cda26"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 2,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "1fc7744e8d463619",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0002",
+   "element": "d470b3113e59a030",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0002",
+   "element": "41b328d52d7c19d0",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0002",
+   "element": "d34d4544c24352f6",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0002",
+   "element": "3b33826566041b8f",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0002",
+   "element": "6b0fa1b7b433ee63",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0002",
+   "element": "1fc7744e8d463619",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0003",
+   "element": "1fc7744e8d463619",
+   "reason": "skipped_destructive"
+  }
+ ],
+ "counts": {
+  "states": 3,
+  "actions_attempted": 2,
+  "actions_skipped": 8,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 2
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "client_end",
+   "detail": "wdiodemoapp confirmation session complete"
+  },
+  "strategy": "family",
+  "families": 3,
+  "scroll_gestures": 0,
+  "containers_scanned": 3,
+  "unresolved_coverage": 3,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 3,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 19,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 1,
+   "back_presses": 0,
+   "replays": 1,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "client_end",
+  "detail": "wdiodemoapp confirmation session complete"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "59053019112168db": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Home-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 4,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "73d8c0b4297b7a99": {
+   "state": "S0002",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Forms-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 3,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "9e60e2bde90cda26": {
+   "state": "S0003",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Swipe-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 4,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 12,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "unresolved_coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 12,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "23ea202f7e55111b@u0x0",
+   "type": "input",
+   "label": "Type something",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 1,
+  "back_presses": 0,
+  "replays": 1,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

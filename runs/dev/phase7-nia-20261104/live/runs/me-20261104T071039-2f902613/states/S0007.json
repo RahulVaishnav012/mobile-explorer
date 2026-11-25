@@ -1,0 +1,299 @@
+{
+ "schema": "me.state/2",
+ "id": "S0007",
+ "family": "ba10913dc184324c",
+ "fingerprint": "ba10913dc184324c",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "ba10913dc184324c"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+ "depth": 5,
+ "parent": "S0006",
+ "via_action": "A0006",
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "searchTextField",
+   "text": "",
+   "label": "Search",
+   "desc": "",
+   "bounds": [
+    176,
+    110,
+    1036,
+    264
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "99898392f3"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "",
+   "text": "",
+   "label": "Back",
+   "desc": "",
+   "bounds": [
+    0,
+    121,
+    132,
+    253
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "4aadfb6efc"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "",
+   "text": "",
+   "label": "For you",
+   "desc": "",
+   "bounds": [
+    0,
+    1808,
+    346,
+    2028
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "1c0ed919e3"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "",
+   "text": "",
+   "label": "Saved",
+   "desc": "",
+   "bounds": [
+    368,
+    1808,
+    713,
+    2028
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "b37b1a84fb"
+  }
+ ],
+ "captures": [
+  "C0009"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "7fd5b2a73ced3eeb",
+  "l2": "099b3699af58d731",
+  "l3": "751447386fee5fed",
+  "content_outside": "060b614a8e1367aa",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "d0e852f4d004e99d",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0007.png",
+ "hierarchy": "hierarchy/S0007.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 1,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "5324d1a93c8a2910",
+   "label": "Search",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "text input is off (no input policy)",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "5324d1a93c8a2910",
+    "class": "android.widget.EditText",
+    "resource_id": "searchTextField",
+    "text": "",
+    "label": "Search",
+    "desc": "",
+    "bounds": [
+     176,
+     110,
+     1036,
+     264
+    ]
+   },
+   "base": "5324d1a93c8a2910",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "91d9ded3c933434a",
+   "label": "Back",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "91d9ded3c933434a",
+    "class": "android.view.View",
+    "resource_id": "",
+    "text": "",
+    "label": "Back",
+    "desc": "",
+    "bounds": [
+     0,
+     121,
+     132,
+     253
+    ]
+   },
+   "base": "91d9ded3c933434a",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "9703e2bdaeb8dfc9",
+   "label": "For you",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "9703e2bdaeb8dfc9",
+    "class": "android.view.View",
+    "resource_id": "",
+    "text": "",
+    "label": "For you",
+    "desc": "",
+    "bounds": [
+     0,
+     1808,
+     346,
+     2028
+    ]
+   },
+   "base": "9703e2bdaeb8dfc9",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "411e354e89b3be48",
+   "label": "Saved",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "411e354e89b3be48",
+    "class": "android.view.View",
+    "resource_id": "",
+    "text": "",
+    "label": "Saved",
+    "desc": "",
+    "bounds": [
+     368,
+     1808,
+     713,
+     2028
+    ]
+   },
+   "base": "411e354e89b3be48",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 5,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action_from_a_state_without_a_recorded_path",
+ "path": null
+}

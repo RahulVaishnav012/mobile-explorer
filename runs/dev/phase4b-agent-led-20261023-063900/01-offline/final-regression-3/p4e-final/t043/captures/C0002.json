@@ -1,0 +1,206 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0002",
+ "ts": "2026-10-23T07:09:39-0400",
+ "source": "simulated",
+ "device": {
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "id/list",
+    "bounds": [
+     0,
+     240,
+     1080,
+     920
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 6,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "About",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ff4c6d4214"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    0,
+    240,
+    1080,
+    920
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c83cf06aac"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/nick",
+   "text": "ME-test-1",
+   "desc": "Nickname",
+   "bounds": [
+    20,
+    260,
+    1060,
+    420
+   ],
+   "flags": [
+    "clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "070f38a8ae"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 01",
+   "desc": "",
+   "bounds": [
+    20,
+    420,
+    1060,
+    580
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "928a3e63e6"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 02",
+   "desc": "",
+   "bounds": [
+    20,
+    580,
+    1060,
+    740
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "11ba5161d9"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/row",
+   "text": "Row 03",
+   "desc": "",
+   "bounds": [
+    20,
+    740,
+    1060,
+    900
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "86b19ae034"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "5f560e6ef2f4aa9c",
+  "l2": "d0c10ebfbe9eb471",
+  "l3": "8c93060e2e9bc2d8",
+  "content_outside": "dd572bd6ac06ba7f",
+  "viewport": "289e7bbd9fa54488",
+  "order": "41e09fd66050bbf3",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "6224e34de5f280d0",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0002.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0002.xml",
+   "sha256": "86e32a96f01653608c03532001b296271b97b34b242b8ee97f4408b5afebd515",
+   "bytes": 2594
+  }
+ },
+ "note": null
+}

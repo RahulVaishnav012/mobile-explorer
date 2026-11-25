@@ -1,0 +1,67 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261113T070627-cffb37d4",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "mode": "agent_led",
+ "updated": "2026-11-13T07:07:58-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 5,
+ "decisions": 4,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.view.View|forYou:topicSelection|0": [
+   0,
+   0
+  ],
+  "S0002|android.view.View|forYou:feed|0": null,
+  "S0002|android.view.View|forYou:topicSelection|0": null
+ },
+ "stop": {
+  "reason": "Followed one topic and undid it; baseline restored; saving an item was not reachable within the authorization",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ],
+  "at": "2026-11-13T07:07:58-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Followed one topic and undid it; baseline restored; saving an item was not reachable within the authorization",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "follow interest|\\bfollow\\b|\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/com.google.samples.apps.nowinandroid.demo.debug.follow-save.json",
+  "target": "com.google.samples.apps.nowinandroid.demo.debug",
+  "deny_pattern": "follow interest|\\bfollow\\b|\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "dialog_actions": null,
+  "control_actions": [
+   {
+    "id": "follow-one-topic",
+    "package": "com.google.samples.apps.nowinandroid.demo.debug",
+    "serial": "emulator-5554",
+    "control_desc": "",
+    "control_label": "Headlines Headlines",
+    "control_class": "View",
+    "screen_desc": "",
+    "screen_texts": [
+     "Done"
+    ],
+    "max_taps": 2,
+    "note": "follow the Headlines topic (tap 1) and undo it (tap 2); only this topic card on the For you screen"
+   }
+  ],
+  "auth_flow": null
+ }
+}

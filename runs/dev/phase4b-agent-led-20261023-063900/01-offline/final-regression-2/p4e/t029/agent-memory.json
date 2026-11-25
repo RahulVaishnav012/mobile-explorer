@@ -1,0 +1,67 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t029",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-23T06:55:48-0400",
+ "engine": "engine",
+ "final": false,
+ "current_state": "S0001",
+ "version": 1,
+ "decisions": 3,
+ "refusals": [],
+ "unsupported_frontiers": [
+  {
+   "state": "S0001",
+   "action": "type",
+   "element": "Nickname",
+   "key": "8e6d1d27727716d6",
+   "reason": "simulated engine does not support text input",
+   "capture": "C0001",
+   "at": "2026-10-23T06:55:48-0400"
+  },
+  {
+   "state": "S0001",
+   "action": "unspecified",
+   "element": "About",
+   "key": "c112256fc99f5075",
+   "reason": "swipe gesture needed, not offered",
+   "capture": "C0001",
+   "at": "2026-10-23T06:55:48-0400"
+  }
+ ],
+ "offsets": {},
+ "stop": {
+  "reason": "independent branches are done; unsupported actions remain",
+  "evidence": [
+   "S0001"
+  ],
+  "at": "2026-10-23T06:55:48-0400"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "independent branches are done; unsupported actions remain",
+  "evidence": [
+   "S0001"
+  ]
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.sim.app",
+   "rules": [
+    {
+     "id": "nick",
+     "resource_id": "id/nick",
+     "label": null,
+     "value": "ME-test-1",
+     "note": null
+    }
+   ]
+  }
+ },
+ "policy": null
+}

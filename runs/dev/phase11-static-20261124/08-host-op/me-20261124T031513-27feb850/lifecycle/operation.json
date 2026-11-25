@@ -1,0 +1,91 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "static-analyze",
+ "package": "me.fixture.netlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-20261124T025736-0cbccdcc/lifecycle/apk",
+  "label": "host-netlab",
+  "signatures": "setup/policies/static-library-signatures.generic.json",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "label": "host-netlab",
+  "package": "me.fixture.netlab",
+  "apk_files": 1,
+  "components": 1,
+  "permissions": 1,
+  "exact_urls": 3,
+  "exact_path_strings": 7,
+  "inferred_endpoint_patterns": 0,
+  "host_candidates": 0,
+  "ip_candidates": 0,
+  "declared_hosts": 2,
+  "config_keys": 0,
+  "libraries_identified": 0,
+  "libraries_by_confidence": {},
+  "dex_files": 1,
+  "dex_analysed": 1,
+  "native_libraries": 0,
+  "assets": 0,
+  "complete_scan": true,
+  "scan_problems": 0,
+  "validation_problems": 0,
+  "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+  "artifact_file": "static-analysis/inventory.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~68i4u6qkgk7d0MrZQw6B6Q==/me.fixture.netlab-Qg1ypjPjkuvTCT9QhHP5Vg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10200,
+  "first_install": "2026-11-18 12:55:02",
+  "last_update": "2026-11-18 15:46:21",
+  "signatures": "signatures:[b602afd7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "static_scan",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.51
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.64
+  }
+ ],
+ "checks": [],
+ "outcome": "ok"
+}

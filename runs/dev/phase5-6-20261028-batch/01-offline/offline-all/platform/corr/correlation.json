@@ -1,0 +1,39 @@
+{
+ "schema": "me.platform-correlation/1",
+ "package": "com.wdiodemoapp",
+ "run": "tmp1wceluls",
+ "run_package": "com.wdiodemoapp",
+ "sources": {
+  "declared": "manifest:aa",
+  "observed": "runs/tmp1wceluls/states/*.json"
+ },
+ "activities": [
+  {
+   "activity": "com.wdiodemoapp.MainActivity",
+   "declared": true,
+   "exported": true,
+   "exported_basis": "explicit",
+   "entry_point": "launcher",
+   "observed": true,
+   "states": [
+    "S0001"
+   ],
+   "sources": [
+    "manifest:aa",
+    "runs/tmp1wceluls/states/*.json"
+   ]
+  }
+ ],
+ "discrepancies": [],
+ "launcher_activities": [
+  "com.wdiodemoapp.MainActivity"
+ ],
+ "first_screen_activity": "com.wdiodemoapp.MainActivity",
+ "limitations": [],
+ "counts": {
+  "declared_activities": 1,
+  "observed_activities": 1,
+  "declared_and_observed": 1,
+  "discrepancies": 0
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "bd15bf7e932133ed",
+ "fingerprint": "bd15bf7e932133ed",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "bd15bf7e932133ed"
+ },
+ "package": "com.sim.app",
+ "activity": ".Forms",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tab_home",
+   "text": "Home",
+   "label": "Home",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "2788542ccf"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tab_forms",
+   "text": "Forms",
+   "label": "Forms",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "84f137a2a7"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/tab_swipe",
+   "text": "Swipe",
+   "label": "Swipe",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "ab93f00ad4"
+  }
+ ],
+ "captures": [
+  "C0002"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "069162e9e5c8af4b",
+  "l2": "390807e271b42a98",
+  "l3": "832990ede446738b",
+  "content_outside": "72f2c2dfec8eb628",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Forms",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "c51a9d16574e3e82",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "9c4a2be9551c6940",
+   "label": "Home",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "9c4a2be9551c6940",
+    "class": "android.widget.Button",
+    "resource_id": "id/tab_home",
+    "text": "Home",
+    "label": "Home",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   },
+   "base": "9c4a2be9551c6940",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "42e296905042226a",
+   "label": "Forms",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "42e296905042226a",
+    "class": "android.widget.Button",
+    "resource_id": "id/tab_forms",
+    "text": "Forms",
+    "label": "Forms",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   },
+   "base": "42e296905042226a",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "64dd7fb102f1ebbf",
+   "label": "Swipe",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0002",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "64dd7fb102f1ebbf",
+    "class": "android.widget.Button",
+    "resource_id": "id/tab_swipe",
+    "text": "Swipe",
+    "label": "Swipe",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   },
+   "base": "64dd7fb102f1ebbf",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 4,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "42e296905042226a",
+   "ref": null,
+   "to_family": "bd15bf7e932133ed",
+   "from_state": "S0001",
+   "from_family": "ef9e21cf1f6a94f7"
+  }
+ ]
+}

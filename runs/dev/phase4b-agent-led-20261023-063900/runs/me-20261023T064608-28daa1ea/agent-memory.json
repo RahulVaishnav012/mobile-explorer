@@ -1,0 +1,60 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261023T064608-28daa1ea",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-10-23T06:48:46-0400",
+ "engine": "appium",
+ "final": false,
+ "current_state": "S0003",
+ "version": 4,
+ "decisions": 3,
+ "refusals": [
+  {
+   "rule": "skipped_destructive",
+   "detail": "label matches the destructive/deny pattern",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T06:47:01-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView||0": [
+   0,
+   0
+  ],
+  "S0002|android.widget.ScrollView||0": null,
+  "S0003|android.widget.ScrollView||0": null
+ },
+ "stop": null,
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  }
+ },
+ "policy": {
+  "file": "setup/policies/com.wdiodemoapp.json",
+  "target": "com.wdiodemoapp",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "dialog_actions": null
+ }
+}

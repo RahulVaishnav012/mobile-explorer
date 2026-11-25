@@ -1,0 +1,60 @@
+== secrets that must not appear anywhere in the saved evidence (synthetic values the server returned or the app sent)
+  synthetic-password-9               present: False
+  synthetic-password-1               present: False
+  synthetic-key-9                    present: False
+  synthetic-key-2                    present: False
+  SYNTH-TOKEN-0001                   present: False
+  synthetic-session-value            present: False
+  synthetic-auth-cookie              present: False
+  synthetic.user@example.invalid     present: False
+  synthetic-query-token              present: False
+== bodies (limits 256 KiB encoded / 256 KiB decoded / 16 MiB aggregate)
+  F0001 POST/api/items       req: captured  wire=99 stored=99 decoded_kept=99 kind=json enc=None reason=None
+       text: {"name": "synthetic-item", "password": "<redacted:value>", "note": "<redacted:email>"}
+  F0001 POST/api/items       res: captured  wire=76 stored=76 decoded_kept=76 kind=json enc=None reason=None
+       text: {"created": true, "received_keys": ["name", "note", "password"], "id": 1001}
+  F0002 GET /api/sensitive   res: captured  wire=171 stored=171 decoded_kept=171 kind=json enc=None reason=None
+       text: {"user": "synthetic", "password": "<redacted:value>", "token": "<redacted:value>", "nested": {"api_key": "<redacted:value>"}, "email": "<redacted:emai
+  F0003 GET /api/large       res: truncated wire=1048576 stored=262144 decoded_kept=262144 kind=text enc=None reason=encoded body limited to 262144 bytes
+  F0004 GET /api/large       res: truncated wire=15327 stored=15327 decoded_kept=262144 kind=text enc=gzip reason=decoded body limited to 262144 bytes
+  F0005 GET /api/missing     res: captured  wire=22 stored=22 decoded_kept=22 kind=json enc=None reason=None
+       text: {"error": "not found"}
+  F0006 POST/api/items       req: captured  wire=54 stored=54 decoded_kept=54 kind=json enc=None reason=None
+       text: {"name": "synthetic-https", "api_key": "<redacted:value>"}
+  F0006 POST/api/items       res: captured  wire=67 stored=67 decoded_kept=67 kind=json enc=None reason=None
+       text: {"created": true, "received_keys": ["api_key", "name"], "id": 1001}
+  F0008 GET /api/items/43    res: captured  wire=102 stored=102 decoded_kept=102 kind=json enc=None reason=None
+       text: {"id": 43, "name": "item-43", "email": "<redacted:email>", "api_key": "<redacted:value>"}
+== addon summary: {'flows': 8, 'finished': 8, 'tls_failures': 32, 'upstream_blocked_by_policy': 0, 'addon_errors': 0, 'stored_body_bytes': 524840} {'captured': 7, 'truncated': 2, 'omitted': 0, 'unavailable': 0, 'redaction_failed': 0}
+== API inventory
+  E001 POST netlab.test:18081 /api/items           req=1 status={'201': 1} norm=False decryption={'plain_http': 1} attribution={'unknown': 1} actions={'A0001': ['temporally_associated']}
+  E002 POST netlab.test:18443 /api/items           req=1 status={'201': 1} norm=False decryption={'decrypted': 1} attribution={'unknown': 1} actions={'A0006': ['temporally_associated']}
+  E003 GET  netlab.test:18081 /api/items/42        req=1 status={'none': 1} norm=False decryption={'failed': 1} attribution={'unknown': 1} actions={'A0007': ['temporally_associated']}
+  E004 GET  netlab.test:18443 /api/items/43        req=1 status={'200': 1} norm=False decryption={'decrypted': 1} attribution={'unknown': 1} actions={'A0008': ['temporally_associated']}
+  E005 GET  netlab.test:18081 /api/large           req=2 status={'200': 2} norm=False decryption={'plain_http': 2} attribution={'unknown': 2} actions={'A0003': ['temporally_associated'], 'A0004': ['temporally_associated']}
+  E006 GET  netlab.test:18081 /api/missing         req=1 status={'404': 1} norm=False decryption={'plain_http': 1} attribution={'unknown': 1} actions={'A0005': ['temporally_associated']}
+  E007 GET  netlab.test:18081 /api/sensitive       req=1 status={'200': 1} norm=False decryption={'plain_http': 1} attribution={'unknown': 1} actions={'A0002': ['temporally_associated']}
+== attribution: {'verified': 0, 'inferred': 0, 'unknown': 42}
+== correlation classes: {'background': 33, 'temporally_associated': 10} | offsets use series: True | uncertainty 1.926
+  A0001 POST item gesture_start_end [('F0001', 'temporally_associated'), (None, 'temporally_associated')]
+  A0002 GET sensitive gesture_start_end [('F0002', 'temporally_associated')]
+  A0003 GET large gesture_start_end [('F0003', 'temporally_associated')]
+  A0004 GET large gzip gesture_start_end [(None, 'background'), ('F0004', 'temporally_associated'), (None, 'background')]
+  A0005 GET missing gesture_start_end [('F0005', 'temporally_associated')]
+  A0006 HTTPS POST item gesture_start_end [('F0006', 'temporally_associated'), (None, 'temporally_associated')]
+  A0007 GET item gesture_start_end [('F0007', 'temporally_associated')]
+  A0008 HTTPS GET item gesture_start_end [('F0008', 'temporally_associated')]
+== chains (action -> flow -> endpoint -> status -> classification -> attribution -> resulting state)
+  A0001 F0001 POST netlab.test:18081/api/items 201 temporally_associated unknown S0001 -> None
+  A0001 None 127.0.0.1:18081 None temporally_associated unknown S0001 -> None
+  A0002 F0002 GET netlab.test:18081/api/sensitive 200 temporally_associated unknown S0001 -> None
+  A0003 F0003 GET netlab.test:18081/api/large 200 temporally_associated unknown S0001 -> None
+  A0004 None remoteprovisioning.googleapis.com:443 None background unknown S0001 -> None
+  A0004 F0004 GET netlab.test:18081/api/large 200 temporally_associated unknown S0001 -> None
+  A0004 None android.googleapis.com:443 None background unknown S0001 -> None
+  A0005 F0005 GET netlab.test:18081/api/missing 404 temporally_associated unknown S0001 -> None
+  A0006 F0006 POST netlab.test:18443/api/items 201 temporally_associated unknown S0001 -> None
+  A0006 None netlab.test:18443 None temporally_associated unknown S0001 -> None
+  A0007 F0007 GET netlab.test:18081/api/items/42 None temporally_associated unknown S0001 -> None
+  A0008 F0008 GET netlab.test:18443/api/items/43 200 temporally_associated unknown S0001 -> None
+== summary: proxy {'status': 'restored', 'note': None} {'status': 'restored'} [] {'events': 43, 'proxy_flows': 8, 'decrypted_https': 2, 'plain_http': 5, 'tls_failures': 32, 'metadata_only_connections': 2, 'endpoints': 7, 'correlation': {'background': 33, 'temporally_associated': 10}}

@@ -1,0 +1,63 @@
+{
+ "results": [
+  {
+   "name": "R1 a gesture that closes a modal drawer: the old explorer uses stale container information, the corrected one stops, re-verifies and keeps the drawer's own candidates",
+   "passed": true,
+   "info": {
+    "old_menu": [
+     "Line 01",
+     "Line 02",
+     "Line 03",
+     "Line 04"
+    ],
+    "new_menu": [
+     "Open Home",
+     "Open Page"
+    ]
+   }
+  },
+  {
+   "name": "R2 tab bar: recovery along verified recorded tap routes instead of BACK presses, same graph and class",
+   "passed": true,
+   "info": {
+    "old_back": 3,
+    "new_routes": 4
+   }
+  },
+  {
+   "name": "R3 stack-navigation scenarios give identical graphs and classes before and after",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "R4 a scroll reports whether the screen itself changed",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "R5 recovery routes never include typing",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "R6 a resume from a memory with an empty stack and pending actions attempts them (the old resume ended 'completed' after zero actions)",
+   "passed": true,
+   "info": {
+    "old": {
+     "termination": "completed",
+     "taps": 0,
+     "pending": [
+      "Alpha",
+      "Beta",
+      "Row 09"
+     ]
+    },
+    "new": {
+     "termination": "completed",
+     "taps": 4,
+     "pending": []
+    }
+   }
+  }
+ ]
+}

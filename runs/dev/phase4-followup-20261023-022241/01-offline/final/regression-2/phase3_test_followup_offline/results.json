@@ -1,0 +1,110 @@
+{
+ "results": [
+  {
+   "name": "R0 the pre-correction code has the three defects; the corrected code does not",
+   "passed": false,
+   "error": "AssertionError: ME_BEFORE_CODE must hold the pre-correction me_state.py",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 55, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase3/test_followup_offline.py\", line 76, in t_defects_in_old_code\n    assert before and os.path.exists(os.path.join(before, \"me_state.py\")), \"ME_BEFORE_CODE must hold the pre-correction me_state.py\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ME_BEFORE_CODE must hold the pre-correction me_state.py\n"
+  },
+  {
+   "name": "R1 missing metadata: compare what both sides have; qualified or unknown, never a forced result",
+   "passed": true,
+   "info": {
+    "dump_vs_main": "viewport-only (qualified)",
+    "metadata_only_differences_reported": 0
+   }
+  },
+  {
+   "name": "R2 gesture history is not identity; ineffective scroll; anchor approximation guarantees",
+   "passed": true,
+   "info": {
+    "equivalent_sequences": [
+     "ddd",
+     "dddd",
+     "dddud",
+     "dddUUU(back to start)"
+    ],
+    "ineffective_gestures": 3
+   }
+  },
+  {
+   "name": "R3 overlay/dialog/bottom-sheet rules: basis, confidence, negatives, real archived hierarchies",
+   "passed": true,
+   "info": {
+    "archived_real_hierarchies_by_kind": {
+     "main": 565,
+     "popup_menu": 85
+    },
+    "note": "no real dialog or bottom-sheet exists in the archived evidence: false-positive rate measured, detection recall NOT verified live"
+   }
+  },
+  {
+   "name": "R4 keyboard from two sources: agree, disagree -> unknown, single source",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "R5 dynamic content: counters stay visible; four distinctions",
+   "passed": true,
+   "info": {
+    "equiv": "equivalent",
+    "content": "content-only",
+    "structure": "structural",
+    "viewport": "viewport-only"
+   }
+  },
+  {
+   "name": "R6 earlier Phase 3 live records re-read under the new scheme",
+   "passed": true,
+   "info": {
+    "records_reread": 7
+   }
+  },
+  {
+   "name": "R7 compare-states reports qualified results and the missing information",
+   "passed": true,
+   "info": {
+    "comparison": {
+     "class": "viewport-only",
+     "qualified": true,
+     "missing": [
+      "activity unavailable on both sides",
+      "window kind unavailable on side b",
+      "keyboard state unavailable on both sides"
+     ]
+    }
+   }
+  },
+  {
+   "name": "R8 documentation states the guarantees",
+   "passed": true,
+   "info": {
+    "lines": 55
+   }
+  },
+  {
+   "name": "R9 labelled pairs with missing metadata: confusion matrix including unknown",
+   "passed": true,
+   "info": {
+    "pairs": 29,
+    "false_merges": 0,
+    "false_splits": 0,
+    "unknown_results": 2,
+    "mismatches": 0
+   }
+  },
+  {
+   "name": "R10 a live counter does not mask scroll equivalence or effectiveness",
+   "passed": true,
+   "info": {
+    "effective_flags": [
+     true,
+     true,
+     true,
+     false,
+     false
+    ]
+   }
+  }
+ ]
+}

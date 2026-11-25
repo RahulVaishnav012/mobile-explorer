@@ -1,0 +1,206 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "reset",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "backup": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0
+ },
+ "result": {
+  "pre_inventory_files": 8,
+  "post_inventory_files": 1,
+  "post_state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+   ],
+   "version_code": 17,
+   "version_name": "1.0.9",
+   "uid": 10150,
+   "first_install": "2026-03-18 18:05:24",
+   "last_update": "2026-10-21 13:43:43",
+   "signatures": "signatures:[4b5abae7]",
+   "system": false,
+   "stopped": true,
+   "granted_permissions": [],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [],
+   "data_dir_present": true,
+   "keystore_entries_for_uid": 0
+  },
+  "backup": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json",
+  "keystore_entries_before": 0,
+  "keystore_entries_after": 0
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.34
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.46
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  },
+  {
+   "step": "reset_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.53
+  },
+  {
+   "step": "pm_clear",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "step": "reset_post_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.73
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "pm_clear_reported_success",
+   "expected": "Success",
+   "observed": "Success",
+   "ok": true
+  },
+  {
+   "check": "original_data_files_gone",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "app_still_installed_same_version",
+   "expected": 17,
+   "observed": 17,
+   "ok": true
+  },
+  {
+   "check": "app_not_running",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

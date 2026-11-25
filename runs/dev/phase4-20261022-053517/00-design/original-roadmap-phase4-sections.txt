@@ -1,0 +1,58 @@
+Extracted verbatim from the owner's original roadmap text (/home/kali/.codex/attachments/09ba575a-76f6-46aa-b45a-742e603cf0b4/Pasted text.txt), Phase 4 section:
+
+Phase 4 — DFS Exploration
+Objective
+Implement the core exploration algorithm using depth-first search, preserving the ability to track visited states, explore actions, and backtrack.
+This is one of the most important architectural phases.
+Scope
+4.1 — Discover candidate actions
+For each state, identify actions that are appropriate to attempt, such as:
+
+- Tapping visible controls.
+- Opening menus.
+- Entering text into fields.
+- Scrolling lists.
+- Navigating back.
+- Interacting with supported dialogs.
+Actions should be bounded and configurable. ME should not indiscriminately submit forms, delete records, make purchases, or trigger other potentially consequential operations on real accounts or systems.
+4.2 — Explore depth-first
+The intended process is:
+
+1. Capture the current state.
+2. Identify candidate actions.
+3. Choose an unexplored action.
+4. Execute the action.
+5. Capture the resulting state.
+6. Record the transition.
+7. Continue exploring the new state before returning to alternatives in the previous state.
+8. Backtrack when no further eligible actions remain.
+4.3 — Maintain exploration memory
+Track:
+
+- Visited states.
+- Available actions per state.
+- Attempted actions.
+- Successful and failed actions.
+- Transitions between states.
+- Backtracking history.
+- Retry counts.
+- Reasons for stopping.
+4.4 — Detect loops and dead ends
+
+- Detect repeated state transitions.
+- Avoid infinite navigation loops.
+- Identify states with no eligible actions.
+- Detect repeated or ineffective taps.
+- Bound retries and exploration depth.
+- Record why exploration stopped or skipped an action.
+4.5 — Support safe interruption
+
+- Set action and run time limits.
+- Support cancellation.
+- Preserve collected evidence when a run stops.
+- Record incomplete states so exploration can be resumed where practical.
+Exit criteria
+ME can traverse a controlled test application's state graph using DFS, recording transitions and backtracking without becoming trapped in loops.
+Deliverable: DFS exploration engine and reproducible traversal logs.
+
+

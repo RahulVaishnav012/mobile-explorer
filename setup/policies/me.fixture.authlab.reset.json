@@ -1,0 +1,43 @@
+{
+ "target": "me.fixture.authlab",
+ "version": "1.0 (1)",
+ "written": "2026-11-13 from the fixture source (runs/dev/phase8-fixture-20261113/source): local password reset by the documented test mechanism",
+ "deny_pattern": "",
+ "auth_flow": {
+  "id": "authlab-reset",
+  "account": "acct-fixture-1",
+  "serial": "emulator-5554",
+  "screen_texts": [
+   "AuthLab password reset"
+  ],
+  "max_inputs": 1,
+  "fields": [
+   {
+    "id": "reset-email",
+    "desc": "input-reset-email",
+    "secret": "env:ME_FIX_EMAIL"
+   },
+   {
+    "id": "reset-code",
+    "desc": "input-reset-code",
+    "secret": "env:ME_FIX_RESET_CODE"
+   },
+   {
+    "id": "reset-password",
+    "desc": "input-reset-password",
+    "secret": "env:ME_FIX_PW2"
+   }
+  ],
+  "controls": [
+   {
+    "kind": "submit",
+    "label": "Apply reset",
+    "max_taps": 1
+   }
+  ]
+ },
+ "notes": {
+  "account": "a clearly synthetic account used only inside this fixture; values are generated locally and passed through the environment references below, never written here",
+  "limits": "the policy authorizes only the named fields and controls on the named screens of the fixture on the named device"
+ }
+}

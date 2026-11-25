@@ -1,0 +1,12 @@
+appId: b3nac.injuredandroid
+---
+- launchApp:
+    stopApp: false
+- assertVisible: "InjuredAndroid"
+- assertNotVisible: "FLAG ELEVEN - DEEP LINKS"
+- scroll
+- assertVisible: "FLAG ELEVEN - DEEP LINKS"
+- takeScreenshot: S6-scrolled
+- scrollUntilVisible:
+    element: "XSSTEXT"
+    direction: UP

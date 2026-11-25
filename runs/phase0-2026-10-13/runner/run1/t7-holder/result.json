@@ -1,0 +1,49 @@
+{
+ "run_id": "me-20261013T083014-6594ca44",
+ "status": "cancelled",
+ "exit_code": null,
+ "stdout": "",
+ "stderr": "signal 15",
+ "elapsed_s": null,
+ "events": [
+  {
+   "t": 1791894615.034,
+   "kind": "lock_acquire",
+   "serial": "emulator-5554",
+   "engine": "appium",
+   "result": "ACQUIRED"
+  },
+  {
+   "t": 1791894615.034,
+   "kind": "exec_start",
+   "idx": 1,
+   "timeout_s": 60.0
+  },
+  {
+   "t": 1791894619.63,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261013T083014-6594ca44 found=2 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791894619.63,
+   "kind": "exec_end",
+   "idx": 1,
+   "status": "cancelled"
+  },
+  {
+   "t": 1791894620.237,
+   "kind": "reap",
+   "rc": 0,
+   "out": "reap run=me-20261013T083014-6594ca44 found=0 survivors=0",
+   "err": ""
+  },
+  {
+   "t": 1791894620.585,
+   "kind": "lock_release",
+   "serial": "emulator-5554",
+   "result": "RELEASED"
+  }
+ ]
+}

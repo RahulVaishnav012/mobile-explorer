@@ -1,0 +1,19 @@
+this run: proxy flows 8 | flows carrying a request id 8 | server records for them 7 | app lines for them 8
+request id        | method path              | app proxy server | status proxy/server | decryption | request body        | response body (state, wire bytes) | server bytes
+nl-58eo5qjp0-6    | POST  /api/items         | y   y     y      | 201/201              | plain_http | captured/99 | captured/76 | 76
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18081 | client_tls False upstream_tls False
+nl-58lo2j5oi-7    | GET   /api/sensitive     | y   y     y      | 200/200              | plain_http | empty/0 | captured/171 | 171
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18081 | client_tls False upstream_tls False
+nl-58tjq85gv-8    | GET   /api/large         | y   y     y      | 200/200              | plain_http | empty/0 | truncated/1048576 | 1048576
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18081 | client_tls False upstream_tls False
+nl-59033zfuu-9    | GET   /api/large         | y   y     y      | 200/200              | plain_http | empty/0 | truncated/15327 | 15327
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18081 | client_tls False upstream_tls False
+nl-597h3d0j4-10   | GET   /api/missing       | y   y     y      | 404/404              | plain_http | empty/0 | captured/22 | 22
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18081 | client_tls False upstream_tls False
+nl-59dqvbtjd-11   | POST  /api/items         | y   y     y      | 201/201              | decrypted  | captured/54 | captured/67 | 67
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18443 | client_tls True upstream_tls True
+nl-59kxxvoiq-12   | GET   /api/items/42      | y   y     -      | None/None              | failed     | empty/0 | None/None | None
+   agree (method, path, status, id): False | routed_to None None | client_tls False upstream_tls False
+nl-5a04g85xc-13   | GET   /api/items/43      | y   y     y      | 200/200              | decrypted  | empty/0 | captured/102 | 102
+   agree (method, path, status, id): True | routed_to 127.0.0.1 18443 | client_tls True upstream_tls True
+flows from other processes (no request id): 0 [] []

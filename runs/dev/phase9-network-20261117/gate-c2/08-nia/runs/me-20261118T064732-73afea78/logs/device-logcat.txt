@@ -1,0 +1,311 @@
+# logcat (main, system, crash buffers as dumped), last 6000 lines, filtered to lines that mention com.google.samples.apps.nowinandroid.demo.debug or its process ids [9478], plus FATAL EXCEPTION and ANR lines; 310 of 310 matching lines kept
+11-18 17:10:10.946   572  2186 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{a4b2c9b io.appium.uiautomator2.server/10199} BLOCKED
+11-18 17:16:26.477   572   823 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{a4b2c9b io.appium.uiautomator2.server/10199} BLOCKED
+11-18 17:16:26.479   572   750 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7a92b5 io.appium.uiautomator2.server.test/10198} BLOCKED
+11-18 17:17:06.017   572  1849 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{495b82a io.appium.uiautomator2.server/10199} BLOCKED
+11-18 17:17:06.023   572  2186 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7a92b5 io.appium.uiautomator2.server.test/10198} BLOCKED
+11-18 17:17:30.836   572  1849 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{495b82a io.appium.uiautomator2.server/10199} BLOCKED
+11-18 17:18:02.920   572  1849 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{495b82a io.appium.uiautomator2.server/10199} BLOCKED
+11-18 17:18:02.925   572  2193 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7a92b5 io.appium.uiautomator2.server.test/10198} BLOCKED
+11-18 17:18:05.101 26662 26691 I appium  : Created the new session with id d141cc0e-a9fc-4473-958b-528516188686 and capabilities {appPackage=com.google.samples.apps.nowinandroid.demo.debug, networkConnectionEnabled=true, noReset=true, warnings={}, databaseEnabled=false, deviceName=emulator-5556, platform=LINUX, deviceUDID=emulator-5556, appActivity=com.google.samples.apps.nowinandroid.MainActivity, desired={platformName=Android, automationName=UiAutomator2, udid=emulator-5556, noReset=true, newCommandTimeout=60.0, adbExecTimeout=30000.0, systemPort=8211.0, appPackage=com.google.samples.apps.nowinandroid.demo.debug, appActivity=com.google.samples.apps.nowinandroid.MainActivity}, newCommandTimeout=60.0, adbExecTimeout=30000.0, automationName=UiAutomator2, webStorageEnabled=false, locationContextEnabled=false, takesScreenshot=true, javascriptEnabled=true, platformName=Android, udid=emulator-5556, systemPort=8211.0}
+11-18 17:18:05.408   773   822 V WindowManagerShell: Transition requested: android.os.BinderProxy@7c158e9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity } baseActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} topActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} origActivity=null realActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} numActivities=1 lastActiveTime=11600284 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3a0096e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{717b80f com.google.samples.apps.nowinandroid.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-18 17:18:05.408   572   750 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+11-18 17:18:05.410   773   822 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}
+11-18 17:18:05.415   572   592 D ActivityManager: sync unfroze 9478 com.google.samples.apps.nowinandroid.demo.debug for 1
+11-18 17:18:05.560   572   589 V WindowManager: Sent Transition #63 createdAt=11-18 17:18:05.404 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity } baseActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} topActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} origActivity=null realActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} numActivities=1 lastActiveTime=11600284 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a010b35 Task{33f8527 #13 type=standard A=10194:com.google.samples.apps.nowinandroid.demo.debug}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{3da1bca com.google.samples.apps.nowinandroid.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-18 17:18:05.561   572   589 V WindowManager:     info={id=63 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{a010b35 Task{33f8527 #13 type=standard A=10194:com.google.samples.apps.nowinandroid.demo.debug}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=13)/@0x8f5f21f sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{59ac9b9 Task{e0c637c #18 type=standard A=10200:me.fixture.netlab}}} m=TO_BACK f=NONE leash=Surface(name=Task=18)/@0x9db4403 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+11-18 17:18:05.677  9478  9535 D SessionLifecycleClient: Sending lifecycle 1 to service
+11-18 17:18:05.680  9478  9578 D SessionLifecycleService: Activity foregrounding at 18371678.
+11-18 17:18:05.686  9478  9578 D SessionLifecycleService: Session too long in background. Creating new session.
+11-18 17:18:05.689  9478  9578 D SessionLifecycleService: Generated new session.
+11-18 17:18:05.689  9478  9578 D SessionLifecycleService: Broadcasting new session
+11-18 17:18:05.817  9478  9536 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+11-18 17:18:05.913  9478  9559 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-18 17:18:05.914  9478  9559 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-18 17:18:05.954  9478  9559 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-18 17:18:05.998  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.006  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.010  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.018  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.025  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.043  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.059  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.069  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.077  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.086  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.113  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.118  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.128  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.133  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.140  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.162  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.222  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.245  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.250  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.257  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.283  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.289  9478 26734 D TrafficStats: tagSocket(102) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.305   572   589 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-18 17:18:06.308  9478  9478 D SessionLifecycleClient: Session update received.
+11-18 17:18:06.330  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.337  9478  9535 D SessionLifecycleClient: Notified CRASHLYTICS of new session b2438fc362cf4a22807efd07c24b5be9
+11-18 17:18:06.351  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.361  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.374   572  2207 I ImeTracker: com.google.samples.apps.nowinandroid.demo.debug:c063c1d2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-18 17:18:06.379   572  2207 I ImeTracker: com.google.samples.apps.nowinandroid.demo.debug:c063c1d2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-18 17:18:06.398  1400  1400 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.samples.apps.nowinandroid.demo.debug fieldId=0 fieldName=null extras=null}, false)
+11-18 17:18:06.402  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.417  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.420  9478 26714 I OpenGLRenderer: Davey! duration=729ms; Flags=1, FrameTimelineVsyncId=102040, IntendedVsync=18371607463570, Vsync=18371690796900, InputEventId=0, HandleInputStart=18371697934209, AnimationStart=18371697948267, PerformTraversalsStart=18371818569362, DrawStart=18371957015404, FrameDeadline=18371624130236, FrameInterval=18371697815202, FrameStartTime=16666666, SyncQueued=18372047068951, SyncStart=18372071798490, IssueDrawCommandsStart=18372077578664, SwapBuffers=18372218626326, FrameCompleted=18372361952056, DequeueBufferDuration=10626, QueueBufferDuration=373012, GpuCompleted=18372361952056, SwapBuffersCompleted=18372302618793, DisplayPresentTime=0, CommandSubmissionCompleted=18372218626326, 
+11-18 17:18:06.424  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.429  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.438  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.450  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.455  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.470  9478  9536 W InstallationId: Error getting authentication token.
+11-18 17:18:06.470  9478  9536 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-18 17:18:06.470  9478  9536 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+11-18 17:18:06.476  9478  9540 D SessionConfigFetcher: Fetching settings from server.
+11-18 17:18:06.486  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.491  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.501  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.504  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.514  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.522  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.526  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.530  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.536  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.550  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.558  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.564  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.566  9478 26764 D TrafficStats: tagSocket(122) with statsTag=0xffffffff, statsUid=-1
+11-18 17:18:06.571  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.576  9478 26764 D TrafficStats: tagSocket(122) with statsTag=0xffffffff, statsUid=-1
+11-18 17:18:06.580  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.586  9478 26764 E SessionConfigFetcher: Error failing to fetch the remote configs: Failed to connect to firebase-settings.crashlytics.com/[2404:6800:4000:1015::5e]:443
+11-18 17:18:06.588  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.595  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.630  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.635  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.646  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.650  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.657  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.665  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.671  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.679  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.683  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.690  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.703  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.714  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.752  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.770  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.814  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.826  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.836  9478  9542 W InstallationId: Error getting authentication token.
+11-18 17:18:06.836  9478  9542 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:209)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-18 17:18:06.836  9478  9542 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+11-18 17:18:06.849  9478  9542 D EventGDTLogger: Session Event Type: SESSION_START
+11-18 17:18:06.853  9478  9542 D SessionFirelogPublisher: Successfully logged Session Start event.
+11-18 17:18:06.863  9478 26734 D TrafficStats: tagSocket(123) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.871  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.877  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.883  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.910  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.926  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.933  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.938  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.942  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.949  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.957  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.964  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.969  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.974  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.990  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:06.996  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.028  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.039  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.050  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.055  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.062  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.068  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.072  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.086  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.095  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.106  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.110  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.117  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.144  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.158  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.166  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.173  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.217  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.230  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.255  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.265  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.269  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.275  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.293  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.325  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.341  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.347  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.357  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.363  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.365  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.368  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.371  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.374  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.412  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.419  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.431  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.436  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.445  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.450  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.453  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.459  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.482  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.485  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.490  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.496  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.501  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.508  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.517  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.526  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.553  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.561  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.570  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.578  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.583  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.588  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.596  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.605  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.609  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.615  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.624  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.629  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.633  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.637  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.644  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.657  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.677  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.683  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.688  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.695  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.702  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.706  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.714  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.724  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.727  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.730  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.735  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.738  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.742  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.745  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.748  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.752  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.767  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.770  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.772  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.774  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.777  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.779  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.781  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.783  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.785  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.787  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.791  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.794  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.797  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.800  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.802  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.805  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.814  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.816  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.819  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.822  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.824  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.828  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.831  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.833  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.836  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.839  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.842  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.845  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.849  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.853  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.856  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.863  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.877  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.880  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.883  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.885  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.888  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.890  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.893  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.897  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.900  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.903  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.905  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.908  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.910  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.913  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.915  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.917  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.926  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.928  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.930  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.933  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.935  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.937  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.939  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.941  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.944  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.946  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.948  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.950  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.953  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.955  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.957  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:07.959  9478 26734 D TrafficStats: tagSocket(122) with statsTag=0x8001, statsUid=-1
+11-18 17:18:12.172 26868 26868 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-18 17:18:12.172 26868 26868 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-18 17:18:33.856 26868 26868 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-18 17:18:33.856 26868 26868 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-18 17:19:04.238   572   585 D CoreBackPreview: Window{8d52ad9 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@50f8df6, mPriority=0, mIsAnimationCallback=true}
+11-18 17:19:04.396  9478  9571 V NiA Jank: FrameData(frameStartNanos=18430140794562, frameDurationUiNanos=121279466, frameDurationCpuNanos=170986540, frameDurationTotalNanos=183536389, frameOverrunNanos=166869723, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-18 17:19:04.429  9478  9478 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=Interests)])
+11-18 17:19:04.557  9478  9571 V NiA Jank: FrameData(frameStartNanos=18430390794552, frameDurationUiNanos=8521396, frameDurationCpuNanos=87951213, frameDurationTotalNanos=87678200, frameOverrunNanos=104344866, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-18 17:19:04.696  9478  9571 V NiA Jank: FrameData(frameStartNanos=18430625144696, frameDurationUiNanos=833841, frameDurationCpuNanos=85293020, frameDurationTotalNanos=85048638, frameOverrunNanos=135048636, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-18 17:19:04.953  9478  9571 V NiA Jank: FrameData(frameStartNanos=18430933459432, frameDurationUiNanos=16710864, frameDurationCpuNanos=122136698, frameDurationTotalNanos=121923775, frameOverrunNanos=138590441, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-18 17:19:05.397  9478  9559 D EGL_emulation: app_time_stats: avg=4519.18ms min=37.10ms max=58009.16ms count=13
+11-18 17:19:28.776  9478  9559 D EGL_emulation: app_time_stats: avg=5808.81ms min=46.41ms max=23071.23ms count=4
+11-18 17:19:28.863  9478  9571 V NiA Jank: FrameData(frameStartNanos=18454640793582, frameDurationUiNanos=102798968, frameDurationCpuNanos=137039282, frameDurationTotalNanos=150170497, frameOverrunNanos=133503831, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@b589be5])
+11-18 17:19:28.882  9478  9478 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=Saved)])
+11-18 17:19:29.006  9478  9571 V NiA Jank: FrameData(frameStartNanos=18454857460240, frameDurationUiNanos=7499711, frameDurationCpuNanos=75902411, frameDurationTotalNanos=75684801, frameOverrunNanos=92351467, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@b589be5])
+11-18 17:19:29.165  9478  9571 V NiA Jank: FrameData(frameStartNanos=18455053000892, frameDurationUiNanos=1992435, frameDurationCpuNanos=75930003, frameDurationTotalNanos=75258738, frameOverrunNanos=108592070, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@b589be5])
+11-18 17:19:29.239  9478  9571 V NiA Jank: FrameData(frameStartNanos=18455074126898, frameDurationUiNanos=8833659, frameDurationCpuNanos=92694127, frameDurationTotalNanos=92715197, frameOverrunNanos=109381863, isJank=true, states=[Navigation: com.google.samples.apps.nowinandroid.feature.bookmarks.api.navigation.BookmarksNavKey@b589be5])
+11-18 17:19:29.835  9478  9559 D EGL_emulation: app_time_stats: avg=56.29ms min=32.38ms max=94.03ms count=13
+11-18 17:20:04.154   572   634 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{2a62719 io.appium.uiautomator2.server/10199} BLOCKED
+11-18 17:20:04.159   572   585 I AppsFilter: interaction: PackageSetting{1f32e39 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7a92b5 io.appium.uiautomator2.server.test/10198} BLOCKED

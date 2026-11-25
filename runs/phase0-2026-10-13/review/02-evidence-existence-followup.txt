@@ -1,0 +1,43 @@
+## EV-020 files (lifecycle dir)
+OK   10-lifecycle-log.txt (3346 B)
+OK   11-packages-before.txt (7248 B)
+OK   14-packages-after.txt (7289 B)
+OK   12-noor-before.txt (178 B)
+OK   15-noor-after.txt (178 B)
+OK   13-emulator-pids-before.txt (26 B)
+OK   16-emulator-pids-after.txt (26 B)
+## EV-021 screenshots
+5
+valid (1080, 2160) shot-00-before-install-20261013T060249.png
+valid (1080, 2160) shot-01-launch1-20261013T060315.png
+valid (1080, 2160) shot-02-relaunch1-20261013T060347.png
+valid (1080, 2160) shot-03-after-clear-launch-20261013T060425.png
+valid (1080, 2160) shot-04-final-state-20261013T060532.png
+## EV-033/035 code + results
+OK phase0-tools/me_runner.py
+OK phase0-tools/engine_appium.py
+OK phase0-tools/test_runner_ac01.py
+## EV-037 run3 files
+OK   results.json
+OK   00-critical-before.txt
+OK   99-critical-after.txt
+OK   t9c-reconnect.png
+OK   code-sha256.txt
+## run1/run2/extra preserved
+runs/phase0-2026-10-13/runner/run1-console.txt
+runs/phase0-2026-10-13/runner/run1/results.json
+runs/phase0-2026-10-13/runner/run2-console.txt
+runs/phase0-2026-10-13/runner/run2/results.json
+
+runs/phase0-2026-10-13/runner/extra/:
+manual-removal-of-probe-residue.txt
+negative-control-and-repeat.txt
+uiautomator-after-crash-probe.txt
+## code hash check vs recorded (code changed after run3? classification edit not yet made)
+b4909208d3115dc4  phase0-tools/engine_appium.py
+6309590d214d8f9d  phase0-tools/me_runner.py
+eb0209132d245c2b  phase0-tools/test_runner_ac01.py
+recorded:
+b4909208d3115dc4… phase0-tools/engine_appium.py
+6309590d214d8f9d… phase0-tools/me_runner.py
+141fe2e2d52db63b… phase0-tools/test_runner_ac01.py

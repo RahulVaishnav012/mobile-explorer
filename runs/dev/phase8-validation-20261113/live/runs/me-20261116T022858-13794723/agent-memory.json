@@ -1,0 +1,45 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261116T022858-13794723",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "mode": "agent_led",
+ "updated": "2026-11-16T02:29:47-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0002",
+ "version": 3,
+ "decisions": 2,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.view.View||0": [
+   0,
+   0
+  ],
+  "S0002|android.view.View|forYou:feed|0": null,
+  "S0002|android.view.View|forYou:topicSelection|0": null
+ },
+ "stop": {
+  "reason": "Baseline verified: Compose not followed, nothing saved, UI follow unchanged from the start of today; ending",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ],
+  "at": "2026-11-16T02:29:47-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Baseline verified: Compose not followed, nothing saved, UI follow unchanged from the start of today; ending",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

@@ -1,0 +1,186 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-24T01:36:41-0500",
+ "run_id": "me-20261124T013333-81d64d84",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013333-81d64d84",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "partial",
+ "termination": {
+  "reason": "client_end",
+  "detail": "pre-state recorded: For you shows the onboarding prompt (Headlines, UI, Compose unfollowed, Done disabled); Interests list: 10 visible topics all unfollowed"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.google.samples.apps.nowinandroid.demo.debug",
+  "launch_activity": "com.google.samples.apps.nowinandroid.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk_level": "34",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-24T01:33:33-0500",
+  "finished_at": "2026-11-24T01:36:41-0500",
+  "duration_s": 188
+ },
+ "numbers": {
+  "states_discovered": 3,
+  "transitions_attempted": 2,
+  "transitions_completed": 1,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 1,
+  "containers_scanned": 3
+ },
+ "outcomes": {
+  "new_state": 1,
+  "scroll_no_motion": 1
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [
+   {
+    "state": "S0001",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0002",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0003",
+    "stop": "partially_scrolled"
+   }
+  ],
+  "open_frontier": 13,
+  "open_frontier_by_status": {
+   "pending": 13
+  },
+  "blocked": 0,
+  "containers_scanned": 3,
+  "scroll_gestures": 1,
+  "eligible_traversal_finished": false
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Search",
+    "Settings",
+    "Headlines Headlines",
+    "Headlines",
+    "UI UI"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": null,
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "Search",
+    "Settings",
+    "Headlines Headlines",
+    "Headlines",
+    "UI UI"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0001",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "Search",
+    "Settings",
+    "Accessibility Follow interest",
+    "Follow interest",
+    "Android Auto Follow interest",
+    "Follow interest"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 38,
+  "device-logcat.txt": 291628,
+  "events.jsonl": 3262
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "3 scrolling area(s) could not be fully scanned: S0001 (not_scanned), S0002 (not_scanned), S0003 (partially_scrolled).",
+  "13 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 2,
+  "images_acknowledged": 2,
+  "summary": {
+   "termination": {
+    "reason": "client_end",
+    "detail": "pre-state recorded: For you shows the onboarding prompt (Headlines, UI, Compose unfollowed, Done disabled); Interests list: 10 visible topics all unfollowed"
+   },
+   "result_class": "incomplete_stopped",
+   "exploration_complete": false,
+   "states": 3,
+   "decisions": 2,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 13,
+   "unresolved_coverage": 3,
+   "resumable": true,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "network": null,
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

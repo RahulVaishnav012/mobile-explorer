@@ -1,0 +1,1 @@
+/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061612-8d3ab364 /home/kali/Desktop/Mobile Exploration/runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T062119-3d2ce144

@@ -1,0 +1,107 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  }
+ ],
+ "backtracks": 1,
+ "restores": 2,
+ "max_depth_seen": 2,
+ "skipped": [
+  {
+   "state": "S0003",
+   "element": null,
+   "reason": "max_depth"
+  }
+ ],
+ "counts": {
+  "states": 3,
+  "actions_attempted": 2,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 2
+  },
+  "backtracks": 1,
+  "restores": 2,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+ },
+ "budget": {
+  "max_depth": 2,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "device-state",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "collected_at": "2026-11-05T01:35:19-0500",
+ "state": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0,
+   "app_requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+   "user_rotation_mode": "USER_ROTATION_FREE",
+   "window_user_rotation_degrees": 0,
+   "fixed_to_user_rotation": false
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "is_target_app": true
+  },
+  "process": {
+   "pids": [
+    5835
+   ],
+   "running": true
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "Now in Android",
+   "What are you interested in?",
+   "Updates from topics you follow will appear here. Follow some things to get started.",
+   "Headlines",
+   "UI",
+   "Compose",
+   "Done",
+   "For you",
+   "Saved",
+   "Interests"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ }
+}

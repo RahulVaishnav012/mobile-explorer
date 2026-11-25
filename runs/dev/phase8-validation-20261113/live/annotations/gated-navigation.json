@@ -1,0 +1,25 @@
+{
+ "auth_state_before": {
+  "state": "anonymous",
+  "evidence_texts": [
+   "Signed out"
+  ]
+ },
+ "expect_texts": [
+  "Please log in to continue",
+  "Signed out"
+ ],
+ "expect_absent": [
+  "AuthLab my bookings"
+ ],
+ "preconditions": [
+  "signed out"
+ ],
+ "secret_env": [
+  "ME_FIX_EMAIL",
+  "ME_FIX_PW",
+  "ME_FIX_PW2",
+  "ME_FIX_PW_WRONG",
+  "ME_FIX_RESET_CODE"
+ ]
+}

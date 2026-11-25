@@ -1,0 +1,11 @@
+appId: b3nac.injuredandroid
+---
+- launchApp:
+    stopApp: false
+- assertVisible: "InjuredAndroid"
+- tapOn: "More options"
+- assertVisible: "Settings"
+- assertVisible: "Contact"
+- takeScreenshot: S7-menu
+- back
+- assertVisible: "InjuredAndroid"

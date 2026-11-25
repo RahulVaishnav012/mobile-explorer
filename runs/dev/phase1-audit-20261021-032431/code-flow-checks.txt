@@ -1,0 +1,86 @@
+## default budgets (explorer + CLI defaults)
+13:DEFAULT_BUDGET = {"max_depth": None, "max_actions": None, "max_states": None, "max_seconds": None}
+20:        self.budget = {**DEFAULT_BUDGET, **(budget or {})}
+326:    e.add_argument("--max-depth", type=int, default=None, help="optional operator/test depth cap; unset by default")
+327:    e.add_argument("--max-actions", type=int, default=None, help="optional operator/test action cap; unset by default")
+328:    e.add_argument("--max-states", type=int, default=None, help="optional operator/test state cap; unset by default")
+329:    e.add_argument("--max-seconds", type=float, default=None, help="optional operator/test time cap; unset by default")
+## where budgets are enforced (only when not None)
+13:DEFAULT_BUDGET = {"max_depth": None, "max_actions": None, "max_states": None, "max_seconds": None}
+29:        self.backtracks = self.restores = self.max_depth_seen = 0
+66:        self.max_depth_seen = max(self.max_depth_seen, depth)
+134:        if b["max_actions"] is not None and self.n_actions >= b["max_actions"]:
+136:        if b["max_states"] is not None and len(self.order) >= b["max_states"]:
+138:        if b["max_seconds"] is not None and self._clock() - self._t0 >= b["max_seconds"]:
+310:        if self.budget["max_depth"] is not None and new["depth"] >= self.budget["max_depth"]:
+311:            self.skipped.append({"state": new["id"], "element": None, "reason": "max_depth"})
+312:            return finish("new_state", True, to=new["id"], reason="max_depth reached; not explored further")
+321:                "backtracks": self.backtracks, "restores": self.restores, "max_depth_seen": self.max_depth_seen,
+325:        return [k for k in self.skipped if k["reason"] not in ("max_depth",)]
+331:            "restores": self.restores, "max_depth_seen": self.max_depth_seen, "skipped": self.skipped,
+## other numeric limits in explorer loop
+18:                 max_back=3, sleep=time.sleep, clock=time.monotonic, log=None):
+23:        self.settle_s, self.max_back, self._sleep, self._clock = settle_s, max_back, sleep, clock
+147:        for _ in range(self.max_back + 1):
+170:        for _ in range(state["depth"] + 3):
+241:            self.termination = {"reason": "engine_failure", "detail": str(e)[:300]}
+293:            return finish("failed", True, error=str(e)[:300])
+## loop handling: visited fingerprints / known_state
+302:        known = self.states.get(nfp)
+304:            self.edges.append({"from": state["id"], "action": aid, "to": known["id"], "outcome": "known_state"})
+306:            return finish("known_state", True, to=known["id"])
+## timeouts
+36:        call is changed: lock/heartbeat, lease-bound termination, ownership-based reaping and command timeouts remain.
+38:    def _req(self, method, path, body=None, timeout=120):
+66:        v = self._req("POST", "/session", {"capabilities": {"alwaysMatch": caps}}, timeout=120)
+79:                self._req("DELETE", f"/session/{self.sid}", timeout=30)
+100:def remote(scope, command, timeout=30):
+101-    """Run a bounded read-only remote command; unavailable runner/host becomes exit 69 with the runner's own status."""
+102-    try:
+103-        r = scope.exec(command, timeout)
+104-    except Exception as e:
+## cancellation
+me.py:234:        raise me_runner.Cancelled(f"signal {signum}")
+me.py:236:        for s in (signal.SIGINT, signal.SIGTERM):
+me.py:274:    except me_runner.Cancelled:
+me_runner.py:183:class Cancelled(BaseException):
+me_runner.py:184:    """Raised from the SIGINT/SIGTERM handler. BaseException so ordinary `except Exception` cannot swallow it."""
+me_runner.py:282:        except BaseException as ex:                              # Cancelled / KeyboardInterrupt / anything else
+me_runner.py:283:            res["status"] = "cancelled" if isinstance(ex, (Cancelled, KeyboardInterrupt)) else "error"
+me_runner.py:598:        Releases everything on normal exit, exception, SIGINT/SIGTERM."""
+me_runner.py:613:            raise Cancelled(f"signal {signum}")
+me_runner.py:614:        for s in (signal.SIGINT, signal.SIGTERM):
+## bounded recovery
+18:                 max_back=3, sleep=time.sleep, clock=time.monotonic, log=None):
+23:        self.settle_s, self.max_back, self._sleep, self._clock = settle_s, max_back, sleep, clock
+147:        for _ in range(self.max_back + 1):
+164:        return self._replay(state, info)
+166:    def _replay(self, state, info):
+221:                            self._skip_remaining(frames, "skipped_unrestorable", "recovery_failed")
+222:                            self.termination = {"reason": "recovery_failed", "detail": f"could not return to {frames[-1]['state']['id']}
+234:                    self._skip_remaining(frames, "skipped_unrestorable", "recovery_failed")
+## daemon lifetime in code and docs
+../SKILL.md:46:- No exploration traversal cap (depth, actions, states, total time) is set by default. One finite backstop remains: the run-owned Appiu
+ui_appium.py:16:    def __init__(self, scope, serial=None, daemon_max_s=86400, **kw):
+ui_appium.py:35:        duration cap, so the Appium daemon gets `daemon_max_s` (default 86400 s = the runner's ceiling). Only this one
+../reference/configuration.md:14:| Appium daemon backstop lifetime (seconds) | `ME_APPIUM_DAEMON_MAX_SECONDS` / `appium_daemon_max_seconds` | 86400 | 
+me_config.py:30:    ("appium_daemon_max_seconds", "ME_APPIUM_DAEMON_MAX_SECONDS", 86400),
+me_config.py:114:        if not 60 <= dm <= 86400:
+me_config.py:118:        problems.append("appium_daemon_max_seconds: must be an integer 60-86400 (the runner accepts at most 86400)")
+## dirs the runtime creates
+me_runner.py:36:D="$HOME/.me-runs/$RID"; mkdir -p "$D" || exit 98
+me_runner.py:75:mkdir -p "$HOME/.me-locks" || exit 98
+me_runner.py:86:if mkdir "$L" 2>/dev/null; then echo "$RID $ENG $((now+LEASE))" > "$L/meta"; echo "ACQUIRED"; exit 0; fi
+me_runner.py:104:rm -rf "$L" && mkdir "$L" && echo "$RID $ENG $((now+LEASE))" > "$L/meta" && echo "ACQUIRED_AFTER_STALE $OLD $oeng"
+me_runner.py:332:        rc, out, err = _quick(self.host, 'mkdir -p "$HOME/.me-runs/$1" && printf "%s\\n" "$2" >> "$HOME/.me-runs/$1/cleanup" && echo 
+me_runner.py:668:        os.makedirs(a.out, exist_ok=True)
+me_run.py:16:        os.makedirs(runs_dir, exist_ok=True)
+me_run.py:17:        os.makedirs(self.path, exist_ok=False)                   # refuses to reuse an existing run directory
+me_run.py:19:            os.makedirs(os.path.join(self.path, d))
+## default runs_dir
+26:    ("runs_dir", "ME_RUNS_DIR", None),
+121:    runs = vals.get("runs_dir") or os.path.join(base, "runs")
+124:        problems.append(f"runs_dir {runs} is inside the skill directory; runtime output must stay outside the permanent skill")
+126:        problems.append(f"runs_dir {runs} exists and is not a directory")
+## deny-pattern documented?
+../reference/interfaces.md:14:`explore` options: `--engine appium|simulated` (default `appium`), `--serial`, `--activity` (default: resolved read-only on the device), `--max-depth`, `--max-actions`, `--max-states`, `--ma

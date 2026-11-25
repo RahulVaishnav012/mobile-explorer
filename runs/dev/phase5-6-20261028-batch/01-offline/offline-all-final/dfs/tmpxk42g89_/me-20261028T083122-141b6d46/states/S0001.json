@@ -1,0 +1,220 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "9d9ad5d4793f0c6c",
+ "fingerprint": "9d9ad5d4793f0c6c",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "9d9ad5d4793f0c6c"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Alpha",
+   "text": "Alpha",
+   "label": "Alpha",
+   "desc": "",
+   "bounds": [
+    100,
+    200,
+    980,
+    320
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "3618806a4d"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Beta",
+   "text": "Beta",
+   "label": "Beta",
+   "desc": "",
+   "bounds": [
+    100,
+    360,
+    980,
+    480
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "f126e11660"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Gamma",
+   "text": "Gamma",
+   "label": "Gamma",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "b7800ffc13"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0008",
+  "C0010",
+  "C0020"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "ee1512517d95f5d7",
+  "l2": "357f7fd1f7ab8ff5",
+  "l3": "8e9b210846b686d5",
+  "content_outside": "cfbb27d799be5d52",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "unknown",
+   "keyboard": "unknown",
+   "structure": "807c9fd2f3831142",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "unknown",
+  "marking": "unknown",
+  "confidence": "none",
+  "signals": [],
+  "basis": "window bounds or display size missing",
+  "missing": [
+   "display size"
+  ]
+ },
+ "keyboard": {
+  "state": "unknown",
+  "marking": "unknown",
+  "basis": "no keyboard query is supported",
+  "sources": {}
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 13,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "0f393894b81b4285",
+   "label": "Alpha",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "0f393894b81b4285",
+    "class": "android.widget.Button",
+    "resource_id": "id/Alpha",
+    "text": "Alpha",
+    "label": "Alpha",
+    "desc": "",
+    "bounds": [
+     100,
+     200,
+     980,
+     320
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "0db6eaf9a5d87d9b",
+   "label": "Beta",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0010",
+   "to": "S0006",
+   "effect": "navigation",
+   "el": {
+    "key": "0db6eaf9a5d87d9b",
+    "class": "android.widget.Button",
+    "resource_id": "id/Beta",
+    "text": "Beta",
+    "label": "Beta",
+    "desc": "",
+    "bounds": [
+     100,
+     360,
+     980,
+     480
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "451ee020e2902698",
+   "label": "Gamma",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0015",
+   "to": "S0008",
+   "effect": "navigation",
+   "el": {
+    "key": "451ee020e2902698",
+    "class": "android.widget.Button",
+    "resource_id": "id/Gamma",
+    "text": "Gamma",
+    "label": "Gamma",
+    "desc": "",
+    "bounds": [
+     100,
+     520,
+     980,
+     640
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

@@ -1,0 +1,62 @@
+{
+ "results": [
+  {
+   "name": "P6-1 manifest parsing on real aapt2 output: every component, exported state with its basis, launcher and deep-link entry points",
+   "passed": true,
+   "info": {
+    "injuredandroid_components": 35
+   }
+  },
+  {
+   "name": "P6-2 dumpsys package parsing on a real capture: identity, SDK levels, locations, permissions, user state, resolver tables",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P6-3 runtime context (release, SDK, ABI, emulator or physical with its basis) and the resumed activity",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P6-4 the collector end to end on a fake host: every group has a source, no mutating step runs",
+   "passed": true,
+   "info": {
+    "steps": [
+     "state",
+     "platform_collect",
+     "state",
+     "apk_pull",
+     "apk_device_sha",
+     "apk_inspect",
+     "manifest",
+     "state"
+    ]
+   }
+  },
+  {
+   "name": "P6-5 missing or inconsistent sources are reported as limitations or failures, never guessed",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P6-6 correlation: declared versus observed activities, launcher versus first screen, engines without activity names, other packages",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P6-7 `correlate` writes a new directory and never modifies its inputs",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P6-8 `platform` is a read-only operation",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P6-9 provider permissions and grantUriPermissions, the device's own foreground activity, two-way cross-check, scope notes, correlation meaning",
+   "passed": true,
+   "info": {}
+  }
+ ]
+}

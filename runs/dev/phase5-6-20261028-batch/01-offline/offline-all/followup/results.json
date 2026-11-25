@@ -1,0 +1,56 @@
+{
+ "results": [
+  {
+   "name": "F1 three report classes: finished without unresolved, partial (blocked or unresolved), incomplete (stopped)",
+   "passed": true,
+   "info": {
+    "classes": [
+     "complete_no_unresolved",
+     "partial_unresolved_or_blocked",
+     "partial_unresolved_or_blocked",
+     "incomplete_stopped"
+    ]
+   }
+  },
+  {
+   "name": "F2 list identity: distinct rows with a repeated label are not lost across viewports; undistinguishable rows stay unresolved",
+   "passed": true,
+   "info": {
+    "old_states": 2,
+    "new_states": 3,
+    "ambiguous_blind_rows": {
+     "multi_label_groups": 1,
+     "ambiguous_groups": 1,
+     "merged_same_row": 0
+    }
+   }
+  },
+  {
+   "name": "F3 scroll axis: a sliding panel is not a scroll axis; genuine carousels still are",
+   "passed": true,
+   "info": {
+    "old_axis": "horizontal",
+    "new_stop": "ambiguous_motion"
+   }
+  },
+  {
+   "name": "F4 recovery accounting; restores reach the intended family; BACK actions separate from recovery; no state lost",
+   "passed": true,
+   "info": {
+    "recovery": {
+     "restores": 4,
+     "back_presses": 2,
+     "replays": 0,
+     "app_exits": 0,
+     "activations": 0,
+     "direct": 2
+    }
+   }
+  },
+  {
+   "name": "F5 explicit fixture dialog exception: narrow, validated, dismisses the sheet, accurate frontier",
+   "passed": true,
+   "info": {}
+  }
+ ]
+}

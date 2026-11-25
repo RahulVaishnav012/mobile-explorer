@@ -1,0 +1,44 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261021T041638-1dc2f7ca",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-21T04:16:38-0400",
+ "finished_at": "2026-10-21T04:16:48-0400",
+ "status": "ok",
+ "termination_reason": "ok",
+ "errors": [],
+ "engine": "lifecycle",
+ "command": "reinstall",
+ "authorized": "reinstall:b3nac.injuredandroid",
+ "target": {
+  "package": "b3nac.injuredandroid"
+ },
+ "dry_run": false,
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase2-20261021-033553/lifecycle-runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "lifecycle",
+  "props": {
+   "ro.build.version.release": "10",
+   "ro.build.version.sdk": "29",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "Android SDK built for x86_64"
+  }
+ },
+ "counts": {
+  "steps": 17,
+  "checks": 11,
+  "checks_failed": 0
+ }
+}

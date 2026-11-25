@@ -1,0 +1,57 @@
+# Phase 9 acceptance review (2026-11-20) - for the owner's closure review
+
+Phase 9 stays IN_PROGRESS. Phase 10 not started. Nothing is waived here: every original requirement is listed with its actual state. Sources: `setup/PHASE9_SCOPE.md` section 1 (original roadmap text), DEC-092 to DEC-101, GATE_B to GATE_G results. Dev evidence only; no new live capture was run for this review (Gate G evidence reused).
+
+Legend: LIVE = shown on the real emulator (fixture and/or Now in Android). OFFLINE = tests or saved evidence only. UNVALIDATED = not shown.
+
+## A. Original requirements (roadmap Phase 9)
+| # | Requirement | Implemented behavior | Evidence path | State | Remaining actual defect / acceptance blocker |
+|---|---|---|---|---|---|
+| 1 | Collect visible destinations, methods, paths, status codes | mitmproxy capture (addon) records method, host, path, status per exchange; inventory by method+host+path; passive observer for sockets | gate-c2 (8-flow fixture session, 7 endpoints); gate-d (16 + 4 NiA exchanges); gate-e; gate-g (4 NiA) | LIVE | None for what was observed. NiA coverage is small (images cached); an inventory entry count is not an API count (`business_apis` stays null by design). |
+| 2 | Request/response metadata where authorized and accessible | Default mode: metadata and bounded bodies, redacted. Explicit `full_capture` mode: complete bodies in a protected store (Gate E) | GATE_C2 table (proxy vs fixture log, joined by request id); GATE_E (fixture 48/48); GATE_G (4 NiA exchanges) | LIVE | Decoded copies for br/zstd not validated; trailers not stored; wire bytes are out of scope ("complete" = message as mitmproxy exposes it). |
+| 3 | Record timing and failure information | Per-exchange timings; failure classes; incomplete exchanges marked `partial_received`, `failed_without_response`, `open_at_shutdown`; TLS failures counted; proxy-lost and restoration recorded | gate-c (run 1 degradation); gate-c2 (collector killed, SIGTERM cancellation); gate-d/08-proxy-lost; gate-e (interrupted download = `partial_received`) | LIVE | Intermittent proxy stall (2 of about 25 plain-HTTP exchanges in Gate C2) and lease losses: cause not established, see section D. |
+| 4 | Correlate UI actions with network events | `network correlate`: windows around each action, classification, confidence with reasons, never "high" from timing alone; agent-led and runtime-led integration | gate-c2 (agent-led and DFS fixture sessions: requests tied to actions, server/proxy/app-log joined by unique ids, attribution `verified`); gate-d and gate-g (NiA) | LIVE on the fixture; NiA events are all `background`/low confidence | **Acceptance question for the owner:** on Now in Android no exchange could be tied to an action (timing cannot, and the app does not log requests). The criterion "representative UI actions linked to observed events with explicit evidence" is met by the fixture, not by the default target. |
+| 5 | Identify background and repeated requests | Background/repeated classification and recurrence lower link confidence | gate-d (12 image GETs at start-up and after the tap = background); gate-g (10 background) | LIVE | None. Periodicity stays an inference. |
+| 6 | Document encrypted-traffic and instrumentation limitations | Limitations and capability states in every record and report; four capability states; HTTPS modes (intercept/passthrough/none) | `reference/network.md`; gate-d/gate-g capture summaries; https-capability.json | LIVE (documented) | **Passthrough metadata is not recorded by the addon** (found Gate C2, never closed): with `https.mode: passthrough` the proxy yields no per-connection destination/timing record; only the passive observer sees sockets. Open defect, not an architectural blocker. |
+| 7 | Redact secrets and sensitive response data | Header-name and field-name redaction, token shapes, secret scan; raw kept apart in a protected store; no private key in evidence | gate-c2 (9 synthetic secrets absent); gate-e (a real leak found and fixed); gate-g check below | LIVE | None known. The redaction check is name-based; a secret in an unnamed field or free text of a body is covered only by token-shape rules. |
+| 8 | Distinguish observed facts from inferred behavior | Events hold observed facts; attribution states `verified`, `declared_by_request`, `inferred`, `unknown`; links and background labels live in the correlation | gate-c2 (verified via unique id in proxy and app log); gate-d/gate-g (NiA: no `verified`) | LIVE | Attribution for Now in Android stays unverified (the app does not log requests). |
+| 9 | Acceptance: representative actions linked to events with evidence and known limitations | See rows 4, 6 | as above | LIVE (fixture) / not on NiA | Same as row 4. |
+| 10 | Validation: trigger a known action, confirm a matching event (`--expect` verdicts) | Verdicts `matched`, `matched_ambiguous`, `not_observed`, `no_action_matched` | tests N8 (offline); the live equivalent is the joined-id table in GATE_C2 | OFFLINE for the `--expect` command; the live check was done by joined ids | The `--expect` command itself was not run live. Either accept the joined-id evidence or run it once on saved Gate C2 evidence. |
+| 11 | Evidence in `network/` | `network/*` sealed, integrity.json | gate-g run: `verify-run` 51 files, 0 changed/missing/unlisted | LIVE | None. |
+
+## B. Protocol and capability extensions (owner-directed after the roadmap; not original requirements)
+| Extension | State | Note |
+|---|---|---|
+| Interactive HTTPS provisioning, CA state/trust assessment, recovery journals | LIVE (Gate C-D) | Temporary system-CA mount is ME's method; the owner's Magisk Cert-Fixer is now the persistent setup. |
+| Automatic reprovisioning of the temporary mount | LIVE (Gate D, across a guest reboot) | Now skipped without root (Gate G fix). |
+| Full exchange capture, protected store, manifest hashes | LIVE (Gate E fixture 48/48; Gate G NiA) | |
+| Owner's Magisk Cert-Fixer CA across reboot | UNVALIDATED by ME | No reboot was tested in Gate G; the module log shows a boot-time run, which is not a test of persistence under ME. |
+| HTTP/2 frames and trailers, WebSocket payloads, QUIC | UNVALIDATED | WebSocket payloads are counted, not stored. |
+| Physical USB/Wi-Fi device, wire-level capture, pinned/proxy-bypassing traffic | UNVALIDATED / out of scope | Bypass is detectable only through a server log. |
+| Verified attribution for apps that do not log requests | UNVALIDATED | By design not claimable from timing. |
+
+## C. Gate G result reconciled (existing evidence, run `me-20261120T053337-b478cdf0`)
+- 4 requests, 4 responses (3 GET firebase-settings.crashlytics.com, 1 POST firebaseinstallations.googleapis.com), all HTTP 400 (the demo app's placeholder Firebase configuration, not TLS).
+- Request bodies: 1 complete (105 B), 3 empty. Response bodies: 4 complete (64, 281, 64, 64 B). Partial 0, unavailable 0, omitted 0; capture_incomplete false.
+- TLS: 4 decrypted HTTPS, 0 TLS failures, 0 plain HTTP.
+- Attribution: not verified (declared package only; no unique id in an app log).
+- Inventory: observation rows 4, exchanges 4, distinct resources 2, endpoint entries 2 (both `api_like`, 0 media/unknown); app-log rows 0. Definitions as recorded in `api-inventory.json`: an entry is one method+host+path pattern; entries are not an API count; `business_apis` is null. Full message capture of four exchanges is not complete application or API coverage.
+- Protected integrity (checked now on the host): 4 of 4 exchange hashes match the manifest; 5 of 5 body files match their recorded sha256; manifest sha256 f9228bd8b5c625970a7e662b8972b0486ccbdf99254710161b3b54070847646c; directories 0700, files 0600; no key files. Run seal: `verify-run` 51 files, 0 changed.
+- Redaction check (values never printed): the 4 real credentials in the protected exchanges (developer token, two installation ids, API key) appear in 0 shareable files. A fifth match was ME's own session label (`session_id`, a capture label, not a credential).
+- Reconciled counts across the two earlier NiA sessions (Gate E nia2: 4 exchanges, 4 complete responses; Gate D: 16 and 4 exchanges) are unchanged.
+
+## D. Proxy stall and lease losses (assessed from saved evidence; no new reproduction)
+- Saved captures since Gate C2: Gate E 27 exchanges (24 complete, 3 `partial_received` from the deliberately interrupted download); Gate G 4 complete. 0 `failed_without_response`, 0 `open_at_shutdown`, 0 daemon/lease losses in the Gate D to G sessions (the one proxy loss, Gate D 08, was a deliberate kill and was handled).
+- Still reproducible on current code? Not observed again, but also not shown fixed: the stall appeared on the fixture's routed plain-HTTP path (Gate C2), which Gate E (curl through the proxy) and Gate G (HTTPS app traffic) did not exercise. Status: cause unestablished, not reproduced since.
+- Explicitly incomplete when it happens? Yes (the two Gate C2 stalls were recorded as incomplete exchanges; the full-capture states keep that visible). Cleanup and continued exploration were not compromised in any recorded case (Gate C2 cancellation, Gate D proxy-lost: proxy restored, route removed, no process left).
+- Classification: open reliability defect with unknown cause, not an acceptance blocker in the demonstrated scope; a focused reproduction would need the Gate C2 fixture routed path and is not required for closure unless the owner wants the cause established.
+
+## E. Corrections made for this review
+- ME-side: after restoring the owner's previous proxy, ME now probes whether the restored endpoint is reachable from the device and records `proxy_restore.restored_value_usability` (reachable/failed/unknown plus a notice when failed). It never changes the owner's setting. Test added to C5; capture suite 21/21, and C10 5/5 on repeat (C3 and C10 failed once under heavy machine load and passed alone and in the next full run).
+- Stale proxy source: `/home/kali/start_me_emulator.sh` on the execution host (owner's copy; lines 20-21 default `192.168.4.136`, line 129 `settings put global http_proxy`; it also wrote the value into the device helper `/data/local/tmp/inject_cert.sh`, root-owned). ME's own `setup/start_me_emulator.sh` never set a proxy or CA. The host copy is outside ME ownership and was NOT changed: the exact proposed edit is `setup/proposed/start_me_emulator.host-copy.proposed.sh` with `.diff` (proxy from external `ME_MANUAL_PROXY`, set only when reachable from the device, stale values reported or optionally cleared, CA injection off by default). `setup/test-device.env` documents the manual route `10.0.2.2:8080` (external configuration; not read by the skill).
+- Record fix: the failed first Gate G attempt's run folder was deleted by my cleanup; GATE_G_RESULTS.md now says so.
+
+## F. Exact next action for closure review
+1. Owner reviews this table. Decisions needed: (a) accept the fixture as the evidence for rows 4/9 given NiA cannot link actions; (b) accept or ask for the passthrough-metadata fix (row 6); (c) accept the unestablished stall cause as a known limitation or request one focused reproduction; (d) accept the `--expect` joined-id evidence or ask for one offline run on saved evidence.
+2. Owner applies or rejects the proposed start-script edit (and may delete the stale `/data/local/tmp/inject_cert.sh`; ME has no root to do it).
+3. Phase 9 is closed only on the owner's explicit approval.

@@ -1,0 +1,341 @@
+{
+ "entries": [
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0001"
+   ],
+   "host": "firebaseinstallations.googleapis.com",
+   "max_response_bytes": 128,
+   "method": "POST",
+   "path": "/v1/projects/crewhubapp-mobile-app/installations",
+   "query_names": [],
+   "status": {
+    "403": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0002"
+   ],
+   "host": "android.apis.google.com",
+   "max_response_bytes": 40,
+   "method": "POST",
+   "path": "/c2dm/register3",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0003"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 197,
+   "method": "POST",
+   "path": "/crewapi/login",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0004"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 356,
+   "method": "GET",
+   "path": "/crewapi/user-details",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0005"
+   ],
+   "host": "www.google.com",
+   "max_response_bytes": 0,
+   "method": "POST",
+   "path": "/m/voice-search/down",
+   "query_names": [
+    "pair"
+   ],
+   "status": {
+    "400": 1
+   }
+  },
+  {
+   "exchanges": 4,
+   "flows": [
+    "F0006",
+    "F0007",
+    "F0013",
+    "F0014"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 1925,
+   "method": "GET",
+   "path": "/crewapi/jso/load_jsos_trips_stops",
+   "query_names": [
+    "crew_id",
+    "cursor",
+    "jso_status",
+    "limit",
+    "search",
+    "ticket_type"
+   ],
+   "status": {
+    "200": 4
+   }
+  },
+  {
+   "exchanges": 2,
+   "flows": [
+    "F0008",
+    "F0015"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 1032,
+   "method": "GET",
+   "path": "/crewapi/jso/details/load_trips",
+   "query_names": [
+    "crew_id",
+    "jso_status",
+    "role",
+    "scheduled_date",
+    "search",
+    "ticket_type",
+    "truck_code"
+   ],
+   "status": {
+    "200": 2
+   }
+  },
+  {
+   "exchanges": 2,
+   "flows": [
+    "F0009",
+    "F0010"
+   ],
+   "host": "ymsbackofficestorage.blob.core.windows.net",
+   "max_response_bytes": 64939,
+   "method": "GET",
+   "path": "/media-develop/crewapp/images/{id}.jpg",
+   "query_names": [
+    "se",
+    "sig",
+    "sp",
+    "sr",
+    "sv"
+   ],
+   "status": {
+    "200": 2
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0012"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 46741,
+   "method": "GET",
+   "path": "/crewapi/credit_card/select_equipment_number",
+   "query_names": [
+    "is_real"
+   ],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0011"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 294970,
+   "method": "GET",
+   "path": "/crewapi/inventory_counts/locations",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 3,
+   "flows": [
+    "F0018",
+    "F0016",
+    "F0019"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 15,
+   "method": "GET",
+   "path": "/crewapi/credit_card/list-receipts",
+   "query_names": [
+    "crew_id",
+    "search"
+   ],
+   "status": {
+    "200": 3
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0017"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 3208,
+   "method": "GET",
+   "path": "/crewapi/list-managed-employees",
+   "query_names": [
+    "user_id"
+   ],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0020"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 201,
+   "method": "GET",
+   "path": "/crewapi/credit_card/payment_methods",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0021"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 1018,
+   "method": "GET",
+   "path": "/crewapi/credit_card/card_holders/names",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0022"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 1586,
+   "method": "GET",
+   "path": "/crewapi/wo/vendors",
+   "query_names": [
+    "is_work_order"
+   ],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0023"
+   ],
+   "host": "yms-security-backoffice.actbi.com",
+   "max_response_bytes": 37,
+   "method": "POST",
+   "path": "/crewapi/logout",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 2,
+   "flows": [
+    "F0024",
+    "F0025"
+   ],
+   "host": "www.google.com",
+   "max_response_bytes": 3423,
+   "method": "GET",
+   "path": "/complete/search",
+   "query_names": [
+    "client",
+    "cp",
+    "dpr",
+    "gl",
+    "hl",
+    "nolsbt",
+    "oe",
+    "psi",
+    "q",
+    "xhr",
+    "xssi"
+   ],
+   "status": {
+    "200": 2
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0026"
+   ],
+   "host": "www.googleapis.com",
+   "max_response_bytes": 68924,
+   "method": "POST",
+   "path": "/androidantiabuse/v1/x/create",
+   "query_names": [
+    "alt",
+    "key"
+   ],
+   "status": {
+    "200": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0027"
+   ],
+   "host": "android.googleapis.com",
+   "max_response_bytes": 801,
+   "method": "POST",
+   "path": "/auth/devicekey",
+   "query_names": [],
+   "status": {
+    "400": 1
+   }
+  },
+  {
+   "exchanges": 1,
+   "flows": [
+    "F0028"
+   ],
+   "host": "android-context-data.googleapis.com",
+   "max_response_bytes": 0,
+   "method": "POST",
+   "path": "/{token}/Offer",
+   "query_names": [],
+   "status": {
+    "200": 1
+   }
+  }
+ ],
+ "note": "one entry per method + host + sanitized path; an entry count is not an API count",
+ "schema": "me.network-metadata-export/1/endpoints"
+}

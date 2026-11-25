@@ -1,0 +1,381 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "f856333efe6507c7",
+ "fingerprint": "f856333efe6507c7",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "f856333efe6507c7"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/field",
+   "text": "",
+   "label": "Type something",
+   "desc": "Type something",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "7283b6c086"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/pw",
+   "text": "",
+   "label": "Password",
+   "desc": "Password",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "bbb7bd83df"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/nick",
+   "text": "",
+   "label": "Nickname",
+   "desc": "Nickname",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "e463194c07"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/submit",
+   "text": "Submit",
+   "label": "Submit",
+   "desc": "",
+   "bounds": [
+    100,
+    660,
+    980,
+    780
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "29cbc76fc6"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "About",
+   "label": "About",
+   "desc": "",
+   "bounds": [
+    100,
+    800,
+    980,
+    920
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "ff4c6d4214"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0003",
+  "C0005"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "13a58aab6c1fd05e",
+  "l2": "b5658b24eabbe678",
+  "l3": "7172730fd1c107ef",
+  "content_outside": "de029a056d369146",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "101132d0a83814e4",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 2,
+  "observations": 7,
+  "changed_observations": 5,
+  "first": {
+   "t": "2026-10-23T02:28:54-0400",
+   "values": {
+    "EditText#field": "ME-test-1",
+    "TextView#echo": "You typed: ME-test-1"
+   }
+  },
+  "last": {
+   "t": "2026-10-23T02:28:54-0400",
+   "values": {
+    "EditText#field": "ME-test-1",
+    "TextView#echo": "You typed: ME-test-1"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-10-23T02:28:54-0400",
+    "values": {
+     "EditText#field": "ME-test-1",
+     "TextView#echo": "You typed: ME-test-1"
+    }
+   },
+   {
+    "t": "2026-10-23T02:28:54-0400",
+    "values": {
+     "EditText#field": "ME-test-1",
+     "TextView#echo": "You typed: ME-test-1"
+    }
+   },
+   {
+    "t": "2026-10-23T02:28:54-0400",
+    "values": {
+     "EditText#field": "ME-test-1",
+     "TextView#echo": "You typed: ME-test-1"
+    }
+   },
+   {
+    "t": "2026-10-23T02:28:54-0400",
+    "values": {
+     "EditText#field": "ME-test-1",
+     "TextView#echo": "You typed: ME-test-1"
+    }
+   },
+   {
+    "t": "2026-10-23T02:28:54-0400",
+    "values": {
+     "EditText#field": "ME-test-1",
+     "TextView#echo": "You typed: ME-test-1"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "input",
+   "key": "7269951ad3b27f81",
+   "label": "Type something",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "input_done",
+   "reason": "typed 'ME-test-1'; observed field text 'ME-test-1'",
+   "aid": "A0004",
+   "to": null,
+   "effect": "input",
+   "el": {
+    "key": "7269951ad3b27f81",
+    "class": "android.widget.EditText",
+    "resource_id": "id/field",
+    "text": "",
+    "label": "Type something",
+    "desc": "Type something",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   },
+   "input": {
+    "value": "ME-test-1",
+    "rule": "demo-field",
+    "note": "local demonstration field",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "id/field",
+     "desc": "Type something",
+     "text": "",
+     "label": "Type something"
+    }
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "5ef57462a3644bf2",
+   "label": "Password",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "password field: credentials are never entered",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "5ef57462a3644bf2",
+    "class": "android.widget.EditText",
+    "resource_id": "id/pw",
+    "text": "",
+    "label": "Password",
+    "desc": "Password",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "8e6d1d27727716d6",
+   "label": "Nickname",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "no input rule identifies this field (impact unclear)",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "8e6d1d27727716d6",
+    "class": "android.widget.EditText",
+    "resource_id": "id/nick",
+    "text": "",
+    "label": "Nickname",
+    "desc": "Nickname",
+    "bounds": [
+     100,
+     520,
+     980,
+     640
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "cbb7c6a13a08c114",
+   "label": "Submit",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_risky",
+   "reason": "label suggests submit/send/spend; needs --allow-risky",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "cbb7c6a13a08c114",
+    "class": "android.widget.Button",
+    "resource_id": "id/submit",
+    "text": "Submit",
+    "label": "Submit",
+    "desc": "",
+    "bounds": [
+     100,
+     660,
+     980,
+     780
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "About",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0005",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "About",
+    "label": "About",
+    "desc": "",
+    "bounds": [
+     100,
+     800,
+     980,
+     920
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

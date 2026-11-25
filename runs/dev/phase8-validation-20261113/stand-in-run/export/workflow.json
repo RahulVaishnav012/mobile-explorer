@@ -1,0 +1,254 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-cf046670",
+ "name": "login with the synthetic account",
+ "kind": "login",
+ "package": "com.sim.app",
+ "created_at": "2026-11-13T01:13:15-0500",
+ "source": {
+  "run": "RAW-SENSITIVE-run",
+  "actions": [
+   "A0001",
+   "A0002",
+   "A0003"
+  ],
+  "run_sealed": false,
+  "integrity_sha256": null
+ },
+ "account": {
+  "ref": "acct-test-1",
+  "approved": true,
+  "note": "a reference only: credentials are never stored in a workflow record"
+ },
+ "preconditions": {
+  "state": "S0001",
+  "family": "1ed4a9a05043dba0",
+  "activity": ".Home",
+  "visible_texts": [
+   "Welcome, guest",
+   "Email",
+   "Password",
+   "Login",
+   "My orders",
+   "Forgot password",
+   "Sign up"
+  ],
+  "auth_state": {
+   "state": "anonymous",
+   "evidence_texts": [
+    "Welcome, guest"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "declared_by_claude": [
+   "no account is signed in"
+  ],
+  "signals": [
+   "login_form",
+   "registration_form",
+   "password_reset"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "type": "input",
+   "outcome": "new_state",
+   "from_state": "S0001",
+   "to_state": "S0002",
+   "element": {
+    "label": "Email",
+    "class": "android.widget.EditText",
+    "resource_id": "id/email",
+    "desc": "Email",
+    "key": "aba618fa5e866268"
+   },
+   "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+   "t": "2026-11-13T01:13:14-0500",
+   "input": {
+    "rule": "account:email",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "id/email",
+     "desc": "Email",
+     "text": "",
+     "label": "Email"
+    },
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_T_USER",
+    "account": "acct-test-1"
+   },
+   "seconds_since_previous_step": null,
+   "from_family": "1ed4a9a05043dba0",
+   "to_family": "a83edc3ca6b3a300"
+  },
+  {
+   "n": 2,
+   "action": "A0002",
+   "type": "input",
+   "outcome": "input_unverified",
+   "from_state": "S0002",
+   "to_state": null,
+   "element": {
+    "label": "Password",
+    "class": "android.widget.EditText",
+    "resource_id": "id/pw",
+    "desc": "Password",
+    "key": "5ef57462a3644bf2"
+   },
+   "reason": "typed '<redacted>'; observed field text '<masked by the app>'; keyboard shown",
+   "t": "2026-11-13T01:13:14-0500",
+   "input": {
+    "rule": "account:password",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "id/pw",
+     "desc": "Password",
+     "text": "",
+     "label": "Password"
+    },
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_T_PW",
+    "account": "acct-test-1"
+   },
+   "seconds_since_previous_step": 0,
+   "from_family": "a83edc3ca6b3a300",
+   "to_family": null
+  },
+  {
+   "n": 3,
+   "action": "A0003",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0002",
+   "to_state": "S0003",
+   "element": {
+    "label": "Login",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn_login",
+    "desc": "",
+    "key": "7618dda5bc536660"
+   },
+   "reason": "submit the login form with the approved account",
+   "t": "2026-11-13T01:13:14-0500",
+   "seconds_since_previous_step": 0,
+   "from_family": "a83edc3ca6b3a300",
+   "to_family": "df5745add55e755d"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0001",
+   "from": "S0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0002",
+   "from": "S0002",
+   "to": null,
+   "outcome": "input_unverified"
+  },
+  {
+   "action": "A0003",
+   "from": "S0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0003",
+  "family": "df5745add55e755d",
+  "expect_texts": [
+   "Welcome back",
+   "Logout"
+  ],
+  "expect_absent": [
+   "Welcome, guest"
+  ],
+  "observed_in": "S0003",
+  "auth_state": {
+   "state": "authenticated",
+   "evidence_texts": [
+    "Welcome back",
+    "Logout"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "signals": [
+   "logout_control",
+   "authenticated_marker"
+  ],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [
+  {
+   "kind": "gated_navigation",
+   "action": "A0001",
+   "control": "Email",
+   "from_state": "S0001",
+   "gate_state": "S0002",
+   "signals": [
+    "login_form",
+    "registration_form",
+    "password_reset"
+   ],
+   "basis": "inferred: the action led to a screen that asks for authentication although the control is not a login control"
+  }
+ ],
+ "source_coverage": {
+  "states_recorded": 3,
+  "candidate_actions": {
+   "explored": 3,
+   "excluded_by_policy_or_safety": 2,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 11,
+   "other": 0
+  },
+  "run_status": "running",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0003.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0003.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": null,
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export",
+  "account values were typed by reference; the source run's hierarchy files may show non-password values: use `workflow export`"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 2,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

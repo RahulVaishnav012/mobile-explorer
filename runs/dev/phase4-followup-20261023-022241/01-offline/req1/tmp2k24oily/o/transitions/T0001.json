@@ -1,0 +1,44 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-10-23T02:28:54-0400",
+ "action": {
+  "type": "input",
+  "rule": "demo-field",
+  "value": "ME-test-1",
+  "element": {
+   "class": "android.widget.EditText",
+   "resource_id": "id/field",
+   "desc": "Type something",
+   "label": "Type something",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ]
+  }
+ },
+ "from_capture": "C0001",
+ "to_capture": "C0002",
+ "outcome": "performed",
+ "kind": [
+  "keyboard_hidden_to_shown"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed difference in keyboard state: hidden vs shown"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

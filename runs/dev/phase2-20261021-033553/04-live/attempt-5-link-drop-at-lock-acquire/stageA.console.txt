@@ -1,0 +1,7 @@
+01-status-initial: exit=0 status=ok checks=0 failed=[]
+02-install-dryrun: exit=0 status=dry_run checks=0 failed=[]
+03-status-after-dryrun: exit=0 status=ok checks=0 failed=[]
+04-install-replace: exit=0 status=ok checks=6 failed=[]
+05-launch-1: exit=0 status=ok checks=2 failed=[]
+06-stop-1: exit=69 status=runner_error checks=None failed=None
+UNEXPECTED at 06-stop-1: expected exit 0/None, got 69/runner_error failed=None error=None

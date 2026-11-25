@@ -1,0 +1,36 @@
+closure verification 2026-10-20 08:43:13 EDT — read-only; no live test rerun
+## current source vs hashes recorded with online-5 (tests/phase1/test_skill_online.py + 9 skill scripts)
+tests/phase1/test_skill_online.py: OK
+mobile-explorer/scripts/engine_appium.py: OK
+mobile-explorer/scripts/me_config.py: OK
+mobile-explorer/scripts/me_engine.py: OK
+mobile-explorer/scripts/me_explorer.py: OK
+mobile-explorer/scripts/me.py: OK
+mobile-explorer/scripts/me_runner.py: OK
+mobile-explorer/scripts/me_run.py: OK
+mobile-explorer/scripts/me_sim.py: OK
+mobile-explorer/scripts/ui_appium.py: OK
+## current source vs hashes recorded with regression-3
+mobile-explorer/scripts/me_runner.py: OK
+mobile-explorer/scripts/engine_appium.py: OK
+tests/phase1/test_runner_regression.py: OK
+## files modified after offline-F-final results.json (code/docs under mobile-explorer, tests/phase1, phase0-tools)
+(none above = none)
+## Phase 0 preservation (474 files)
+IDENTICAL
+## promoted adapter/runner baseline
+31120f130d975d73d648f7df62d3250a145c50d91d3c6a2d8cf7479a29d62543  phase0-tools/engine_appium.py
+31120f130d975d73d648f7df62d3250a145c50d91d3c6a2d8cf7479a29d62543  mobile-explorer/scripts/engine_appium.py
+35c4735c55a3f68041cb333d14eb0526ca24e491d61e40f052b44a7ce88d9f37  phase0-tools/me_runner.py
+35c4735c55a3f68041cb333d14eb0526ca24e491d61e40f052b44a7ce88d9f37  tests/phase1/baseline/me_runner.promoted-before-reap-fix.py
+23bf1ee1c3d01e0bfb4ede4e207d2c3a6ebebdc74605e14ffe3cb19d3f2f53ce  mobile-explorer/scripts/me_runner.py
+## bytecode in skill: 0
+## recorded results
+offline-F-final passed/total tests: (30, 30)
+online-5 passed/total tests: (10, 10)
+regression-3 passed/total tests: (19, 19)
+regression-3 console: SUMMARY: 19 passed, 0 failed
+T9a follow-up: iterations=20 not_clean_at_assertion_probe=0 samples_with_run_owned_process_after_lock_release=0
+interruption run: interrupted counts equal: True attempted 3 3 skipped 6 6 [('A0009', 'interrupted_unknown')]
+skill-led-3: completed states 12 taps 20 budget {'max_depth': None, 'max_actions': None, 'max_states': None, 'max_seconds': None} counts equal True exit 0
+## DISCREPANCIES: none found

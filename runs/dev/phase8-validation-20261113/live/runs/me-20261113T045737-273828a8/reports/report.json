@@ -1,0 +1,178 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-13T04:59:56-0500",
+ "run_id": "me-20261113T045737-273828a8",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "completed",
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Registration scenario observed: account created message visible; ending the session",
+  "evidence": [
+   "S0002",
+   "S0003"
+  ]
+ },
+ "result_class": "partial_unresolved_or_blocked",
+ "completeness": "partial",
+ "application": {
+  "package": "me.fixture.authlab",
+  "launch_activity": "me.fixture.authlab.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "android_release": "10",
+  "sdk_level": "29",
+  "model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-13T04:57:37-0500",
+  "finished_at": "2026-11-13T04:59:56-0500",
+  "duration_s": 139
+ },
+ "numbers": {
+  "states_discovered": 3,
+  "transitions_attempted": 4,
+  "transitions_completed": 3,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {
+  "new_state": 2,
+  "input_unverified": 1,
+  "known_state": 1
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 9,
+  "open_frontier_by_status": {
+   "pending": 9
+  },
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": true
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Email",
+    "Password",
+    "Login",
+    "Sign up",
+    "Forgot password",
+    "My bookings"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "<value of the field 'input-reg-email' not shown: an account value was typed>",
+    "<value of the field 'input-reg-password' not shown: an account value was typed>",
+    "Register",
+    "Back"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "<value of the field 'input-reg-email' not shown: an account value was typed>",
+    "<value of the field 'input-reg-password' not shown: an account value was typed>",
+    "Register",
+    "Back"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 38,
+  "device-logcat.txt": 24086,
+  "events.jsonl": 3576
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "9 candidate action(s) were left open: pending.",
+  "Account values were typed by reference during this run (accounts: acct-fixture-1). The screens showed them where the app does not mask them, so the raw screenshots, hierarchy and state files of this run are sensitive: share a redacted `workflow export`, not this run.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 5,
+  "images_acknowledged": 4,
+  "summary": {
+   "termination": {
+    "reason": "agent_stop",
+    "detail": "Registration scenario observed: account created message visible; ending the session",
+    "evidence": [
+     "S0002",
+     "S0003"
+    ]
+   },
+   "result_class": "partial_unresolved_or_blocked",
+   "exploration_complete": false,
+   "states": 3,
+   "decisions": 5,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 9,
+   "unresolved_coverage": 0,
+   "resumable": false,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

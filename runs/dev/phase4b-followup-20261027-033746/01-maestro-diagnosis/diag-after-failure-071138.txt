@@ -1,0 +1,185 @@
+# diagnostic after-failure at 2026-10-27T07:11:38-04:00 (read-only)
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 devices -l </dev/null
+List of devices attached
+emulator-5554          device product:sdk_gphone_x86_64 model:Android_SDK_built_for_x86_64 device:generic_x86_64 transport_id:2
+
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell 'ps -A' </dev/null | grep -iE 'instrument|uiautomator|maestro|appium|io.appium|dev.mobile' || echo none
+u0_a147       2980  1740 4870748  71088 0                   0 S io.appium.settings
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell pm list instrumentation </dev/null
+instrumentation:io.appium.uiautomator2.server.test/androidx.test.runner.AndroidJUnitRunner (target=io.appium.uiautomator2.server)
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell 'dumpsys activity instrumentation' </dev/null | head -60
+Unknown command: instrumentation
+Bad activity command, or no activities match: instrumentation
+Use -h for help.
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell 'dumpsys activity processes' </dev/null | grep -iE 'instrument|uiautomation|maestro|appium' | head -30
+  *APP* UID 10147 ProcessRecord{2426ec5 2980:io.appium.settings/u0a147}
+    dir=/data/app/io.appium.settings-G0AsCZwheYCwMerJ_hKHbg==/base.apk publicDir=/data/app/io.appium.settings-G0AsCZwheYCwMerJ_hKHbg==/base.apk data=/data/user/0/io.appium.settings
+    packageList={io.appium.settings}
+      - ServiceRecord{7eb7f72 u0 io.appium.settings/.NLService}
+      - ConnectionRecord{cc688cd u0 CR FGS !PRCP io.appium.settings/.NLService:@884ce64}
+    Proc #23: prcl   F/ /BFGS trm: 0 2980:io.appium.settings/u0a147 (service)
+        io.appium.settings/.NLService<=Proc{1971:system/1000}
+    PID #2980: ProcessRecord{2426ec5 2980:io.appium.settings/u0a147}
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell 'dumpsys accessibility' </dev/null | grep -iE 'uiautomation|bound|enabled services|crashed' | head -30
+     Bound services:{}
+     Enabled services:{}
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 logcat -d -v time </dev/null | grep -iE 'uiautomation|UiAutomationService|maestro|AccessibilityManager.*(die|death)|Process .*(died|killed)|ActivityManager.*Killing' | tail -80
+10-27 16:42:22.707 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@133b4; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 0 - 1080, 0); packageName: com.wdiodemoapp; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.742 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b36; boundsInParent: Rect(0, 0 - 1080, 66); boundsInScreen: Rect(0, 0 - 1080, 66); packageName: com.wdiodemoapp; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.747 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5384b; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.android.systemui:id/red; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.747 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@53c0c; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.android.systemui:id/blue; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.747 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@53fcd; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.android.systemui:id/green; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.747 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@5438e; boundsInParent: Rect(0, 0 - 28, 28); boundsInScreen: Rect(526, 2080 - 554, 2108); packageName: com.android.systemui; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.android.systemui:id/yellow; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.754 I/Maestro ( 7384): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@24200; boundsInParent: Rect(0, 0 - 0, 66); boundsInScreen: Rect(540, 0 - 540, 66); packageName: com.android.systemui; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: com.android.systemui:id/centered_icon_area; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+10-27 16:42:22.754 D/Maestro ( 7384): View hierarchy received in 78 ms
+10-27 16:42:37.282 I/ActivityManager( 1971): Killing 5467:com.google.android.configupdater/u0a102 (adj 985): empty for 11422s
+10-27 16:42:37.319 I/Zygote  ( 1740): Process 5467 exited due to signal 9 (Killed)
+10-27 16:42:37.446 I/ActivityManager( 1971): Killing 5284:com.android.chrome/u0a135 (adj 975): empty for 8551s
+10-27 16:42:37.511 I/Zygote  ( 1741): Process 5284 exited due to signal 9 (Killed)
+10-27 16:42:41.611 E/Maestro ( 7384): Screenshot failed with: UiAutomation not connected!
+10-27 16:42:41.611 E/Maestro ( 7384): java.lang.IllegalStateException: UiAutomation not connected!
+10-27 16:42:41.611 E/Maestro ( 7384): 	at android.app.UiAutomation.throwIfNotConnectedLocked(UiAutomation.java:1198)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at android.app.UiAutomation.takeScreenshot(UiAutomation.java:809)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at dev.mobile.maestro.Service.screenshot$lambda$9(MaestroDriverService.kt:337)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at dev.mobile.maestro.Service.$r8$lambda$4k7JZ41LrA7etXQn9o2aTBdJm8c(Unknown Source:0)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at dev.mobile.maestro.Service$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at dev.mobile.maestro.screenshot.ScreenshotService$takeScreenshotWithRetry$1.invokeSuspend(ScreenshotService.kt:37)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:280)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source:1)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source:1)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at dev.mobile.maestro.screenshot.ScreenshotService.takeScreenshotWithRetry(ScreenshotService.kt:31)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at dev.mobile.maestro.Service.screenshot(MaestroDriverService.kt:337)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at maestro_android.MaestroDriverGrpc$MethodHandlers.invoke(MaestroDriverGrpc.java:945)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at io.grpc.stub.ServerCalls$UnaryServerCallHandler$UnaryServerCallListener.onHalfClose(ServerCalls.java:182)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at io.grpc.internal.ServerCallImpl$ServerStreamListenerImpl.halfClosed(ServerCallImpl.java:355)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at io.grpc.internal.ServerImpl$JumpToApplicationThreadServerStreamListener$1HalfClosed.runInContext(ServerImpl.java:867)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at io.grpc.internal.ContextRunnable.run(ContextRunnable.java:37)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at io.grpc.internal.SerializingExecutor.run(SerializingExecutor.java:133)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+10-27 16:42:41.611 E/Maestro ( 7384): 	at java.lang.Thread.run(Thread.java:919)
+10-27 16:42:43.347 I/ActivityManager( 1971): Force stopping dev.mobile.maestro appid=10156 user=-1: deletePackageX
+10-27 16:42:43.350 I/ActivityManager( 1971): Killing 7384:dev.mobile.maestro/u0a156 (adj 0): stop dev.mobile.maestro
+10-27 16:42:43.351 W/ActivityManager( 1971): Crash of app dev.mobile.maestro running instrumentation ComponentInfo{dev.mobile.maestro.test/androidx.test.runner.AndroidJUnitRunner}
+10-27 16:42:43.352 I/ActivityManager( 1971): Force stopping dev.mobile.maestro appid=-1 user=0: finished inst
+10-27 16:42:43.354 I/ActivityManager( 1971): Failure reporting to instrumentation watcher: comp=ComponentInfo{dev.mobile.maestro.test/androidx.test.runner.AndroidJUnitRunner} results=Bundle[{shortMsg=Process crashed.}]
+10-27 16:42:43.357 W/ActivityManager( 1971): Error shutting down UiAutomationConnection
+10-27 16:42:43.422 I/Zygote  ( 1740): Process 7384 exited due to signal 9 (Killed)
+10-27 16:42:43.494 I/ActivityManager( 1971): Force stopping dev.mobile.maestro appid=10156 user=0: pkg removed
+10-27 16:42:43.507 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+10-27 16:42:43.507 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+10-27 16:42:43.507 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+10-27 16:42:43.507 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+10-27 16:42:43.520 I/GeofencerStateMachine( 2553): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=dev.mobile.maestro]
+10-27 16:42:43.528 E/PackageManager( 1971): failed to find package dev.mobile.maestro
+10-27 16:42:43.528 E/OverlayManager( 1971): Failed to change enabled overlays for dev.mobile.maestro user 0
+10-27 16:42:43.572 D/WifiConfigManager( 1971): Remove all networks for app ApplicationInfo{43a792f dev.mobile.maestro}
+10-27 16:42:43.588 I/ConditionProviders( 1971): Disallowing condition provider dev.mobile.maestro
+10-27 16:42:43.661 I/ActivityManager( 1971): Force stopping dev.mobile.maestro.test appid=10157 user=-1: deletePackageX
+10-27 16:42:43.679 E/PasspointManager( 1971): No app ops listener found for dev.mobile.maestro
+10-27 16:42:43.720 I/Icing   ( 2709): doRemovePackageData dev.mobile.maestro
+10-27 16:42:43.797 I/InputMethodManagerService( 1971): Input method uninstalled, disabling: ComponentInfo{dev.mobile.maestro/dev.mobile.maestro.input.MaestroInputMethodService}
+10-27 16:42:43.938 I/MediaProvider( 8447): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-27 16:42:43.940 I/ActivityManager( 1971): Force stopping dev.mobile.maestro.test appid=10157 user=0: pkg removed
+10-27 16:42:43.947 I/MediaProvider( 8447): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-27 16:42:43.964 I/ActivityManager( 1971): Killing 6273:com.google.android.gms.unstable/u0a116 (adj 995): empty for 5126s
+10-27 16:42:43.977 I/GeofencerStateMachine( 2553): removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=dev.mobile.maestro.test]
+10-27 16:42:44.013 D/WifiConfigManager( 1971): Remove all networks for app ApplicationInfo{a31d8bf dev.mobile.maestro.test}
+10-27 16:42:44.017 I/ConditionProviders( 1971): Disallowing condition provider dev.mobile.maestro.test
+10-27 16:42:44.040 I/Zygote  ( 1740): Process 6273 exited due to signal 9 (Killed)
+10-27 16:42:44.062 I/Icing   ( 2709): doRemovePackageData dev.mobile.maestro.test
+10-27 16:42:44.068 E/PasspointManager( 1971): No app ops listener found for dev.mobile.maestro.test
+10-27 16:42:44.080 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+10-27 16:42:44.082 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro.test flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+10-27 16:42:44.082 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro.test flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+10-27 16:42:44.082 W/BroadcastQueue( 1971): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:dev.mobile.maestro.test flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+10-27 16:42:44.103 I/MediaProvider( 8447): Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro.test flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-27 16:42:44.103 I/MediaProvider( 8447): End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:dev.mobile.maestro.test flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+10-27 16:42:44.115 I/ActivityManager( 1971): Killing 5833:com.google.android.partnersetup/u0a117 (adj 985): empty for 4946s
+10-27 16:42:44.180 I/Zygote  ( 1740): Process 5833 exited due to signal 9 (Killed)
+10-27 16:42:44.247 I/ActivityManager( 1971): Killing 5870:com.google.android.videos/u0a129 (adj 985): empty for 4204s
+10-27 16:42:44.290 I/Zygote  ( 1741): Process 5870 exited due to signal 9 (Killed)
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell 'dumpsys meminfo' </dev/null | head -12
+Applications Memory Usage (in Kilobytes):
+Uptime: 12392128 Realtime: 12392128
+
+Total PSS by process:
+    143,768K: system (pid 1971)
+    127,447K: com.wdiodemoapp (pid 7143 / activities)
+     94,957K: com.android.systemui (pid 2136)
+     78,242K: com.google.android.googlequicksearchbox:search (pid 2770)
+     66,526K: zygote64 (pid 1740)
+     60,432K: com.google.android.gms.persistent (pid 2553)
+     57,501K: com.google.android.gms (pid 2709)
+     42,609K: com.google.android.apps.nexuslauncher (pid 2387 / activities)
+
+### /home/kali/Android/Sdk/platform-tools/adb -s emulator-5554 shell 'df /data' </dev/null
+Filesystem     1K-blocks    Used Available Use% Mounted on
+/dev/block/vdc   6094400 1275052   4677136  22% /data
+
+### host: ME-owned and engine processes (by ME_RUN_ID and name, listing only)
+
+### ps -eo pid,etime,args | grep -E 'ME_RUN_ID|maestro|appium|mcp-server|me-engines' | grep -v grep | cut -c1-200
+
+### ls ~/.me-runs | tail -5; tail -30 ~/me-engines/appium-server.log 2>/dev/null | cut -c1-200
+me-20261023T070151-b8d29752
+me-20261027T065801-aedcff5c
+me-20261027T065820-ea97663a
+me-20261027T065951-6e1bc557
+me-20261027T070021-afd66ec4
+2026-10-13 10:59:01:027 [1e686bb7][BaseDriver] Unsubscribing 69981faf-de84-442b-ad8f-0b0b60dbc4b4 from topic 'uiautomator2:sessionUdidReleased'
+2026-10-13 10:59:01:029 [1e686bb7][ADB] Using 'adb' from '/home/kali/Android/Sdk/platform-tools/adb'
+2026-10-13 10:59:01:036 [1e686bb7][AndroidUiautomator2Driver@6998] Starting 'b3nac.injuredandroid' directly on the device
+2026-10-13 10:59:01:055 [1e686bb7][ADB] Getting device platform version
+2026-10-13 10:59:01:073 [1e686bb7][AndroidUiautomator2Driver@6998] Relaxing hidden api policy
+2026-10-13 10:59:01:131 [1e686bb7][ADB] Using 'aapt2' from '/home/kali/Android/Sdk/build-tools/37.0.0-rc2/aapt2'
+2026-10-13 10:59:01:266 [1e686bb7][AndroidUiautomator2Driver@6998] Server packages are not going to be (re)installed
+2026-10-13 10:59:01:291 [1e686bb7][ADB] Adding packages ["io.appium.settings","io.appium.uiautomator2.server","io.appium.uiautomator2.server.test"] to Doze whitelist
+2026-10-13 10:59:01:377 [1e686bb7][AndroidUiautomator2Driver@6998] Starting UIAutomator2 server 10.6.6
+2026-10-13 10:59:01:377 [1e686bb7][AndroidUiautomator2Driver@6998] Using UIAutomator2 server from '/home/kali/me-engines/appium-home/node_modules/appium-uiautomator2-driver/node_modules/appium-uiautom
+2026-10-13 10:59:01:377 [1e686bb7][AndroidUiautomator2Driver@6998] Waiting up to 30000ms for UiAutomator2 to be online...
+2026-10-13 10:59:01:385 [1e686bb7][AndroidUiautomator2Driver@6998] socket hang up
+2026-10-13 10:59:02:392 [1e686bb7][AndroidUiautomator2Driver@6998] socket hang up
+2026-10-13 10:59:03:580 [1e686bb7][AndroidUiautomator2Driver@6998] Determined the downstream protocol as 'W3C'
+2026-10-13 10:59:03:661 [1e686bb7][AndroidUiautomator2Driver@6998] Screen already unlocked, doing nothing
+2026-10-13 10:59:03:661 [1e686bb7][AndroidUiautomator2Driver@6998] Starting 'b3nac.injuredandroid/b3nac.injuredandroid.MainActivityand waiting for 'b3nac.injuredandroid/b3nac.injuredandroid.MainActivi
+2026-10-13 10:59:04:375 [1e686bb7][BaseDriver] Unsubscribing 69981faf-de84-442b-ad8f-0b0b60dbc4b4 from topic 'uiautomator2:sessionUdidClaimed'
+2026-10-13 10:59:04:375 [1e686bb7][BaseDriver] Subscribing 69981faf-de84-442b-ad8f-0b0b60dbc4b4 to topic 'uiautomator2:sessionUdidClaimed'
+2026-10-13 10:59:04:375 [1e686bb7][AppiumDriver@8c48] New AndroidUiautomator2Driver session created successfully, session 1e686bb7-fc1e-4614-9b56-185239e0caee added to master session list
+2026-10-13 10:59:04:376 [HTTP] <-- POST /session 200 3390 ms - 1025
+2026-10-13 10:59:06:893 [1e686bb7][HTTP] --> POST /session/1e686bb7-fc1e-4614-9b56-185239e0caee/elements {"using":"xpath","value":"//android.widget.TextView[@text='InjuredAndroid']"}
+2026-10-13 10:59:07:300 [HTTP] <-- POST /session/1e686bb7-fc1e-4614-9b56-185239e0caee/elements 200 407 ms - 139
+2026-10-13 10:59:07:331 [1e686bb7][HTTP] --> GET /session/1e686bb7-fc1e-4614-9b56-185239e0caee/screenshot 
+2026-10-13 10:59:07:682 [HTTP] <-- GET /session/1e686bb7-fc1e-4614-9b56-185239e0caee/screenshot 200 351 ms - 137172
+2026-10-13 10:59:11:073 [1e686bb7][HTTP] --> DELETE /session/1e686bb7-fc1e-4614-9b56-185239e0caee 
+2026-10-13 10:59:11:074 [1e686bb7][BaseDriver] Unsubscribing 69981faf-de84-442b-ad8f-0b0b60dbc4b4 from topic 'uiautomator2:sessionUdidClaimed'
+2026-10-13 10:59:11:290 [1e686bb7][AndroidUiautomator2Driver@6998] Restoring hidden api policy to the device default configuration
+2026-10-13 10:59:11:351 [1e686bb7][AppiumDriver@8c48] Removing session 1e686bb7-fc1e-4614-9b56-185239e0caee from our master session list
+2026-10-13 10:59:11:353 [HTTP] <-- DELETE /session/1e686bb7-fc1e-4614-9b56-185239e0caee 200 279 ms - 14
+2026-10-13 10:59:21:026 [Appium] Received SIGTERM - shutting down
+
+### ls -t ~/.maestro/tests 2>/dev/null | head -3; ls ~/.maestro/deps 2>/dev/null
+2026-10-13_162405
+2026-10-13_162351
+2026-10-13_162333
+applesimutils
+libavcodec.so.61
+libavutil.so.59
+libswresample.so.5
+libswscale.so.8
+LICENSE.ffmpeg
+resources
+simulator-server

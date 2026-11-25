@@ -1,0 +1,459 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "restore",
+ "package": "me.fixture.statelab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "backup": "/home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup/backup.json",
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10195,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[4e03bf6c]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "backup": "/home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup/backup.json",
+  "pre_restore_snapshot": {
+   "manifest": "/home/kali/.me-runs/me-20261124T020441-9065a2f1/lifecycle/backup/20261124T020454-pre-restore/backup.json",
+   "dir": "/home/kali/.me-runs/me-20261124T020441-9065a2f1/lifecycle/backup/20261124T020454-pre-restore",
+   "tar": "/home/kali/.me-runs/me-20261124T020441-9065a2f1/lifecycle/backup/20261124T020454-pre-restore/me.fixture.statelab.tar",
+   "tar_sha256": "6f09615715fdea9e525f2f2b4ff6fc8eea50a59866bc54f5b5b16c9978a6b8b3",
+   "tar_bytes": 1536,
+   "members": 1,
+   "regular_files": 0,
+   "inventory_digest": "795d4cc4a2f6dbb9a8a5c28a9b2f684caeb2556f5f34bbd222547f9c614aec45",
+   "entries": [
+    "."
+   ]
+  },
+  "uid_before_backup": 10195,
+  "uid_now": 10195,
+  "categories_applied": "c195,c256,c512,c768",
+  "differences": [],
+  "restored_files": 8,
+  "keystore_status_now": "unknown",
+  "file_restoration": {
+   "status": "verified",
+   "basis": "inventory comparison against the verified backup",
+   "differences": 0
+  },
+  "application_state_restoration": {
+   "status": "unverified",
+   "reason": "no functional check of the app reading its restored state was performed by this command",
+   "checked": [
+    "files, modes, mapped owners, mapped SELinux contexts, sha256"
+   ],
+   "not_checked": [
+    "decryption of keystore-bound data",
+    "app behaviour with the restored files",
+    "runtime permission grants"
+   ]
+  },
+  "known_exclusions": [
+   "Android Keystore keys (for example the AndroidX master key behind EncryptedSharedPreferences): they live outside the app data directory and are deleted when data is cleared or the app is uninstalled, so restored encrypted files may be unreadable by the app",
+   "runtime permission grants and app-ops (recorded, not restored)",
+   "the app's uid after an uninstall/reinstall (ownership is re-mapped on restore)",
+   "running process state, notifications, accounts, external-storage data outside /data/data"
+  ],
+  "irreversible_losses": [
+   {
+    "item": "android_keystore_keys",
+    "status": "unknown",
+    "detail": "this backup did not record the keystore state; whether keys were lost is not known from the backup"
+   }
+  ],
+  "guarantee": "A successful restore guarantees that the files under /data/data/<package> match the verified backup inventory (paths, types, sizes, modes, mapped owner ids, mapped SELinux contexts, sha256). It does NOT guarantee that the application works with those files: keystore keys, permission grants and process state are not restored."
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10195,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[4e03bf6c]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.52
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.68
+  },
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.69
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.86
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.84
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.71
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.32
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.89
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.45
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.92
+  },
+  {
+   "step": "inventory_before_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.64
+  },
+  {
+   "step": "backup_tar",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.79
+  },
+  {
+   "step": "backup_tarinfo",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.83
+  },
+  {
+   "step": "inventory_after_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.61
+  },
+  {
+   "step": "backup_read_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.46
+  },
+  {
+   "step": "backup_manifest_0",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.54
+  },
+  {
+   "step": "backup_verify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.05
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.97
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.08
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.72
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.62
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.13
+  },
+  {
+   "step": "restore_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.2
+  },
+  {
+   "step": "restore_wipe",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  },
+  {
+   "step": "restore_extract",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.54
+  },
+  {
+   "step": "restore_fix_upload_0",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.53
+  },
+  {
+   "step": "restore_apply_fix",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.67
+  },
+  {
+   "step": "restore_post_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.7
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.66
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "tar_command_exit_zero",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "check": "tar_readable_without_problems",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "data_unchanged_while_copying(device inventory before == after)",
+   "expected": "795d4cc4a2f6dbb9a8a5c28a9b2f684caeb2556f5f34bbd222547f9c614aec45",
+   "observed": "795d4cc4a2f6dbb9a8a5c28a9b2f684caeb2556f5f34bbd222547f9c614aec45",
+   "ok": true
+  },
+  {
+   "check": "backup_matches_device_data(paths, types, sizes, modes, owners, sha256)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backup_verified_after_write(readable, sha256, size, inventory re-derived from the tar)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "tar_extract_exit_zero",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "check": "ownership_mode_context_script_exit_zero",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "check": "restored_data_matches_backup(paths, types, sizes, modes, mapped owners, mapped SELinux contexts, sha256)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

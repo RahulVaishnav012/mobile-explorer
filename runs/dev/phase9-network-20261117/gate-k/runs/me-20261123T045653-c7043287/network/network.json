@@ -1,0 +1,4277 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "com.crewhubapp",
+ "collected_at": "2026-11-23T05:03:36-0500",
+ "clock": {
+  "offset_s": -0.773,
+  "uncertainty_s": 2.349,
+  "samples": 161,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 0.9998
+ },
+ "observation": {
+  "host_start": 1795427837.352701,
+  "host_end": 1795428191.365,
+  "sample_count": 161,
+  "app_pids": [
+   6609
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "a454b605286cab8a3a149a338a866350f903ae411980eb6ffe4c37856e863034",
+   "bytes": 937978,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 161,
+   "interval_s": "2",
+   "uid": 10201
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "9fc6b339897d0b3ea1e158db08a7b393a1361dda4944356062991d9a2f9acf98",
+   "bytes": 172448,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 1001,
+   "parsed": 1000,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "58acf47136a57a044aba60c54cfdc27a5298fe1fce6eb04bb44ee5436e0d5f41",
+   "bytes": 2790179,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 28,
+   "connections": 27
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "collected"
+ },
+ "events": [
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795427949.101613,
+   "t_end": 1795428174.840443,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "firebaseinstallations.googleapis.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 225.739,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0001"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795427949.5947912,
+   "t_end": 1795427949.7043571,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0001",
+   "raw_id_hash": "716085fdd2d7",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "firebaseinstallations.googleapis.com",
+     "port": 443,
+     "ip": "172.217.113.4"
+    },
+    "method": "POST",
+    "path": "/v1/projects/crewhubapp-mobile-app/installations",
+    "query_names": [],
+    "status": 403,
+    "duration_ms": 109.6,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "cache-control",
+      "connection",
+      "content-encoding",
+      "content-length",
+      "content-type",
+      "host",
+      "user-agent",
+      "x-android-cert",
+      "x-android-package",
+      "x-firebase-client",
+      "x-goog-api-key"
+     ],
+     "response": [
+      "alt-svc",
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "transfer-encoding",
+      "vary",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 141,
+    "response_bytes": 128,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 141,
+      "encoded_bytes_stored": 141,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 136,
+      "text_bytes": 137,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 141,
+       "bytes_stored": 141,
+       "bytes_lost": 0,
+       "sha256": "bb6f8196f600c67bf532a1a21f9bc2533ead5b24ac32872c85e29b45fe68243f",
+       "file": "F0001/request.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 136,
+        "sha256": "4e0137781708da7ab01fa25c3888ed28a8af4e6aadb19e2c804984a1000017a0",
+        "file": "F0001/request.body.decoded",
+        "reason": null
+       },
+       "length_check": {
+        "declared": 141,
+        "observed": 141,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 128,
+      "encoded_bytes_stored": 128,
+      "content_type": "application/json; charset=UTF-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 126,
+      "text_bytes": 105,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 128,
+       "bytes_stored": 128,
+       "bytes_lost": 0,
+       "sha256": "e16f7c81029b87527fbf1b306272b1d1914e57c88035250d4bedb83fc6557a74",
+       "file": "F0001/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 126,
+        "sha256": "40f3d33677ad0f26654065ef873c25baab52a98dd9a074af065d901e3e942baa",
+        "file": "F0001/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json; charset=UTF-8",
+    "declared_package": "com.crewhubapp"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0001"
+   },
+   "client": [
+    "127.0.0.1",
+    41931
+   ],
+   "id": "N0002"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1795427950.11,
+   "t_end": 1795428191.365,
+   "t_basis": "host_clock",
+   "uncertainty_s": 3.469,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18090,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "CLOSE_WAIT",
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 4,
+    "samples_seen": 270,
+    "present_in_first_sample": false
+   },
+   "id": "N0003"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795427950.15999,
+   "t_end": 1795428174.842551,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "android.apis.google.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 224.683,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0004"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795427950.7110808,
+   "t_end": 1795427950.8669162,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0002",
+   "raw_id_hash": "a2041ef62f12",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "android.apis.google.com",
+     "port": 443,
+     "ip": "142.251.42.238"
+    },
+    "method": "POST",
+    "path": "/c2dm/register3",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 155.8,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "app",
+      "app_ver",
+      "authorization",
+      "content-length",
+      "content-type",
+      "gcm_ver",
+      "user-agent"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-length",
+      "content-security-policy",
+      "content-type",
+      "date",
+      "expires",
+      "server",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 459,
+    "response_bytes": 40,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 459,
+      "encoded_bytes_stored": 459,
+      "content_type": "application/x-www-form-urlencoded",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "form",
+      "decoded_bytes_kept": 459,
+      "text_bytes": 438,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 459,
+       "bytes_stored": 459,
+       "bytes_lost": 0,
+       "sha256": "c49704c8f811594d32ac20e4bfb3e7d5d5a72221b408cebc3f2a4a072a032a07",
+       "file": "F0002/request.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 459,
+        "observed": 459,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 40,
+      "encoded_bytes_stored": 40,
+      "content_type": "text/plain; charset=UTF-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "text",
+      "decoded_bytes_kept": 20,
+      "text_bytes": 20,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 40,
+       "bytes_stored": 40,
+       "bytes_lost": 0,
+       "sha256": "cf79df2717428a3394b0b779520922bfd0f421d167b554a501a3e9fcb150153a",
+       "file": "F0002/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 20,
+        "sha256": "8146e6898305a79c58734c42694742b8cdb36257455edacf01a538bb39a46686",
+        "file": "F0002/response.body.decoded",
+        "reason": null
+       },
+       "length_check": {
+        "declared": 40,
+        "observed": 40,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "text/plain; charset=UTF-8"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0002"
+   },
+   "client": [
+    "127.0.0.1",
+    56135
+   ],
+   "id": "N0005"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795427987.821966,
+   "t_end": 1795428110.870041,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "yms-security-backoffice.actbi.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 15.563,
+    "http_messages_seen": 0,
+    "inspection": "payload_not_inspected (passthrough or no HTTP message seen)",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0006"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795427993.8262842,
+   "t_end": 1795427994.358067,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0003",
+   "raw_id_hash": "810eb7289af3",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "POST",
+    "path": "/crewapi/login",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 531.8,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "content-length",
+      "content-type",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 214,
+    "response_bytes": 197,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 214,
+      "encoded_bytes_stored": 214,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 214,
+      "text_bytes": 217,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 214,
+       "bytes_stored": 214,
+       "bytes_lost": 0,
+       "sha256": "0c06c214dee20f3a6a47a01fdcad317b71de26f07d975ae4a03ca76f4e6f18fa",
+       "file": "F0003/request.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 214,
+        "observed": 214,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 197,
+      "encoded_bytes_stored": 197,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 197,
+      "text_bytes": 70,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 197,
+       "bytes_stored": 197,
+       "bytes_lost": 0,
+       "sha256": "27fabdd58a0e85a15cef8432d0208980d1a901e017a22d4a584b3e400066d723",
+       "file": "F0003/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 197,
+        "observed": 197,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0003"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0007"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795427995.304628,
+   "t_end": 1795427995.612126,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0004",
+   "raw_id_hash": "1c49b9a437e1",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/user-details",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 307.5,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 356,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 356,
+      "encoded_bytes_stored": 356,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 356,
+      "text_bytes": 375,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 356,
+       "bytes_stored": 356,
+       "bytes_lost": 0,
+       "sha256": "d6fa92632c3d19b285bee7f5168bb247d2db013e28eb0e2d42c68311a224d2ce",
+       "file": "F0004/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 356,
+        "observed": 356,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0004"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0008"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795427996.999345,
+   "t_end": 1795428001.311526,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.google.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 4.312,
+    "http_messages_seen": 0,
+    "inspection": "payload_not_inspected (passthrough or no HTTP message seen)",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0009"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795427997.01589,
+   "t_end": 1795428174.84113,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.google.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 177.825,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0010"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428001.305465,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0005",
+   "raw_id_hash": "664ae7ec95ba",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "www.google.com",
+     "port": 443,
+     "ip": "142.251.153.119"
+    },
+    "method": "POST",
+    "path": "/m/voice-search/down",
+    "query_names": [
+     "pair"
+    ],
+    "status": 400,
+    "duration_ms": null,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "cache-control",
+      "content-length",
+      "user-agent",
+      "x-device-elapsed-time"
+     ],
+     "response": [
+      "alt-svc",
+      "content-length",
+      "content-security-policy-report-only",
+      "content-type",
+      "date",
+      "server",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 0,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": {
+        "declared": 0,
+        "observed": 0,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": "text/html; charset=UTF-8",
+      "content_encoding": null,
+      "state": "unavailable",
+      "reason": "full body is unavailable: exchange_ended_before_the_message_finished",
+      "full": {
+       "state": "unavailable",
+       "reason": "exchange_ended_before_the_message_finished",
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "text/html; charset=UTF-8",
+    "failure": "stream reset by client (CANCEL)"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0005"
+   },
+   "client": [
+    "127.0.0.1",
+    59875
+   ],
+   "id": "N0011"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428007.5197196,
+   "t_end": 1795428011.836054,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0006",
+   "raw_id_hash": "1c52034d0256",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/jso/load_jsos_trips_stops",
+    "query_names": [
+     "crew_id",
+     "cursor",
+     "jso_status",
+     "limit",
+     "search",
+     "ticket_type"
+    ],
+    "status": 200,
+    "duration_ms": 4316.3,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1782,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1782,
+      "encoded_bytes_stored": 1782,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 8480,
+      "text_bytes": 9217,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1782,
+       "bytes_stored": 1782,
+       "bytes_lost": 0,
+       "sha256": "701a26496492632edf1b6208b6bbe95eb3738259578ab2621b35c369c0710cac",
+       "file": "F0006/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 8480,
+        "sha256": "41bc9bc4a3216fccda07b1df438c28ecc2c444a5c647f31a66cd90c18cea91f9",
+        "file": "F0006/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0006"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0012"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428012.4953027,
+   "t_end": 1795428015.7090275,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0007",
+   "raw_id_hash": "075bba2b86c7",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/jso/load_jsos_trips_stops",
+    "query_names": [
+     "crew_id",
+     "cursor",
+     "jso_status",
+     "limit",
+     "search",
+     "ticket_type"
+    ],
+    "status": 200,
+    "duration_ms": 3213.7,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1925,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1925,
+      "encoded_bytes_stored": 1925,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 9029,
+      "text_bytes": 9836,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1925,
+       "bytes_stored": 1925,
+       "bytes_lost": 0,
+       "sha256": "d0d533930673bda48a4fd859f21c8fd05840bcd8abd0af3e4eb698e4c0d6b2db",
+       "file": "F0007/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 9029,
+        "sha256": "eca89e7226ac865aeebd61d42a6bac7c468d820878b29b952d047c069d4a8f6f",
+        "file": "F0007/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0007"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0013"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428017.5346076,
+   "t_end": 1795428018.1527295,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0008",
+   "raw_id_hash": "b868582e818e",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/jso/details/load_trips",
+    "query_names": [
+     "crew_id",
+     "jso_status",
+     "role",
+     "scheduled_date",
+     "search",
+     "ticket_type",
+     "truck_code"
+    ],
+    "status": 200,
+    "duration_ms": 618.1,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1032,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1032,
+      "encoded_bytes_stored": 1032,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 2727,
+      "text_bytes": 2893,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1032,
+       "bytes_stored": 1032,
+       "bytes_lost": 0,
+       "sha256": "024b81729901742dfe4ee37fd10f6fcf904035c004af6c4c0c8e602671575ddc",
+       "file": "F0008/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 2727,
+        "sha256": "34da655b3f8d4a836ca260c0a2b7361c6c731558c5efb06e518a4d97318d8498",
+        "file": "F0008/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0008"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0014"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428018.912363,
+   "t_end": 1795428022.847476,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "ymsbackofficestorage.blob.core.windows.net",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 3.935,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0015"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428018.925581,
+   "t_end": 1795428174.84147,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "ymsbackofficestorage.blob.core.windows.net",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 155.916,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0016"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428020.1340544,
+   "t_end": 1795428021.4987783,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0009",
+   "raw_id_hash": "58b8a3c596bd",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "ymsbackofficestorage.blob.core.windows.net",
+     "port": 443,
+     "ip": "20.209.1.65"
+    },
+    "method": "GET",
+    "path": "/media-develop/crewapp/images/074eb672ed584ec59e06.jpg",
+    "query_names": [
+     "se",
+     "sig",
+     "sp",
+     "sr",
+     "sv"
+    ],
+    "status": 200,
+    "duration_ms": 1364.7,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent"
+     ],
+     "response": [
+      "accept-ranges",
+      "content-length",
+      "content-md5",
+      "content-type",
+      "date",
+      "etag",
+      "last-modified",
+      "server",
+      "x-ms-access-tier",
+      "x-ms-access-tier-inferred",
+      "x-ms-blob-type",
+      "x-ms-creation-time",
+      "x-ms-lease-state",
+      "x-ms-lease-status",
+      "x-ms-request-id",
+      "x-ms-server-encrypted",
+      "x-ms-version"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 48529,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 48529,
+      "encoded_bytes_stored": 0,
+      "content_type": "image/jpeg",
+      "content_encoding": null,
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 48529,
+       "bytes_stored": 48529,
+       "bytes_lost": 0,
+       "sha256": "8a6725a04bace00d4c4e1191eb295fccefa2b1908c4280d1f210a86a22c01cd1",
+       "file": "F0009/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 48529,
+        "observed": 48529,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "image/jpeg"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0009"
+   },
+   "client": [
+    "127.0.0.1",
+    35765
+   ],
+   "id": "N0017"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428020.1946151,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0010",
+   "raw_id_hash": "77f88c1f06c0",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "ymsbackofficestorage.blob.core.windows.net",
+     "port": 443,
+     "ip": "20.209.1.65"
+    },
+    "method": "GET",
+    "path": "/media-develop/crewapp/images/0f8be702a1d84dceb5fb.jpg",
+    "query_names": [
+     "se",
+     "sig",
+     "sp",
+     "sr",
+     "sv"
+    ],
+    "status": 200,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent"
+     ],
+     "response": [
+      "accept-ranges",
+      "content-length",
+      "content-md5",
+      "content-type",
+      "date",
+      "etag",
+      "last-modified",
+      "server",
+      "x-ms-access-tier",
+      "x-ms-access-tier-inferred",
+      "x-ms-blob-type",
+      "x-ms-creation-time",
+      "x-ms-lease-state",
+      "x-ms-lease-status",
+      "x-ms-request-id",
+      "x-ms-server-encrypted",
+      "x-ms-version"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 64939,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 64939,
+      "encoded_bytes_stored": 0,
+      "content_type": "image/jpeg",
+      "content_encoding": null,
+      "state": "partial",
+      "reason": "full body is partial: exchange_ended_before_the_message_finished",
+      "full": {
+       "state": "partial",
+       "reason": "exchange_ended_before_the_message_finished",
+       "bytes_seen": 64939,
+       "bytes_stored": 64939,
+       "bytes_lost": 0,
+       "sha256": "1c3ad124dfa172c4a494e1537325e68ef7b27b7c7360ff689564b5b2adf43bd9",
+       "file": "F0010/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "image/jpeg",
+    "failure": "Client disconnected."
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0010"
+   },
+   "client": [
+    "127.0.0.1",
+    59313
+   ],
+   "id": "N0018"
+  },
+  {
+   "source": "logcat",
+   "t": 1795428023.292,
+   "t_device": 1795428022.519,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 471
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 7061,
+    "tag": "System.err"
+   },
+   "kind": "network_error",
+   "observed": {
+    "destination": null,
+    "failure": "SocketException",
+    "failure_class": "java.net.SocketException"
+   },
+   "uncertainty_s": 2.349,
+   "id": "N0019"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428031.127521,
+   "t_end": 1795428036.396669,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0011",
+   "raw_id_hash": "60b024869e8e",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/inventory_counts/locations",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 5269.1,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 294970,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 294970,
+      "encoded_bytes_stored": 294970,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 1856445,
+      "text_bytes": 1996988,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 294970,
+       "bytes_stored": 294970,
+       "bytes_lost": 0,
+       "sha256": "c7c0ffcf98f57195cceb69b4ebe687537dd5eab3593e50666f3bc7df8870f097",
+       "file": "F0011/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 1856445,
+        "sha256": "d6ed931a7332878ef566777495c689190f3cb163670c7ca41cef813c1c2199da",
+        "file": "F0011/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0011"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0020"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428031.1285067,
+   "t_end": 1795428032.3561084,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0012",
+   "raw_id_hash": "4955297d9cdb",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/credit_card/select_equipment_number",
+    "query_names": [
+     "is_real"
+    ],
+    "status": 200,
+    "duration_ms": 1227.6,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 46741,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 46741,
+      "encoded_bytes_stored": 46741,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 299390,
+      "text_bytes": 322957,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 46741,
+       "bytes_stored": 46741,
+       "bytes_lost": 0,
+       "sha256": "392538d09e4b5b30ff0f365efd6fd212d4c89ca80a320eaffc5a0f235c9cee95",
+       "file": "F0012/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 299390,
+        "sha256": "e0be683824dc2dbaa94b65080046b3f68509ac4a1563dd7eae11147401239683",
+        "file": "F0012/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0012"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0021"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428043.3785565,
+   "t_end": 1795428045.789476,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0013",
+   "raw_id_hash": "06fd9ae95b01",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/jso/load_jsos_trips_stops",
+    "query_names": [
+     "crew_id",
+     "cursor",
+     "jso_status",
+     "limit",
+     "search",
+     "ticket_type"
+    ],
+    "status": 200,
+    "duration_ms": 2410.9,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1558,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1558,
+      "encoded_bytes_stored": 1558,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 6939,
+      "text_bytes": 7548,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1558,
+       "bytes_stored": 1558,
+       "bytes_lost": 0,
+       "sha256": "1584f27a6097b5ab74e31244606e2c83498ad2e3e49d92cc79ccc51a0f951f42",
+       "file": "F0013/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 6939,
+        "sha256": "ea785ae74d75b6f6381cf97b0d02ef66fad619a05e43e8bec726b9049f7897bb",
+        "file": "F0013/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0013"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0022"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428048.2000244,
+   "t_end": 1795428049.4459338,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0014",
+   "raw_id_hash": "0a0bee327d5e",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/jso/load_jsos_trips_stops",
+    "query_names": [
+     "crew_id",
+     "cursor",
+     "jso_status",
+     "limit",
+     "search",
+     "ticket_type"
+    ],
+    "status": 200,
+    "duration_ms": 1245.9,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1471,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1471,
+      "encoded_bytes_stored": 1471,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 6823,
+      "text_bytes": 7416,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1471,
+       "bytes_stored": 1471,
+       "bytes_lost": 0,
+       "sha256": "22e0dc88039601af577d79debdbe435c0adb82a2b70c8b769e52b1b5d4195d53",
+       "file": "F0014/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 6823,
+        "sha256": "4772655e17bccfe4823cb6f264c0be55c350a5a911c2c09c3e1e345bf11a89f2",
+        "file": "F0014/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0014"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0023"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428057.086036,
+   "t_end": 1795428057.8294837,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0015",
+   "raw_id_hash": "db3a968b394f",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/jso/details/load_trips",
+    "query_names": [
+     "crew_id",
+     "jso_status",
+     "role",
+     "scheduled_date",
+     "search",
+     "ticket_type",
+     "truck_code"
+    ],
+    "status": 200,
+    "duration_ms": 743.4,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 581,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 581,
+      "encoded_bytes_stored": 581,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 581,
+      "text_bytes": 630,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 581,
+       "bytes_stored": 581,
+       "bytes_lost": 0,
+       "sha256": "12a7529d98f0406b47d312b5ae46dd67cb7e736659a2235982dcf483fc3b9614",
+       "file": "F0015/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 581,
+        "observed": 581,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0015"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0024"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428068.191751,
+   "t_end": 1795428068.5508828,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0016",
+   "raw_id_hash": "b98a3a7be65f",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/credit_card/list-receipts",
+    "query_names": [
+     "crew_id",
+     "search"
+    ],
+    "status": 200,
+    "duration_ms": 359.1,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 15,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 15,
+      "encoded_bytes_stored": 15,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 15,
+      "text_bytes": 16,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 15,
+       "bytes_stored": 15,
+       "bytes_lost": 0,
+       "sha256": "176a295f7d63602386fc3d8723406f50c90fd6fcd831f844bc88baf62e5aa902",
+       "file": "F0016/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 15,
+        "observed": 15,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0016"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0025"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428068.195695,
+   "t_end": 1795428068.6804793,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0017",
+   "raw_id_hash": "96686e1eb1dc",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/list-managed-employees",
+    "query_names": [
+     "user_id"
+    ],
+    "status": 200,
+    "duration_ms": 484.8,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 3208,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 3208,
+      "encoded_bytes_stored": 3208,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 13792,
+      "text_bytes": 14549,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 3208,
+       "bytes_stored": 3208,
+       "bytes_lost": 0,
+       "sha256": "903599d4f4b3bbf7431185267f51f4898157938a2272304859fe917dccc9c921",
+       "file": "F0017/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 13792,
+        "sha256": "b6a8ea30d0c392953219846b91f9fc85ec0e8fe18d9e9e946783de5745444edf",
+        "file": "F0017/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0017"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0026"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428068.1986134,
+   "t_end": 1795428068.5481343,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0018",
+   "raw_id_hash": "6e5b80cf1857",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/credit_card/list-receipts",
+    "query_names": [
+     "crew_id",
+     "search"
+    ],
+    "status": 200,
+    "duration_ms": 349.5,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 15,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 15,
+      "encoded_bytes_stored": 15,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 15,
+      "text_bytes": 16,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 15,
+       "bytes_stored": 15,
+       "bytes_lost": 0,
+       "sha256": "176a295f7d63602386fc3d8723406f50c90fd6fcd831f844bc88baf62e5aa902",
+       "file": "F0018/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 15,
+        "observed": 15,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0018"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0027"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428068.841263,
+   "t_end": 1795428069.1294143,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0019",
+   "raw_id_hash": "efaf95da569a",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/credit_card/list-receipts",
+    "query_names": [
+     "crew_id",
+     "search"
+    ],
+    "status": 200,
+    "duration_ms": 288.2,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "if-modified-since",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 15,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 15,
+      "encoded_bytes_stored": 15,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 15,
+      "text_bytes": 16,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 15,
+       "bytes_stored": 15,
+       "bytes_lost": 0,
+       "sha256": "176a295f7d63602386fc3d8723406f50c90fd6fcd831f844bc88baf62e5aa902",
+       "file": "F0019/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 15,
+        "observed": 15,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0019"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0028"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428073.6762033,
+   "t_end": 1795428074.010312,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0020",
+   "raw_id_hash": "92de6d35f520",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/credit_card/payment_methods",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 334.1,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 201,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 201,
+      "encoded_bytes_stored": 201,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 201,
+      "text_bytes": 218,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 201,
+       "bytes_stored": 201,
+       "bytes_lost": 0,
+       "sha256": "d0ae0e8b79efb691c53df3309801ba21e4af7e02de7d861e9d34e23e14ffc592",
+       "file": "F0020/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 201,
+        "observed": 201,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0020"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0029"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428076.3265755,
+   "t_end": 1795428076.6253748,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0021",
+   "raw_id_hash": "aa71e83df764",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/credit_card/card_holders/names",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 298.8,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1018,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1018,
+      "encoded_bytes_stored": 1018,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 1018,
+      "text_bytes": 1125,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1018,
+       "bytes_stored": 1018,
+       "bytes_lost": 0,
+       "sha256": "451ac937a730f10d968ed6b6241f576ac284c0a3a2eefceeaa0453a8a693d7d1",
+       "file": "F0021/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 1018,
+        "observed": 1018,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0021"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0030"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428076.8852944,
+   "t_end": 1795428079.7299526,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0022",
+   "raw_id_hash": "3ad0e3f38733",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "GET",
+    "path": "/crewapi/wo/vendors",
+    "query_names": [
+     "is_work_order"
+    ],
+    "status": 200,
+    "duration_ms": 2844.7,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "user-agent"
+     ],
+     "response": [
+      "content-encoding",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 1586,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 1586,
+      "encoded_bytes_stored": 1586,
+      "content_type": "application/json",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 7392,
+      "text_bytes": 7791,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 1586,
+       "bytes_stored": 1586,
+       "bytes_lost": 0,
+       "sha256": "c0dd955ca764d6285d9b01fdcbeb1ac5288cc0659a2a8cdeb008c8b1b6e8338d",
+       "file": "F0022/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 7392,
+        "sha256": "f8bddc98a3d6745974907e73c6c1d66757fc45d83605b200cc6b528eb5cfb842",
+        "file": "F0022/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0022"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0031"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428094.857924,
+   "t_end": 1795428095.853028,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0023",
+   "raw_id_hash": "57d2ceea4bd4",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "yms-security-backoffice.actbi.com",
+     "port": 443,
+     "ip": "20.55.41.117"
+    },
+    "method": "POST",
+    "path": "/crewapi/logout",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 995.1,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept",
+      "accept-encoding",
+      "authorization",
+      "content-length",
+      "content-type",
+      "user-agent"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "x-route"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 2,
+    "response_bytes": 37,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 2,
+      "encoded_bytes_stored": 2,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 2,
+      "text_bytes": 2,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 2,
+       "bytes_stored": 2,
+       "bytes_lost": 0,
+       "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+       "file": "F0023/request.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 2,
+        "observed": 2,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 37,
+      "encoded_bytes_stored": 37,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 37,
+      "text_bytes": 38,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 37,
+       "bytes_stored": 37,
+       "bytes_lost": 0,
+       "sha256": "28b8f3fe95843547dbb631cb6c66aaffbfd2d3667494d1e74075afe79f3e021a",
+       "file": "F0023/response.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 37,
+        "observed": 37,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/json"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0023"
+   },
+   "client": [
+    "127.0.0.1",
+    51469
+   ],
+   "id": "N0032"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428101.725936,
+   "t_end": 1795428174.839942,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.google.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 73.114,
+    "http_messages_seen": 2,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0033"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428101.727385,
+   "t_end": 1795428101.84324,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.google.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 0.116,
+    "http_messages_seen": 0,
+    "inspection": "payload_not_inspected (passthrough or no HTTP message seen)",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0034"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428101.8098378,
+   "t_end": 1795428102.1167727,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0024",
+   "raw_id_hash": "d0c4d1523da5",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "www.google.com",
+     "port": 443,
+     "ip": "142.251.152.119"
+    },
+    "method": "GET",
+    "path": "/complete/search",
+    "query_names": [
+     "client",
+     "cp",
+     "dpr",
+     "gl",
+     "hl",
+     "nolsbt",
+     "oe",
+     "psi",
+     "q",
+     "xhr",
+     "xssi"
+    ],
+    "status": 200,
+    "duration_ms": 306.9,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "user-agent",
+      "x-client-data"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-length",
+      "content-security-policy",
+      "content-type",
+      "date",
+      "expires",
+      "p3p",
+      "server",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 3423,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 3423,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/x-protobuffer",
+      "content_encoding": "br",
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 3423,
+       "bytes_stored": 3423,
+       "bytes_lost": 0,
+       "sha256": "a8eaf2b6347d303a2d272673e92ebc101530e173005ed41635095b077b87f74e",
+       "file": "F0024/response.body",
+       "decoded": {
+        "encoding": "br",
+        "state": "decoded",
+        "bytes": 5249,
+        "sha256": "185a3bb6a2216bed3f2b14644d3c5487e40a7fb3c1d9ced67dd86e9d666ff9d9",
+        "file": "F0024/response.body.decoded",
+        "reason": null
+       },
+       "length_check": {
+        "declared": 3423,
+        "observed": 3423,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/x-protobuffer"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0024"
+   },
+   "client": [
+    "127.0.0.1",
+    54691
+   ],
+   "id": "N0035"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428101.810595,
+   "t_end": 1795428102.1357543,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0025",
+   "raw_id_hash": "16d3e243c131",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "www.google.com",
+     "port": 443,
+     "ip": "142.251.152.119"
+    },
+    "method": "GET",
+    "path": "/complete/search",
+    "query_names": [
+     "client",
+     "cp",
+     "dpr",
+     "gl",
+     "hl",
+     "nolsbt",
+     "oe",
+     "psi",
+     "q",
+     "xhr",
+     "xssi"
+    ],
+    "status": 200,
+    "duration_ms": 325.2,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "user-agent",
+      "x-client-data"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-length",
+      "content-security-policy",
+      "content-type",
+      "date",
+      "expires",
+      "p3p",
+      "server",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 0,
+    "response_bytes": 3408,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 3408,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/x-protobuffer",
+      "content_encoding": "br",
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 3408,
+       "bytes_stored": 3408,
+       "bytes_lost": 0,
+       "sha256": "fdaa5783d08043434d29ff31a04d40f7022e57d524f6801c60c25475de3226b2",
+       "file": "F0025/response.body",
+       "decoded": {
+        "encoding": "br",
+        "state": "decoded",
+        "bytes": 5217,
+        "sha256": "7656fe8d5c86e41886e9d5798bafb68e616c8a024fac86d6d4a63f62bf3e26f2",
+        "file": "F0025/response.body.decoded",
+        "reason": null
+       },
+       "length_check": {
+        "declared": 3408,
+        "observed": 3408,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/x-protobuffer"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0025"
+   },
+   "client": [
+    "127.0.0.1",
+    54691
+   ],
+   "id": "N0036"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795428101.842231,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.google.com",
+     "port": 443
+    },
+    "failure": "connection closed early",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0037"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428167.20748,
+   "t_end": 1795428174.840762,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.googleapis.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 7.633,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0038"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428167.5353987,
+   "t_end": 1795428167.9459674,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0026",
+   "raw_id_hash": "0476d83fbc42",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "www.googleapis.com",
+     "port": 443,
+     "ip": "172.217.115.4"
+    },
+    "method": "POST",
+    "path": "/androidantiabuse/v1/x/create",
+    "query_names": [
+     "alt",
+     "key"
+    ],
+    "status": 200,
+    "duration_ms": 410.6,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "content-length",
+      "content-type",
+      "user-agent"
+     ],
+     "response": [
+      "alt-svc",
+      "content-disposition",
+      "content-encoding",
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "vary",
+      "x-content-type-options",
+      "x-frame-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 855,
+    "response_bytes": 68924,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 855,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/x-protobuf",
+      "content_encoding": null,
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 855,
+       "bytes_stored": 855,
+       "bytes_lost": 0,
+       "sha256": "794b81b4c24bbee5acb2a99324421145bc450bc46309e2ce2169d88e21f5f41e",
+       "file": "F0026/request.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 855,
+        "observed": 855,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 68924,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/x-protobuf",
+      "content_encoding": "gzip",
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 68924,
+       "bytes_stored": 68924,
+       "bytes_lost": 0,
+       "sha256": "c4bd0950ff3ffffe5b699a099ba124098abf4f058c7cffbc00c72c2f33a7f0e7",
+       "file": "F0026/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 68881,
+        "sha256": "8039c509a0b8f7d0d40dff01cae74114bb74e0ac8ebc9bd70cda48f0de265378",
+        "file": "F0026/response.body.decoded",
+        "reason": null
+       },
+       "length_check": {
+        "declared": 68924,
+        "observed": 68924,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/x-protobuf"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0026"
+   },
+   "client": [
+    "127.0.0.1",
+    41887
+   ],
+   "id": "N0039"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428168.52115,
+   "t_end": 1795428174.841725,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "android.googleapis.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 6.321,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0040"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428168.6928496,
+   "t_end": 1795428168.9865808,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0027",
+   "raw_id_hash": "9439c3803ccc",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "android.googleapis.com",
+     "port": 443,
+     "ip": "172.217.118.4"
+    },
+    "method": "POST",
+    "path": "/auth/devicekey",
+    "query_names": [],
+    "status": 400,
+    "duration_ms": 293.7,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "app",
+      "content-length",
+      "content-type",
+      "device",
+      "gmscoreflow",
+      "gmsversion",
+      "user-agent"
+     ],
+     "response": [
+      "alt-svc",
+      "cache-control",
+      "content-encoding",
+      "content-type",
+      "cross-origin-opener-policy",
+      "date",
+      "expires",
+      "pragma",
+      "server",
+      "x-content-type-options",
+      "x-xss-protection"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 32515,
+    "response_bytes": 801,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 32515,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/x-protobuf",
+      "content_encoding": null,
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 32515,
+       "bytes_stored": 32515,
+       "bytes_lost": 0,
+       "sha256": "7d8b4444b7a6c340570514d4ad32a6acade7c7ed88307de48ff99d96f1e4d64b",
+       "file": "F0027/request.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": {
+        "declared": 32515,
+        "observed": 32515,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 801,
+      "encoded_bytes_stored": 801,
+      "content_type": "text/html; charset=utf-8",
+      "content_encoding": "gzip",
+      "state": "captured",
+      "reason": null,
+      "kind": "text",
+      "decoded_bytes_kept": 1664,
+      "text_bytes": 1664,
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 801,
+       "bytes_stored": 801,
+       "bytes_lost": 0,
+       "sha256": "b4db4ac5040449268313bb597733d974e1ec91d24881ba9a4d608a192d8616a4",
+       "file": "F0027/response.body",
+       "decoded": {
+        "encoding": "gzip",
+        "state": "decoded",
+        "bytes": 1664,
+        "sha256": "a65cdec9f88451a2087780b8cb0ba6c650cc412bb495d87e30a8045dba506fbd",
+        "file": "F0027/response.body.decoded",
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "text/html; charset=utf-8"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0027"
+   },
+   "client": [
+    "127.0.0.1",
+    50743
+   ],
+   "id": "N0041"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795428169.182462,
+   "t_end": 1795428174.841995,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "android-context-data.googleapis.com",
+     "ip": null,
+     "port": 443
+    },
+    "decryption": "metadata_only",
+    "duration_s": 5.66,
+    "http_messages_seen": 1,
+    "inspection": "http_messages_inspected_see_exchanges",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0042"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795428169.5386484,
+   "t_end": 1795428170.0340326,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0028",
+   "raw_id_hash": "4dde0687e3b5",
+   "observed": {
+    "destination": {
+     "scheme": "https",
+     "host": "android-context-data.googleapis.com",
+     "port": 443,
+     "ip": "172.217.119.4"
+    },
+    "method": "POST",
+    "path": "/google.internal.android.location.kollektomat.v1.KollektomatService/Offer",
+    "query_names": [],
+    "status": 200,
+    "duration_ms": 495.4,
+    "http_version": "HTTP/2.0",
+    "header_names": {
+     "request": [
+      "content-type",
+      "grpc-accept-encoding",
+      "grpc-encoding",
+      "te",
+      "user-agent",
+      "x-goog-spatula"
+     ],
+     "response": [
+      "alt-svc",
+      "content-length",
+      "content-type",
+      "date",
+      "grpc-accept-encoding",
+      "grpc-encoding"
+     ]
+    },
+    "decryption": "decrypted",
+    "request_bytes": 303,
+    "response_bytes": 0,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 303,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/grpc",
+      "content_encoding": null,
+      "state": "omitted",
+      "reason": "binary_content",
+      "kind": "binary",
+      "full": {
+       "state": "complete",
+       "reason": null,
+       "bytes_seen": 303,
+       "bytes_stored": 303,
+       "bytes_lost": 0,
+       "sha256": "f17bae7611005efd4238f6dd8b74706f882a14b0f1199c932bfb7e112091c6cd",
+       "file": "F0028/request.body",
+       "decoded": {
+        "encoding": null,
+        "state": "identity",
+        "bytes": 0,
+        "sha256": null,
+        "file": null,
+        "reason": null
+       },
+       "length_check": null,
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": "application/grpc",
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null,
+      "full": {
+       "state": "empty",
+       "reason": null,
+       "bytes_seen": 0,
+       "bytes_stored": 0,
+       "bytes_lost": 0,
+       "sha256": null,
+       "file": null,
+       "decoded": null,
+       "length_check": {
+        "declared": 0,
+        "observed": 0,
+        "match": true
+       },
+       "note": "the complete original body is in the protected evidence; this record is the redacted copy"
+      }
+     }
+    },
+    "content_type": "application/grpc"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0028"
+   },
+   "client": [
+    "127.0.0.1",
+    42321
+   ],
+   "id": "N0043"
+  }
+ ],
+ "mentions": [
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795427994.947,
+   "evidence": {
+    "file": "logcat",
+    "line": 358
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 6657,
+    "tag": "ReactNativeJS"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "yms-security-backoffice.actbi.com",
+    "port": null,
+    "path": "/crewapi/login",
+    "query_names": []
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795428017.839,
+   "evidence": {
+    "file": "logcat",
+    "line": 452
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 6657,
+    "tag": "ReactNativeJS"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "ymsbackofficestorage.blob.core.windows.net",
+    "port": null,
+    "path": "/media-develop/crewapp/images/074eb672ed584ec59e06.jpg",
+    "query_names": [
+     "se",
+     "sig",
+     "sp",
+     "sr",
+     "sv"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795428017.839,
+   "evidence": {
+    "file": "logcat",
+    "line": 452
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 6657,
+    "tag": "ReactNativeJS"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "ymsbackofficestorage.blob.core.windows.net",
+    "port": null,
+    "path": "/media-develop/crewapp/images/0f8be702a1d84dceb5fb.jpg",
+    "query_names": [
+     "se",
+     "sig",
+     "sp",
+     "sr",
+     "sv"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795428017.839,
+   "evidence": {
+    "file": "logcat",
+    "line": 452
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 6657,
+    "tag": "ReactNativeJS"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "ymsbackofficestorage.blob.core.windows.net",
+    "port": null,
+    "path": "/media/crewapp/images/0f8be702a1d84dceb5fb.jpg",
+    "query_names": [
+     "se",
+     "sig",
+     "sp",
+     "sr",
+     "sv"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795428017.839,
+   "evidence": {
+    "file": "logcat",
+    "line": 452
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 6657,
+    "tag": "ReactNativeJS"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "ymsbackofficestorage.blob.core.windows.net",
+    "port": null,
+    "path": "/media/crewapp/images/074eb672ed584ec59e06.jpg",
+    "query_names": [
+     "se",
+     "sig",
+     "sp",
+     "sr",
+     "sv"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795428095.533,
+   "evidence": {
+    "file": "logcat",
+    "line": 980
+   },
+   "process": {
+    "pid": 6609,
+    "tid": 6657,
+    "tag": "ReactNativeJS"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "yms-security-backoffice.actbi.com",
+    "port": null,
+    "path": "/crewapi/logout",
+    "query_names": []
+   }
+  }
+ ],
+ "summary": {
+  "events": 43,
+  "by_kind": {
+   "connection_seen": 13,
+   "http_exchange": 28,
+   "network_error": 1,
+   "tls_failure": 1
+  },
+  "destinations": {
+   "firebaseinstallations.googleapis.com:443": {
+    "events": 2,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 1
+    },
+    "methods": [
+     "POST"
+    ],
+    "statuses": [
+     403
+    ],
+    "failures": []
+   },
+   "127.0.0.1:18090": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   },
+   "android.apis.google.com:443": {
+    "events": 2,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 1
+    },
+    "methods": [
+     "POST"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": []
+   },
+   "yms-security-backoffice.actbi.com:443": {
+    "events": 19,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 18
+    },
+    "methods": [
+     "POST",
+     "GET"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": []
+   },
+   "www.google.com:443": {
+    "events": 8,
+    "kinds": {
+     "connection_seen": 4,
+     "http_exchange": 3,
+     "tls_failure": 1
+    },
+    "methods": [
+     "POST",
+     "GET"
+    ],
+    "statuses": [
+     400,
+     200
+    ],
+    "failures": [
+     "stream reset by client (CANCEL)",
+     "connection closed early"
+    ]
+   },
+   "ymsbackofficestorage.blob.core.windows.net:443": {
+    "events": 4,
+    "kinds": {
+     "connection_seen": 2,
+     "http_exchange": 2
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": [
+     "Client disconnected."
+    ]
+   },
+   "www.googleapis.com:443": {
+    "events": 2,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 1
+    },
+    "methods": [
+     "POST"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": []
+   },
+   "android.googleapis.com:443": {
+    "events": 2,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 1
+    },
+    "methods": [
+     "POST"
+    ],
+    "statuses": [
+     400
+    ],
+    "failures": []
+   },
+   "android-context-data.googleapis.com:443": {
+    "events": 2,
+    "kinds": {
+     "connection_seen": 1,
+     "http_exchange": 1
+    },
+    "methods": [
+     "POST"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": []
+   }
+  },
+  "mentions": 6,
+  "repeated": [
+   {
+    "destination": "yms-security-backoffice.actbi.com:443",
+    "occurrences": 14,
+    "median_interval_s": 6.0,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "www.google.com:443",
+    "occurrences": 3,
+    "median_interval_s": 52.36,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   },
+   {
+    "destination": "ymsbackofficestorage.blob.core.windows.net:443",
+    "occurrences": 2,
+    "median_interval_s": 1.22,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   }
+  ]
+ },
+ "capabilities": {
+  "destination_host": [
+   "proxy"
+  ],
+  "destination_ip": [
+   "proxy",
+   "sockets"
+  ],
+  "port": [
+   "proxy",
+   "sockets"
+  ],
+  "method": [
+   "proxy"
+  ],
+  "path": [
+   "proxy"
+  ],
+  "status": [
+   "proxy"
+  ],
+  "timing": [
+   "proxy"
+  ],
+  "bytes": [
+   "proxy"
+  ],
+  "failure": [
+   "logcat",
+   "proxy"
+  ]
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-d522b21c",
+ "attribution": {
+  "N0001": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0002": {
+   "state": "declared_by_request",
+   "basis": "the request itself names this package in a header the client sent (configured in the policy). It separates this request from other apps' traffic but is a client-supplied claim: it is not the app's own log of the exchange and not proof against a client that sets it falsely",
+   "evidence": [
+    "N0002"
+   ]
+  },
+  "N0004": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0005": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0006": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0007": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0008": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0009": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0010": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0011": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0012": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0013": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0014": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0015": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0016": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0017": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0018": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0020": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0021": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0022": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0023": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0024": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0025": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0026": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0027": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0028": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0029": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0030": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0031": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0032": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0033": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0034": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0035": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0036": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0037": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0038": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0039": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0040": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0041": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0042": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0043": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  }
+ }
+}

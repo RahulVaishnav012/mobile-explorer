@@ -1,0 +1,67 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "3618806a4d",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "f126e11660",
+   "reason": "skipped_budget"
+  },
+  {
+   "state": "S0001",
+   "element": "b7800ffc13",
+   "reason": "skipped_budget"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 0,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "skipped_budget": 3
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "budget_time",
+   "detail": "budget {'max_depth': None, 'max_actions': None, 'max_states': None, 'max_seconds': 0.001}"
+  }
+ },
+ "termination": {
+  "reason": "budget_time",
+  "detail": "budget {'max_depth': None, 'max_actions': None, 'max_states': None, 'max_seconds': 0.001}"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": 0.001
+ }
+}

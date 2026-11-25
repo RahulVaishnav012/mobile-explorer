@@ -1,0 +1,243 @@
+{
+ "schema": "me.network.correlation/2",
+ "record": "NW-e0878970",
+ "run": "me-20261120T053337-b478cdf0",
+ "parameters": {
+  "lookback_s": 10.0,
+  "settle_s": 3.0,
+  "offsets": {
+   "host_clock": 1.804,
+   "capture_host_clock": 1.804,
+   "series": [
+    [
+     1795170819.508,
+     3.002,
+     0.1
+    ],
+    [
+     1795170867.192,
+     2.96,
+     0.202
+    ],
+    [
+     1795170910.709,
+     3.337,
+     1.261
+    ],
+    [
+     1795170945.047,
+     2.05,
+     0.116
+    ],
+    [
+     1795170971.032,
+     1.764,
+     0.212
+    ],
+    [
+     1795171005.41,
+     0.607,
+     0.181
+    ]
+   ]
+  },
+  "uncertainty_s": 1.761
+ },
+ "actions": [
+  {
+   "action": "A0001",
+   "label": "Interests",
+   "type": "tap",
+   "source_state": "S0002",
+   "destination_state": "S0003",
+   "interval": {
+    "start": 1795170951.553,
+    "end": 1795170954.716,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  }
+ ],
+ "chains": [],
+ "events": [
+  {
+   "event": "N0001",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "firebase-settings.crashlytics.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170871.008,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0002",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "firebaseinstallations.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170871.215,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0003",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0001",
+   "destination": "firebase-settings.crashlytics.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170871.313,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0004",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0002",
+   "destination": "firebaseinstallations.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170871.954,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0005",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18090",
+   "time_basis": "host_clock",
+   "me_time": 1795170872.031,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0006",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "firebase-settings.crashlytics.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170872.77,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0007",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0003",
+   "destination": "firebase-settings.crashlytics.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170873.023,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0008",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "firebase-settings.crashlytics.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170876.726,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0009",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0004",
+   "destination": "firebase-settings.crashlytics.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795170876.849,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0010",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "172.217.113.4:443",
+   "time_basis": "host_clock",
+   "me_time": 1795170914.003,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  }
+ ],
+ "repeated_or_background": [
+  {
+   "destination": "firebase-settings.crashlytics.com:443",
+   "occurrences": 3,
+   "outside_action_intervals": 6,
+   "median_interval_s": 2.86,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "firebaseinstallations.googleapis.com:443",
+   "occurrences": 1,
+   "outside_action_intervals": 2,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "127.0.0.1:18090",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "172.217.113.4:443",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  }
+ ],
+ "counts": {
+  "background": 10
+ },
+ "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+}

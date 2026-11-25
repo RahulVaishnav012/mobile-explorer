@@ -1,0 +1,223 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "reset",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "backup": "/home/kali/.me-runs/me-20261106T011146-e72f82fb/lifecycle/backup/20261106T011151-backup/backup.json",
+  "acknowledged_recovery_limits": "reset:com.google.samples.apps.nowinandroid.demo.debug"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "pre_inventory_files": 41,
+  "post_inventory_files": 1,
+  "post_state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+   ],
+   "version_code": 8,
+   "version_name": "0.1.2",
+   "uid": 10192,
+   "first_install": "2026-11-06 11:36:53",
+   "last_update": "2026-11-06 11:36:53",
+   "signatures": "signatures:[5d391f78]",
+   "system": false,
+   "stopped": true,
+   "granted_permissions": [],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [],
+   "data_dir_present": true,
+   "keystore_entries_for_uid": 0,
+   "keystore_status": "none_observed"
+  },
+  "backup": "/home/kali/.me-runs/me-20261106T011146-e72f82fb/lifecycle/backup/20261106T011151-backup/backup.json",
+  "keystore_entries_before": 0,
+  "keystore_entries_after": 0,
+  "keystore_status_before": "none_observed",
+  "keystore_status_after": "none_observed",
+  "irreversible_losses_observed": [
+   {
+    "item": "android_keystore_keys",
+    "status": "no_loss_observed",
+    "before": 0,
+    "after": 0,
+    "detail": "counts legacy keystore file names for the app uid only; a present entry does not prove it is the key that encrypted the data, and an unknown or zero count does not prove that no keys exist"
+   }
+  ],
+  "recovery_limits_acknowledged": "reset:com.google.samples.apps.nowinandroid.demo.debug",
+  "recovery_limits": "A verified /data/data backup does NOT preserve Android Keystore keys (for example the AndroidX master key behind EncryptedSharedPreferences), runtime permission grants, the app uid after a reinstall, or process state. Clearing the data or uninstalling the app deletes the app's keystore keys; restoring the backup afterwards restores the files only, so data encrypted with a deleted key is expected to be unreadable. That loss cannot be undone from the backup."
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.73
+  },
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.34
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.61
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.31
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.45
+  },
+  {
+   "step": "reset_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "pm_clear",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.57
+  },
+  {
+   "step": "reset_post_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "pm_clear_reported_success",
+   "expected": "Success",
+   "observed": "Success",
+   "ok": true
+  },
+  {
+   "check": "original_data_files_gone",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "app_still_installed_same_version",
+   "expected": 8,
+   "observed": 8,
+   "ok": true
+  },
+  {
+   "check": "app_not_running",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

@@ -1,0 +1,83 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0002",
+ "ts": "2026-11-17T06:49:22-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "other_package",
+  "marking": "observed",
+  "package": "com.google.android.permissioncontroller",
+  "confidence": "observed",
+  "basis": "no node of the target package in the page source",
+  "signals": []
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [
+  "com.google.android.permissioncontroller"
+ ],
+ "scroll": {
+  "containers": [],
+  "gesture_index": 0,
+  "gesture": null,
+  "position": {
+   "status": "gesture_history",
+   "gesture_index": 0,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 0,
+ "elements": [],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "5643076d4869a15f",
+  "l2": "514baa52761cd727",
+  "l3": "83689e54a3b215de",
+  "content_outside": "4f53cda18c2baa0c",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+   "window": "other_package",
+   "keyboard": "hidden",
+   "structure": "a683096011db3975",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0002.png",
+   "sha256": "ae27800b57c71a62b581a5a825900a7fcc57aaf199b717ed74accae6f9126010",
+   "bytes": 481233
+  },
+  "hierarchy": {
+   "path": "captures/C0002.xml",
+   "sha256": "de6cbc1705b64e1d2981f9f03d0bdb3e14d68ccb25bdda7e9f94a0cd850f2bb8",
+   "bytes": 9170
+  }
+ },
+ "note": "explicit capture"
+}

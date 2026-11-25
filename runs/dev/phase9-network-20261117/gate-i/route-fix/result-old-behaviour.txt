@@ -1,0 +1,10 @@
+Old behaviour (request-level routing switched off in a copy of the addon), live_route_keepalive_check.py --requests 24, 2026-11-23:
+FAIL A routed keep-alive: 24 requests on one connection ... | [(5, 'TimeoutError')]          <- the 6th request stalled
+FAIL A upstream connections were reused (peak open upstream connections <= 2) | peak=5            <- one leaked upstream connection per request
+FAIL B routed and direct alternating on one connection | [(10, 'TimeoutError')]
+FAIL C four concurrent persistent connections through the routed origin | {0: False, 1: False, 2: False, 3: False}
+FAIL D routed HTTPS keep-alive: 12 requests on one tunnel | TimeoutError
+PASS E wrong name routed to the fixture: upstream verification fails | result=502
+FAIL ordered server receipt / FAIL B and D reached the server exactly once each / FAIL every answered request is a complete recorded exchange
+7 passed, 8 failed
+Cause (proved by the socket list at the stall: five open upstream connections and no sixth attempt; mitmproxy proxy/server.py max_conns = Semaphore(5) per address; layers/http connection_spec_matches compares the request address with the connection address, which the old routing had rewritten).

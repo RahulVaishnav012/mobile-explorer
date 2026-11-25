@@ -1,0 +1,256 @@
+{
+ "schema": "me.netcapture-summary/2",
+ "run_id": "me-20261118T054501-cecea8e7",
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk": "34",
+  "model": "sdk_gphone64_x86_64",
+  "kind": "emulator",
+  "android_user": "0"
+ },
+ "requested_mode": "proxy",
+ "active_mode_at_end": "passive_only",
+ "state": {
+  "requested_mode": "proxy",
+  "active_mode": "passive_only",
+  "https_mode": "none",
+  "passive_fallback": "active",
+  "degraded": {
+   "reason": "proxy_process_ended",
+   "at": 1794998819.864
+  },
+  "proxy_start": {
+   "pid": 236522,
+   "ready": true,
+   "https_mode": "passthrough",
+   "owned_pids": [
+    236523
+   ]
+  },
+  "route": {
+   "mode": "adb_reverse",
+   "created": [
+    [
+     18080,
+     18080
+    ]
+   ],
+   "resolved": {
+    "18080": 18080
+   },
+   "status": "applied",
+   "device_endpoint": "127.0.0.1:18080"
+  },
+  "proxy_apply": {
+   "status": "applied",
+   "endpoint": "127.0.0.1:18080"
+  },
+  "proxy_applied_at": 1794998741.346,
+  "device_to_proxy": {
+   "state": "verified",
+   "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+  },
+  "passive_start": {
+   "pid": 237331
+  },
+  "begun_at": 1794998743.518,
+  "last_health": {
+   "alive": false,
+   "owned_pids": [],
+   "heartbeat_age_s": 12.0,
+   "flows": 1,
+   "healthy": false,
+   "at": 1794998816.852
+  },
+  "proxy_restore": {
+   "status": "restored",
+   "note": null
+  },
+  "route_restore": {
+   "status": "restored"
+  },
+  "setup_required": [],
+  "notices_once_per_run": []
+ },
+ "plan": {
+  "requested": "proxy",
+  "active_mode": "proxy",
+  "https_mode": "passthrough",
+  "setup_required": [],
+  "reasons": []
+ },
+ "capture_altered_application_behavior": [
+  {
+   "from": 1794998741.346,
+   "to": 1795001966.884,
+   "reason": "proxy_process_ended",
+   "meaning": "the capture proxy was configured: application connectivity may have been altered (for example failed TLS connections) during this interval"
+  }
+ ],
+ "proxy_restore": {
+  "status": "restored",
+  "note": null
+ },
+ "route": {
+  "mode": "adb_reverse",
+  "created": [
+   [
+    18080,
+    18080
+   ]
+  ],
+  "resolved": {
+   "18080": 18080
+  },
+  "status": "applied",
+  "device_endpoint": "127.0.0.1:18080"
+ },
+ "route_restore": {
+  "status": "restored"
+ },
+ "clock": {
+  "offsets_host_minus_me_s": {
+   "host_clock": 483.522,
+   "capture_host_clock": 483.522,
+   "series": [
+    [
+     1794998720.089,
+     968.881,
+     0.117
+    ],
+    [
+     1794998748.877,
+     968.227,
+     0.178
+    ],
+    [
+     1794998779.664,
+     967.966,
+     0.204
+    ],
+    [
+     1794998804.589,
+     968.145,
+     0.305
+    ],
+    [
+     1795001977.795,
+     -2.911,
+     0.454
+    ],
+    [
+     1795002002.606,
+     -1.836,
+     0.809
+    ]
+   ]
+  },
+  "uncertainty_s": 1.309,
+  "begin": {
+   "offset_s": 968.881,
+   "uncertainty_s": 0.117,
+   "measured_at": 1794998720.089
+  },
+  "end": {
+   "offset_s": -1.836,
+   "uncertainty_s": 0.809,
+   "measured_at": 1795002002.606
+  }
+ },
+ "counts": {
+  "events": 17,
+  "proxy_flows": 1,
+  "decrypted_https": 0,
+  "plain_http": 1,
+  "tls_failures": 13,
+  "metadata_only_connections": 2,
+  "endpoints": 1,
+  "correlation": {
+   "background": 17
+  }
+ },
+ "bodies": {
+  "policy": {
+   "enabled": true,
+   "max_encoded_bytes": 262144,
+   "max_decoded_bytes": 262144,
+   "aggregate_bytes": 16777216,
+   "websocket_samples": 10
+  },
+  "addon": {
+   "captured": 1,
+   "truncated": 0,
+   "omitted": 0,
+   "unavailable": 0,
+   "redaction_failed": 0
+  },
+  "stored_body_bytes": 89,
+  "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+ },
+ "raw_retention": {
+  "retained": false,
+  "dir": null,
+  "note": "no raw flows were kept"
+ },
+ "protocols": {
+  "http1_plain": {
+   "implemented": true,
+   "validated": false
+  },
+  "https_decrypted_http1": {
+   "implemented": true,
+   "validated": false
+  },
+  "http2": {
+   "implemented": "carried by mitmproxy; recorded as http_version",
+   "validated": false
+  },
+  "websocket": {
+   "implemented": "handshake and message counts; samples when bodies are enabled",
+   "validated": false
+  },
+  "tls_metadata_and_failures": {
+   "implemented": true,
+   "validated": false
+  },
+  "dns": {
+   "implemented": "passive log mentions only",
+   "validated": false
+  },
+  "quic_http3": {
+   "implemented": false,
+   "validated": false,
+   "note": "UDP is not carried by the HTTP proxy: traffic is invisible to it; passive sockets may show UDP endpoints"
+  },
+  "physical_usb_device": {
+   "implemented": "routing design and checks only",
+   "validated": false,
+   "note": "no physical device available at this stage"
+  },
+  "physical_wifi_device": {
+   "implemented": "routing design and checks only",
+   "validated": false,
+   "note": "no physical device available at this stage"
+  }
+ },
+ "completeness": {
+  "ui_exploration": "see the exploration section of this report: coverage, unresolved areas and stop reason are reported there; this capture says nothing about it",
+  "network_capture": "mode at end: passive_only; sources: {'sockets': 'collected', 'counters': 'unavailable', 'logcat': 'unavailable', 'har': 'not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md', 'proxy': 'collected'}; intervals where capture may have altered behavior: 1",
+  "api_discovery": "1 endpoint(s) observed in captured exchanges; this is what was seen, not the application's API surface",
+  "https_inspection": "0 decrypted exchange(s), 13 TLS failure(s), 2 metadata-only connection(s); decrypted traffic is verified as the target's only where evidence ties it to the package"
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "the collector output has no end marker: the window is partial",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "addon_errors": 0,
+ "manager_errors": 1
+}

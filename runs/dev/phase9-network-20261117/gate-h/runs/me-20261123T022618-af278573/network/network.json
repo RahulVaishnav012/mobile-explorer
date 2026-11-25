@@ -1,0 +1,437 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "me.fixture.netlab",
+ "collected_at": "2026-11-23T02:28:32-0500",
+ "clock": {
+  "offset_s": -1.328,
+  "uncertainty_s": 1.47,
+  "samples": 33,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 1.0007
+ },
+ "observation": {
+  "host_start": 1795418824.1558611,
+  "host_end": 1795418890.939,
+  "sample_count": 33,
+  "app_pids": [
+   7072
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "a39d414154ea10036c22cfee74cf05967b1855cd2d0cd642e94acecea6fdd08e",
+   "bytes": 271407,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 33,
+   "interval_s": "2",
+   "uid": 10200
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "1eeaa87870510c2e4cf4ec910f2d8819b68c96767303536dba61933a5af27aa3",
+   "bytes": 4413,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 37,
+   "parsed": 36,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "9521c40a94acffe053e11c524b997c16d01a9f3e9f60dc6c3cbf30ce9a4971bb",
+   "bytes": 3527,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 2,
+   "connections": 23
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "collected"
+ },
+ "events": [
+  {
+   "source": "proxy",
+   "kind": "http_failure",
+   "t": 1795418827.976815,
+   "t_end": null,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0001",
+   "raw_id_hash": "35062bf9cc13",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "clientservices.googleapis.com",
+     "port": 80
+    },
+    "method": "GET",
+    "path": "/chrome-variations/seed",
+    "query_names": [
+     "channel",
+     "milestone",
+     "osname"
+    ],
+    "status": null,
+    "duration_ms": null,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "a-im",
+      "accept-encoding",
+      "host",
+      "if-none-match",
+      "proxy-connection",
+      "user-agent"
+     ],
+     "response": []
+    },
+    "decryption": "failed",
+    "request_bytes": 0,
+    "response_bytes": null,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {}
+    },
+    "content_type": null,
+    "failure": "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0001"
+   },
+   "client": [
+    "127.0.0.1",
+    53727
+   ],
+   "id": "N0001"
+  },
+  {
+   "source": "proxy",
+   "kind": "http_exchange",
+   "t": 1795418854.5616374,
+   "t_end": 1795418854.565684,
+   "t_basis": "capture_host_clock",
+   "flow_id": "F0002",
+   "raw_id_hash": "27477d7b29bd",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "ip": "127.0.0.1"
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "status": 200,
+    "duration_ms": 4.0,
+    "http_version": "HTTP/1.1",
+    "header_names": {
+     "request": [
+      "accept-encoding",
+      "connection",
+      "host",
+      "user-agent",
+      "x-fixture",
+      "x-netlab-request-id"
+     ],
+     "response": [
+      "content-length",
+      "content-type",
+      "date",
+      "server",
+      "set-cookie"
+     ]
+    },
+    "decryption": "plain_http",
+    "request_bytes": 0,
+    "response_bytes": 102,
+    "bodies": {
+     "request": {
+      "side": "request",
+      "encoded_bytes_total": 0,
+      "encoded_bytes_stored": 0,
+      "content_type": null,
+      "content_encoding": null,
+      "state": "empty",
+      "reason": null
+     },
+     "response": {
+      "side": "response",
+      "encoded_bytes_total": 102,
+      "encoded_bytes_stored": 102,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "state": "captured",
+      "reason": null,
+      "kind": "json",
+      "decoded_bytes_kept": 102,
+      "text_bytes": 89
+     }
+    },
+    "content_type": "application/json",
+    "request_id": "nl-11e9mbdjv-1",
+    "routed_to": {
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "note": "a routing option of the capture proxy sent this exchange elsewhere; the request fields above are what the client sent"
+    }
+   },
+   "evidence": {
+    "file": "flows.jsonl",
+    "flow_id": "F0002"
+   },
+   "client": [
+    "127.0.0.1",
+    36529
+   ],
+   "id": "N0002"
+  },
+  {
+   "source": "proxy",
+   "kind": "connection_seen",
+   "t": 1795418854.563704,
+   "t_end": 1795418873.88895,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": null,
+     "ip": "127.0.0.1",
+     "port": 18081
+    },
+    "decryption": "metadata_only",
+    "duration_s": 19.325,
+    "http_messages_seen": 0,
+    "inspection": "payload_not_inspected (passthrough or no HTTP message seen)",
+    "bytes": "unavailable (not exposed by the proxy for connections it relays without inspection)"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0003"
+  },
+  {
+   "source": "logcat",
+   "t": 1795418855.054,
+   "t_device": 1795418853.726,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 33
+   },
+   "process": {
+    "pid": 7072,
+    "tid": 7439,
+    "tag": "NetLab"
+   },
+   "kind": "http_exchange",
+   "observed": {
+    "destination": {
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081
+    },
+    "method": "GET",
+    "path": "/api/items/42",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "request_id": "nl-11e9mbdjv-1",
+    "status": 200,
+    "duration_ms": 51
+   },
+   "t_end_device": 1795418853.777,
+   "uncertainty_s": 1.47,
+   "t_end": 1795418855.105,
+   "id": "N0004"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1795418855.424,
+   "t_end": 1795418890.939,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.064,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18080,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "CLOSE_WAIT",
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 1,
+    "samples_seen": 18,
+    "present_in_first_sample": false
+   },
+   "id": "N0005"
+  }
+ ],
+ "mentions": [],
+ "summary": {
+  "events": 5,
+  "by_kind": {
+   "connection_seen": 2,
+   "http_exchange": 2,
+   "http_failure": 1
+  },
+  "destinations": {
+   "clientservices.googleapis.com:80": {
+    "events": 1,
+    "kinds": {
+     "http_failure": 1
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [],
+    "failures": [
+     "Connection killed: blocked by the capture scope policy: upstream host not allowed"
+    ]
+   },
+   "netlab.test:18081": {
+    "events": 2,
+    "kinds": {
+     "http_exchange": 2
+    },
+    "methods": [
+     "GET"
+    ],
+    "statuses": [
+     200
+    ],
+    "failures": []
+   },
+   "127.0.0.1:18081": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   },
+   "127.0.0.1:18080": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   }
+  },
+  "mentions": 0,
+  "repeated": []
+ },
+ "capabilities": {
+  "destination_host": [
+   "logcat",
+   "proxy"
+  ],
+  "destination_ip": [
+   "proxy",
+   "sockets"
+  ],
+  "port": [
+   "logcat",
+   "proxy",
+   "sockets"
+  ],
+  "method": [
+   "logcat",
+   "proxy"
+  ],
+  "path": [
+   "logcat",
+   "proxy"
+  ],
+  "status": [
+   "logcat",
+   "proxy"
+  ],
+  "timing": [
+   "logcat",
+   "proxy"
+  ],
+  "bytes": [
+   "proxy"
+  ],
+  "failure": [
+   "proxy"
+  ]
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available",
+  "HTTPS inspection is not available: the CA is not verified as installed"
+ ],
+ "id": "NW-5dc19e0b",
+ "attribution": {
+  "N0001": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0002": {
+   "state": "verified",
+   "basis": "the app's own log line carries the same unique request identifier as the proxied exchange, with the same method, host and path",
+   "evidence": [
+    "N0004"
+   ]
+  },
+  "N0003": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  }
+ }
+}

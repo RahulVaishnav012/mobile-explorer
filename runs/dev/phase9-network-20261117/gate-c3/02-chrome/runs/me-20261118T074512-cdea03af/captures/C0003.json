@@ -1,0 +1,470 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0003",
+ "ts": "2026-11-18T07:47:30-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "com.android.chrome",
+ "activity": "com.google.android.apps.chrome.Main",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.webkit.WebView",
+    "resource_id": "",
+    "bounds": [
+     0,
+     283,
+     1080,
+     2339
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 20,
+ "elements": [
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "com.android.chrome:id/home_button",
+   "text": "",
+   "desc": "Home",
+   "bounds": [
+    0,
+    136,
+    126,
+    283
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "fee04c954e"
+  },
+  {
+   "class": "android.widget.LinearLayout",
+   "resource_id": "com.android.chrome:id/location_bar_status",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    137,
+    136,
+    221,
+    283
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "922ff8223b"
+  },
+  {
+   "class": "android.widget.ImageView",
+   "resource_id": "com.android.chrome:id/location_bar_status_icon",
+   "text": "",
+   "desc": "This page is dangerous",
+   "bounds": [
+    147,
+    136,
+    210,
+    283
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6a1fd7cd57"
+  },
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "com.android.chrome:id/tab_switcher_button",
+   "text": "",
+   "desc": "Switch or close tabs",
+   "bounds": [
+    828,
+    136,
+    954,
+    283
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "53d50b2c71"
+  },
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "com.android.chrome:id/menu_button",
+   "text": "",
+   "desc": "More options",
+   "bounds": [
+    954,
+    136,
+    1080,
+    283
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e5e4647f0b"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "com.android.chrome:id/url_bar",
+   "text": "https://hackerone.com",
+   "desc": "",
+   "bounds": [
+    221,
+    144,
+    807,
+    275
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "99f1edca5e"
+  },
+  {
+   "class": "android.webkit.WebView",
+   "resource_id": "",
+   "text": "Privacy error",
+   "desc": "",
+   "bounds": [
+    0,
+    283,
+    1080,
+    2339
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e65e33b401"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Your connection is not private",
+   "desc": "",
+   "bounds": [
+    63,
+    815,
+    1021,
+    892
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "e2e9caaabe"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Attackers might be trying to steal your information from ",
+   "desc": "",
+   "bounds": [
+    63,
+    920,
+    987,
+    968
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "6580d02560"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "hackerone.com",
+   "desc": "",
+   "bounds": [
+    63,
+    983,
+    325,
+    1031
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "430e83ce46"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": " (for example, passwords, messages, or credit cards). ",
+   "desc": "",
+   "bounds": [
+    63,
+    983,
+    981,
+    1094
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "23896d4894"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "learn-more-link",
+   "text": "",
+   "desc": "Learn more",
+   "bounds": [
+    288,
+    1046,
+    483,
+    1094
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "f58a5e5d3c"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Learn more",
+   "desc": "",
+   "bounds": [
+    288,
+    1046,
+    483,
+    1094
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "3c77796715"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "error-code",
+   "text": "NET::ERR_CERT_COMMON_NAME_INVALID",
+   "desc": "",
+   "bounds": [
+    63,
+    1130,
+    1021,
+    1199
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "bcdd94189c"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "enhanced-protection-message",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    63,
+    1256,
+    1021,
+    1482
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "55abb97ecd"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "To get Chrome\u2019s highest level of security, ",
+   "desc": "",
+   "bounds": [
+    194,
+    1314,
+    908,
+    1364
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "9963b7d8cd"
+  },
+  {
+   "class": "android.view.View",
+   "resource_id": "enhanced-protection-link",
+   "text": "",
+   "desc": "turn on enhanced protection",
+   "bounds": [
+    194,
+    1377,
+    690,
+    1427
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "ba983d2bee"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "turn on enhanced protection",
+   "desc": "",
+   "bounds": [
+    194,
+    1377,
+    690,
+    1427
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "666692389f"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "primary-button",
+   "text": "Back to safety",
+   "desc": "",
+   "bounds": [
+    63,
+    1994,
+    1021,
+    2123
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "5301bfac00"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "details-button",
+   "text": "Advanced",
+   "desc": "",
+   "bounds": [
+    63,
+    2152,
+    1021,
+    2283
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "8828b1f049"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "b5dc9d6aaa476bfb",
+  "l2": "b7a4f2c53bf70226",
+  "l3": "fef7cae185029da9",
+  "content_outside": "c89eba577a2a66ce",
+  "viewport": "ddadccb1772a67f8",
+  "order": "06e7f8177416b6be",
+  "parts": {
+   "package": "com.android.chrome",
+   "activity": "com.google.android.apps.chrome.Main",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "d025cd28038ad65e",
+   "containers": 1,
+   "viewport_items": 13
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0003.png",
+   "sha256": "8c3d5c52cd31315ba5f9c6af352f508163a2164efabe4e948af999f7867909dd",
+   "bytes": 142323
+  },
+  "hierarchy": {
+   "path": "captures/C0003.xml",
+   "sha256": "8254747996e5f2114350eb6182d541f313ad24dee52dea656e04d5b85e198e38",
+   "bytes": 32641
+  }
+ },
+ "note": "look"
+}

@@ -1,0 +1,310 @@
+{
+ "schema": "me.state/2",
+ "id": "S0005",
+ "family": "ba299ca58c8ab537",
+ "fingerprint": "ba299ca58c8ab537",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "ba299ca58c8ab537"
+ },
+ "package": "me.fixture.authlab",
+ "activity": ".MainActivity",
+ "depth": 4,
+ "parent": "S0004",
+ "via_action": "A0005",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Add item: Seat",
+   "label": "Add item: Seat",
+   "desc": "",
+   "bounds": [
+    55,
+    320,
+    1025,
+    452
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "95063f483e"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Confirm booking",
+   "label": "Confirm booking",
+   "desc": "",
+   "bounds": [
+    55,
+    452,
+    1025,
+    584
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "5ea657bb5e"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    55,
+    584,
+    1025,
+    716
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "b72806d383"
+  }
+ ],
+ "captures": [
+  "C0007",
+  "C0008"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "3c764d290e4a365f",
+  "l2": "d7018dd7678354cf",
+  "l3": "410d9e9b008b76bb",
+  "content_outside": "106f4a05d7d27563",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.authlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "2c75f83a8f28e42d",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0005.png",
+ "hierarchy": "hierarchy/S0005.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 2,
+  "observations": 4,
+  "changed_observations": 2,
+  "first": {
+   "t": "2026-11-13T05:03:43-0500",
+   "values": {
+    "TextView#1": "Draft items: 1",
+    "TextView#2": "Draft items: 1"
+   }
+  },
+  "last": {
+   "t": "2026-11-13T05:03:54-0500",
+   "values": {
+    "TextView#1": "Draft items: 1",
+    "TextView#2": "Draft items: 1"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-11-13T05:03:43-0500",
+    "values": {
+     "TextView#1": "Draft items: 1",
+     "TextView#2": "Draft items: 1"
+    }
+   },
+   {
+    "t": "2026-11-13T05:03:54-0500",
+    "values": {
+     "TextView#1": "Draft items: 1",
+     "TextView#2": "Draft items: 1"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "label": "Add item: Seat",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "local content effect: outside_content",
+   "aid": "A0006",
+   "to": null,
+   "effect": "local_content",
+   "el": {
+    "key": "a3ef998b1a5d3a88",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Add item: Seat",
+    "label": "Add item: Seat",
+    "desc": "",
+    "bounds": [
+     55,
+     320,
+     1025,
+     452
+    ]
+   },
+   "base": "a3ef998b1a5d3a88",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "1fc7744e8d463619",
+   "label": "Confirm booking",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0007",
+   "to": "S0006",
+   "effect": "navigation",
+   "el": {
+    "key": "1fc7744e8d463619",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Confirm booking",
+    "label": "Confirm booking",
+    "desc": "",
+    "bounds": [
+     55,
+     452,
+     1025,
+     584
+    ]
+   },
+   "base": "1fc7744e8d463619",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "2081fcab1527878d",
+   "label": "Cancel",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "2081fcab1527878d",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Cancel",
+    "label": "Cancel",
+    "desc": "",
+    "bounds": [
+     55,
+     584,
+     1025,
+     716
+    ]
+   },
+   "base": "2081fcab1527878d",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 4,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "input",
+   "key": "c5c960c12a5a5354",
+   "ref": null,
+   "to_family": "841a1a965129693d",
+   "from_state": "S0001",
+   "from_family": "a083473e026b8e65"
+  },
+  {
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "ref": null,
+   "to_family": "f1b1050385ab41cb",
+   "from_state": "S0002",
+   "from_family": "841a1a965129693d"
+  },
+  {
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "ref": null,
+   "to_family": "6dbf0cf61ebfe3a7",
+   "from_state": "S0003",
+   "from_family": "f1b1050385ab41cb"
+  },
+  {
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "ref": null,
+   "to_family": "ba299ca58c8ab537",
+   "from_state": "S0004",
+   "from_family": "6dbf0cf61ebfe3a7"
+  }
+ ]
+}

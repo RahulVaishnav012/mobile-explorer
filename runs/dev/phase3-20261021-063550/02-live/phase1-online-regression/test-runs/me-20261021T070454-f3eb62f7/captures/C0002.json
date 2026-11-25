@@ -1,0 +1,162 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0002",
+ "ts": "2026-10-21T07:05:18-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "b3nac.injuredandroid",
+ "activity": ".XSSTextActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query"
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 5,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "InjuredAndroid",
+   "desc": "",
+   "bounds": [
+    44,
+    106,
+    407,
+    180
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "18bf59b49b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "b3nac.injuredandroid:id/button3",
+   "text": "SUBMIT",
+   "desc": "",
+   "bounds": [
+    764,
+    352,
+    1006,
+    484
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "795fd11c97"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "b3nac.injuredandroid:id/editText",
+   "text": "Enter text",
+   "desc": "",
+   "bounds": [
+    110,
+    368,
+    690,
+    492
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "69e7dbf129"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "b3nac.injuredandroid:id/textView5",
+   "text": "Browse the DisplayPostXSS activity to see what makes this Activity vulnerable.",
+   "desc": "",
+   "bounds": [
+    22,
+    866,
+    1058,
+    1108
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "b083c40594"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "b3nac.injuredandroid:id/textView4",
+   "text": "Fun no flag vulnerable XSS field to test payloads.",
+   "desc": "",
+   "bounds": [
+    22,
+    1246,
+    1048,
+    1463
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "4c3495b8d5"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/2",
+  "l1": "9e3264845cd844ce",
+  "l2": "03a9ba159ec8a849",
+  "l3": "e2be68dbc47f6eea",
+  "content_outside": "46da30ebfc9e6a25",
+  "viewport": "4f53cda18c2baa0c"
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0002.png",
+   "sha256": "f0b12fcc9bbe40043de20d6086f7b6ab6988c1a6aa58be7961188f1026d3c9da",
+   "bytes": 95970
+  },
+  "hierarchy": {
+   "path": "captures/C0002.xml",
+   "sha256": "6c19ce79b28b16a4249bafd8d4ddd5e3b66c0e2c15e48102122ec45f0819f4c9",
+   "bytes": 8798
+  }
+ },
+ "note": null
+}

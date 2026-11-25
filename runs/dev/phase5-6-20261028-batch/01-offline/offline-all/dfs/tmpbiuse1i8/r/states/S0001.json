@@ -1,0 +1,312 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "60067953532a97cd",
+ "fingerprint": "60067953532a97cd",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "60067953532a97cd"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Safe nav",
+   "label": "Safe nav",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "9f78645231"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "Item 1 Item 2 Item 3 Item 4",
+   "desc": "",
+   "bounds": [
+    0,
+    240,
+    1080,
+    920
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "782f6a0e92"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0003",
+  "C0004",
+  "C0006",
+  "C0008",
+  "C0010"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "b160bc5b7d3ecc2a",
+  "l2": "5a6ab085828d5aae",
+  "l3": "d601a5a4bd0ac6aa",
+  "content_outside": "5f778ae11e04c277",
+  "viewport": "c7047c8399737d05",
+  "order": "7290ab8efdb8a04f",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "6224e34de5f280d0",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "vertical",
+   "stop": "engine_end",
+   "resolved": true,
+   "viewports": 4,
+   "gestures": 3,
+   "stall_k": 3,
+   "back": "up",
+   "fwd": "down",
+   "offsets": [
+    0,
+    480,
+    960,
+    1120
+   ],
+   "identity": {
+    "multi_label_groups": 3,
+    "ambiguous_groups": 0,
+    "merged_same_row": 3
+   }
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 50,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "Safe nav",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0002",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Safe nav",
+    "label": "Safe nav",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "3078364ccf9f9894",
+   "label": "Delete account",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0004",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "3078364ccf9f9894",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Delete account",
+    "label": "Delete account",
+    "desc": "",
+    "bounds": [
+     20,
+     420,
+     1060,
+     580
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "a0621fb65bcb69db",
+   "label": "Send report",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_risky",
+   "reason": "label suggests submit/send/spend; needs --allow-risky",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "a0621fb65bcb69db",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Send report",
+    "label": "Send report",
+    "desc": "",
+    "bounds": [
+     20,
+     580,
+     1060,
+     740
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "af616d40f69dc706",
+   "label": "Visit docs",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0006",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "af616d40f69dc706",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Visit docs",
+    "label": "Visit docs",
+    "desc": "",
+    "bounds": [
+     20,
+     740,
+     1060,
+     900
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "f617b8561b866ab5",
+   "label": "Clear all data",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 3,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0008",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "f617b8561b866ab5",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Clear all data",
+    "label": "Clear all data",
+    "desc": "",
+    "bounds": [
+     20,
+     740,
+     1060,
+     900
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

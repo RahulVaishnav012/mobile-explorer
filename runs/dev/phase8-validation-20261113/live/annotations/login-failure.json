@@ -1,0 +1,38 @@
+{
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true
+ },
+ "auth_state_before": {
+  "state": "anonymous",
+  "evidence_texts": [
+   "Signed out"
+  ]
+ },
+ "auth_state_after": {
+  "state": "failed",
+  "evidence_texts": [
+   "Login failed: invalid email or password",
+   "Signed out"
+  ]
+ },
+ "expect_texts": [
+  "Login failed: invalid email or password",
+  "Signed out"
+ ],
+ "expect_absent": [
+  "Welcome back"
+ ],
+ "preconditions": [
+  "the account exists",
+  "signed out",
+  "the password typed is deliberately wrong"
+ ],
+ "secret_env": [
+  "ME_FIX_EMAIL",
+  "ME_FIX_PW",
+  "ME_FIX_PW2",
+  "ME_FIX_PW_WRONG",
+  "ME_FIX_RESET_CODE"
+ ]
+}

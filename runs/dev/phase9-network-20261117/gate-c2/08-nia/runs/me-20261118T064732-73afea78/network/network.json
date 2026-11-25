@@ -1,0 +1,633 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "collected_at": "2026-11-18T06:50:15-0500",
+ "clock": {
+  "offset_s": -0.849,
+  "uncertainty_s": 1.493,
+  "samples": 55,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 0.9998
+ },
+ "observation": {
+  "host_start": 1795002514.22994,
+  "host_end": 1795002627.636,
+  "sample_count": 55,
+  "app_pids": [
+   9478
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "5709b185fdb53746c73b18f225bc1ced02191a5a989cfeda5b89310f2c9ac78a",
+   "bytes": 351326,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 55,
+   "interval_s": "2",
+   "uid": 10194
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "9310ba8094e2381401eebe6c6dc18a65b2c4bcf2e2677630c85aff1d6177af30",
+   "bytes": 121062,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 1024,
+   "parsed": 1023,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 0,
+   "connections": 9
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "collected"
+ },
+ "events": [
+  {
+   "source": "logcat",
+   "t": 1794987939.32,
+   "t_device": 1794987938.471,
+   "t_basis": "device_clock_aligned",
+   "evidence": {
+    "file": "logcat",
+    "line": 60
+   },
+   "process": {
+    "pid": 9478,
+    "tid": 9530,
+    "tag": "FirebaseCrashlytics"
+   },
+   "kind": "connect_failure",
+   "observed": {
+    "destination": {
+     "host": "firebase-settings.crashlytics.com",
+     "ip": "2404:6800:4000:1015::5e",
+     "port": 443,
+     "scope": "public"
+    },
+    "failure": "ConnectException",
+    "failure_class": "java.net.ConnectException"
+   },
+   "uncertainty_s": 1.493,
+   "id": "N0001"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002518.479633,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "www.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for www.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0002"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002518.674027,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0003"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002518.794184,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0004"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002519.017555,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0005"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002519.431474,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0006"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002520.253081,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0007"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002521.879241,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0008"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002525.103869,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "remoteprovisioning.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0009"
+  },
+  {
+   "source": "proxy",
+   "kind": "tls_failure",
+   "t": 1795002528.760148,
+   "t_basis": "capture_host_clock",
+   "flow_id": null,
+   "observed": {
+    "destination": {
+     "host": "android.googleapis.com",
+     "port": 443
+    },
+    "failure": "The client does not trust the proxy's certificate for android.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "decryption": "failed",
+    "diagnosis": [
+     {
+      "hypothesis": "ca_not_trusted_by_app",
+      "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "certificate_pinning",
+      "note": "the app pins its server certificate or key",
+      "supported_by": [],
+      "status": "unproven"
+     },
+     {
+      "hypothesis": "custom_trust_configuration",
+      "note": "the app uses its own trust store or network security configuration",
+      "supported_by": [],
+      "status": "unproven"
+     }
+    ],
+    "diagnosis_note": "a TLS failure alone does not show certificate pinning"
+   },
+   "evidence": {
+    "file": "connections.jsonl"
+   },
+   "id": "N0010"
+  }
+ ],
+ "mentions": [
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1794987938.438,
+   "evidence": {
+    "file": "logcat",
+    "line": 55
+   },
+   "process": {
+    "pid": 9478,
+    "tid": 9543,
+    "tag": "FA"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "goo.gl",
+    "port": null,
+    "path": "/NAOOOI.",
+    "query_names": []
+   }
+  }
+ ],
+ "summary": {
+  "events": 10,
+  "by_kind": {
+   "connect_failure": 1,
+   "tls_failure": 9
+  },
+  "destinations": {
+   "firebase-settings.crashlytics.com:443": {
+    "events": 1,
+    "kinds": {
+     "connect_failure": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "ConnectException"
+    ]
+   },
+   "www.googleapis.com:443": {
+    "events": 1,
+    "kinds": {
+     "tls_failure": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "The client does not trust the proxy's certificate for www.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"
+    ]
+   },
+   "remoteprovisioning.googleapis.com:443": {
+    "events": 7,
+    "kinds": {
+     "tls_failure": 7
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "The client does not trust the proxy's certificate for remoteprovisioning.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"
+    ]
+   },
+   "android.googleapis.com:443": {
+    "events": 1,
+    "kinds": {
+     "tls_failure": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": [
+     "The client does not trust the proxy's certificate for android.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"
+    ]
+   }
+  },
+  "mentions": 1,
+  "repeated": [
+   {
+    "destination": "remoteprovisioning.googleapis.com:443",
+    "occurrences": 4,
+    "median_interval_s": 1.63,
+    "periodic": false,
+    "basis": "observed repetition; periodic is inferred from the spacing"
+   }
+  ]
+ },
+ "capabilities": {
+  "destination_host": [
+   "logcat",
+   "proxy"
+  ],
+  "destination_ip": [
+   "logcat"
+  ],
+  "port": [
+   "logcat",
+   "proxy"
+  ],
+  "method": [],
+  "path": [],
+  "status": [],
+  "timing": [],
+  "bytes": [],
+  "failure": [
+   "logcat",
+   "proxy"
+  ]
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-6ee9d8d0",
+ "attribution": {
+  "N0002": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0003": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0004": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0005": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0006": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0007": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0008": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0009": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  },
+  "N0010": {
+   "state": "unknown",
+   "basis": "a device-wide proxy carries traffic of every app and service; nothing ties this exchange to the package",
+   "evidence": []
+  }
+ }
+}

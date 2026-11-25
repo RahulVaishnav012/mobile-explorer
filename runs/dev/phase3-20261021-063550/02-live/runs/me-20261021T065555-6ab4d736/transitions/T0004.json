@@ -1,0 +1,34 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0004",
+ "ts": "2026-10-21T06:57:00-0400",
+ "action": {
+  "type": "scroll",
+  "index": 0,
+  "container": 0,
+  "container_resource_id": "",
+  "direction": "up",
+  "percent": 0.6,
+  "engine_result": {
+   "performed": true,
+   "can_scroll_more": false
+  }
+ },
+ "from_capture": "C0007",
+ "to_capture": "C0008",
+ "outcome": "performed",
+ "kind": [
+  "viewport-only"
+ ],
+ "comparison": {
+  "class": "viewport-only",
+  "levels_equal": {
+   "l1": true,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "same L1 and outside content; scroll-container items, their order or the gesture index differ"
+  ]
+ }
+}

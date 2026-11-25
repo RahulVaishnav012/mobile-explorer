@@ -1,0 +1,1 @@
+cd /h/.me-runs/me-1/lifecycle/apk && /sdk/platform-tools/adb -s emulator-5554 install-multiple -r base.apk split_a.apk </dev/null

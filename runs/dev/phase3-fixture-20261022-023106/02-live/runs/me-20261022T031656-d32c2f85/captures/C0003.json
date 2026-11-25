@@ -1,0 +1,126 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0003",
+ "ts": "2026-10-22T03:17:40-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "bottom_sheet",
+  "marking": "inferred",
+  "confidence": "weak",
+  "signals": [
+   "partial_window_anchored_at_bottom",
+   "no explicit sheet id"
+  ],
+  "bounds": [
+   0,
+   1717,
+   992,
+   1940
+  ],
+  "basis": "partial-size sole window: partial_window_anchored_at_bottom, no explicit sheet id"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": 0,
+  "gesture": null,
+  "position": {
+   "status": "gesture_history",
+   "gesture_index": 0,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 2,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "me.fixture.statelab:id/sheet_title",
+   "text": "Fixture bottom sheet",
+   "desc": "",
+   "bounds": [
+    44,
+    1761,
+    992,
+    1852
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "54a63bde10"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/sheet_close",
+   "text": "Close sheet",
+   "desc": "",
+   "bounds": [
+    44,
+    1852,
+    992,
+    1940
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6d53c3d964"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "a3de314c48d9c0ee",
+  "l2": "7a40b488e6490bad",
+  "l3": "3c1ddb69cd12946c",
+  "content_outside": "6825601ec5fdd6ea",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "bottom_sheet",
+   "keyboard": "hidden",
+   "structure": "72028d1073650e56",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0003.png",
+   "sha256": "e14d2660d0b2c6fa16958e7970a7d0beff93a346d35d9ec60a8f98ca5ea10dd8",
+   "bytes": 107567
+  },
+  "hierarchy": {
+   "path": "captures/C0003.xml",
+   "sha256": "c070e14651013f429cb3463836247201554a7be18d0c9adb24be4543e035f8e0",
+   "bytes": 4028
+  }
+ },
+ "note": "after tap 'Show bottom sheet  Show bottom sheet'"
+}

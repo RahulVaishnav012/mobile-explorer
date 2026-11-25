@@ -1,0 +1,161 @@
+{
+ "schema": "me.https-capability/1",
+ "stage": "end",
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk": "34",
+  "model": "sdk_gphone64_x86_64",
+  "kind": "emulator",
+  "android_user": "0"
+ },
+ "proxy_ca": {
+  "subject": "CN=mitmproxy, O=mitmproxy",
+  "sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c",
+  "not_after": "Nov 13 12:49:33 2036 GMT",
+  "state": "available",
+  "public_cert_present": true,
+  "private_key_present": true,
+  "origin": "$HOME/me-engines/mitmproxy-conf/mitmproxy-ca-cert.pem"
+ },
+ "capture_tool": {
+  "state": "available",
+  "path": "/home/kali/me-engines/mitmproxy/bin/mitmdump",
+  "version": "Mitmproxy: 12.2.3 Python:    3.13.12 "
+ },
+ "device_proxy": {
+  "requested_endpoint": "127.0.0.1:18080",
+  "journal": "restored",
+  "device_to_proxy": {
+   "state": "verified",
+   "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+  },
+  "route": {
+   "mode": "adb_reverse",
+   "created": [
+    [
+     18080,
+     18080
+    ]
+   ],
+   "resolved": {
+    "18080": 18080
+   },
+   "status": "applied",
+   "device_endpoint": "127.0.0.1:18080"
+  },
+  "route_journal": "restored"
+ },
+ "device_ca": {
+  "state": "not_installed",
+  "basis": "/data/misc/user/0/cacerts-added/c8750f0d.0 does not exist (user 0)"
+ },
+ "device_system_ca": {
+  "state": "applied_verified",
+  "namespaces": [
+   {
+    "pid": 363,
+    "certificates": 135,
+    "ca_present": true,
+    "me_mounts": 1
+   },
+   {
+    "pid": 14654,
+    "certificates": 135,
+    "ca_present": true,
+    "me_mounts": 1
+   }
+  ],
+  "originals_missing_in_init": [],
+  "ca_visible_in_init_namespace": false,
+  "permissions": "-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0",
+  "lifetime": "temporary: tmpfs and bind mounts inside the mount namespaces of the zygotes and the named apps; lost when the emulator reboots or the mounts are removed; apps already running when it is applied keep the old view until they restart; reapply after every reboot with `network ca-system apply`",
+  "effective_trust_observed": "not_observed (file and mount evidence only; observe it from an app process)",
+  "raw_excerpt": "@@before\n134\n@@now_init\n134\nca_in_init=0\nns pid=363 name=main certs=135 ca_present=1 me_mounts=1\nns pid=14654 name=.fixture.netlab certs=135 ca_present=1 me_mounts=1\n@@orig_all_present\n@@perm\n-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0\n"
+ },
+ "provisioning_method": "system",
+ "trust_evidence_kept_apart": [
+  "certificate file and mount evidence (device_ca / device_system_ca)",
+  "effective trust observed from an app process (a decrypted exchange from that app)",
+  "controlled HTTPS capture success (fixture)",
+  "target application capture success (target_app_https)"
+ ],
+ "controlled_https_test": {
+  "state": "not_run",
+  "note": "a fixture or browser success shows the device and that client trust the CA; it never marks the target app as trusting it"
+ },
+ "target_trust_assessment": {
+  "system_ca_trust": "trusted",
+  "user_ca_trust": "trusted",
+  "basis": [
+   "base-config trust anchors: ['system', 'user']",
+   "system CAs: trusted by base-config"
+  ],
+  "config_declared": true,
+  "pinning_declared": false,
+  "evidence_kind": "network_security_config",
+  "domain_configs": [
+   {
+    "domains": [],
+    "anchors": null,
+    "cleartext": true,
+    "pin_set": false
+   }
+  ]
+ },
+ "plan": {
+  "requested": "proxy",
+  "active_mode": "proxy",
+  "https_mode": "intercept",
+  "setup_required": [],
+  "reasons": []
+ },
+ "provisioning": {
+  "decision": "unknown",
+  "note": "remembered information is a cache; it is re-checked on every run"
+ },
+ "target_app_https": {
+  "state": "decrypted_but_not_verified_as_target",
+  "decrypted_exchanges": 2,
+  "verified_as_target": 0,
+  "tls_failures": 32
+ },
+ "possible_pinning_or_custom_trust": [
+  {
+   "hosts": [
+    "android.googleapis.com",
+    "gmscompliance-pa.googleapis.com",
+    "infinitedata-pa.googleapis.com",
+    "play.googleapis.com",
+    "remoteprovisioning.googleapis.com",
+    "www.google.com",
+    "www.googleapis.com"
+   ],
+   "diagnosis": [
+    {
+     "hypothesis": "ca_not_trusted_by_app",
+     "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+     "supported_by": [],
+     "status": "unproven"
+    },
+    {
+     "hypothesis": "certificate_pinning",
+     "note": "the app pins its server certificate or key",
+     "supported_by": [],
+     "status": "unproven"
+    },
+    {
+     "hypothesis": "custom_trust_configuration",
+     "note": "the app uses its own trust store or network security configuration",
+     "supported_by": [],
+     "status": "unproven"
+    }
+   ],
+   "note": "TLS failures alone do not show pinning; the target's declared trust configuration and the CA installation state are the evidence to read first"
+  }
+ ],
+ "possible_proxy_bypass": {
+  "direct_public_connections_seen": [],
+  "basis": "none seen by the passive observer (which cannot see short connections)"
+ }
+}

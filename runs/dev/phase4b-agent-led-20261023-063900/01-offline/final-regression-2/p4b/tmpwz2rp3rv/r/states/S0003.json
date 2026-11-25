@@ -1,0 +1,210 @@
+{
+ "schema": "me.state/2",
+ "id": "S0003",
+ "family": "fc85a80a46a9d265",
+ "fingerprint": "fc85a80a46a9d265",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "fc85a80a46a9d265"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0005",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "label": "OK",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c005ead78b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6d2980efd4"
+  }
+ ],
+ "captures": [
+  "C0006"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "690305a13846a0b2",
+  "l2": "595916fccfa4950a",
+  "l3": "2f55a5c1b84ef4d5",
+  "content_outside": "e2432f49417da17a",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "72bcabcaaa84c1b6",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2,message",
+   "partial_window"
+  ],
+  "bounds": [
+   100,
+   700,
+   980,
+   1200
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,message, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0003.png",
+ "hierarchy": "hierarchy/S0003.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 8,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": {
+  "supported": true,
+  "reason": "dialog text and actions are understood and local",
+  "texts": [
+   "Warning",
+   "Are you sure you want to delete everything? This cannot be undone."
+  ],
+  "policy_exceptions_used": null
+ },
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "56ccc0003fe5855d",
+   "label": "OK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0006",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "56ccc0003fe5855d",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button1",
+    "text": "OK",
+    "label": "OK",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "c8f75c2fda29bd22",
+   "label": "Cancel",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0007",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "c8f75c2fda29bd22",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button2",
+    "text": "Cancel",
+    "label": "Cancel",
+    "desc": "",
+    "bounds": [
+     100,
+     520,
+     980,
+     640
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0008",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "d0c07e72c2eafd01",
+   "ref": null,
+   "to_family": "fc85a80a46a9d265",
+   "from_state": "S0001"
+  }
+ ]
+}

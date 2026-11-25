@@ -1,0 +1,400 @@
+{
+ "schema": "me.state/2",
+ "id": "S0008",
+ "family": "ba97fd295fa050f7",
+ "fingerprint": "ba97fd295fa050f7",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "ba97fd295fa050f7"
+ },
+ "package": "com.sim.app",
+ "activity": ".Gamma",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0015",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Delete_account",
+   "text": "Delete account",
+   "label": "Delete account",
+   "desc": "",
+   "bounds": [
+    100,
+    200,
+    980,
+    320
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "899e7c1093"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Send_report",
+   "text": "Send report",
+   "label": "Send report",
+   "desc": "",
+   "bounds": [
+    100,
+    360,
+    980,
+    480
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "a1d96f05b1"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/input",
+   "text": "",
+   "label": "input",
+   "desc": "input",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "cc3a2b347b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/disabled",
+   "text": "<disabled>",
+   "label": "<disabled>",
+   "desc": "",
+   "bounds": [
+    100,
+    680,
+    980,
+    800
+   ],
+   "clickable": true,
+   "enabled": false,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "fc58598e85"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Open_web",
+   "text": "Open web",
+   "label": "Open web",
+   "desc": "",
+   "bounds": [
+    100,
+    840,
+    980,
+    960
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "064642d9da"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Flaky",
+   "text": "Flaky",
+   "label": "Flaky",
+   "desc": "",
+   "bounds": [
+    100,
+    1000,
+    980,
+    1120
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "11d88956f4"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Gamma_Next",
+   "text": "Gamma Next",
+   "label": "Gamma Next",
+   "desc": "",
+   "bounds": [
+    100,
+    1160,
+    980,
+    1280
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "cf28afc047"
+  }
+ ],
+ "captures": [
+  "C0016",
+  "C0019"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "2c1b44e7c68d88d7",
+  "l2": "e0c614dded925fbf",
+  "l3": "90be2a9913dc3301",
+  "content_outside": "d7bc39870c276185",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Gamma",
+   "window": "unknown",
+   "keyboard": "unknown",
+   "structure": "5d478dab0145dfc2",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "unknown",
+  "marking": "unknown",
+  "confidence": "none",
+  "signals": [],
+  "basis": "window bounds or display size missing",
+  "missing": [
+   "display size"
+  ]
+ },
+ "keyboard": {
+  "state": "unknown",
+  "marking": "unknown",
+  "basis": "no keyboard query is supported",
+  "sources": {}
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0008.png",
+ "hierarchy": "hierarchy/S0008.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 13,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "08b47305810c87fc",
+   "label": "Delete account",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "08b47305810c87fc",
+    "class": "android.widget.Button",
+    "resource_id": "id/Delete_account",
+    "text": "Delete account",
+    "label": "Delete account",
+    "desc": "",
+    "bounds": [
+     100,
+     200,
+     980,
+     320
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "35f961d9f88b6844",
+   "label": "Send report",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_risky",
+   "reason": "label suggests submit/send/spend; needs --allow-risky",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "35f961d9f88b6844",
+    "class": "android.widget.Button",
+    "resource_id": "id/Send_report",
+    "text": "Send report",
+    "label": "Send report",
+    "desc": "",
+    "bounds": [
+     100,
+     360,
+     980,
+     480
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "e5a3b51458696944",
+   "label": "input",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "text input is off (no input policy)",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "e5a3b51458696944",
+    "class": "android.widget.EditText",
+    "resource_id": "id/input",
+    "text": "",
+    "label": "input",
+    "desc": "input",
+    "bounds": [
+     100,
+     520,
+     980,
+     640
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "9075c704bfde2214",
+   "label": "Open web",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "left_app",
+   "reason": "foreground became com.android.systemui",
+   "aid": "A0019",
+   "to": null,
+   "effect": "left_app",
+   "el": {
+    "key": "9075c704bfde2214",
+    "class": "android.widget.Button",
+    "resource_id": "id/Open_web",
+    "text": "Open web",
+    "label": "Open web",
+    "desc": "",
+    "bounds": [
+     100,
+     840,
+     980,
+     960
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "1f3d537514402a76",
+   "label": "Flaky",
+   "ref": null,
+   "status": "unknown_delivery",
+   "attempts": 1,
+   "outcome": "failed",
+   "reason": "the action may or may not have been delivered; not repeated",
+   "aid": "A0020",
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1f3d537514402a76",
+    "class": "android.widget.Button",
+    "resource_id": "id/Flaky",
+    "text": "Flaky",
+    "label": "Flaky",
+    "desc": "",
+    "bounds": [
+     100,
+     1000,
+     980,
+     1120
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "type": "tap",
+   "key": "72a15d36ea149d73",
+   "label": "Gamma Next",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0021",
+   "to": "S0009",
+   "effect": "navigation",
+   "el": {
+    "key": "72a15d36ea149d73",
+    "class": "android.widget.Button",
+    "resource_id": "id/Gamma_Next",
+    "text": "Gamma Next",
+    "label": "Gamma Next",
+    "desc": "",
+    "bounds": [
+     100,
+     1160,
+     980,
+     1280
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0023",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "451ee020e2902698",
+   "ref": null,
+   "to_family": "ba97fd295fa050f7"
+  }
+ ]
+}

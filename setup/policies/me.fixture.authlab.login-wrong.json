@@ -1,0 +1,54 @@
+{
+ "target": "me.fixture.authlab",
+ "version": "1.0 (1)",
+ "written": "2026-11-13: the login policy with the password taken from a different environment reference (a wrong password, for the failure test)",
+ "deny_pattern": "",
+ "auth_flow": {
+  "id": "authlab-login-wrong",
+  "account": "acct-fixture-1",
+  "serial": "emulator-5554",
+  "screen_texts": [
+   "Signed out"
+  ],
+  "max_inputs": 1,
+  "fields": [
+   {
+    "id": "email",
+    "desc": "input-email",
+    "secret": "env:ME_FIX_EMAIL"
+   },
+   {
+    "id": "password",
+    "desc": "input-password",
+    "secret": "env:ME_FIX_PW_WRONG"
+   }
+  ],
+  "controls": [
+   {
+    "kind": "submit",
+    "label": "Login",
+    "max_taps": 1
+   },
+   {
+    "kind": "logout",
+    "label": "Logout",
+    "max_taps": 1,
+    "screen_texts": [
+     "Signed in"
+    ]
+   },
+   {
+    "kind": "action",
+    "label": "Confirm booking",
+    "max_taps": 1,
+    "screen_texts": [
+     "AuthLab new booking"
+    ]
+   }
+  ]
+ },
+ "notes": {
+  "account": "a clearly synthetic account used only inside this fixture; values are generated locally and passed through the environment references below, never written here",
+  "limits": "the policy authorizes only the named fields and controls on the named screens of the fixture on the named device"
+ }
+}

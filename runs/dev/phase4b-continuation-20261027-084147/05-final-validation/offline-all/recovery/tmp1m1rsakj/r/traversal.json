@@ -1,0 +1,1028 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0002",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "19ccc967d9e70b07"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "9c4a2be9551c6940"
+  },
+  {
+   "from": "S0002",
+   "action": "A0005",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "67bb8b81a51d45bc"
+  },
+  {
+   "from": "S0003",
+   "action": "A0006",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "d21a2ffb0c057ebb"
+  },
+  {
+   "from": "S0003",
+   "action": "A0007",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "7fdacd2cdba46fff"
+  },
+  {
+   "from": "S0003",
+   "action": "A0008",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0002",
+   "action": "A0009",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "d0e68a69ba95defe"
+  },
+  {
+   "from": "S0002",
+   "action": "A0010",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "13f49e25b8125244"
+  },
+  {
+   "from": "S0002",
+   "action": "A0011",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "6303e6d61cfda903"
+  },
+  {
+   "from": "S0002",
+   "action": "A0012",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "ee8c7c0737501607"
+  },
+  {
+   "from": "S0002",
+   "action": "A0013",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "eb9af6cf5f0a91ae"
+  },
+  {
+   "from": "S0002",
+   "action": "A0014",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "9ff0b75b741af23c"
+  },
+  {
+   "from": "S0002",
+   "action": "A0015",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "ada498d4102b22ba"
+  },
+  {
+   "from": "S0002",
+   "action": "A0016",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "5a0f3ff8184baf2f"
+  },
+  {
+   "from": "S0002",
+   "action": "A0017",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0018",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "67bb8b81a51d45bc"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "7a66c2740b26f92c"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "3fed14813095f3a5"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  },
+  {
+   "event": "transition",
+   "id": "T0004",
+   "action": "A0004"
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2,
+   "family": "d14356383ac27100"
+  },
+  {
+   "event": "transition",
+   "id": "T0005",
+   "action": "A0005"
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "transition",
+   "id": "T0006",
+   "action": "A0006"
+  },
+  {
+   "event": "transition",
+   "id": "T0007",
+   "action": "A0007"
+  },
+  {
+   "event": "transition",
+   "id": "T0008",
+   "action": "A0008"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0002",
+   "depth": 1,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "transition",
+   "id": "T0009",
+   "action": "A0009"
+  },
+  {
+   "event": "transition",
+   "id": "T0010",
+   "action": "A0010"
+  },
+  {
+   "event": "transition",
+   "id": "T0011",
+   "action": "A0011"
+  },
+  {
+   "event": "transition",
+   "id": "T0012",
+   "action": "A0012"
+  },
+  {
+   "event": "transition",
+   "id": "T0013",
+   "action": "A0013"
+  },
+  {
+   "event": "transition",
+   "id": "T0014",
+   "action": "A0014"
+  },
+  {
+   "event": "transition",
+   "id": "T0015",
+   "action": "A0015"
+  },
+  {
+   "event": "transition",
+   "id": "T0016",
+   "action": "A0016"
+  },
+  {
+   "event": "transition",
+   "id": "T0017",
+   "action": "A0017"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "tap-route",
+    "back_presses": 0,
+    "ok": true
+   }
+  },
+  {
+   "event": "transition",
+   "id": "T0018",
+   "action": "A0018"
+  }
+ ],
+ "backtracks": 2,
+ "restores": 17,
+ "max_depth_seen": 2,
+ "skipped": [],
+ "counts": {
+  "states": 3,
+  "actions_attempted": 18,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "no_change": 2,
+   "new_state": 2,
+   "known_state": 14
+  },
+  "backtracks": 2,
+  "restores": 17,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage; scroll coverage is unresolved for some containers"
+  },
+  "strategy": "family",
+  "families": 3,
+  "scroll_gestures": 28,
+  "containers_scanned": 2,
+  "unresolved_coverage": 1,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 3,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 2,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 0,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 17,
+   "back_presses": 1,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0,
+   "direct": 11,
+   "routes": 5
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage; scroll coverage is unresolved for some containers"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "7a66c2740b26f92c": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/tab_home|Home",
+    "android.widget.Button|id/tab_menu|Menu",
+    "android.widget.Button|id/tab_page|Page"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 29,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "3fed14813095f3a5": {
+   "state": "S0002",
+   "labels": [
+    "android.widget.Button|id/tab_home|Home",
+    "android.widget.Button|id/tab_menu|Menu",
+    "android.widget.Button|id/tab_page|Page",
+    "android.widget.ScrollView|id/list|"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 59,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "d14356383ac27100": {
+   "state": "S0003",
+   "labels": [
+    "android.widget.ScrollView|id/list|"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 12,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "vertical",
+   "stop": "engine_end",
+   "resolved": true,
+   "viewports": 3,
+   "gestures": 2,
+   "stall_k": 3,
+   "back": "up",
+   "fwd": "down",
+   "offsets": [
+    0,
+    480,
+    640
+   ],
+   "identity": {
+    "multi_label_groups": 1,
+    "ambiguous_groups": 0,
+    "merged_same_row": 4
+   }
+  },
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "none",
+   "stop": "screen_changed",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "a gesture changed the screen itself (for example a modal drawer closed); the container is no longer there and nothing found after that gesture is attributed to this screen",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "unresolved_coverage": [
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "none",
+   "stop": "screen_changed",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "a gesture changed the screen itself (for example a modal drawer closed); the container is no longer there and nothing found after that gesture is attributed to this screen",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [
+  {
+   "action": "A0001",
+   "state": "S0001",
+   "key": "9c4a2be9551c6940",
+   "label": "Home"
+  },
+  {
+   "action": "A0004",
+   "state": "S0002",
+   "key": "19ccc967d9e70b07",
+   "label": "Page"
+  }
+ ],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {
+  "S0002->S0001": [
+   "A0003",
+   "A0009",
+   "A0010",
+   "A0011",
+   "A0012",
+   "A0013",
+   "A0014",
+   "A0015",
+   "A0016",
+   "A0017"
+  ],
+  "S0003->S0002": [
+   "A0007",
+   "A0008"
+  ]
+ },
+ "inputs": [],
+ "frontier": [],
+ "resume": null,
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "partial_unresolved_or_blocked",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 17,
+  "back_presses": 1,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "direct": 11,
+  "routes": 5
+ },
+ "recovery_log": [
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "route_planned",
+   "at": "S0002",
+   "back_untrusted": "the control that opened S0002 is still on it (a tab bar or similar), so BACK is not trusted to return to S0001",
+   "kind": "route",
+   "steps": [
+    [
+     "S0002",
+     "Menu",
+     "S0003"
+    ]
+   ]
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0002",
+   "key": "67bb8b81a51d",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "route_result",
+   "ok": true,
+   "reason": null
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0002",
+   "key": "67bb8b81a51d",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "route_planned",
+   "at": "S0002",
+   "back_untrusted": "the control that opened S0002 is still on it (a tab bar or similar), so BACK is not trusted to return to S0001",
+   "kind": "route",
+   "steps": [
+    [
+     "S0002",
+     "Menu",
+     "S0003"
+    ]
+   ]
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0002",
+   "key": "67bb8b81a51d",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "route_result",
+   "ok": true,
+   "reason": null
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "route_planned",
+   "at": "S0002",
+   "back_untrusted": "the control that opened S0002 is still on it (a tab bar or similar), so BACK is not trusted to return to S0001",
+   "kind": "route",
+   "steps": [
+    [
+     "S0002",
+     "Menu",
+     "S0003"
+    ]
+   ]
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "step",
+   "frm": "S0002",
+   "key": "67bb8b81a51d",
+   "ok": true,
+   "arrived": "S0003",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0003",
+   "event": "route_result",
+   "ok": true,
+   "reason": null
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0003",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0003"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 1,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "19ccc967d9e7",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "route_planned",
+   "at": "S0002",
+   "back_untrusted": "the control that opened S0002 is still on it (a tab bar or similar), so BACK is not trusted to return to S0001",
+   "kind": "route",
+   "steps": [
+    [
+     "S0002",
+     "Home",
+     "S0001"
+    ]
+   ]
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "step",
+   "frm": "S0002",
+   "key": "9c4a2be9551c",
+   "ok": true,
+   "arrived": "S0001",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "route_result",
+   "ok": true,
+   "reason": null
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0003",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "route_planned",
+   "at": "S0003",
+   "back_untrusted": "the control that opened S0002 is still on it (a tab bar or similar), so BACK is not trusted to return to S0001",
+   "kind": "route",
+   "steps": [
+    [
+     "S0003",
+     "Open Home",
+     "S0001"
+    ]
+   ]
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "step",
+   "frm": "S0003",
+   "key": "d21a2ffb0c05",
+   "ok": true,
+   "arrived": "S0001",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-28T02:30:33-0400",
+   "target": "S0001",
+   "event": "route_result",
+   "ok": true,
+   "reason": null
+  }
+ ],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-10-27T03:46:05-0400",
+ "action": {
+  "action_id": "A0001",
+  "type": "tap",
+  "element": {
+   "key": "5033b44682fa0ba3",
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Only 1",
+   "label": "Only 1",
+   "desc": "",
+   "bounds": [
+    20,
+    120,
+    1060,
+    280
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0002"
+ },
+ "from_capture": "C0001",
+ "to_capture": "C0002",
+ "outcome": "new_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "schema": "me.observation/1",
+ "steps": [
+  {
+   "step": "initial",
+   "capture": "C0001"
+  },
+  {
+   "step": "capture",
+   "capture": "C0002",
+   "status": "ok"
+  },
+  {
+   "step": "scroll-down:2",
+   "gestures": [
+    {
+     "capture": "C0003",
+     "transition": "T0001",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0004",
+     "transition": "T0002",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "step": "capture",
+   "capture": "C0005",
+   "status": "ok"
+  },
+  {
+   "step": "scroll-down:12",
+   "gestures": [
+    {
+     "capture": "C0006",
+     "transition": "T0003",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    },
+    {
+     "capture": "C0007",
+     "transition": "T0004",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    },
+    {
+     "capture": "C0008",
+     "transition": "T0005",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0009",
+     "transition": "T0006",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    },
+    {
+     "capture": "C0010",
+     "transition": "T0007",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    },
+    {
+     "capture": "C0011",
+     "transition": "T0008",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    }
+   ],
+   "status": "failed",
+   "error": "appium unreachable: [Errno 104] Connection reset by peer"
+  }
+ ],
+ "stopped": "engine_failure"
+}

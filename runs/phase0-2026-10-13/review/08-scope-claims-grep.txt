@@ -1,0 +1,41 @@
+##### /fresh[- ]install/
+MOBILE_EXPLORER_PROGRESS.md:121:| 0.12 | Repeatable lifecycle verification | Implemented (3 engine runs + earlier harness) | Partially verified: terminate/relaunch repeated 3× by each of 3 engines plus 4 cycles earlier, all consi
+MOBILE_EXPLORER_PROGRESS.md:157:**Observation OBS-002 (2026-10-13, EV-015–EV-018) — OPEN, decision D-002 needed:** the authorized APK `noor_academy.apk` (`com.example.noor`) is already installed on `emulator-5554` as a byte-id
+MOBILE_EXPLORER_PROGRESS.md:169:**Test-app selection (2026-10-13, owner offered `noor_academy.apk` or `InjuredAndroid.apk`, left the choice to the agent):** selected **`b3nac.injuredandroid`** — a public, deliberately vulnerable
+MOBILE_EXPLORER_PROGRESS.md:510:- **Incomplete:** Owner's Phase 0 final acceptance review. Known Phase 0 limits to accept or defer: single app/device/OS; APK lifecycle via manual adb (runner-driven lifecycle is Phase 2); no fresh-
+
+##### /network[- ]drop|network loss|packet loss/
+setup/CHANGELOG.md:15:- **Validation performed:** test suite run 3 = 13/13 with independent ssh probes; run 1 (12/13, leaked forward) and run 2 (13/13 with two result flaws) preserved; negative control; 5× repeat; protected resou
+setup/ARCHITECTURE.md:58:- **[NOT VALIDATED]** real network drops, long-running sessions, non-Linux/other-user hosts, other engines' adapters; foreign-automation preflight does not exist (OBS-009–OBS-014).
+setup/DECISIONS.md:96:- **Validation evidence:** EV-033–EV-038 (13/13 final, negative control, 5× repeat). **Limits:** one host/device/engine adapter; no real network-drop test.
+MOBILE_EXPLORER_PROGRESS.md:126:   - AC-0.1 Remote execution path works reliably — **Met within Phase 0 scope** (EV-033–EV-038): runner-level timeout with verified REMOTE termination, cancellation, disconnect handling, exclusi
+MOBILE_EXPLORER_PROGRESS.md:165:**Observations from runner work (2026-10-13):** OBS-009 — the device lock is advisory: it prevents two ME runs/engines from sharing a device but cannot stop a manual `adb`/Appium user or another t
+MOBILE_EXPLORER_PROGRESS.md:365:2. **Scope:** Foreground/background; process restart/state restoration; deep-link/intent flows; notification-driven behavior; network loss/recovery; configuration changes; correlate events with acti
+
+##### /long[- ]session|long-running|soak/
+setup/CHANGELOG.md:15:- **Validation performed:** test suite run 3 = 13/13 with independent ssh probes; run 1 (12/13, leaked forward) and run 2 (13/13 with two result flaws) preserved; negative control; 5× repeat; protected resou
+setup/ARCHITECTURE.md:58:- **[NOT VALIDATED]** real network drops, long-running sessions, non-Linux/other-user hosts, other engines' adapters; foreign-automation preflight does not exist (OBS-009–OBS-014).
+
+##### /cross-host|another host|other hosts|multi-device|cross-device|physical device/
+setup/ARCHITECTURE.md:84:Runner, structured results, SSH retries/multiplexing, runner-level timeouts, remote cleanup, any UI engine, APK lifecycle, physical devices, other ABIs/Android versions, clean-machine rebuild.
+MOBILE_EXPLORER_PROGRESS.md:38:| ADR-ME-009 — Environment-Independent Android Device Support | Requirements: (1) The existing emulator (`emulator-5554`) is the initial development/validation target only (it is the only emulator 
+MOBILE_EXPLORER_PROGRESS.md:105:3a. **Portability / boundary (ADR-ME-009, ADR-ME-010):** initial validation uses the existing emulator (`emulator-5554`). Phase 0 must establish a configurable device-selection approach and document
+MOBILE_EXPLORER_PROGRESS.md:122:| 0.13 | Compare Mobile MCP, Maestro, Appium+UiAutomator2 on one test matrix | Implemented: engines installed isolated on host (`~/me-engines/`); 8 engine-neutral scenarios S1–S8 × 3 repetitions 
+MOBILE_EXPLORER_PROGRESS.md:165:**Observations from runner work (2026-10-13):** OBS-009 — the device lock is advisory: it prevents two ME runs/engines from sharing a device but cannot stop a manual `adb`/Appium user or another t
+MOBILE_EXPLORER_PROGRESS.md:390:3a. **Portability requirement (ADR-ME-009):** a documented validation matrix covering multiple Android environments (emulators/API levels/ABIs/physical devices) when suitable devices exist. If only 
+setup/PREREQUISITES.md:70:| Physical device alternative | Real hardware | HOST | OPT | `adb devices -l` | `device` state | **Unverified in this project** |
+setup/PREREQUISITES.md:76:| An existing compatible AVD **or** a physical device | Target | HOST | M0 | `<emulator> -list-avds` **with the right `ANDROID_AVD_HOME`** (TS-003); `<adb> devices -l` |
+setup/DECISIONS.md:24:- **Decision (expanded 2026-10-13; canonical text in tracker §B, LOCKED):** The existing emulator (`emulator-5554`) is only the initial target. Device selection is configurable and discoverable; ADB targets 
+setup/DECISIONS.md:76:- **Consequences:** needs a managed Appium server + tunnel; 3 helper packages remain on devices; compatibility with other Android versions/ABIs/physical devices untested.
+setup/CHANGELOG.md:15:- **Validation performed:** test suite run 3 = 13/13 with independent ssh probes; run 1 (12/13, leaked forward) and run 2 (13/13 with two result flaws) preserved; negative control; 5× repeat; protected resou
+setup/CHANGELOG.md:30:- **Change:** Checklist rows 15–17 updated; TS-009 added. **Reason:** owner-approved lifecycle test on `emulator-5554` for `com.intoxalock.servicecenterbeta` (EV-019–EV-021). **Side effect:** that test pa
+setup/ENVIRONMENT_INVENTORY.md:63:| Physical devices | none seen | U (untested) |
+setup/ENVIRONMENT_CONFIG.yaml:105:  # ME must work with ANY compatible emulator or physical device.
+setup/ENVIRONMENT_CONFIG.yaml:210:  - "Physical devices, arm64 hosts/images, other Android versions: unverified."
+setup/VALIDATION_CHECKLIST.md:22:| 13 | Physical device readiness | `<adb> devices -l`; same props | `device`, boot ok | output | LATER/OPT | NOT RUN (unverified platform) | NOT RUN |
+setup/MIGRATION_GUIDE.md:3:How to move ME development to another dev machine, execution host, emulator or physical device.
+setup/MIGRATION_GUIDE.md:35:6. **Validate the device**: emulator — boot readiness, `-accel-check`; physical device — authorization prompt, USB debugging state, `getprop` capabilities. Physical devices and other ABIs are **unve
+setup/MIGRATION_GUIDE.md:47:Behavior on arm64, macOS/Windows hosts, physical devices, other Android versions and UI-engine/Android-version compatibility is untested.
+
+##### /all Android|any Android|supports? (all|any)/
+

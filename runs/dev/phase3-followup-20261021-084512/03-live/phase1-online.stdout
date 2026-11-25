@@ -1,0 +1,6 @@
+PASS O0 preflight: device ready, target installed, no locks/forwards/automation, no fixed-name collisions 
+PASS O1 doctor against the real host 
+PASS O2/O3 devices, select (auto, explicit, missing) 
+PASS O4 default (uncapped) exploration of the authorized app with the test-only filter 
+FAIL O5 explicit operator cap still works TypeError: 'NoneType' object is not subscriptable
+FAIL O6 package not installed: refused, nothing left behind assertion: (69, {'ok': False, 'command': 'explore', 'status': 'failed', 'termination_reason': 'runner_unavailable', 'run_id': 'me-20261021T090504-512a1344', 'run_dir': '/home/kali/Desktop/Mobile Exploration/runs/dev/phase3-followup-20261021-084512/03-live/phase1-online-regression/test-runs/me-20261021T090504-512a1344', 'counts': {}, 'device': None, 'error': {'code': 'runner_unavailable', 'message': 'execution host not reachable or command timed out (status ssh_disconnect)'}, 'exit_code': 69})

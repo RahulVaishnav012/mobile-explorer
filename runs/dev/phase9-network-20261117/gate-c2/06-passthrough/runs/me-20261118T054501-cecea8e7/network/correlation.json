@@ -1,0 +1,387 @@
+{
+ "schema": "me.network.correlation/2",
+ "record": "NW-b1101baf",
+ "run": "me-20261118T054501-cecea8e7",
+ "parameters": {
+  "lookback_s": 10.0,
+  "settle_s": 3.0,
+  "offsets": {
+   "host_clock": 483.522,
+   "capture_host_clock": 483.522,
+   "series": [
+    [
+     1794998720.089,
+     968.881,
+     0.117
+    ],
+    [
+     1794998748.877,
+     968.227,
+     0.178
+    ],
+    [
+     1794998779.664,
+     967.966,
+     0.204
+    ],
+    [
+     1794998804.589,
+     968.145,
+     0.305
+    ],
+    [
+     1795001977.795,
+     -2.911,
+     0.454
+    ],
+    [
+     1795002002.606,
+     -1.836,
+     0.809
+    ]
+   ]
+  },
+  "uncertainty_s": 1.309
+ },
+ "actions": [
+  {
+   "action": "A0001",
+   "label": "HTTPS GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794998774.132,
+    "end": 1794998777.335,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0002",
+   "label": "GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794998789.155,
+    "end": 1794998792.274,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  }
+ ],
+ "chains": [],
+ "events": [
+  {
+   "event": "N0001",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18080",
+   "time_basis": "host_clock",
+   "me_time": 1794998873.255,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0002",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998913.464,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0003",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0001",
+   "destination": "netlab.test:18081",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998933.977,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0004",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18081",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998933.982,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0005",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "www.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998934.169,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0006",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998934.332,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0007",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998934.485,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0008",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998934.77,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0009",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998935.309,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0010",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998936.394,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0011",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998938.512,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0012",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998942.723,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0013",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "android.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998947.583,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0014",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "voilatile-pa.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998947.608,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0015",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "voilatile-pa.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998948.808,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0016",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "voilatile-pa.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998950.535,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  },
+  {
+   "event": "N0017",
+   "source": "proxy",
+   "kind": "tls_failure",
+   "flow_id": null,
+   "destination": "voilatile-pa.googleapis.com:443",
+   "time_basis": "capture_host_clock",
+   "me_time": 1794998953.261,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval"
+   ]
+  }
+ ],
+ "repeated_or_background": [
+  {
+   "destination": "127.0.0.1:18080",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "127.0.0.1:18443",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "netlab.test:18081",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "127.0.0.1:18081",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "www.googleapis.com:443",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "remoteprovisioning.googleapis.com:443",
+   "occurrences": 4,
+   "outside_action_intervals": 7,
+   "median_interval_s": 2.12,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "android.googleapis.com:443",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  },
+  {
+   "destination": "voilatile-pa.googleapis.com:443",
+   "occurrences": 4,
+   "outside_action_intervals": 4,
+   "median_interval_s": 1.73,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  }
+ ],
+ "counts": {
+  "background": 17
+ },
+ "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+}

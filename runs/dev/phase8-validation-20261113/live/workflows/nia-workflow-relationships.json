@@ -1,0 +1,69 @@
+{
+  "schema": "me.workflow-relationship-note/1",
+  "written": "2026-11-16",
+  "note": "The existing builder records ONE run of consecutive performed actions. The Now in Android follow, bookmark, Saved verification and undo happened in separate agent-led sessions (and, inside the undo session, across a message bar that disappeared by itself), so they are separate valid records linked here by this note; no single continuous sequence is claimed.",
+  "starting_conditions": {
+    "pre_existing": "topic UI already followed (not by these sessions); Headlines and Compose not followed; Saved empty",
+    "evidence": "run me-20261116T021722-162bdd51 view V0002/V0003 (observation session, no workflow record: no action changed anything)"
+  },
+  "order": [
+    {
+      "n": 1,
+      "record": "nia-open-topic",
+      "id": "W-269498e6",
+      "run": "me-20261116T022123-dd953aa0",
+      "actions": [
+        "A0001"
+      ],
+      "does": "Interests list -> Compose topic page (navigation)"
+    },
+    {
+      "n": 2,
+      "record": "nia-follow-bookmark-saved",
+      "id": "W-16cf8317",
+      "run": "me-20261116T022257-94379497",
+      "actions": [
+        "A0001",
+        "A0002",
+        "A0003"
+      ],
+      "does": "follow Compose, bookmark one item, Saved tab lists it",
+      "follows": "1 (new session; same screen carried over by the app, not by ME)"
+    },
+    {
+      "n": 3,
+      "record": "nia-undo-bookmark",
+      "id": "W-f8208eab",
+      "run": "me-20261116T022519-cee087bc",
+      "actions": [
+        "A0001"
+      ],
+      "does": "remove the bookmark; Saved empty",
+      "follows": "2 (new session)"
+    },
+    {
+      "n": 4,
+      "record": "nia-undo-unfollow",
+      "id": "W-f1b6315e",
+      "run": "me-20261116T022519-cee087bc",
+      "actions": [
+        "A0002",
+        "A0003"
+      ],
+      "does": "Interests tab back to the Compose page; unfollow Compose",
+      "follows": "3 (same session, not joined: a message bar vanished between A0001 and A0002, so the builder reports steps_not_connected for the joined range)"
+    },
+    {
+      "n": 5,
+      "record": "nia-final-condition",
+      "id": "W-2bd0796d",
+      "run": "me-20261116T022858-13794723",
+      "actions": [
+        "A0001"
+      ],
+      "does": "For you tab: observed final condition",
+      "follows": "4 (new session after the engine daemon expired)"
+    }
+  ],
+  "observed_final_condition": "Compose NOT FOLLOWING, nothing saved (Saved: No saved updates), UI follow unchanged from the start, Headlines and Compose '+', Done visible (image evidence; the follow check mark is visible in the image only)"
+}

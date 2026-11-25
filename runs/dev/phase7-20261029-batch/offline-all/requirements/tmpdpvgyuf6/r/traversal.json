@@ -1,0 +1,374 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0005",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  },
+  {
+   "from": "S0002",
+   "action": "A0006",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "f856333efe6507c7"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0004"
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "d86b3032e3ce0ea4"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0005"
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0006"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  }
+ ],
+ "backtracks": 1,
+ "restores": 2,
+ "max_depth_seen": 1,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "5ef57462a3644bf2",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "8e6d1d27727716d6",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "cbb7c6a13a08c114",
+   "reason": "skipped_risky"
+  }
+ ],
+ "counts": {
+  "states": 2,
+  "actions_attempted": 3,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "skipped_input": 2,
+   "skipped_risky": 1,
+   "input_done": 1,
+   "new_state": 1,
+   "known_state": 1
+  },
+  "backtracks": 1,
+  "restores": 2,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+  },
+  "strategy": "family",
+  "families": 2,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 3,
+  "retries": 0,
+  "dead_ends": 1,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 1,
+  "pending_frontier": 0,
+  "frontier_needs_review": 0,
+  "exploration_complete": true,
+  "result_class": "complete_no_unresolved",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 2,
+   "back_presses": 1,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0,
+   "direct": 1
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "f856333efe6507c7": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/btn|About",
+    "android.widget.Button|id/submit|Submit",
+    "android.widget.EditText|id/field|",
+    "android.widget.EditText|id/nick|",
+    "android.widget.EditText|id/pw|"
+   ],
+   "variants": {
+    "distinct_content_variants": 2,
+    "observations": 7,
+    "changed_observations": 5,
+    "first": {
+     "t": "2026-10-29T02:40:34-0400",
+     "values": {
+      "EditText#field": "ME-test-1",
+      "TextView#echo": "You typed: ME-test-1"
+     }
+    },
+    "last": {
+     "t": "2026-10-29T02:40:34-0400",
+     "values": {
+      "EditText#field": "ME-test-1",
+      "TextView#echo": "You typed: ME-test-1"
+     }
+    },
+    "sample": [
+     {
+      "t": "2026-10-29T02:40:34-0400",
+      "values": {
+       "EditText#field": "ME-test-1",
+       "TextView#echo": "You typed: ME-test-1"
+      }
+     },
+     {
+      "t": "2026-10-29T02:40:34-0400",
+      "values": {
+       "EditText#field": "ME-test-1",
+       "TextView#echo": "You typed: ME-test-1"
+      }
+     },
+     {
+      "t": "2026-10-29T02:40:34-0400",
+      "values": {
+       "EditText#field": "ME-test-1",
+       "TextView#echo": "You typed: ME-test-1"
+      }
+     },
+     {
+      "t": "2026-10-29T02:40:34-0400",
+      "values": {
+       "EditText#field": "ME-test-1",
+       "TextView#echo": "You typed: ME-test-1"
+      }
+     },
+     {
+      "t": "2026-10-29T02:40:34-0400",
+      "values": {
+       "EditText#field": "ME-test-1",
+       "TextView#echo": "You typed: ME-test-1"
+      }
+     }
+    ],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "d86b3032e3ce0ea4": {
+   "state": "S0002",
+   "labels": [],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 4,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [
+  {
+   "state": "S0002",
+   "reason": "no eligible action (all skipped or blocked)"
+  }
+ ],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [
+  {
+   "action": "A0004",
+   "state": "S0001",
+   "field": {
+    "class": "android.widget.EditText",
+    "resource_id": "id/field",
+    "desc": "Type something",
+    "text": "",
+    "label": "Type something"
+   },
+   "rule": "demo-field",
+   "value": "ME-test-1",
+   "observed_field_text": "ME-test-1",
+   "typed_ok": true,
+   "keyboard": {
+    "state": "shown",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": true,
+     "independent_check": true
+    }
+   },
+   "t": "2026-10-29T02:40:34-0400",
+   "keyboard_hidden_by_back": true
+  }
+ ],
+ "frontier": [],
+ "resume": null,
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.sim.app",
+   "rules": [
+    {
+     "id": "demo-field",
+     "resource_id": "id/field",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "local demonstration field"
+    }
+   ]
+  },
+  "dialog_exceptions": []
+ },
+ "completeness": "graph_exhausted",
+ "result_class": "complete_no_unresolved",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 2,
+  "back_presses": 1,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "direct": 1
+ },
+ "recovery_log": [
+  {
+   "t": "2026-10-29T02:40:34-0400",
+   "target": "S0002",
+   "event": "look",
+   "it": 0,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:40:34-0400",
+   "target": "S0002",
+   "event": "step",
+   "frm": "S0001",
+   "key": "c112256fc99f",
+   "ok": true,
+   "arrived": "S0002",
+   "window": "main"
+  },
+  {
+   "t": "2026-10-29T02:40:34-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 0,
+   "screen": "S0002",
+   "window": "main",
+   "keyboard": "hidden"
+  },
+  {
+   "t": "2026-10-29T02:40:34-0400",
+   "target": "S0001",
+   "event": "back",
+   "it": 0,
+   "from_screen": "S0002"
+  },
+  {
+   "t": "2026-10-29T02:40:34-0400",
+   "target": "S0001",
+   "event": "look",
+   "it": 1,
+   "screen": "S0001",
+   "window": "main",
+   "keyboard": "hidden"
+  }
+ ],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

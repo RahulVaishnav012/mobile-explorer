@@ -1,0 +1,69 @@
+{
+ "mode": "proxy",
+ "capture_host": "execution",
+ "proxy": {
+  "confdir": "$HOME/me-engines/mitmproxy-conf",
+  "mitmdump": "$HOME/me-engines/mitmproxy/bin/mitmdump",
+  "port": 18090,
+  "device_endpoint": "127.0.0.1:18090",
+  "device_route": "adb_reverse",
+  "reverse": {
+   "device_port": 18090
+  },
+  "connection_strategy": "eager",
+  "upstream_cert": true
+ },
+ "https": {
+  "provisioning": "system",
+  "mode": "intercept"
+ },
+ "bodies": {
+  "enabled": true,
+  "aggregate_bytes": 67108864
+ },
+ "raw": {
+  "retain": false
+ },
+ "drop_hosts": [
+  "(^|\\.)1rivet\\.com$",
+  "(^|\\.)forge-d\\.com$"
+ ],
+ "allowed_upstream": null,
+ "preflight": {
+  "internet_probes": [
+   {
+    "url": "http://connectivitycheck.gstatic.com/generate_204",
+    "expect_status": 204
+   }
+  ],
+  "require_internet": false
+ },
+ "attribution_headers": [
+  "X-Android-Package"
+ ],
+ "poll_seconds": 5,
+ "preauthorized": {
+  "proxy_change": {
+   "serial": "emulator-5556",
+   "endpoint": "127.0.0.1:18090",
+   "allow_alternate_port": true
+  }
+ },
+ "fallback": {
+  "after_tls_failures": 15,
+  "tls_failure_hosts": [
+   "(^|\\.)actbi\\.com$",
+   "(^|\\.)whiting-turner\\.com$"
+  ]
+ },
+ "start_order": "before_engine",
+ "lease_seconds": 180,
+ "full_capture": {
+  "enabled": true,
+  "sensitive_authorized": true,
+  "dir": "/home/kali/me-protected-evidence/wtcrew-manual-20261123",
+  "min_free_bytes": 10737418240,
+  "max_total_bytes": 21474836480,
+  "decode": true
+ }
+}

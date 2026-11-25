@@ -1,0 +1,114 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "permission-prompt-inspect",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+  "pids": [
+   7783
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "prompt_present": true,
+  "message": "Allow Now in Android to send you notifications?",
+  "category": "notifications",
+  "page_total": null,
+  "launched_from": [
+   "com.google.samples.apps.nowinandroid.demo.debug"
+  ],
+  "offered": [
+   {
+    "choice": "allow",
+    "text": "Allow"
+   },
+   {
+    "choice": "deny",
+    "text": "Don\u2019t allow"
+   }
+  ],
+  "problems": [],
+  "view": "views/P0001.jpg",
+  "next": "open the view with the image-reading tool, check the prompt and pass its banner code to permission-prompt --seen",
+  "artifact_file": "device/prompt-inspection.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10192,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+  "pids": [
+   7783
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "prompt_collect_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.43
+  },
+  {
+   "step": "prompt_png_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  }
+ ],
+ "checks": [
+  {
+   "check": "prompt_collect_inspect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

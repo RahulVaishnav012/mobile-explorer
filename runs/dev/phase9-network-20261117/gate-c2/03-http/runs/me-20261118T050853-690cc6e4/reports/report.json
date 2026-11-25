@@ -1,0 +1,786 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-18T05:13:14-0500",
+ "run_id": "me-20261118T050853-690cc6e4",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase9-network-20261117/gate-c2/03-http/runs/me-20261118T050853-690cc6e4",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "partial",
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "me.fixture.netlab",
+  "launch_activity": "me.fixture.netlab.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk_level": "34",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-18T05:08:53-0500",
+  "finished_at": "2026-11-18T05:13:14-0500",
+  "duration_s": 261
+ },
+ "numbers": {
+  "states_discovered": 1,
+  "transitions_attempted": 1,
+  "transitions_completed": 1,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {
+  "no_change": 1
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 8,
+  "open_frontier_by_status": {
+   "pending": 8
+  },
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": false
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "http://netlab.test:18081",
+    "https://netlab.test:18443",
+    "http://127.0.0.1:18081",
+    "GET item",
+    "POST item",
+    "GET sensitive"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 8373,
+  "device-logcat.txt": 18814,
+  "events.jsonl": 20199
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "8 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 1,
+  "images_acknowledged": 1,
+  "summary": {
+   "termination": {
+    "reason": "client_end",
+    "detail": "ended by the client"
+   },
+   "result_class": "incomplete_stopped",
+   "exploration_complete": false,
+   "states": 1,
+   "decisions": 1,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 8,
+   "unresolved_coverage": 0,
+   "resumable": true,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "network": {
+  "summary": {
+   "schema": "me.netcapture-summary/2",
+   "run_id": "me-20261118T050853-690cc6e4",
+   "device": {
+    "serial": "emulator-5556",
+    "android_release": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "kind": "emulator",
+    "android_user": "0"
+   },
+   "requested_mode": "proxy",
+   "active_mode_at_end": "passive_only",
+   "state": {
+    "requested_mode": "proxy",
+    "active_mode": "passive_only",
+    "https_mode": "none",
+    "passive_fallback": "active",
+    "degraded": {
+     "reason": "tls_failures_exceeded_threshold",
+     "at": 1794996583.445
+    },
+    "proxy_start": {
+     "pid": 160572,
+     "ready": true,
+     "https_mode": "intercept",
+     "owned_pids": [
+      160573
+     ]
+    },
+    "route": {
+     "mode": "adb_reverse",
+     "created": [
+      [
+       18080,
+       18080
+      ]
+     ],
+     "resolved": {
+      "18080": 18080
+     },
+     "status": "applied",
+     "device_endpoint": "127.0.0.1:18080"
+    },
+    "proxy_apply": {
+     "status": "applied",
+     "endpoint": "127.0.0.1:18080"
+    },
+    "proxy_applied_at": 1794996562.725,
+    "device_to_proxy": {
+     "state": "verified",
+     "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+    },
+    "passive_start": {
+     "pid": 161316
+    },
+    "begun_at": 1794996564.973,
+    "last_health": {
+     "alive": true,
+     "owned_pids": [
+      160573
+     ],
+     "heartbeat_age_s": 5.8,
+     "flows": 0,
+     "healthy": true,
+     "at": 1794996573.366
+    },
+    "proxy_restore": {
+     "status": "restored",
+     "note": null
+    },
+    "route_restore": {
+     "status": "restored"
+    },
+    "setup_required": [],
+    "notices_once_per_run": []
+   },
+   "plan": {
+    "requested": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "setup_required": [],
+    "reasons": []
+   },
+   "capture_altered_application_behavior": [
+    {
+     "from": 1794996562.725,
+     "to": 1794996620.142,
+     "reason": "tls_failures_exceeded_threshold",
+     "meaning": "the capture proxy was configured: application connectivity may have been altered (for example failed TLS connections) during this interval"
+    }
+   ],
+   "proxy_restore": {
+    "status": "restored",
+    "note": null
+   },
+   "route": {
+    "mode": "adb_reverse",
+    "created": [
+     [
+      18080,
+      18080
+     ]
+    ],
+    "resolved": {
+     "18080": 18080
+    },
+    "status": "applied",
+    "device_endpoint": "127.0.0.1:18080"
+   },
+   "route_restore": {
+    "status": "restored"
+   },
+   "clock": {
+    "offsets_host_minus_me_s": {
+     "host_clock": 958.781,
+     "capture_host_clock": 958.781,
+     "series": [
+      [
+       1794996537.504,
+       960.509,
+       0.605
+      ],
+      [
+       1794996570.521,
+       960.495,
+       0.273
+      ],
+      [
+       1794996635.54,
+       958.351,
+       0.197
+      ],
+      [
+       1794996659.391,
+       961.404,
+       4.423
+      ],
+      [
+       1794996674.86,
+       958.019,
+       0.232
+      ],
+      [
+       1794996698.038,
+       957.052,
+       0.438
+      ]
+     ]
+    },
+    "uncertainty_s": 4.923,
+    "begin": {
+     "offset_s": 960.509,
+     "uncertainty_s": 0.605,
+     "measured_at": 1794996537.504
+    },
+    "end": {
+     "offset_s": 957.052,
+     "uncertainty_s": 0.438,
+     "measured_at": 1794996698.038
+    }
+   },
+   "counts": {
+    "events": 9,
+    "proxy_flows": 0,
+    "decrypted_https": 0,
+    "plain_http": 0,
+    "tls_failures": 8,
+    "metadata_only_connections": 0,
+    "endpoints": 0,
+    "correlation": {
+     "background": 9
+    }
+   },
+   "bodies": {
+    "policy": {
+     "enabled": true,
+     "max_encoded_bytes": 262144,
+     "max_decoded_bytes": 262144,
+     "aggregate_bytes": 16777216,
+     "websocket_samples": 10
+    },
+    "addon": {
+     "captured": 0,
+     "truncated": 0,
+     "omitted": 0,
+     "unavailable": 0,
+     "redaction_failed": 0
+    },
+    "stored_body_bytes": 0,
+    "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+   },
+   "raw_retention": {
+    "retained": false,
+    "dir": null,
+    "note": "no raw flows were kept"
+   },
+   "protocols": {
+    "http1_plain": {
+     "implemented": true,
+     "validated": false
+    },
+    "https_decrypted_http1": {
+     "implemented": true,
+     "validated": false
+    },
+    "http2": {
+     "implemented": "carried by mitmproxy; recorded as http_version",
+     "validated": false
+    },
+    "websocket": {
+     "implemented": "handshake and message counts; samples when bodies are enabled",
+     "validated": false
+    },
+    "tls_metadata_and_failures": {
+     "implemented": true,
+     "validated": false
+    },
+    "dns": {
+     "implemented": "passive log mentions only",
+     "validated": false
+    },
+    "quic_http3": {
+     "implemented": false,
+     "validated": false,
+     "note": "UDP is not carried by the HTTP proxy: traffic is invisible to it; passive sockets may show UDP endpoints"
+    },
+    "physical_usb_device": {
+     "implemented": "routing design and checks only",
+     "validated": false,
+     "note": "no physical device available at this stage"
+    },
+    "physical_wifi_device": {
+     "implemented": "routing design and checks only",
+     "validated": false,
+     "note": "no physical device available at this stage"
+    }
+   },
+   "completeness": {
+    "ui_exploration": "see the exploration section of this report: coverage, unresolved areas and stop reason are reported there; this capture says nothing about it",
+    "network_capture": "mode at end: passive_only; sources: {'sockets': 'collected', 'counters': 'unavailable', 'logcat': 'collected', 'har': 'not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md', 'proxy': 'collected'}; intervals where capture may have altered behavior: 1",
+    "api_discovery": "0 endpoint(s) observed in captured exchanges; this is what was seen, not the application's API surface",
+    "https_inspection": "0 decrypted exchange(s), 8 TLS failure(s), 0 metadata-only connection(s); decrypted traffic is verified as the target's only where evidence ties it to the package"
+   },
+   "limitations": [
+    "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+    "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+    "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+    "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+    "No event observed in a window is not evidence that no request was made.",
+    "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+    "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+    "per-uid traffic counters were not readable on this device: byte volumes are not available"
+   ],
+   "addon_errors": 0,
+   "manager_errors": 1
+  },
+  "inventory": {
+   "schema": "me.api-inventory/1",
+   "endpoints": [],
+   "inferred_endpoints": [],
+   "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+  },
+  "capability": {
+   "schema": "me.https-capability/1",
+   "stage": "end",
+   "device": {
+    "serial": "emulator-5556",
+    "android_release": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "kind": "emulator",
+    "android_user": "0"
+   },
+   "proxy_ca": {
+    "subject": "CN=mitmproxy, O=mitmproxy",
+    "sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c",
+    "not_after": "Nov 13 12:49:33 2036 GMT",
+    "state": "available",
+    "public_cert_present": true,
+    "private_key_present": true,
+    "origin": "$HOME/me-engines/mitmproxy-conf/mitmproxy-ca-cert.pem"
+   },
+   "capture_tool": {
+    "state": "available",
+    "path": "/home/kali/me-engines/mitmproxy/bin/mitmdump",
+    "version": "Mitmproxy: 12.2.3 Python:    3.13.12 "
+   },
+   "device_proxy": {
+    "requested_endpoint": "127.0.0.1:18080",
+    "journal": "restored",
+    "device_to_proxy": {
+     "state": "verified",
+     "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+    },
+    "route": {
+     "mode": "adb_reverse",
+     "created": [
+      [
+       18080,
+       18080
+      ]
+     ],
+     "resolved": {
+      "18080": 18080
+     },
+     "status": "applied",
+     "device_endpoint": "127.0.0.1:18080"
+    },
+    "route_journal": "restored"
+   },
+   "device_ca": {
+    "state": "not_installed",
+    "basis": "/data/misc/user/0/cacerts-added/c8750f0d.0 does not exist (user 0)"
+   },
+   "device_system_ca": {
+    "state": "applied_verified",
+    "namespaces": [
+     {
+      "pid": 363,
+      "certificates": 135,
+      "ca_present": true,
+      "me_mounts": 1
+     },
+     {
+      "pid": 14654,
+      "certificates": 135,
+      "ca_present": true,
+      "me_mounts": 1
+     }
+    ],
+    "originals_missing_in_init": [],
+    "ca_visible_in_init_namespace": false,
+    "permissions": "-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0",
+    "lifetime": "temporary: tmpfs and bind mounts inside the mount namespaces of the zygotes and the named apps; lost when the emulator reboots or the mounts are removed; apps already running when it is applied keep the old view until they restart; reapply after every reboot with `network ca-system apply`",
+    "effective_trust_observed": "not_observed (file and mount evidence only; observe it from an app process)",
+    "raw_excerpt": "@@before\n134\n@@now_init\n134\nca_in_init=0\nns pid=363 name=main certs=135 ca_present=1 me_mounts=1\nns pid=14654 name=.fixture.netlab certs=135 ca_present=1 me_mounts=1\n@@orig_all_present\n@@perm\n-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0\n"
+   },
+   "provisioning_method": "system",
+   "trust_evidence_kept_apart": [
+    "certificate file and mount evidence (device_ca / device_system_ca)",
+    "effective trust observed from an app process (a decrypted exchange from that app)",
+    "controlled HTTPS capture success (fixture)",
+    "target application capture success (target_app_https)"
+   ],
+   "controlled_https_test": {
+    "state": "not_run",
+    "note": "a fixture or browser success shows the device and that client trust the CA; it never marks the target app as trusting it"
+   },
+   "target_trust_assessment": {
+    "system_ca_trust": "trusted",
+    "user_ca_trust": "trusted",
+    "basis": [
+     "base-config trust anchors: ['system', 'user']",
+     "system CAs: trusted by base-config"
+    ],
+    "config_declared": true,
+    "pinning_declared": false,
+    "evidence_kind": "network_security_config",
+    "domain_configs": [
+     {
+      "domains": [],
+      "anchors": null,
+      "cleartext": true,
+      "pin_set": false
+     }
+    ]
+   },
+   "plan": {
+    "requested": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "setup_required": [],
+    "reasons": []
+   },
+   "provisioning": {
+    "decision": "unknown",
+    "note": "remembered information is a cache; it is re-checked on every run"
+   },
+   "target_app_https": {
+    "state": "tls_failed_only",
+    "decrypted_exchanges": 0,
+    "verified_as_target": 0,
+    "tls_failures": 8
+   },
+   "possible_pinning_or_custom_trust": [
+    {
+     "hosts": [
+      "infinitedata-pa.googleapis.com",
+      "remoteprovisioning.googleapis.com",
+      "www.googleapis.com"
+     ],
+     "diagnosis": [
+      {
+       "hypothesis": "ca_not_trusted_by_app",
+       "note": "the app or the device does not trust the proxy CA (not installed, or the app ignores user CAs)",
+       "supported_by": [],
+       "status": "unproven"
+      },
+      {
+       "hypothesis": "certificate_pinning",
+       "note": "the app pins its server certificate or key",
+       "supported_by": [],
+       "status": "unproven"
+      },
+      {
+       "hypothesis": "custom_trust_configuration",
+       "note": "the app uses its own trust store or network security configuration",
+       "supported_by": [],
+       "status": "unproven"
+      }
+     ],
+     "note": "TLS failures alone do not show pinning; the target's declared trust configuration and the CA installation state are the evidence to read first"
+    }
+   ],
+   "possible_proxy_bypass": {
+    "direct_public_connections_seen": [],
+    "basis": "none seen by the passive observer (which cannot see short connections)"
+   }
+  },
+  "correlation": {
+   "schema": "me.network.correlation/2",
+   "record": "NW-81a47978",
+   "run": "me-20261118T050853-690cc6e4",
+   "parameters": {
+    "lookback_s": 10.0,
+    "settle_s": 3.0,
+    "offsets": {
+     "host_clock": 958.781,
+     "capture_host_clock": 958.781,
+     "series": [
+      [
+       1794996537.504,
+       960.509,
+       0.605
+      ],
+      [
+       1794996570.521,
+       960.495,
+       0.273
+      ],
+      [
+       1794996635.54,
+       958.351,
+       0.197
+      ],
+      [
+       1794996659.391,
+       961.404,
+       4.423
+      ],
+      [
+       1794996674.86,
+       958.019,
+       0.232
+      ],
+      [
+       1794996698.038,
+       957.052,
+       0.438
+      ]
+     ]
+    },
+    "uncertainty_s": 4.923
+   },
+   "actions": [
+    {
+     "action": "A0001",
+     "label": "HTTPS GET item",
+     "type": "tap",
+     "source_state": "S0001",
+     "destination_state": null,
+     "interval": {
+      "start": 1794996631.87,
+      "end": 1794996635.074,
+      "basis": "gesture_start_end"
+     },
+     "links": [],
+     "note": "no event observed in the interval; this is not evidence that no request was made"
+    }
+   ],
+   "chains": [],
+   "events": [
+    {
+     "event": "N0001",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "infinitedata-pa.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996557.686,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0002",
+     "source": "sockets",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "127.0.0.1:18080",
+     "time_basis": "host_clock",
+     "me_time": 1794996564.744,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0003",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "www.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996577.916,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0004",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996578.089,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0005",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996578.215,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0006",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996578.441,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0007",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996578.874,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0008",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996579.721,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0009",
+     "source": "proxy",
+     "kind": "tls_failure",
+     "flow_id": null,
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1794996581.397,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    }
+   ],
+   "repeated_or_background": [
+    {
+     "destination": "infinitedata-pa.googleapis.com:443",
+     "occurrences": 1,
+     "outside_action_intervals": 1,
+     "median_interval_s": null,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "127.0.0.1:18080",
+     "occurrences": 1,
+     "outside_action_intervals": 1,
+     "median_interval_s": null,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "www.googleapis.com:443",
+     "occurrences": 1,
+     "outside_action_intervals": 1,
+     "median_interval_s": null,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "remoteprovisioning.googleapis.com:443",
+     "occurrences": 3,
+     "outside_action_intervals": 6,
+     "median_interval_s": 1.65,
+     "periodic": true,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    }
+   ],
+   "counts": {
+    "background": 9
+   },
+   "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+  },
+  "guide": false
+ },
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

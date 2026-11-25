@@ -1,0 +1,13 @@
+run me-20261019T064751-40278382 clock uncertainty +/- 0.127 s
+  session_enter      host_time=1792406905.88
+  server_ready       host_time=1792406910.09
+  body_done          host_time=1792406910.81
+  session_exited     host_time=1792406912.50
+  owned_probe_done   host_time=1792406913.30
+runner events: [('daemon_started', None), ('tunnel_closed', None), ('reap', 'reap run=me-20261019T064751-40278382 found=3 survivors=0'), ('cleanup_hook', 'ok'), ('forward_removed', 'NOT_PRESENT'), ('lock_release', 'RELEASED')]
+ORPHAN: {'pid': 247052, 'ppid': 1, 'state': 'S', 'comm': 'sleep', 'cmd': 'sleep 2 ', 'sockets': 0} start_host=1792406910.15
+  first sample as orphan (ppid=1): host_time=1792406911.009 lock_owner=me-20261019T064751-40278382
+  last sample alive:               host_time=1792406911.994 lock_owner=None
+  lock first observed FREE at host_time=1792406911.994 -> orphan was alive 0.98s AFTER lock release
+  orphan alive after lock release until sample at host_time=1792406911.994; next sample shows no run-owned process
+  assertion probe (ssh) reported owned=1

@@ -1,0 +1,6 @@
+{
+ "written": "2026-11-24: generic change-class policy for `storage diff`, `storage persistence` and `storage attribute`. It names storage of widely used background, analytics, crash-reporting, scheduling and messaging components; it holds no application name and is not a statement about any application's behavior. A match only labels a change as background (never attributed to a user action by timing); a path that matches nothing is an app-state CANDIDATE, not a finding.",
+ "background_patterns": [
+  "crashlytics", "firebase", "datatransport", "google\\.android\\.gms", "gms\\.measurement", "analytics", "telemetry", "installations", "heartbeat", "fireperf", "androidx\\.work", "workdb", "datastore/.*session", "sessions?_", "fcm", "profileinstaller", "(^|/)app_webview/", "okhttp", "leakcanary"
+ ]
+}

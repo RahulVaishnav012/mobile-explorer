@@ -1,0 +1,247 @@
+{
+ "schema": "me.network.correlation/2",
+ "record": "NW-e1a4d8d1",
+ "run": "me-20261118T022516-955fa164",
+ "parameters": {
+  "lookback_s": 10.0,
+  "settle_s": 3.0,
+  "offsets": {
+   "host_clock": 913.86,
+   "capture_host_clock": 913.86
+  },
+  "uncertainty_s": 2.672
+ },
+ "actions": [
+  {
+   "action": "A0001",
+   "label": "http://10.0.2.2:18081",
+   "type": null,
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986794.0,
+    "end": 1794986807.0,
+    "basis": "record_time_lookback (record time is after the gesture and the capture)"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0002",
+   "label": "https://10.0.2.2:18443",
+   "type": null,
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986804.0,
+    "end": 1794986807.0,
+    "basis": "record_time_lookback (record time is after the gesture and the capture)"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0003",
+   "label": "http://10.0.2.2:18081",
+   "type": null,
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986804.0,
+    "end": 1794986807.0,
+    "basis": "record_time_lookback (record time is after the gesture and the capture)"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0004",
+   "label": "GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986805.818,
+    "end": 1794986809.001,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0005",
+   "label": "POST item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986814.546,
+    "end": 1794986817.701,
+    "basis": "gesture_start_end"
+   },
+   "links": [
+    {
+     "event": "N0001",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "10.0.2.2:18080"
+    }
+   ],
+   "note": null
+  },
+  {
+   "action": "A0006",
+   "label": "GET sensitive",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986821.362,
+    "end": 1794986824.524,
+    "basis": "gesture_start_end"
+   },
+   "links": [
+    {
+     "event": "N0001",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "10.0.2.2:18080"
+    }
+   ],
+   "note": null
+  },
+  {
+   "action": "A0007",
+   "label": "GET large",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986840.476,
+    "end": 1794986843.861,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0008",
+   "label": "GET large gzip",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986846.965,
+    "end": 1794986850.065,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0009",
+   "label": "GET missing",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986854.355,
+    "end": 1794986857.535,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0010",
+   "label": "HTTPS GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986859.123,
+    "end": 1794986862.262,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0011",
+   "label": "HTTPS POST item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986866.054,
+    "end": 1794986869.193,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  },
+  {
+   "action": "A0012",
+   "label": "GET ignoring proxy",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1794986870.663,
+    "end": 1794986873.898,
+    "basis": "gesture_start_end"
+   },
+   "links": [],
+   "note": "no event observed in the interval; this is not evidence that no request was made"
+  }
+ ],
+ "chains": [
+  {
+   "action": "A0005",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0001",
+   "flow_id": null,
+   "endpoint": "10.0.2.2:18080",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": null
+  },
+  {
+   "action": "A0006",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0001",
+   "flow_id": null,
+   "endpoint": "10.0.2.2:18080",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": null
+  }
+ ],
+ "events": [
+  {
+   "event": "N0001",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "10.0.2.2:18080",
+   "time_basis": "host_clock",
+   "me_time": 1794986820.75,
+   "actions": [
+    "A0005",
+    "A0006"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause",
+    "falls in the intervals of several actions"
+   ]
+  }
+ ],
+ "repeated_or_background": [],
+ "counts": {
+  "temporally_associated": 1
+ },
+ "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+}

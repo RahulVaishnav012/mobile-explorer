@@ -1,0 +1,143 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.build",
+    "module": "gradle-api",
+    "version": "7.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.ow2.asm",
+          "module": "asm",
+          "version": {
+            "requires": "7.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "gradle-api-7.0.0-beta02.jar",
+          "url": "gradle-api-7.0.0-beta02.jar",
+          "size": 213112,
+          "sha512": "9008d2eb938b5f2999140b561c97d05db9582ff2ddd02032b358900524cf0c914eabc089763896a29a05bfe0f0ba554f2e2eb17f80f83a9953f0f3f14b76cab7",
+          "sha256": "c2a8eaeac64e0bad254c42cebacd8b998b34e03f3d9912d2b849a25884c9cfc9",
+          "sha1": "3e031233fd2e7e8894306a2bab36913fb349a4f4",
+          "md5": "aff182ce48ea490040a48f1c84a54842"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools.build",
+          "module": "builder-test-api",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "30.1-jre"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.4.32"
+          }
+        },
+        {
+          "group": "org.ow2.asm",
+          "module": "asm",
+          "version": {
+            "requires": "7.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "gradle-api-7.0.0-beta02.jar",
+          "url": "gradle-api-7.0.0-beta02.jar",
+          "size": 213112,
+          "sha512": "9008d2eb938b5f2999140b561c97d05db9582ff2ddd02032b358900524cf0c914eabc089763896a29a05bfe0f0ba554f2e2eb17f80f83a9953f0f3f14b76cab7",
+          "sha256": "c2a8eaeac64e0bad254c42cebacd8b998b34e03f3d9912d2b849a25884c9cfc9",
+          "sha1": "3e031233fd2e7e8894306a2bab36913fb349a4f4",
+          "md5": "aff182ce48ea490040a48f1c84a54842"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "gradle-api-7.0.0-beta02-javadoc.jar",
+          "url": "gradle-api-7.0.0-beta02-javadoc.jar",
+          "size": 465007,
+          "sha512": "ffe1fd7ad61e1b2753ef2ec10d2a8018b415396ecf90cf92f0be8a9877056023fd50ed0cad0e1f209155ac8a75465227c4be2ce1939ceca6e9d6d97e51c4920c",
+          "sha256": "84d2393b86547627a9cec4e3c49130fdc4476bdad8b49d2688d90630df9d797b",
+          "sha1": "a7d633eb649c2fa5376647b4ac5b782766972648",
+          "md5": "fe7adc8d26dd6e3dc125d403ff36f138"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "gradle-api-7.0.0-beta02-sources.jar",
+          "url": "gradle-api-7.0.0-beta02-sources.jar",
+          "size": 207760,
+          "sha512": "5ceae075832a8f963630995743ef4b8579136d06c56133168106214118b887f24899d049cf716a81d50517c8deb2f59daf7145e6a69a4ca00d73e19f92fb08d6",
+          "sha256": "914fa33ec3601ce2bf87a72e63b98433b5acdbd251d459901f3756bfbc2c369b",
+          "sha1": "bc4f74ca21a553c3406870223b34a8d9aa1de675",
+          "md5": "fa6ce48936f158e2c2184b4d2ad81ce9"
+        }
+      ]
+    }
+  ]
+}

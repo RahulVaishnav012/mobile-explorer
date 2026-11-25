@@ -1,0 +1,121 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-10-28T08:12:58-0400",
+ "run_id": "me-20261028T081255-5711d2ba",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase5-6-20261028-batch/01-offline/offline-all/agent/tmp93an08p9/me-20261028T081255-5711d2ba",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "simulated",
+ "status": "partial",
+ "termination": {
+  "reason": "client_end",
+  "detail": "test finished"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.sim.app",
+  "launch_activity": null,
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": null,
+  "android_release": null,
+  "sdk_level": null,
+  "model": null,
+  "abi": null,
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-10-28T08:12:55-0400",
+  "finished_at": "2026-10-28T08:12:58-0400",
+  "duration_s": 3
+ },
+ "numbers": {
+  "states_discovered": 1,
+  "transitions_attempted": 0,
+  "transitions_completed": 0,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 1
+ },
+ "outcomes": {},
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [
+   {
+    "state": "S0001",
+    "stop": "not_scanned"
+   }
+  ],
+  "open_frontier": 2,
+  "blocked": 0
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".Home",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Alpha",
+    "Beta"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {},
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "1 scrolling area(s) could not be fully scanned: S0001 (not_scanned).",
+  "2 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 2,
+  "images_acknowledged": 0,
+  "summary": {
+   "termination": {
+    "reason": "client_end",
+    "detail": "test finished"
+   },
+   "result_class": "incomplete_stopped",
+   "exploration_complete": false,
+   "states": 1,
+   "decisions": 2,
+   "refusals": 2,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 2,
+   "unresolved_coverage": 1,
+   "resumable": true,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null
+}

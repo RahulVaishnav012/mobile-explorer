@@ -1,0 +1,129 @@
+{
+ "results": [
+  {
+   "name": "P1 off-screen controls found by automatic scrolling; gestures recorded; loops; completed graph is not complete coverage",
+   "passed": true,
+   "info": {
+    "states": 6,
+    "gestures": 39,
+    "without_scroll_states": 4
+   }
+  },
+  {
+   "name": "P2 stable action identity: repeated rows, shared resource ids, changing labels",
+   "passed": false,
+   "error": "AssertionError: nine identical 'Edit' rows with one resource id lead to nine different screens",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 32, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 93, in t_action_identity\n    assert r[\"states\"] == 10 and r[\"actions_attempted\"] == 9, \"nine identical 'Edit' rows with one resource id lead to nine different screens\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: nine identical 'Edit' rows with one resource id lead to nine different screens\n"
+  },
+  {
+   "name": "P3 stop reasons engine_end/repeated_viewport/stalled_discovery/gesture_limit/failure; unresolved coverage reported partial",
+   "passed": true,
+   "info": {
+    "gap": "stalled_discovery",
+    "stops": [
+     "engine_end",
+     "failure",
+     "gesture_limit",
+     "repeated_viewport",
+     "stalled_discovery",
+     "static"
+    ]
+   }
+  },
+  {
+   "name": "P4 horizontal containers, static containers",
+   "passed": true,
+   "info": {
+    "horizontal_states": 8,
+    "static": "static"
+   }
+  },
+  {
+   "name": "P5 changing content: counters never branch, values stay visible, new controls still found",
+   "passed": false,
+   "error": "AssertionError: ",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 32, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 198, in t_changing_content\n    assert [a[\"outcome\"] for a in acts(runl)] == [\"new_state\"] and \"Updates (\" in acts(runl)[0][\"element\"][\"text\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "name": "P6 variant memory bounded; approximations disclosed",
+   "passed": true,
+   "info": {
+    "sample": 5,
+    "discarded": 5007,
+    "lower_bound": ">= 50 (digest limit 50 reached; lower bound)"
+   }
+  },
+  {
+   "name": "P7 qualified and unknown comparisons recorded, not merged silently, not endless",
+   "passed": true,
+   "info": {
+    "qualified_merge": "qualified_merge",
+    "overlay_vs_unknown": "uncertain_new",
+    "no_metadata_states": 6
+   }
+  },
+  {
+   "name": "P8 viewport restored and target verified before an off-screen tap",
+   "passed": true,
+   "info": {
+    "verify_failures": 3
+   }
+  },
+  {
+   "name": "P9 recovery failure and interruption keep partial evidence",
+   "passed": false,
+   "error": "AssertionError: ",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 32, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 315, in t_recovery_and_interruption\n    assert any(a[\"outcome\"] == \"interrupted_unknown\" for a in acts(run2)) and glob.glob(run2.p(\"states/S*.json\"))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "name": "P10 defaults uncapped; safety unchanged for scroll-revealed controls; permission dialogs never operated; policy file",
+   "passed": false,
+   "error": "AssertionError: ",
+   "trace": "Traceback (most recent call last):\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 32, in record\n    info = fn() or {}\n           ~~^^\n  File \"/home/kali/Desktop/Mobile Exploration/tests/phase4/test_dfs_offline.py\", line 341, in t_defaults_and_safety\n    assert ex2.blocked and ex2.blocked[0][\"permission_dialog\"] is True and r2[\"blocked_frontiers\"] >= 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+   "name": "P11 graph comparison across repeated runs",
+   "passed": true,
+   "info": {
+    "identical_runs": 3
+   }
+  },
+  {
+   "name": "P12 archived real hierarchies and record layout",
+   "passed": true,
+   "info": {
+    "real_families": 8,
+    "captures": 16
+   }
+  },
+  {
+   "name": "P13 the Phase 1 core stays available as --strategy v1",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "P15 exploration core is engine-agnostic; adapters implement the UIEngine contract (item 3b: offline part)",
+   "passed": true,
+   "info": {
+    "engine_agnostic_imports": [
+     "hashlib",
+     "me_engine",
+     "me_explorer",
+     "me_run",
+     "me_state"
+    ]
+   }
+  },
+  {
+   "name": "P14 mutation checks: broken identity, family, stall, safety and coverage rules are caught",
+   "passed": true,
+   "info": {
+    "action_key_uses_label": true,
+    "family_uses_content": true,
+    "no_stall_rule": true,
+    "no_destructive_filter": true,
+    "unresolved_marked_resolved": true
+   }
+  }
+ ]
+}

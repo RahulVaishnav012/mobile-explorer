@@ -1,0 +1,27 @@
+explore: {'ok': True, 'status': 'completed', 'termination_reason': 'completed'}
+network manifest: {'requested_mode': 'proxy', 'active_mode': 'proxy', 'https_mode': 'intercept', 'setup_required': [], 'directory': 'network/', 'active_mode_at_end': 'proxy', 'proxy_restore': {'status': 'restored', 'note': None}, 'degraded': None}
+proxy flows: 8
+  F0001 nl-5gsd0pnvz-17  GET /api/items/42      plain_http status=200 server=200 OK
+  F0002 nl-5gurukmr9-18  POST/api/items         plain_http status=201 server=201 OK
+  F0003 nl-5gx90l4z5-19  GET /api/sensitive     plain_http status=200 server=200 OK
+  F0004 nl-5h053vv27-20  GET /api/large         plain_http status=200 server=200 OK
+  F0005 nl-5h2isjkpb-21  GET /api/large         plain_http status=200 server=200 OK
+  F0007 nl-5ha3qeau2-23  GET /api/items/43      decrypted  status=200 server=200 OK
+  F0008 nl-5hccg4s91-24  POST/api/items         decrypted  status=201 server=201 OK
+  F0006 nl-5h6sdcvhh-22  GET /api/missing       failed     status=None server=None (no server record: capture ended before the exchange finished)
+attribution: {'verified': 8, 'inferred': 1, 'unknown': 11}
+classes: {'before_run_start': 16, 'directly_correlated': 7, 'temporally_associated': 24}
+   A0001 F0001 GET netlab.test:18081/api/items/42 200 temporally_associated verified S0001 -> None
+   A0002 F0001 GET netlab.test:18081/api/items/42 200 temporally_associated verified S0001 -> None
+   A0003 F0001 GET netlab.test:18081/api/items/42 200 temporally_associated verified S0001 -> None
+   A0004 F0001 GET netlab.test:18081/api/items/42 200 temporally_associated verified S0001 -> None
+   A0005 F0002 POST netlab.test:18081/api/items 201 directly_correlated verified S0001 -> None
+   A0006 F0003 GET netlab.test:18081/api/sensitive 200 directly_correlated verified S0001 -> None
+   A0007 F0004 GET netlab.test:18081/api/large 200 directly_correlated verified S0001 -> None
+   A0008 F0005 GET netlab.test:18081/api/large 200 directly_correlated verified S0001 -> None
+   A0009 F0006 GET netlab.test:18081/api/missing None directly_correlated verified S0001 -> None
+   A0010 F0007 GET netlab.test:18443/api/items/43 200 directly_correlated verified S0001 -> None
+   A0011 F0008 POST netlab.test:18443/api/items 201 directly_correlated verified S0001 -> None
+actions with gesture times: 9 of 12
+restore: {'status': 'restored', 'note': None} {'status': 'restored'} altered intervals: []
+endpoints: 8

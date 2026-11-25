@@ -1,0 +1,5 @@
+PASS root verified by the bounded probe | uid=0 verified through `su -c id`
+PASS same package and user: uid unchanged, user 0, /data/data and /data/user/0 are one directory | {'running': False, 'uid': 10195, 'data_dir_inode': ['139853'], 'same_dir_as_user0_path': True, 'current_user': '0'}
+PASS me-c1-ae7d56b3.txt: absent
+PASS me-c1-ae7d56b3.db: absent
+{"mode": "verify", "expect": "absent", "all_ok": true}

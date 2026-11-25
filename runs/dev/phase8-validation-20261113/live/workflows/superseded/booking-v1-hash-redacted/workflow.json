@@ -1,0 +1,241 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-cc5ab042",
+ "name": "booking",
+ "kind": "business_flow",
+ "package": "me.fixture.authlab",
+ "created_at": "2026-11-13T05:05:31-0500",
+ "source": {
+  "run": "me-20261113T050149-a8fa9d38",
+  "actions": [
+   "A0004",
+   "A0005",
+   "A0006",
+   "A0007"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "<redacted:long_hex>"
+ },
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true,
+  "note": "a reference only: credentials are never stored in a workflow record"
+ },
+ "preconditions": {
+  "state": "S0003",
+  "family": "f1b1050385ab41cb",
+  "activity": ".MainActivity",
+  "visible_texts": [
+   "AuthLab",
+   "Signed in",
+   "Welcome back",
+   "Login succeeded",
+   "message",
+   "My bookings",
+   "Logout",
+   "Settings"
+  ],
+  "auth_state": {
+   "state": "authenticated",
+   "evidence_texts": [
+    "Signed in",
+    "Welcome back"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "declared_by_claude": [
+   "signed in",
+   "no booking placed yet (bookings placed: 0)"
+  ],
+  "signals": [
+   "logout_control",
+   "authenticated_marker"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0004",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0003",
+   "to_state": "S0004",
+   "element": {
+    "label": "My bookings",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "a3ef998b1a5d3a88"
+   },
+   "reason": "Authenticated access: open the gated My bookings screen",
+   "t": "2026-11-13T05:03:16-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "f1b1050385ab41cb",
+   "to_family": "6dbf0cf61ebfe3a7"
+  },
+  {
+   "n": 2,
+   "action": "A0005",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0004",
+   "to_state": "S0005",
+   "element": {
+    "label": "New booking",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "a3ef998b1a5d3a88"
+   },
+   "reason": "Business workflow: open New booking",
+   "t": "2026-11-13T05:03:32-0500",
+   "seconds_since_previous_step": 16,
+   "from_family": "6dbf0cf61ebfe3a7",
+   "to_family": "ba299ca58c8ab537"
+  },
+  {
+   "n": 3,
+   "action": "A0006",
+   "type": "tap",
+   "outcome": "no_change",
+   "from_state": "S0005",
+   "to_state": null,
+   "element": {
+    "label": "Add item: Seat",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "a3ef998b1a5d3a88"
+   },
+   "reason": "local content effect: outside_content",
+   "t": "2026-11-13T05:03:43-0500",
+   "seconds_since_previous_step": 11,
+   "from_family": "ba299ca58c8ab537",
+   "to_family": null
+  },
+  {
+   "n": 4,
+   "action": "A0007",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0005",
+   "to_state": "S0006",
+   "element": {
+    "label": "Confirm booking",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "1fc7744e8d463619"
+   },
+   "reason": "Business workflow: confirm the local test booking (named action control)",
+   "t": "2026-11-13T05:03:57-0500",
+   "seconds_since_previous_step": 14,
+   "from_family": "ba299ca58c8ab537",
+   "to_family": "8f5dc971c11222bf"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0004",
+   "from": "S0003",
+   "to": "S0004",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0005",
+   "from": "S0004",
+   "to": "S0005",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0006",
+   "from": "S0005",
+   "to": null,
+   "outcome": "no_change"
+  },
+  {
+   "action": "A0007",
+   "from": "S0005",
+   "to": "S0006",
+   "outcome": "new_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0006",
+  "family": "8f5dc971c11222bf",
+  "expect_texts": [
+   "AuthLab my bookings",
+   "Bookings placed: 1",
+   "Booking confirmed: 1001",
+   "Booking 1001: confirmed"
+  ],
+  "expect_absent": [],
+  "observed_in": "S0006",
+  "auth_state": {
+   "state": "authenticated",
+   "evidence_texts": [
+    "AuthLab my bookings"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "signals": [
+   "logout_control"
+  ],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [],
+ "source_coverage": {
+  "states_recorded": 6,
+  "candidate_actions": {
+   "explored": 10,
+   "excluded_by_policy_or_safety": 4,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 17,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0003",
+   "S0004",
+   "S0005",
+   "S0006"
+  ],
+  "screenshots": [
+   "screenshots/S0003.png",
+   "screenshots/S0006.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0003.xml",
+   "hierarchy/S0006.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": "local fixture workflow; the booking number is 1000 plus the number of bookings placed",
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {
+   "long_hex": 1
+  },
+  "secret_values_given": 5,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

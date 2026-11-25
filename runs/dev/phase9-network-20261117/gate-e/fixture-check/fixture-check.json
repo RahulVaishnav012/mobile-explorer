@@ -1,0 +1,830 @@
+{
+ "run_id": "me-gatee-fixture-20261119T045836",
+ "checks": [
+  {
+   "check": "mitmdump available and listen port free",
+   "pass": true,
+   "detail": {
+    "port": 18095,
+    "free": true,
+    "owner_pid": null,
+    "owner_cmd": null,
+    "owner_is_me": false
+   }
+  },
+  {
+   "check": "managed proxy started",
+   "pass": true,
+   "detail": {
+    "pid": 181039,
+    "ready": true,
+    "https_mode": "intercept",
+    "owned_pids": [
+     181039
+    ]
+   }
+  },
+  {
+   "check": "curl large_text_http",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl large_gzip_http",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl binary_http",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl binary_upload_http",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl large_gzip_https",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl binary_https",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl sensitive_http",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "curl redirect_followed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "large_text_http: state complete",
+   "pass": true,
+   "detail": "complete"
+  },
+  {
+   "check": "large_text_http: host-computed length equals the server's byte count",
+   "pass": true,
+   "detail": [
+    4194304,
+    4194304
+   ]
+  },
+  {
+   "check": "large_text_http: host-computed file hash equals the fixture server's own logged hash",
+   "pass": true,
+   "detail": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53"
+  },
+  {
+   "check": "large_text_http: and equals the deterministic local recomputation",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "large_text_http: and equals the bytes curl received",
+   "pass": true,
+   "detail": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53"
+  },
+  {
+   "check": "large_gzip_http: state complete",
+   "pass": true,
+   "detail": "complete"
+  },
+  {
+   "check": "large_gzip_http: host-computed length equals the server's byte count",
+   "pass": true,
+   "detail": [
+    15327,
+    15327
+   ]
+  },
+  {
+   "check": "large_gzip_http: host-computed file hash equals the fixture server's own logged hash",
+   "pass": true,
+   "detail": "b0fedb44fdebc344e00ee7b3473c63f3d91e21e38b18893b80b4f4875bb9306b"
+  },
+  {
+   "check": "large_gzip_http: and equals the bytes curl received",
+   "pass": true,
+   "detail": "b0fedb44fdebc344e00ee7b3473c63f3d91e21e38b18893b80b4f4875bb9306b"
+  },
+  {
+   "check": "large_gzip_http: decoded copy separate and equals the uncompressed truth",
+   "pass": true,
+   "detail": {
+    "encoding": "gzip",
+    "state": "decoded",
+    "bytes": 4194304,
+    "sha256": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53",
+    "file": "F0002/response.body.decoded",
+    "reason": null
+   }
+  },
+  {
+   "check": "large_gzip_http: content-encoding recorded",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "binary_http: state complete",
+   "pass": true,
+   "detail": "complete"
+  },
+  {
+   "check": "binary_http: host-computed length equals the server's byte count",
+   "pass": true,
+   "detail": [
+    3145728,
+    3145728
+   ]
+  },
+  {
+   "check": "binary_http: host-computed file hash equals the fixture server's own logged hash",
+   "pass": true,
+   "detail": "0e003c29529e6fe794d5f80704ea42f34a52309bbd119299a694ef64dfcb0758"
+  },
+  {
+   "check": "binary_http: and equals the deterministic local recomputation",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "binary_http: and equals the bytes curl received",
+   "pass": true,
+   "detail": "0e003c29529e6fe794d5f80704ea42f34a52309bbd119299a694ef64dfcb0758"
+  },
+  {
+   "check": "large_gzip_https: state complete",
+   "pass": true,
+   "detail": "complete"
+  },
+  {
+   "check": "large_gzip_https: host-computed length equals the server's byte count",
+   "pass": true,
+   "detail": [
+    7716,
+    7716
+   ]
+  },
+  {
+   "check": "large_gzip_https: host-computed file hash equals the fixture server's own logged hash",
+   "pass": true,
+   "detail": "142e33362f24f8163f948becdffd3c84eb57fabf9407b872b0dafa46a2f3d776"
+  },
+  {
+   "check": "large_gzip_https: and equals the bytes curl received",
+   "pass": true,
+   "detail": "142e33362f24f8163f948becdffd3c84eb57fabf9407b872b0dafa46a2f3d776"
+  },
+  {
+   "check": "large_gzip_https: decoded copy separate and equals the uncompressed truth",
+   "pass": true,
+   "detail": {
+    "encoding": "gzip",
+    "state": "decoded",
+    "bytes": 2097152,
+    "sha256": "aa53ab7a3ba90d88f570caff11d243d0294b4b2615082b4dbe09c72c8549427f",
+    "file": "F0005/response.body.decoded",
+    "reason": null
+   }
+  },
+  {
+   "check": "large_gzip_https: content-encoding recorded",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "binary_https: state complete",
+   "pass": true,
+   "detail": "complete"
+  },
+  {
+   "check": "binary_https: host-computed length equals the server's byte count",
+   "pass": true,
+   "detail": [
+    1048576,
+    1048576
+   ]
+  },
+  {
+   "check": "binary_https: host-computed file hash equals the fixture server's own logged hash",
+   "pass": true,
+   "detail": "b667fe504328bfe900fb280750b938db0da1848d573db2f7534afcde0ef17a88"
+  },
+  {
+   "check": "binary_https: and equals the deterministic local recomputation",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "binary_https: and equals the bytes curl received",
+   "pass": true,
+   "detail": "b667fe504328bfe900fb280750b938db0da1848d573db2f7534afcde0ef17a88"
+  },
+  {
+   "check": "binary upload: request body complete, length and hash equal what the server received",
+   "pass": true,
+   "detail": {
+    "side": "request",
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 2097152,
+    "bytes_stored": 2097152,
+    "bytes_lost": 0,
+    "sha256": "cca4be0f9a12ec2a84a68b6595619c39f3deaef670804d2860ffd09b4f562d8e",
+    "file": "F0004/request.body",
+    "content_encoding": null,
+    "decoded": {
+     "encoding": null,
+     "state": "identity",
+     "bytes": 0,
+     "sha256": null,
+     "file": null,
+     "reason": null
+    },
+    "length_check": {
+     "declared": 2097152,
+     "observed": 2097152,
+     "match": true
+    }
+   }
+  },
+  {
+   "check": "binary upload: host-computed hash of protected request body",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "redirect and its target are two exchanges",
+   "pass": true,
+   "detail": [
+    [
+     "t:18081/api/redirect",
+     302
+    ],
+    [
+     "st:18081/api/items/1",
+     200
+    ]
+   ]
+  },
+  {
+   "check": "empty redirect body recorded as empty, not omitted",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "protected exchange keeps the credentials and the query value",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "redacted export holds none of the synthetic secrets",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "client-left-early exchange is not labelled complete",
+   "pass": true,
+   "detail": [
+    {
+     "state": "partial_received",
+     "res": {
+      "side": "response",
+      "state": "partial",
+      "reason": "exchange_ended_before_the_message_finished",
+      "bytes_seen": 4924361,
+      "bytes_stored": 4924361,
+      "bytes_lost": 0,
+      "sha256": "61cc628ef45e06a737c11352d121d9466d9fb5763e6ffd4dcafb5b2ac682327e",
+      "file": "F0010/response.body",
+      "content_encoding": null,
+      "decoded": {
+       "encoding": null,
+       "state": "identity",
+       "bytes": 0,
+       "sha256": null,
+       "file": null,
+       "reason": null
+      },
+      "length_check": null
+     },
+     "error": {
+      "message": "Client disconnected.",
+      "incomplete": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "addon summary: capture not incomplete, manifest hash present",
+   "pass": true,
+   "detail": {
+    "capture_incomplete": false,
+    "incomplete_reasons": {}
+   }
+  },
+  {
+   "check": "manifest hash in the redacted summary equals the host-computed hash",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "protected files are 0600 and directories 0700",
+   "pass": true,
+   "detail": [
+    "0",
+    "0"
+   ]
+  },
+  {
+   "check": "no CA private key in the protected evidence",
+   "pass": true,
+   "detail": null
+  }
+ ],
+ "requests": [
+  {
+   "name": "large_text_http",
+   "method": "GET",
+   "path": "/api/large?kb=4096",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "large_gzip_http",
+   "method": "GET",
+   "path": "/api/large?kb=4096&gzip=1",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "binary_http",
+   "method": "GET",
+   "path": "/api/binary?kb=3072&seed=5",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "binary_upload_http",
+   "method": "POST",
+   "path": "/api/upload",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "large_gzip_https",
+   "method": "GET",
+   "path": "/api/large?kb=2048&gzip=1",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "binary_https",
+   "method": "GET",
+   "path": "/api/binary?kb=1024&seed=9",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "sensitive_http",
+   "method": "GET",
+   "path": "/api/sensitive?token=synthetic-query-token",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "redirect_followed",
+   "method": "GET",
+   "path": "/api/redirect",
+   "curl_exit": 0,
+   "curl_err": ""
+  },
+  {
+   "name": "client_leaves_early",
+   "method": "GET",
+   "path": "/api/large?kb=16384",
+   "curl_exit": null,
+   "note": "rc=28"
+  }
+ ],
+ "client_side": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53  r1.out\nb0fedb44fdebc344e00ee7b3473c63f3d91e21e38b18893b80b4f4875bb9306b  r2.out\n0e003c29529e6fe794d5f80704ea42f34a52309bbd119299a694ef64dfcb0758  r3.out\n6e9dc6de226c01e947e18d9abc737ffc45e55de9217a0e184a180f81f6c55588  r4.out\n142e33362f24f8163f948becdffd3c84eb57fabf9407b872b0dafa46a2f3d776  r5.out\nb667fe504328bfe900fb280750b938db0da1848d573db2f7534afcde0ef17a88  r6.out\nde7af18463ad42b962d68e4b7a485fc9ff8859349f891f19c74b4afb7ef4dd95  r7.out\n44f96c98b95671769dcc4614ff46905bab8157368d7c0f2e7468a249b440896f  r8.out\n180401ac400c364818bf94878e1976d49588898f364a344679580e3e1014d23d  r9.out\ncca4be0f9a12ec2a84a68b6595619c39f3deaef670804d2860ffd09b4f562d8e  upload.bin\n4194304 r1.out\n  15327 r2.out\n3145728 r3.out\n    114 r4.out\n   7716 r5.out\n1048576 r6.out\n    171 r7.out\n    100 r8.out\n 931737 r9.out\n9343773 total\n",
+ "stop": {
+  "found": [
+   181039
+  ],
+  "survivors": []
+ },
+ "export": {
+  "flows.jsonl": 10677571,
+  "connections.jsonl": 1328,
+  "capture-summary.json": 1594
+ },
+ "protected_dir": "/home/kali/me-protected-evidence/phase9-gate-e-fixture/me-gatee-fixture-20261119T045836/s4086bcc4a8",
+ "addon_summary": {
+  "schema": "me.netcapture-summary/1",
+  "run_id": "me-gatee-fixture-20261119T045836",
+  "session_id": "s4086bcc4a8",
+  "started": 1795082332.170548,
+  "ended": 1795082364.578679,
+  "flows": 10,
+  "finished": 10,
+  "tls_failures": 0,
+  "upstream_blocked_by_policy": 0,
+  "addon_errors": 0,
+  "bodies": {
+   "captured": 6,
+   "truncated": 0,
+   "omitted": 3,
+   "unavailable": 0,
+   "redaction_failed": 0
+  },
+  "stored_body_bytes": 10486070,
+  "limits": {
+   "bodies": true,
+   "max_encoded_bytes": 262144,
+   "max_decoded_bytes": 8388608,
+   "aggregate_bytes": 67108864
+  },
+  "raw_retained": false,
+  "full_capture": {
+   "dir": "/home/kali/me-protected-evidence/phase9-gate-e-fixture/me-gatee-fixture-20261119T045836/s4086bcc4a8",
+   "exchanges": 10,
+   "body_states": {
+    "request_empty": 9,
+    "response_complete": 8,
+    "request_complete": 1,
+    "response_empty": 1,
+    "response_partial": 1
+   },
+   "bytes_written": 21725005,
+   "largest_body": {
+    "flow_id": "F0010",
+    "side": "response",
+    "bytes": 4924361,
+    "state": "partial"
+   },
+   "capture_incomplete": false,
+   "incomplete_reasons": {},
+   "open_at_shutdown": [],
+   "manifest_sha256": "d4d68b690d4d9474169ca128bd499bd5f1caa353edb6061d1a63bd08ebe50f1c",
+   "limits": {
+    "min_free_bytes": 2147483648,
+    "max_total_bytes": 1073741824,
+    "max_body_bytes": null,
+    "max_decoded_bytes": 1073741824,
+    "decode": true,
+    "redacted_text_max_bytes": 8388608
+   },
+   "websocket": "message payloads are counted, not stored, in full mode"
+  },
+  "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+ },
+ "protected_files": {
+  "F0001/response.body": {
+   "sha256": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53",
+   "bytes": 4194304
+  },
+  "F0002/response.body": {
+   "sha256": "b0fedb44fdebc344e00ee7b3473c63f3d91e21e38b18893b80b4f4875bb9306b",
+   "bytes": 15327
+  },
+  "F0003/response.body": {
+   "sha256": "0e003c29529e6fe794d5f80704ea42f34a52309bbd119299a694ef64dfcb0758",
+   "bytes": 3145728
+  },
+  "F0004/request.body": {
+   "sha256": "cca4be0f9a12ec2a84a68b6595619c39f3deaef670804d2860ffd09b4f562d8e",
+   "bytes": 2097152
+  },
+  "F0004/response.body": {
+   "sha256": "6e9dc6de226c01e947e18d9abc737ffc45e55de9217a0e184a180f81f6c55588",
+   "bytes": 114
+  },
+  "F0005/response.body": {
+   "sha256": "142e33362f24f8163f948becdffd3c84eb57fabf9407b872b0dafa46a2f3d776",
+   "bytes": 7716
+  },
+  "F0006/response.body": {
+   "sha256": "b667fe504328bfe900fb280750b938db0da1848d573db2f7534afcde0ef17a88",
+   "bytes": 1048576
+  },
+  "F0007/response.body": {
+   "sha256": "de7af18463ad42b962d68e4b7a485fc9ff8859349f891f19c74b4afb7ef4dd95",
+   "bytes": 171
+  },
+  "F0009/response.body": {
+   "sha256": "44f96c98b95671769dcc4614ff46905bab8157368d7c0f2e7468a249b440896f",
+   "bytes": 100
+  },
+  "F0010/response.body": {
+   "sha256": "61cc628ef45e06a737c11352d121d9466d9fb5763e6ffd4dcafb5b2ac682327e",
+   "bytes": 4924361
+  },
+  "F0002/response.body.decoded": {
+   "sha256": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53",
+   "bytes": 4194304
+  },
+  "F0005/response.body.decoded": {
+   "sha256": "aa53ab7a3ba90d88f570caff11d243d0294b4b2615082b4dbe09c72c8549427f",
+   "bytes": 2097152
+  },
+  "total": {
+   "bytes": 21725005
+  }
+ },
+ "exchanges": {
+  "F0001": {
+   "url": "http://netlab.test:18081/api/large?kb=4096",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 4194304,
+    "sha256": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53",
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  },
+  "F0002": {
+   "url": "http://netlab.test:18081/api/large?kb=4096&gzip=1",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 15327,
+    "sha256": "b0fedb44fdebc344e00ee7b3473c63f3d91e21e38b18893b80b4f4875bb9306b",
+    "reason": null,
+    "content_encoding": "gzip"
+   },
+   "decoded": {
+    "encoding": "gzip",
+    "state": "decoded",
+    "bytes": 4194304,
+    "sha256": "f614bb6c6311bf3a8d25d16f7b01b00ddd5b38c820616d7f7d9f7796223c2c53",
+    "file": "F0002/response.body.decoded",
+    "reason": null
+   }
+  },
+  "F0003": {
+   "url": "http://netlab.test:18081/api/binary?kb=3072&seed=5",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 3145728,
+    "sha256": "0e003c29529e6fe794d5f80704ea42f34a52309bbd119299a694ef64dfcb0758",
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  },
+  "F0004": {
+   "url": "http://netlab.test:18081/api/upload",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "complete",
+    "bytes_stored": 2097152,
+    "sha256": "cca4be0f9a12ec2a84a68b6595619c39f3deaef670804d2860ffd09b4f562d8e"
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 114,
+    "sha256": "6e9dc6de226c01e947e18d9abc737ffc45e55de9217a0e184a180f81f6c55588",
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  },
+  "F0005": {
+   "url": "https://netlab.test:18443/api/large?kb=2048&gzip=1",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 7716,
+    "sha256": "142e33362f24f8163f948becdffd3c84eb57fabf9407b872b0dafa46a2f3d776",
+    "reason": null,
+    "content_encoding": "gzip"
+   },
+   "decoded": {
+    "encoding": "gzip",
+    "state": "decoded",
+    "bytes": 2097152,
+    "sha256": "aa53ab7a3ba90d88f570caff11d243d0294b4b2615082b4dbe09c72c8549427f",
+    "file": "F0005/response.body.decoded",
+    "reason": null
+   }
+  },
+  "F0006": {
+   "url": "https://netlab.test:18443/api/binary?kb=1024&seed=9",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 1048576,
+    "sha256": "b667fe504328bfe900fb280750b938db0da1848d573db2f7534afcde0ef17a88",
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  },
+  "F0007": {
+   "url": "http://netlab.test:18081/api/sensitive?token=<q>",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 171,
+    "sha256": "de7af18463ad42b962d68e4b7a485fc9ff8859349f891f19c74b4afb7ef4dd95",
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  },
+  "F0008": {
+   "url": "http://netlab.test:18081/api/redirect",
+   "status": 302,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null,
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {}
+  },
+  "F0009": {
+   "url": "http://netlab.test:18081/api/items/1",
+   "status": 200,
+   "state": "complete",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "complete",
+    "bytes_stored": 100,
+    "sha256": "44f96c98b95671769dcc4614ff46905bab8157368d7c0f2e7468a249b440896f",
+    "reason": null,
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  },
+  "F0010": {
+   "url": "http://netlab.test:18081/api/large?kb=16384",
+   "status": 200,
+   "state": "partial_received",
+   "req": {
+    "state": "empty",
+    "bytes_stored": 0,
+    "sha256": null
+   },
+   "res": {
+    "state": "partial",
+    "bytes_stored": 4924361,
+    "sha256": "61cc628ef45e06a737c11352d121d9466d9fb5763e6ffd4dcafb5b2ac682327e",
+    "reason": "exchange_ended_before_the_message_finished",
+    "content_encoding": null
+   },
+   "decoded": {
+    "encoding": null,
+    "state": "identity",
+    "bytes": 0,
+    "sha256": null,
+    "file": null,
+    "reason": null
+   }
+  }
+ },
+ "largest": [
+  4194304,
+  2097152
+ ],
+ "client_left_early_exchange": [
+  {
+   "state": "partial_received",
+   "res": {
+    "side": "response",
+    "state": "partial",
+    "reason": "exchange_ended_before_the_message_finished",
+    "bytes_seen": 4924361,
+    "bytes_stored": 4924361,
+    "bytes_lost": 0,
+    "sha256": "61cc628ef45e06a737c11352d121d9466d9fb5763e6ffd4dcafb5b2ac682327e",
+    "file": "F0010/response.body",
+    "content_encoding": null,
+    "decoded": {
+     "encoding": null,
+     "state": "identity",
+     "bytes": 0,
+     "sha256": null,
+     "file": null,
+     "reason": null
+    },
+    "length_check": null
+   },
+   "error": {
+    "message": "Client disconnected.",
+    "incomplete": false
+   }
+  }
+ ],
+ "largest_body_bytes": {
+  "flow_id": "F0010",
+  "side": "response",
+  "bytes": 4924361,
+  "state": "partial"
+ },
+ "session_cleanup": {
+  "removed": "/home/kali/.me-runs/me-gatee-fixture-20261119T045836/netcap/s4086bcc4a8"
+ }
+}

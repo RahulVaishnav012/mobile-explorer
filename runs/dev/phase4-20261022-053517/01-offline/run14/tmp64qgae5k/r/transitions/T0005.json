@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0005",
+ "ts": "2026-10-22T06:08:44-0400",
+ "action": {
+  "action_id": "A0006",
+  "type": "tap",
+  "element": {
+   "key": "e339418eeff23297",
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Visit docs",
+   "label": "Visit docs",
+   "desc": "",
+   "bounds": [
+    20,
+    740,
+    1060,
+    900
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0004"
+ },
+ "from_capture": "C0008",
+ "to_capture": "C0009",
+ "outcome": "new_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

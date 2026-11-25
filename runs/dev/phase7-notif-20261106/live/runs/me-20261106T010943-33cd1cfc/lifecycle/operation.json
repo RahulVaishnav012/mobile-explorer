@@ -1,0 +1,94 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "permission-prompt-inspect",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": null,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": null,
+  "pids": [
+   6251
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "prompt_present": false,
+  "message": null,
+  "category": null,
+  "page_total": null,
+  "launched_from": [],
+  "offered": [],
+  "problems": [],
+  "artifact_file": "device/prompt-inspection.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~QtMsTS89VCqUETVba8jLSg==/com.google.samples.apps.nowinandroid.demo.debug-Z_1PigHvBlRTy0yPNQ8Hdg==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": null,
+  "first_install": "2026-11-06 11:36:53",
+  "last_update": "2026-11-06 11:36:53",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": null,
+  "pids": [
+   6251
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  },
+  {
+   "step": "prompt_collect_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.87
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  }
+ ],
+ "checks": [
+  {
+   "check": "prompt_collect_inspect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

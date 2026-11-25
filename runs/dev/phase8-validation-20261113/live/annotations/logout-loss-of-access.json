@@ -1,0 +1,37 @@
+{
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true
+ },
+ "auth_state_before": {
+  "state": "authenticated",
+  "evidence_texts": [
+   "AuthLab my bookings"
+  ]
+ },
+ "auth_state_after": {
+  "state": "anonymous",
+  "evidence_texts": [
+   "Signed out",
+   "Please log in to continue"
+  ]
+ },
+ "expect_texts": [
+  "Please log in to continue",
+  "Signed out"
+ ],
+ "expect_absent": [
+  "Welcome back",
+  "AuthLab my bookings"
+ ],
+ "preconditions": [
+  "signed in, on the bookings screen"
+ ],
+ "secret_env": [
+  "ME_FIX_EMAIL",
+  "ME_FIX_PW",
+  "ME_FIX_PW2",
+  "ME_FIX_PW_WRONG",
+  "ME_FIX_RESET_CODE"
+ ]
+}

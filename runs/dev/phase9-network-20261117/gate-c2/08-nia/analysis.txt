@@ -1,0 +1,8 @@
+restore: {'status': 'restored', 'note': None} {'status': 'restored'} | degraded: None
+proxy flows: 0 | addon: {'flows': 0, 'finished': 0, 'tls_failures': 9, 'upstream_blocked_by_policy': 0}
+records mentioning the excluded domains: 0
+TLS failures by SNI host (clients that do not trust the proxy certificate): {'www.googleapis.com': 1, 'remoteprovisioning.googleapis.com': 7, 'android.googleapis.com': 1}
+connection events: {'tls_failed_client': 9}
+target_app_https: {'state': 'tls_failed_only', 'decrypted_exchanges': 0, 'verified_as_target': 0, 'tls_failures': 9}
+possible pinning/custom trust: ['android.googleapis.com', 'remoteprovisioning.googleapis.com', 'www.googleapis.com']
+counts: {'events': 10, 'proxy_flows': 0, 'decrypted_https': 0, 'plain_http': 0, 'tls_failures': 9, 'metadata_only_connections': 0, 'endpoints': 0, 'correlation': {'background': 9, 'before_run_start': 1}}

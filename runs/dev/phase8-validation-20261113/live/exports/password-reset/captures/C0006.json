@@ -1,0 +1,259 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0006",
+ "ts": "2026-11-13T05:14:14-0500",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.authlab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 9,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "AuthLab password reset",
+   "desc": "",
+   "bounds": [
+    55,
+    121,
+    1025,
+    202
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "0ad83ab55b"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Password reset",
+   "desc": "",
+   "bounds": [
+    55,
+    202,
+    1025,
+    261
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c6c06ab473"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Test mechanism: no e-mail or SMS is sent. The reset code is the first 8 hex characters of SHA-256 of 'authlab-reset:' followed by the e-mail in lower case.",
+   "desc": "",
+   "bounds": [
+    55,
+    261,
+    1025,
+    406
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "21e0e473f1"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "",
+   "desc": "message",
+   "bounds": [
+    55,
+    406,
+    1025,
+    465
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6de51a124e"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "<redacted:secret>",
+   "desc": "input-reset-email",
+   "bounds": [
+    55,
+    465,
+    1025,
+    589
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c624dc1392"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "<redacted:secret>",
+   "desc": "input-reset-code",
+   "bounds": [
+    55,
+    589,
+    1025,
+    713
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "cb621725ce"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "<redacted:masked_password>",
+   "desc": "input-reset-password",
+   "bounds": [
+    55,
+    713,
+    1025,
+    837
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "password",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "166b0b4b4d"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Apply reset",
+   "desc": "",
+   "bounds": [
+    55,
+    837,
+    1025,
+    969
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e1f1147739"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Back",
+   "desc": "",
+   "bounds": [
+    55,
+    969,
+    1025,
+    1101
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e4c6587737"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "9b727ca5cf83ec88",
+  "l2": "057e9b2c25f136fe",
+  "l3": "ddd0b07080a81683",
+  "content_outside": "351a388d4d00bc2d",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.authlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "49b7f4fd1a4a529c",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0006.png",
+   "sha256": "c8e525cc988ad8cb2d0a81d3cae0ec6f4a980f6ef853f557e2172aa05f400fa5",
+   "bytes": 145507
+  },
+  "hierarchy": {
+   "path": "captures/C0006.xml",
+   "sha256": "9071b9fe93002c5a8bb4b1d3d5b5e54c87dfcf9aa6fd191f597d2e7c8e11cee0",
+   "bytes": 9203
+  }
+ },
+ "note": null
+}

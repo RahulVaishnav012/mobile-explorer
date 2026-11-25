@@ -1,0 +1,184 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "device-behavior",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "scenario": "network"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   5835
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "scenario": "network",
+  "dry_run": false,
+  "steps": [
+   "offline"
+  ],
+  "transition_tested": null,
+  "process_kept_across_transition": null,
+  "restoration": {
+   "original": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "now": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "complete": true,
+   "raw_settings_now": {
+    "accelerometer_rotation": "1",
+    "user_rotation": "0",
+    "airplane_mode_on": "0",
+    "wifi_on": "1",
+    "mobile_data": "0"
+   }
+  },
+  "artifact_file": "device/device-behavior.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   5835
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  },
+  {
+   "step": "device_state_before",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 3.24
+  },
+  {
+   "step": "network_wifi_off",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.45
+  },
+  {
+   "step": "device_state_offline",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 4.39
+  },
+  {
+   "step": "network_wifi_restore",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.94
+  },
+  {
+   "step": "device_state_restored",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 4.02
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.85
+  }
+ ],
+ "checks": [
+  {
+   "check": "device_state_before_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "device_state_offline_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "wifi_off",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "device_state_restored_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "device_settings_restored",
+   "expected": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "observed": [
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

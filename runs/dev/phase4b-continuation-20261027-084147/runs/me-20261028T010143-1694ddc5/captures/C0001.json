@@ -1,0 +1,90 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0001",
+ "ts": "2026-10-28T01:02:33-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "maestro"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2160
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "other_packages": [
+  "com.android.systemui"
+ ],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 0,
+ "elements": [],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "10c7923cd3a65f0f",
+  "l2": "1779442bce26309b",
+  "l3": "751ad62570f7f108",
+  "content_outside": "4f53cda18c2baa0c",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "a683096011db3975",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0001.png",
+   "sha256": "b0ebc4c0e1cf016ab472c2ed0bc5ec41502dedb21c032dd4f85e4cd47c877caa",
+   "bytes": 141870
+  },
+  "hierarchy": {
+   "path": "captures/C0001.xml",
+   "sha256": "375bed6e38989c51d05831c3e8045e1b22621610221dabaea4cda1a80976d2f4",
+   "bytes": 20943
+  }
+ },
+ "note": null
+}

@@ -1,0 +1,2809 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "645f94b6f7557157",
+ "fingerprint": "645f94b6f7557157",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "645f94b6f7557157"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "Cyc A Cyc B Cyc C",
+   "desc": "",
+   "bounds": [
+    0,
+    100,
+    1080,
+    620
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "37fdf03fa3"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Cyc A",
+   "label": "Cyc A",
+   "desc": "",
+   "bounds": [
+    20,
+    120,
+    1060,
+    280
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "f947890ae3"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Cyc B",
+   "label": "Cyc B",
+   "desc": "",
+   "bounds": [
+    20,
+    280,
+    1060,
+    440
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "61cb01ad64"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/row",
+   "text": "Cyc C",
+   "label": "Cyc C",
+   "desc": "",
+   "bounds": [
+    20,
+    440,
+    1060,
+    600
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "8e8d008807"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0003",
+  "C0004",
+  "C0005",
+  "C0006",
+  "C0007",
+  "C0008",
+  "C0009",
+  "C0010",
+  "C0011",
+  "C0012",
+  "C0013",
+  "C0014",
+  "C0015",
+  "C0016",
+  "C0017",
+  "C0018",
+  "C0019",
+  "C0020",
+  "C0021",
+  "C0022",
+  "C0023",
+  "C0024",
+  "C0025",
+  "C0026",
+  "C0028",
+  "C0030",
+  "C0032"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "ca6f7b646731a404",
+  "l2": "504a0536ea47fe77",
+  "l3": "bd9b9ad6364bda01",
+  "content_outside": "9f67f2f8f3f9f6fd",
+  "viewport": "8010806d955f886f",
+  "order": "48a56d57c2318796",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "3ada65b3017dd997",
+   "containers": 1,
+   "viewport_items": 3
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "vertical",
+   "stop": "gesture_limit",
+   "resolved": false,
+   "viewports": 26,
+   "gestures": 25,
+   "stall_k": 3,
+   "note": "operator gesture limit 25 3 label(s) occur in several viewports and the scroll distance between them is unknown: the rows cannot be told apart reliably (they may be one row seen twice or different rows); every occurrence is kept as its own candidate",
+   "back": "up",
+   "fwd": "down",
+   "offsets": [
+    0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "identity": {
+    "multi_label_groups": 3,
+    "ambiguous_groups": 3,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2224,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "7e3284d0c76ce49f",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 0,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "7e3284d0c76ce49f",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "2762d39b7f12178f",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 0,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "2762d39b7f12178f",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "14052d8f667833dc",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 0,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0005",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "14052d8f667833dc",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "0c76618e53d5280c",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 1,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0007",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "0c76618e53d5280c",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "0830b475c87ac280",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 1,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0008",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "0830b475c87ac280",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "type": "tap",
+   "key": "9ade93e2482c5910",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 1,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0009",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "9ade93e2482c5910",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "type": "tap",
+   "key": "13626a89a9da5f86",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0010",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "13626a89a9da5f86",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "type": "tap",
+   "key": "115259a061285cd7",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0011",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "115259a061285cd7",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "type": "tap",
+   "key": "b7925682a309e687",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 2,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0012",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "b7925682a309e687",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "type": "tap",
+   "key": "c4788b2fa5cbc10f",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 3,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0013",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c4788b2fa5cbc10f",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "type": "tap",
+   "key": "4f827ec7f73fa912",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 3,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0014",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "4f827ec7f73fa912",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "type": "tap",
+   "key": "eb761f9b7a1c04c1",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 3,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0015",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "eb761f9b7a1c04c1",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 13,
+   "type": "tap",
+   "key": "add06980241b6f4a",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 4,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0016",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "add06980241b6f4a",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 14,
+   "type": "tap",
+   "key": "4a4d387f4822427b",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 4,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0017",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "4a4d387f4822427b",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 15,
+   "type": "tap",
+   "key": "69a3398446c4c602",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 4,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0018",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "69a3398446c4c602",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 16,
+   "type": "tap",
+   "key": "ea58940b6705fbc4",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 5,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0019",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "ea58940b6705fbc4",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 17,
+   "type": "tap",
+   "key": "9312c325cf9bea48",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 5,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0020",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "9312c325cf9bea48",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 18,
+   "type": "tap",
+   "key": "1aadd9a1ea334481",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 5,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0021",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "1aadd9a1ea334481",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 19,
+   "type": "tap",
+   "key": "40fbc2256b9b16b2",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 6,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0022",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "40fbc2256b9b16b2",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 20,
+   "type": "tap",
+   "key": "8b88bfb92b56134e",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 6,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0023",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "8b88bfb92b56134e",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 21,
+   "type": "tap",
+   "key": "52c944a1fe3000f0",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 6,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0024",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "52c944a1fe3000f0",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 22,
+   "type": "tap",
+   "key": "53e1b7ef071b25d6",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 7,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0025",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "53e1b7ef071b25d6",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 23,
+   "type": "tap",
+   "key": "ad9fa2d0c6c96610",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 7,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0026",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "ad9fa2d0c6c96610",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 24,
+   "type": "tap",
+   "key": "cbbd423625d3011f",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 7,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0027",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "cbbd423625d3011f",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 25,
+   "type": "tap",
+   "key": "16e79c6f03e0dcd0",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 8,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0028",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "16e79c6f03e0dcd0",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 26,
+   "type": "tap",
+   "key": "da9703a0179ada96",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 8,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0029",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "da9703a0179ada96",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 27,
+   "type": "tap",
+   "key": "1bfbc39cb1f211a3",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 8,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0030",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "1bfbc39cb1f211a3",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 28,
+   "type": "tap",
+   "key": "bda18adf368152dd",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 9,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0031",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "bda18adf368152dd",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 29,
+   "type": "tap",
+   "key": "2460a55256368f57",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 9,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0032",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "2460a55256368f57",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 30,
+   "type": "tap",
+   "key": "bb2507a5c6ba675b",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 9,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0033",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "bb2507a5c6ba675b",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 31,
+   "type": "tap",
+   "key": "13cc274d8b90aaf8",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 10,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0034",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "13cc274d8b90aaf8",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 32,
+   "type": "tap",
+   "key": "8a39acb41f0a2dc3",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 10,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0035",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "8a39acb41f0a2dc3",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 33,
+   "type": "tap",
+   "key": "e67cd9ed6d8df42c",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 10,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0036",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "e67cd9ed6d8df42c",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 34,
+   "type": "tap",
+   "key": "de6ff951b0264b03",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 11,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0037",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "de6ff951b0264b03",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 35,
+   "type": "tap",
+   "key": "100772caca470b04",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 11,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0038",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "100772caca470b04",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 36,
+   "type": "tap",
+   "key": "1075c4940bb828b1",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 11,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0039",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "1075c4940bb828b1",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 37,
+   "type": "tap",
+   "key": "51fc6562ae3b32ed",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 12,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0040",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "51fc6562ae3b32ed",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 38,
+   "type": "tap",
+   "key": "58e5da9a722f4d78",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 12,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0041",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "58e5da9a722f4d78",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 39,
+   "type": "tap",
+   "key": "b440de9aa25a3515",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 12,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0042",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "b440de9aa25a3515",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 40,
+   "type": "tap",
+   "key": "8d860d76bf7f3a6e",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 13,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0043",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "8d860d76bf7f3a6e",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 41,
+   "type": "tap",
+   "key": "35934c3050ecbc90",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 13,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0044",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "35934c3050ecbc90",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 42,
+   "type": "tap",
+   "key": "b25d12e03e7b00cc",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 13,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0045",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "b25d12e03e7b00cc",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 43,
+   "type": "tap",
+   "key": "3e31d156aabc6a3c",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 14,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0046",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "3e31d156aabc6a3c",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 44,
+   "type": "tap",
+   "key": "6401a1c1e3baba48",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 14,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0047",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "6401a1c1e3baba48",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 45,
+   "type": "tap",
+   "key": "83bf55584674eebd",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 14,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0048",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "83bf55584674eebd",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 46,
+   "type": "tap",
+   "key": "c343a3a2db398bf6",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 15,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0049",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c343a3a2db398bf6",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 47,
+   "type": "tap",
+   "key": "dcbcc33a67b919ff",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 15,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0050",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "dcbcc33a67b919ff",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 48,
+   "type": "tap",
+   "key": "2bb10fbc7a0b25f5",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 15,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0051",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "2bb10fbc7a0b25f5",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 49,
+   "type": "tap",
+   "key": "4fb096d4b43a27aa",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 16,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0052",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "4fb096d4b43a27aa",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 50,
+   "type": "tap",
+   "key": "f275aac2bc3923d7",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 16,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0053",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "f275aac2bc3923d7",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 51,
+   "type": "tap",
+   "key": "20237d17f81a8dde",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 16,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0054",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "20237d17f81a8dde",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 52,
+   "type": "tap",
+   "key": "f1617d89cf69c0a4",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 17,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0055",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "f1617d89cf69c0a4",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 53,
+   "type": "tap",
+   "key": "44789b3067c1c027",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 17,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0056",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "44789b3067c1c027",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 54,
+   "type": "tap",
+   "key": "04f1412f46394b73",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 17,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0057",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "04f1412f46394b73",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 55,
+   "type": "tap",
+   "key": "8bf5d480e2c06a7f",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 18,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0058",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "8bf5d480e2c06a7f",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 56,
+   "type": "tap",
+   "key": "3412d07644f8cdbe",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 18,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0059",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "3412d07644f8cdbe",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 57,
+   "type": "tap",
+   "key": "bc84d67ad6e9349f",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 18,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0060",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "bc84d67ad6e9349f",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 58,
+   "type": "tap",
+   "key": "40172637dc41da88",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 19,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0061",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "40172637dc41da88",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 59,
+   "type": "tap",
+   "key": "b39486998adc83c7",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 19,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0062",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "b39486998adc83c7",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 60,
+   "type": "tap",
+   "key": "914c65bdb2f960f3",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 19,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0063",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "914c65bdb2f960f3",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 61,
+   "type": "tap",
+   "key": "404531c95385a9d7",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 20,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0064",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "404531c95385a9d7",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 62,
+   "type": "tap",
+   "key": "e3b92fadf1ec6811",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 20,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0065",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "e3b92fadf1ec6811",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 63,
+   "type": "tap",
+   "key": "4ec7a5ec0c21d59d",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 20,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0066",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "4ec7a5ec0c21d59d",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 64,
+   "type": "tap",
+   "key": "f59aeb809eecabb2",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 21,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0067",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "f59aeb809eecabb2",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 65,
+   "type": "tap",
+   "key": "60d3ce2744bd6bf3",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 21,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0068",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "60d3ce2744bd6bf3",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 66,
+   "type": "tap",
+   "key": "975d53455b444c7c",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 21,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0069",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "975d53455b444c7c",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 67,
+   "type": "tap",
+   "key": "f2668fa6d4017646",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 22,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0070",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "f2668fa6d4017646",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 68,
+   "type": "tap",
+   "key": "4cec24c6ab462b55",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 22,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0071",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "4cec24c6ab462b55",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 69,
+   "type": "tap",
+   "key": "be5cf556a12aeeeb",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 22,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0072",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "be5cf556a12aeeeb",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 70,
+   "type": "tap",
+   "key": "cb8f301c6fa344cc",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 23,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0073",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "cb8f301c6fa344cc",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 71,
+   "type": "tap",
+   "key": "e74a971eb309798a",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 23,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0074",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "e74a971eb309798a",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 72,
+   "type": "tap",
+   "key": "8e19a3750e0d1340",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 23,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0075",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "8e19a3750e0d1340",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 73,
+   "type": "tap",
+   "key": "8eea2a045f7dd9d5",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 24,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0076",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "8eea2a045f7dd9d5",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 74,
+   "type": "tap",
+   "key": "0caf9f7db5fd9b41",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 24,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0077",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "0caf9f7db5fd9b41",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 75,
+   "type": "tap",
+   "key": "d2d004f970652566",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 24,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0078",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "d2d004f970652566",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  },
+  {
+   "n": 76,
+   "type": "tap",
+   "key": "ff1f0fefaab92559",
+   "label": "Cyc B",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 25,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0079",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "ff1f0fefaab92559",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc B",
+    "label": "Cyc B",
+    "desc": "",
+    "bounds": [
+     20,
+     120,
+     1060,
+     280
+    ]
+   }
+  },
+  {
+   "n": 77,
+   "type": "tap",
+   "key": "3d6074488ed80fee",
+   "label": "Cyc C",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 25,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0080",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "3d6074488ed80fee",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc C",
+    "label": "Cyc C",
+    "desc": "",
+    "bounds": [
+     20,
+     280,
+     1060,
+     440
+    ]
+   }
+  },
+  {
+   "n": 78,
+   "type": "tap",
+   "key": "977d0faef2a6ff4e",
+   "label": "Cyc A",
+   "ref": {
+    "c": "android.widget.ScrollView|id/list|0",
+    "n": 25,
+    "back": "up",
+    "fwd": "down"
+   },
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0081",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "977d0faef2a6ff4e",
+    "class": "android.widget.Button",
+    "resource_id": "id/row",
+    "text": "Cyc A",
+    "label": "Cyc A",
+    "desc": "",
+    "bounds": [
+     20,
+     440,
+     1060,
+     600
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

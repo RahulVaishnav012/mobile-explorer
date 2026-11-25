@@ -1,0 +1,326 @@
+[
+ {
+  "test": "T1 control: stdout/stderr/exit statuses",
+  "passed": true,
+  "statuses": [
+   "ok",
+   "nonzero_exit",
+   "nonzero_exit",
+   "nonzero_exit"
+  ],
+  "exit_codes": [
+   0,
+   7,
+   127,
+   255
+  ],
+  "elapsed": [
+   1.199,
+   0.867
+  ],
+  "seconds": 6.9,
+  "control_after": "ok"
+ },
+ {
+  "test": "T2 timeout kills remote tree (incl. setsid escapee)",
+  "passed": true,
+  "status": "timeout",
+  "elapsed_s": 5.573,
+  "exit_code": null,
+  "reap": "reap run=me-20261014T083739-80ff34fa found=7 survivors=0",
+  "remaining_markers": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "includes_setsid_escapee": true,
+  "decoy_alive": true,
+  "lock_free": true,
+  "partial_stdout": [
+   "START",
+   "SPAWNED"
+  ],
+  "ssh_exit_code": 143,
+  "seconds": 20.2,
+  "control_after": "ok"
+ },
+ {
+  "test": "T3 control after timeout",
+  "passed": true,
+  "plain": "ok",
+  "with_lock": "ok",
+  "seconds": 2.3,
+  "control_after": "ok"
+ },
+ {
+  "test": "T4 cancellation SIGTERM/SIGINT",
+  "passed": true,
+  "sigterm": {
+   "signal": "SIGTERM",
+   "exit": 130,
+   "status": "cancelled",
+   "cancel_to_exit_s": 1.5,
+   "run_id": "me-20261014T083802-11676fb2"
+  },
+  "sigint": {
+   "signal": "SIGINT",
+   "exit": 130,
+   "status": "cancelled",
+   "cancel_to_exit_s": 1.7,
+   "run_id": "me-20261014T083806-ce78357e"
+  },
+  "seconds": 8.0,
+  "control_after": "ok"
+ },
+ {
+  "test": "T5 SSH disconnect",
+  "passed": true,
+  "status": "ssh_disconnect",
+  "exit": 2,
+  "reap": "reap run=me-20261014T083810-e579bfd9 found=4 survivors=0",
+  "elapsed": 1.139,
+  "seconds": 3.7,
+  "control_after": "ok"
+ },
+ {
+  "test": "T6 runner SIGKILL: dead-man + lease",
+  "passed": true,
+  "runner_killed_at_s": 1.0,
+  "remote_alive_after_runner_kill": true,
+  "remote_gone_at_s": 12.1,
+  "expected_deadman_s": 11,
+  "lock_busy_while_leased": true,
+  "lock_taken_over_at_s": 32.4,
+  "lease_s": 30,
+  "got": "ACQUIRED_AFTER_STALE",
+  "seconds": 33.5,
+  "control_after": "ok"
+ },
+ {
+  "test": "T7 exclusive device lock",
+  "passed": true,
+  "refused": {
+   "maestro": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.1
+   },
+   "mobile_mcp": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.2
+   },
+   "appium": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.1
+   }
+  },
+  "refused_command_never_ran": true,
+  "acquired_after_release": true,
+  "seconds": 9.5,
+  "control_after": "ok"
+ },
+ {
+  "test": "T8 owned daemon/forward/tunnel cleanup only",
+  "passed": true,
+  "own_forward_removed": true,
+  "decoy_forward_remains": true,
+  "daemon_gone": true,
+  "tunnel_closed": true,
+  "events": [
+   "tunnel_closed",
+   "reap",
+   "forward_removed",
+   "lock_release"
+  ],
+  "seconds": 6.7,
+  "control_after": "ok"
+ },
+ {
+  "test": "T10 input validation",
+  "passed": true,
+  "rejected": 9,
+  "seconds": 0.2,
+  "control_after": "ok"
+ },
+ {
+  "test": "T12 exit-code classification",
+  "passed": true,
+  "unit_cases": 9,
+  "live": {
+   "exit 124": [
+    "nonzero_exit",
+    124
+   ],
+   "exit 137": [
+    "nonzero_exit",
+    137
+   ],
+   "echo hi; exit 124": [
+    "nonzero_exit",
+    124
+   ]
+  },
+  "seconds": 0.8,
+  "control_after": "ok"
+ },
+ {
+  "test": "T13 device identity: match / mismatch / no lock / metadata",
+  "passed": true,
+  "refusals": {
+   "adapter_init": "rejected",
+   "create_session_udid": "rejected",
+   "adb_forward": "rejected",
+   "own_forward": "rejected",
+   "device_shell": "rejected",
+   "add_cleanup": "rejected"
+  },
+  "remote_commands_after_mismatch": 0,
+  "mismatch_events": 6,
+  "device": {
+   "serial": "emulator-5554",
+   "engine": "appium",
+   "props": {
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.product.model": "Android SDK built for x86_64"
+   }
+  },
+  "adapter_without_lock": "rejected",
+  "cli_result_device": {
+   "serial": "emulator-5554",
+   "engine": "runner_test",
+   "props": {
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.product.model": "Android SDK built for x86_64"
+   }
+  },
+  "seconds": 4.0,
+  "control_after": "ok"
+ },
+ {
+  "test": "T14 daemon ends itself after runner SIGKILL (lease)",
+  "passed": false,
+  "failure": "assertion: ",
+  "seconds": 33.6,
+  "control_after": "ok"
+ },
+ {
+  "test": "T15 stale takeover reaps only the stale run",
+  "passed": true,
+  "stale_run": "me-20261014T083946-e91f4267",
+  "reap": "reap run=me-20261014T083946-e91f4267 found=3 survivors=0",
+  "actions": [
+   [
+    "forward",
+    "REMOVED"
+   ],
+   [
+    "device_shell",
+    "DONE"
+   ]
+  ],
+  "no_lease_daemon_alive_before_takeover": true,
+  "lease_daemon_alive_before_takeover": false,
+  "unrelated_forward_survived": true,
+  "decoy_process_survived": true,
+  "live_run_B_survived": true,
+  "takeover": "ACQUIRED_AFTER_STALE",
+  "seconds": 40.0,
+  "control_after": "ok"
+ },
+ {
+  "test": "T16 fail closed on ambiguity",
+  "passed": true,
+  "garbage_meta": "refused",
+  "foreign_device_descriptor": "refused",
+  "non_allowlisted_descriptor": "refused",
+  "reap_survivors": "failed_closed",
+  "retry_after_clean": "ACQUIRED_AFTER_STALE",
+  "fresh_lock": "busy",
+  "seconds": 9.6,
+  "control_after": "ok"
+ },
+ {
+  "test": "T18 heartbeat keeps a live lock beyond the lease",
+  "passed": true,
+  "held_for_s": 46.3,
+  "lease_s": 30,
+  "still_busy_after_lease": true,
+  "lease_remaining_s": 25,
+  "holder_process_alive": true,
+  "seconds": 46.3,
+  "control_after": "ok"
+ },
+ {
+  "test": "T9a engine failure (Appium bad driver)",
+  "passed": true,
+  "engine_error": "appium HTTP 500: {\"value\":{\"error\":\"unknown error\",\"message\":\"Could not find a driver for automationName 'NoSuchDriver' and platformName 'Android'. Have you installed a d",
+  "leftovers": {
+   "owned": 0,
+   "listening": "0",
+   "lock": "FREE"
+  },
+  "device": "emulator-5554",
+  "seconds": 19.1,
+  "control_after": "ok"
+ },
+ {
+  "test": "T9b Appium crash mid-session",
+  "passed": true,
+  "engine_error": "appium unreachable: [Errno 104] Connection reset by peer",
+  "leftovers": {
+   "owned": 0,
+   "listening": "0",
+   "lock": "FREE"
+  },
+  "system_port_forward_removed": true,
+  "foreign_forward_survived": true,
+  "ui2_server_procs_during_session": 1,
+  "ui2_server_procs_after_cleanup": 0,
+  "seconds": 17.6,
+  "control_after": "ok"
+ },
+ {
+  "test": "T9c Appium reconnect after failures",
+  "passed": true,
+  "page_source_chars": 16663,
+  "png_bytes": 102695,
+  "leftovers": {
+   "owned": 0,
+   "listening": "0",
+   "lock": "FREE"
+  },
+  "run_id": "me-20261014T084159-53240771",
+  "device": {
+   "serial": "emulator-5554",
+   "engine": "appium",
+   "props": {
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.product.model": "Android SDK built for x86_64"
+   }
+  },
+  "seconds": 34.1,
+  "control_after": "ok"
+ },
+ {
+  "test": "T11 final control + protected resources unchanged",
+  "passed": true,
+  "protected_unchanged": true,
+  "snapshot_lines": 9,
+  "seconds": 0.6,
+  "control_after": "ok"
+ },
+ {
+  "test": "decoy",
+  "decoy_survived_all_tests": true,
+  "decoy_removed": true
+ }
+]

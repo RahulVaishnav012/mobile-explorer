@@ -1,0 +1,10 @@
+# experiment 2: does closing the session reap the zombie? (2026-10-27T07:26:02-04:00)
+start True
+--- +45 s with the session open
+ 9329     1 S 16:56:35 adbd
+ 9545  9329 Z 16:57:42 [sh]
+end True True
+--- right after end
+ 9329     1 S 16:56:35 adbd
+--- +30 s after end
+ 9329     1 S 16:56:34 adbd

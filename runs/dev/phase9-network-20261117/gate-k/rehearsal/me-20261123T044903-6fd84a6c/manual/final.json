@@ -1,0 +1,59 @@
+{
+ "run_id": "me-20261123T044903-6fd84a6c",
+ "ended": "2026-11-23T04:50:34-0500",
+ "status": "completed",
+ "reason": "stop_requested",
+ "duration_s": 91,
+ "counts": {
+  "events": 0,
+  "proxy_flows": 0,
+  "decrypted_https": 0,
+  "plain_http": 0,
+  "tls_failures": 0,
+  "metadata_only_connections": 0,
+  "endpoints": 0,
+  "correlation": null
+ },
+ "proxy_restore": {
+  "status": "restored",
+  "note": null,
+  "restored_value_usability": {
+   "restored_value": "10.0.2.2:8080",
+   "reachable_from_device": "verified",
+   "basis": "device-side TCP connect to 10.0.2.2:8080: rc=0"
+  }
+ },
+ "route_restore": {
+  "status": "restored"
+ },
+ "full_capture": {
+  "enabled": true,
+  "SENSITIVE_EVIDENCE": "the protected directory holds unredacted exchanges (credentials, tokens, cookies, personal data); it is never copied into this run, its report or an export",
+  "protected_dir_on_capture_host": "/home/kali/me-protected-evidence/wtcrew-rehearsal-20261123/me-20261123T044903-6fd84a6c/s804e38a924",
+  "owner_only": true,
+  "meaning_of_complete": "the whole message as mitmproxy exposes it; not wire bytes, HTTP framing or TLS records",
+  "exchanges": 0,
+  "body_states": {},
+  "bytes_written": 0,
+  "largest_body": null,
+  "capture_incomplete": false,
+  "incomplete_reasons": {},
+  "open_at_shutdown": [],
+  "manifest_sha256": "8d583766d03b01044e352676fba9f17c5f6f5e13babd6cce20e2bcc7d1e96e1a",
+  "limits": {
+   "min_free_bytes": 10737418240,
+   "max_total_bytes": 21474836480,
+   "max_body_bytes": null,
+   "max_decoded_bytes": 1073741824,
+   "decode": true,
+   "redacted_text_max_bytes": 8388608
+  },
+  "websocket": "message payloads are counted, not stored, in full mode",
+  "summary_available": true,
+  "note": null
+ },
+ "evidence": {
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase9-network-20261117/gate-k/rehearsal/me-20261123T044903-6fd84a6c",
+  "network": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase9-network-20261117/gate-k/rehearsal/me-20261123T044903-6fd84a6c/network"
+ }
+}

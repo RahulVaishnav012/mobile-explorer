@@ -1,0 +1,287 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "e0ad6d293a6e5358"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0004"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0005"
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0006"
+  },
+  {
+   "event": "transition",
+   "id": "T0004",
+   "action": "A0007"
+  },
+  {
+   "event": "transition",
+   "id": "T0005",
+   "action": "A0008"
+  },
+  {
+   "event": "transition",
+   "id": "T0006",
+   "action": "A0009"
+  },
+  {
+   "event": "transition",
+   "id": "T0007",
+   "action": "A0010"
+  },
+  {
+   "event": "transition",
+   "id": "T0008",
+   "action": "A0011"
+  },
+  {
+   "event": "transition",
+   "id": "T0009",
+   "action": "A0012"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "c5c960c12a5a5354",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "1cce88a798aadf18",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "3fc0452a2231039e",
+   "reason": "skipped_input"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 9,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "skipped_input": 3,
+   "no_change": 9
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 2,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 7,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 0,
+  "frontier_needs_review": 0,
+  "exploration_complete": true,
+  "result_class": "complete_no_unresolved",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "e0ad6d293a6e5358": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||GET ignoring proxy",
+    "android.widget.Button||GET item",
+    "android.widget.Button||GET large",
+    "android.widget.Button||GET large gzip",
+    "android.widget.Button||GET missing",
+    "android.widget.Button||GET sensitive",
+    "android.widget.Button||HTTPS GET item",
+    "android.widget.Button||HTTPS POST item",
+    "android.widget.Button||POST item",
+    "android.widget.EditText||",
+    "android.widget.EditText||",
+    "android.widget.EditText||"
+   ],
+   "variants": {
+    "distinct_content_variants": 2,
+    "observations": 19,
+    "changed_observations": 4,
+    "first": {
+     "t": "2026-11-18T02:19:10-0500",
+     "values": {
+      "TextView#13": "POST failed: ConnectException"
+     }
+    },
+    "last": {
+     "t": "2026-11-18T02:19:51-0500",
+     "values": {
+      "TextView#13": "POST failed: ConnectException"
+     }
+    },
+    "sample": [
+     {
+      "t": "2026-11-18T02:19:10-0500",
+      "values": {
+       "TextView#13": "POST failed: ConnectException"
+      }
+     },
+     {
+      "t": "2026-11-18T02:19:12-0500",
+      "values": {
+       "TextView#13": "POST failed: ConnectException"
+      }
+     },
+     {
+      "t": "2026-11-18T02:19:47-0500",
+      "values": {
+       "TextView#13": "POST failed: ConnectException"
+      }
+     },
+     {
+      "t": "2026-11-18T02:19:51-0500",
+      "values": {
+       "TextView#13": "POST failed: ConnectException"
+      }
+     }
+    ],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [
+  {
+   "action": "A0004",
+   "state": "S0001",
+   "key": "a3ef998b1a5d3a88",
+   "label": "GET item"
+  },
+  {
+   "action": "A0006",
+   "state": "S0001",
+   "key": "2081fcab1527878d",
+   "label": "GET sensitive"
+  },
+  {
+   "action": "A0007",
+   "state": "S0001",
+   "key": "75993294c521db64",
+   "label": "GET large"
+  },
+  {
+   "action": "A0008",
+   "state": "S0001",
+   "key": "18e10371e09f4b6a",
+   "label": "GET large gzip"
+  },
+  {
+   "action": "A0009",
+   "state": "S0001",
+   "key": "e7a0261d9b1542a9",
+   "label": "GET missing"
+  },
+  {
+   "action": "A0010",
+   "state": "S0001",
+   "key": "cc0fdb4e2d728e8d",
+   "label": "HTTPS GET item"
+  },
+  {
+   "action": "A0012",
+   "state": "S0001",
+   "key": "ef221b4533df2040",
+   "label": "GET ignoring proxy"
+  }
+ ],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [],
+ "resume": null,
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "graph_exhausted",
+ "result_class": "complete_no_unresolved",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

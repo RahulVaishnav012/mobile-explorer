@@ -1,0 +1,212 @@
+[
+ {
+  "test": "O0 preflight: device ready, target installed, no locks/forwards/automation, no fixed-name collisions",
+  "passed": true,
+  "serial": "emulator-5554",
+  "foreground": "com.google.android.apps.nexuslauncher",
+  "seconds": 2.3
+ },
+ {
+  "test": "O1 doctor against the real host",
+  "passed": true,
+  "checks": {
+   "configuration": "runs_dir=/home/kali/Desktop/Mobile Exploration/runs/dev/phas",
+   "python": "3.13.12",
+   "ssh client": "/usr/bin/ssh",
+   "runner connectivity": "status=ok",
+   "android sdk / adb": "Android Debug Bridge version 1.0.41",
+   "appium engine install": "present",
+   "devices": "1 listed, 1 ready"
+  },
+  "seconds": 1.4
+ },
+ {
+  "test": "O2/O3 devices, select (auto, explicit, missing)",
+  "passed": true,
+  "ready": [
+   {
+    "serial": "emulator-5554",
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.product.model": "Android SDK built for x86_64"
+   }
+  ],
+  "seconds": 3.9
+ },
+ {
+  "test": "O4 default (uncapped) exploration of the authorized app with the test-only filter",
+  "passed": true,
+  "exit": 0,
+  "status": "completed",
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+  },
+  "states": 12,
+  "taps": 20,
+  "tapped": [
+   "XSSTEXT  XSSTEXT",
+   "FLAG ONE - LOGIN  FLAG ONE - LOGIN",
+   "",
+   "FLAG TWO - EXPORTED ACTIVITY  FLAG TWO - EXPORTED ACTIVITY",
+   "",
+   "FLAG THREE - RESOURCES  FLAG THREE - RESOURCES",
+   "",
+   "FLAG FOUR - LOGIN 2  FLAG FOUR - LOGIN 2",
+   "",
+   "FLAG FIVE - EXPORTED BROADCAST RECEIVER  FLAG FIVE - EXPORTED BROADCAST RECEIVER",
+   "FLAG SIX - LOGIN 3  FLAG SIX - LOGIN 3",
+   "",
+   "FLAG SEVEN - SQLITE  FLAG SEVEN - SQLITE",
+   "",
+   "FLAG EIGHT - AWS  FLAG EIGHT - AWS",
+   "",
+   "FLAG NINE - FIREBASE  FLAG NINE - FIREBASE",
+   "",
+   "FLAG TEN - UNICODE  FLAG TEN - UNICODE",
+   ""
+  ],
+  "skipped_by_filter": [
+   "More options",
+   "fav"
+  ],
+  "max_depth_seen": 1,
+  "note": "an exhausted eligible graph under the test filter; NOT complete application coverage (no scrolling, input, menu, settings)",
+  "run_dir": "runs/dev/phase3-followup-20261021-084512/03-live/phase1-online-rerun/test-runs/me-20261022T010948-ecdb5e26",
+  "seconds": 265.6
+ },
+ {
+  "test": "O5 explicit operator cap still works",
+  "passed": true,
+  "exit": 3,
+  "termination": "budget_actions",
+  "taps": 3,
+  "seconds": 64.3
+ },
+ {
+  "test": "O6 package not installed: refused, nothing left behind",
+  "passed": true,
+  "exit": 64,
+  "run_status": "failed",
+  "cleaned": true,
+  "seconds": 4.9
+ },
+ {
+  "test": "O7 device busy: refused without touching the lock holder",
+  "passed": true,
+  "refused_exit": 75,
+  "holder_lock_untouched": true,
+  "holder_command_alive_during_refusal": true,
+  "released_after": true,
+  "seconds": 8.4
+ },
+ {
+  "test": "O8 SIGTERM after real evidence exists: exit 130, partial results, full cleanup",
+  "passed": true,
+  "exit": 130,
+  "partial_states": 3,
+  "partial_actions": 9,
+  "counts": {
+   "states": 3,
+   "actions_attempted": 3,
+   "actions_skipped": 6,
+   "actions_in_flight_at_interruption": 1,
+   "outcomes": {
+    "skipped_destructive": 2,
+    "new_state": 2,
+    "skipped_risky": 2,
+    "skipped_input": 2,
+    "interrupted_unknown": 1
+   },
+   "backtracks": 1,
+   "restores": 1,
+   "max_depth_seen": 1,
+   "termination": {
+    "reason": "interrupted",
+    "detail": "Cancelled"
+   }
+  },
+  "in_flight_records": [
+   [
+    "A0009",
+    "interrupted_unknown"
+   ]
+  ],
+  "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase3-followup-20261021-084512/03-live/phase1-online-rerun/test-runs/me-20261022T011535-7e56bbdc",
+  "synchronized_on": "states/S0001.json + screenshot + >=2 ATTEMPTED taps in actions.jsonl",
+  "cleaned_up": true,
+  "seconds": 83.4
+ },
+ {
+  "test": "O10 configured Appium daemon lifetime reaches the live wrapper; lock/lease unaffected (controlled)",
+  "passed": true,
+  "configured_s": 20,
+  "daemon_ended_after_s": 21.9,
+  "lock_still_held": true,
+  "lease_remaining_s": 28,
+  "runner_event": {
+   "t": 1792646216.423,
+   "kind": "daemon_started",
+   "name": "appium",
+   "pid": 49925,
+   "lease_bound": true,
+   "max_s": 20
+  },
+  "cleaned_up": true,
+  "note": "validates the lifetime mechanism at a short value; multi-hour operation is NOT demonstrated",
+  "seconds": 31.5
+ },
+ {
+  "test": "O9 specific before/after state comparison",
+  "passed": true,
+  "compared": [
+   "appium_procs",
+   "backup_sha",
+   "canary",
+   "devices_ready",
+   "engines",
+   "fixed_run_dirs",
+   "forwards",
+   "helper_pkgs",
+   "listeners",
+   "locks",
+   "maestro_cfg",
+   "maestro_procs",
+   "mobilecli_procs",
+   "owned",
+   "packages_n",
+   "packages_sha",
+   "qemu",
+   "qemu_start",
+   "set:global.airplane_mode_on",
+   "set:global.animator_duration_scale",
+   "set:global.http_proxy",
+   "set:global.stay_on_while_plugged_in",
+   "set:global.transition_animation_scale",
+   "set:global.window_animation_scale",
+   "set:secure.accessibility_enabled",
+   "set:secure.default_input_method",
+   "set:secure.enabled_accessibility_services",
+   "set:secure.ui_night_mode",
+   "set:system.screen_off_timeout",
+   "target_installed",
+   "target_pkg_info",
+   "ui2_server_procs"
+  ],
+  "differences": [],
+  "app_preferences": {
+   "verdict": "verified_unchanged",
+   "before": "ok_hashes",
+   "after": "ok_hashes",
+   "files_compared": 1,
+   "created": [],
+   "modified": [],
+   "removed": [],
+   "destructive_indicator": false,
+   "webview_internal_not_compared": []
+  },
+  "note": "MEASURED: package-list hash, listed settings values (incl. ui_night_mode), emulator start time, engines, backup hash, helper packages, protected resources. App preferences: see app_preferences; 'unverified' = not inspectable, nothing claimed; created/modified files are app-side effects of operating the app, disclosed not failed; only removal of a pre-existing file fails. This is NOT a claim that all app data is unchanged.",
+  "seconds": 1.3
+ }
+]

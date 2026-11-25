@@ -1,0 +1,73 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261116T021003-1047d147",
+ "package": "me.fixture.authlab",
+ "mode": "agent_led",
+ "updated": "2026-11-16T02:13:43-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 8,
+ "decisions": 7,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": {
+  "reason": "Current password works; logged out; timeout 600 s unchanged; stopping",
+  "evidence": [
+   "S0001",
+   "S0003"
+  ],
+  "at": "2026-11-16T02:13:43-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Current password works; logged out; timeout 600 s unchanged; stopping",
+  "evidence": [
+   "S0001",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.authlab.login-new-password.json",
+  "target": "me.fixture.authlab",
+  "deny_pattern": "",
+  "dialog_actions": null,
+  "control_actions": null,
+  "auth_flow": [
+   {
+    "id": "authlab-login-new-password",
+    "account": "acct-fixture-1",
+    "serial": "emulator-5554",
+    "fields": [
+     "email",
+     "password"
+    ],
+    "controls": [
+     {
+      "kind": "submit",
+      "label": "Login",
+      "max_taps": 1,
+      "screen_desc": null,
+      "screen_texts": []
+     },
+     {
+      "kind": "logout",
+      "label": "Logout",
+      "max_taps": 1,
+      "screen_desc": null,
+      "screen_texts": [
+       "Signed in"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

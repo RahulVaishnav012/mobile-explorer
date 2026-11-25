@@ -1,0 +1,39 @@
+{
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true
+ },
+ "auth_state_before": {
+  "state": "anonymous",
+  "evidence_texts": [
+   "Signed out"
+  ]
+ },
+ "auth_state_after": {
+  "state": "expired",
+  "evidence_texts": [
+   "Session expired. Please log in again.",
+   "Signed out"
+  ]
+ },
+ "expect_texts": [
+  "Session expired. Please log in again.",
+  "Signed out"
+ ],
+ "expect_absent": [
+  "AuthLab my bookings"
+ ],
+ "preconditions": [
+  "the account exists",
+  "signed out",
+  "session timeout configured to 30 seconds (Settings), more than 30 seconds pass after login before the gated screen is requested"
+ ],
+ "secret_env": [
+  "ME_FIX_EMAIL",
+  "ME_FIX_PW",
+  "ME_FIX_PW2",
+  "ME_FIX_PW_WRONG",
+  "ME_FIX_RESET_CODE"
+ ],
+ "notes": "the elapsed time between the login step and the gated request is in seconds_since_previous_step of the last step"
+}

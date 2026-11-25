@@ -1,0 +1,227 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "23b8c2f131771f12",
+ "fingerprint": "23b8c2f131771f12",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "23b8c2f131771f12"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Alpha",
+   "label": "Alpha",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "1c88c0bf11"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Beta",
+   "label": "Beta",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "8c1959e916"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "id/list",
+   "text": "",
+   "label": "Row 01 Row 02 Row 03 Row 04",
+   "desc": "",
+   "bounds": [
+    0,
+    380,
+    1080,
+    1060
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "a155adbaf9"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0004",
+  "C0005",
+  "C0009"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "4b128a57feeef8a1",
+  "l2": "3b33d80f20f12848",
+  "l3": "15ba2e9f80f1f57b",
+  "content_outside": "9ca5fdf61d7368f0",
+  "viewport": "45d68c9c1f7793fe",
+  "order": "b8f7857b2524d893",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "320b07f67dce2147",
+   "containers": 1,
+   "viewport_items": 4
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|id/list|0",
+   "axis": "vertical",
+   "stop": "partially_scrolled",
+   "resolved": false,
+   "viewports": 2,
+   "gestures": 1,
+   "stall_k": null,
+   "end_reported": {
+    "down": false
+   },
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 8,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "Alpha",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Alpha",
+    "label": "Alpha",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   },
+   "base": "c112256fc99f5075",
+   "abs": null,
+   "seen": 5
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "d0c07e72c2eafd01",
+   "label": "Beta",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0004",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "d0c07e72c2eafd01",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Beta",
+    "label": "Beta",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   },
+   "base": "d0c07e72c2eafd01",
+   "abs": null,
+   "seen": 5
+  }
+ ],
+ "arrival": "observed_without_a_recorded_action",
+ "path": []
+}

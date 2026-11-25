@@ -1,0 +1,201 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-13T05:12:21-0500",
+ "run_id": "me-20261113T050830-378c27be",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "completed",
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Expiry observed and the timeout restored to 600 seconds; ending the session",
+  "evidence": [
+   "S0004",
+   "S0001",
+   "S0002"
+  ]
+ },
+ "result_class": "partial_unresolved_or_blocked",
+ "completeness": "partial",
+ "application": {
+  "package": "me.fixture.authlab",
+  "launch_activity": "me.fixture.authlab.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "android_release": "10",
+  "sdk_level": "29",
+  "model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-13T05:08:31-0500",
+  "finished_at": "2026-11-13T05:12:21-0500",
+  "duration_s": 230
+ },
+ "numbers": {
+  "states_discovered": 4,
+  "transitions_attempted": 9,
+  "transitions_completed": 8,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {
+  "new_state": 3,
+  "no_change": 2,
+  "known_state": 3,
+  "input_unverified": 1
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 16,
+  "open_frontier_by_status": {
+   "pending": 16
+  },
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": true
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "<value of the field 'input-email' not shown: an account value was typed>",
+    "<value of the field 'input-password' not shown: an account value was typed>",
+    "Login",
+    "Sign up",
+    "Forgot password",
+    "My bookings"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "Timeout 30 seconds",
+    "Timeout 120 seconds",
+    "Timeout 600 seconds",
+    "Start over",
+    "Forget test account",
+    "Back"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0004",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "<value of the field 'input-email' not shown: an account value was typed>",
+    "<value of the field 'input-password' not shown: an account value was typed>",
+    "Login",
+    "Sign up",
+    "Forgot password",
+    "My bookings"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 2,
+   "parent": "S0003",
+   "via_action": "A0006",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0004.png",
+   "state_file": "states/S0004.json",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": [
+    "My bookings",
+    "Logout",
+    "Settings"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 38,
+  "device-logcat.txt": 58378,
+  "events.jsonl": 4370
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "16 candidate action(s) were left open: pending.",
+  "Account values were typed by reference during this run (accounts: acct-fixture-1). The screens showed them where the app does not mask them, so the raw screenshots, hierarchy and state files of this run are sensitive: share a redacted `workflow export`, not this run.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 10,
+  "images_acknowledged": 9,
+  "summary": {
+   "termination": {
+    "reason": "agent_stop",
+    "detail": "Expiry observed and the timeout restored to 600 seconds; ending the session",
+    "evidence": [
+     "S0004",
+     "S0001",
+     "S0002"
+    ]
+   },
+   "result_class": "partial_unresolved_or_blocked",
+   "exploration_complete": false,
+   "states": 4,
+   "decisions": 10,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 16,
+   "unresolved_coverage": 0,
+   "resumable": false,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

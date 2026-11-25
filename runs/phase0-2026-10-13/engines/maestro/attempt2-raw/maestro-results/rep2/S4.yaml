@@ -1,0 +1,13 @@
+appId: b3nac.injuredandroid
+---
+- launchApp:
+    stopApp: false
+- assertVisible: "InjuredAndroid"
+- tapOn: "FLAG ONE - LOGIN"
+- tapOn: "Enter flag"
+- inputText: "me-test-123"
+- assertVisible: "me-test-123"
+- takeScreenshot: S4-typed
+- hideKeyboard
+- back
+- assertVisible: "InjuredAndroid"

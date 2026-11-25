@@ -1,0 +1,61 @@
+@@wm_help
+  set-user-rotation [free|lock] [-d DISPLAY_ID] [rotation]
+    Set user rotation mode and user rotation.
+  set-fix-to-user-rotation [-d DISPLAY_ID] [enabled|disabled]
+    Enable or disable rotating display for app requested orientation.
+@@settings
+system accelerometer_rotation=1
+system user_rotation=0
+system hide_rotation_lock_toggle_for_accessibility=0
+global fixed_to_user_rotation=null
+@@policy
+@@displays
+  mDeferredRotationPauseCount=0
+             mFillsParent=true mOrientation=5
+    mDisplayInfo=DisplayInfo{"Built-in Screen, displayId 0", uniqueId "local:0", app 1080 x 2028, real 1080 x 2160, largest app 2028 x 1962, smallest app 1080 x 1014, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2160, fps=60.000004}], colorMode 0, supportedColorModes [0], hdrCapabilities android.view.Display$HdrCapabilities@40f16308, rotation 0, density 440 (440.0 x 440.0) dpi, layerStack 0, appVsyncOff 1000000, presDeadline 16666666, type BUILT_IN, address {port=0}, state ON, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, removeMode 0}
+  DisplayRotation
+    mCurrentAppOrientation=SCREEN_ORIENTATION_NOSENSOR
+    mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
+    mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
+    mSupportAutoRotation=true
+    WindowOrientationListener
+      mCurrentRotation=ROTATION_0
+        mProposedRotation=0
+        mPredictedRotation=0
+    mCarDockRotation=-1 mDeskDockRotation=-1
+    mUserRotationMode=USER_ROTATION_FREE mUserRotation=ROTATION_0 mAllowAllRotations=false
+    mDemoHdmiRotation=ROTATION_90 mDemoHdmiRotationLock=false mUndockedHdmiRotation=-1
+    mLidOpenRotation=-1
+    mFixedToUserRotation=false
+@@display
+  mViewports=[DisplayViewport{type=INTERNAL, valid=true, displayId=0, uniqueId='local:0', physicalPort=0, orientation=0, logicalFrame=Rect(0, 0 - 1080, 2160), physicalFrame=Rect(0, 0 - 1080, 2160), deviceWidth=1080, deviceHeight=2160}]
+  DisplayDeviceInfo{"Built-in Screen": uniqueId="local:0", 1080 x 2160, modeId 1, defaultModeId 1, supportedModes [{id=1, width=1080, height=2160, fps=60.000004}], colorMode 0, supportedColorModes [0], HdrCapabilities android.view.Display$HdrCapabilities@40f16
+    mCurrentOrientation=0
+    mDisplayInfos=
+      PhysicalDisplayInfo{1080 x 2160, 60.000004 fps, density 2.75, 440.0 x 440.0 dpi, secure true, appVsyncOffset 1000000, bufferDeadline 16666666}
+    mBaseDisplayInfo=DisplayInfo{"Built-in Screen, displayId 0", uniqueId "local:0", app 1080 x 2160, real 1080 x 2160, largest app 1080 x 2160, smallest app 1080 x 2160, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2160, fps=60.000004}], colorMode 
+    mOverrideDisplayInfo=DisplayInfo{"Built-in Screen, displayId 0", uniqueId "local:0", app 1080 x 2028, real 1080 x 2160, largest app 2028 x 1962, smallest app 1080 x 1014, mode 1, defaultMode 1, modes [{id=1, width=1080, height=2160, fps=60.000004}], colorM
+@@activity_orientation
+@@manifest_orientation
+      E: application (line=68)
+        A: http://schemas.android.com/apk/res/android:supportsRtl(0x010103af)=true
+          E: activity (line=92)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.wdiodemoapp.MainActivity" (Raw: "com.wdiodemoapp.MainActivity")
+            A: http://schemas.android.com/apk/res/android:screenOrientation(0x0101001e)=1
+            A: http://schemas.android.com/apk/res/android:configChanges(0x0101001f)=0x00000fb0
+          E: activity (line=168)
+            A: http://schemas.android.com/apk/res/android:screenOrientation(0x0101001e)=1
+          E: activity (line=199)
+@@getprop_rotation
+@@sensors
+0000000000) Goldfish 3-axis Accelerometer | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+0x00000003) Goldfish Orientation sensor | The Android Open Source Project | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+@@foreground
+    mResumedActivity: ActivityRecord{14a361 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t421}
+@@end

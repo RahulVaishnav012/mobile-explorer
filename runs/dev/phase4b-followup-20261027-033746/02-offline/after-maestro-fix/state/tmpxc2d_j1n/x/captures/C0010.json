@@ -1,0 +1,145 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0010",
+ "ts": "2026-10-27T07:46:49-0400",
+ "source": "simulated",
+ "device": {
+  "model": "simulated",
+  "android_release": "n/a",
+  "sdk": "n/a",
+  "abi": "n/a",
+  "engine": "simulated"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2",
+   "partial_window"
+  ],
+  "bounds": [
+   150,
+   700,
+   930,
+   1200
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 3,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "id/alertTitle",
+   "text": "Are you sure?",
+   "desc": "",
+   "bounds": [
+    200,
+    800,
+    880,
+    900
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "95156229a2"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "desc": "",
+   "bounds": [
+    200,
+    1000,
+    500,
+    1100
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "c005ead78b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "desc": "",
+   "bounds": [
+    520,
+    1000,
+    880,
+    1100
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6d2980efd4"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "34f876b81b65e4b0",
+  "l2": "216b6a2b1d20a648",
+  "l3": "4955c436f5c36317",
+  "content_outside": "5c9893c2db946d59",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "af4a97a7a80d5a41",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0010.png",
+   "sha256": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+   "bytes": 70
+  },
+  "hierarchy": {
+   "path": "captures/C0010.xml",
+   "sha256": "c34c3bb3292e302ff1ba8fd122c8f3eb1fcbc3490ad5f556da1b5e0790064e0a",
+   "bytes": 1542
+  }
+ },
+ "note": null
+}

@@ -1,0 +1,137 @@
+{
+ "schema": "me.state/2",
+ "id": "S0003",
+ "family": "df5745add55e755d",
+ "fingerprint": "df5745add55e755d",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "df5745add55e755d"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 2,
+ "parent": "S0002",
+ "via_action": "A0003",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_orders",
+   "text": "My orders",
+   "label": "My orders",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "55e33805ca"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_logout",
+   "text": "Logout",
+   "label": "Logout",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "d0389ff712"
+  }
+ ],
+ "captures": [
+  "C0004"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "790804cf4b83de67",
+  "l2": "02e783cce86559af",
+  "l3": "16dcc343b8b620bb",
+  "content_outside": "b10fa89c76abede9",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "e0ae7db0bcb736c3",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0003.png",
+ "hierarchy": "hierarchy/S0003.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 1,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "arrival": "action",
+ "path": [
+  {
+   "type": "input",
+   "key": "aba618fa5e866268",
+   "ref": null,
+   "to_family": "a83edc3ca6b3a300",
+   "from_state": "S0001",
+   "from_family": "1ed4a9a05043dba0"
+  },
+  {
+   "type": "tap",
+   "key": "7618dda5bc536660",
+   "ref": null,
+   "to_family": "df5745add55e755d",
+   "from_state": "S0002",
+   "from_family": "a83edc3ca6b3a300"
+  }
+ ]
+}

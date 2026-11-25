@@ -1,0 +1,72 @@
+{
+ "schema": "me.prompt-inspection/1",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "created_at_epoch": 1793877551.7323077,
+ "created_at": "2026-11-05T06:19:11-0500",
+ "prompt_present": true,
+ "prompt": {
+  "is_permission_dialog": true,
+  "message": "Allow wdiodemoapp to take pictures and record video?",
+  "category": "camera",
+  "page_total": null,
+  "buttons": [
+   {
+    "choice": "allow",
+    "id": "permission_allow_button",
+    "text": "Allow",
+    "bounds": [
+     72,
+     1069,
+     1008,
+     1223
+    ],
+    "center": [
+     540,
+     1146
+    ],
+    "clickable": true
+   },
+   {
+    "choice": "deny",
+    "id": "permission_deny_button",
+    "text": "Deny",
+    "bounds": [
+     72,
+     1226,
+     1008,
+     1380
+    ],
+    "center": [
+     540,
+     1303
+    ],
+    "clickable": true
+   }
+  ],
+  "other_buttons": [],
+  "message_nodes": 1,
+  "problems": []
+ },
+ "requesting": {
+  "launched_from": [
+   "com.wdiodemoapp"
+  ],
+  "resumed": {
+   "package": "com.google.android.permissioncontroller",
+   "activity": "com.android.packageinstaller.permission.ui.GrantPermissionsActivity"
+  }
+ },
+ "scope_notes": [
+  "The prompt facts come from one UI dump and the dumpsys record of the activity that launched the permission screen; they are not a guarantee about other windows.",
+  "The code is only in the image banner; this file keeps a salted hash of it. Open the image and pass the banner code to `permission-prompt --seen`."
+ ],
+ "evidence": {
+  "hierarchy": "device/prompt/inspect.xml",
+  "screenshot": "device/prompt/inspect.png"
+ },
+ "view": "views/P0001.jpg",
+ "nonce": "66962877bf71baa3",
+ "code_sha256": "739261741981980f403285830cd8ab951e44a5c9680842662e31336d92ee5bc9",
+ "fingerprint": "ea3821e3a6380e6976d38dd6f2bea9f6ea1b6db8f7f8869c608f0b6721e1eded"
+}

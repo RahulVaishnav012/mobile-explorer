@@ -1,0 +1,127 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0010",
+ "ts": "2026-10-23T04:27:34-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "mobilemcp"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2160
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "partial_window",
+  "marking": "inferred",
+  "confidence": "none",
+  "signals": [
+   "partial_window"
+  ],
+  "bounds": [
+   44,
+   1761,
+   1036,
+   1984
+  ],
+  "basis": "partial-size sole window: partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "other_packages": [
+  "com.android.systemui"
+ ],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 2,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "me.fixture.statelab:id/sheet_title",
+   "text": "Fixture bottom sheet",
+   "desc": "",
+   "bounds": [
+    44,
+    1761,
+    1036,
+    1852
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "54a63bde10"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/sheet_close",
+   "text": "Close sheet",
+   "desc": "",
+   "bounds": [
+    44,
+    1852,
+    1036,
+    1984
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6d53c3d964"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "0a12f533bffb7d08",
+  "l2": "fcaa48fa4b3a36d9",
+  "l3": "cb079a2a7969fe12",
+  "content_outside": "6825601ec5fdd6ea",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "partial_window",
+   "keyboard": "hidden",
+   "structure": "72028d1073650e56",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0010.png",
+   "sha256": "4afb237cd64fcc1d062668c98241f585ed56d84722105e446369b956e6a2a6c1",
+   "bytes": 21881
+  },
+  "hierarchy": {
+   "path": "captures/C0010.xml",
+   "sha256": "2e12b8dc73b09aa5e189b48a1693b49eb1f0765b3f03eee29eadaf4a4d18de6a",
+   "bytes": 17666
+  }
+ },
+ "note": null
+}

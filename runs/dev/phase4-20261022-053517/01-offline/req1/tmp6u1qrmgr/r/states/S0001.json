@@ -1,0 +1,324 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "44f9248c73b9d21e",
+ "fingerprint": "44f9248c73b9d21e",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "44f9248c73b9d21e"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Dead end",
+   "label": "Dead end",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "2ea03fa1c3"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/noop",
+   "text": "Nothing",
+   "label": "Nothing",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "4fc8f731d9"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn",
+   "text": "Loop",
+   "label": "Loop",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c32110b840"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/twin",
+   "text": "Twin one",
+   "label": "Twin one",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "de1a80f6eb"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/twin",
+   "text": "Twin two",
+   "label": "Twin two",
+   "desc": "",
+   "bounds": [
+    100,
+    660,
+    980,
+    780
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c8ecbf64d5"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0003",
+  "C0004",
+  "C0006",
+  "C0007",
+  "C0009"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "3066de4e63bb5a11",
+  "l2": "38113a7a0372e79d",
+  "l3": "3655b7eceafd19dd",
+  "content_outside": "6a1be5fdab0ca08d",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "feba02a77759c9f2",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 28,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "label": "Dead end",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "c112256fc99f5075",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Dead end",
+    "label": "Dead end",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "8afe5af749e017e2",
+   "label": "Nothing",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "ineffective: the screen did not change",
+   "aid": "A0003",
+   "to": null,
+   "effect": "none",
+   "el": {
+    "key": "8afe5af749e017e2",
+    "class": "android.widget.Button",
+    "resource_id": "id/noop",
+    "text": "Nothing",
+    "label": "Nothing",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "d0c07e72c2eafd01",
+   "label": "Loop",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0004",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "d0c07e72c2eafd01",
+    "class": "android.widget.Button",
+    "resource_id": "id/btn",
+    "text": "Loop",
+    "label": "Loop",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "e3587cd4f9a0ca40",
+   "label": "Twin one",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0007",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "e3587cd4f9a0ca40",
+    "class": "android.widget.Button",
+    "resource_id": "id/twin",
+    "text": "Twin one",
+    "label": "Twin one",
+    "desc": "",
+    "bounds": [
+     100,
+     520,
+     980,
+     640
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "2b700d4a605cfbf8",
+   "label": "Twin two",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0009",
+   "to": "S0004",
+   "effect": "navigation",
+   "el": {
+    "key": "2b700d4a605cfbf8",
+    "class": "android.widget.Button",
+    "resource_id": "id/twin",
+    "text": "Twin two",
+    "label": "Twin two",
+    "desc": "",
+    "bounds": [
+     100,
+     660,
+     980,
+     780
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

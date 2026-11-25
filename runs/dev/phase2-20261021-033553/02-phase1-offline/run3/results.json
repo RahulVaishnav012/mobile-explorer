@@ -1,0 +1,471 @@
+[
+ {
+  "test": "T1 skill structure and SKILL.md",
+  "passed": true,
+  "skill_md_lines": 59,
+  "scripts": [
+   "engine_appium.py",
+   "me.py",
+   "me_config.py",
+   "me_engine.py",
+   "me_explorer.py",
+   "me_lifecycle.py",
+   "me_run.py",
+   "me_runner.py",
+   "me_sim.py",
+   "ui_appium.py"
+  ],
+  "seconds": 0.0
+ },
+ {
+  "test": "T2 syntax, imports, no hardcoded device/host values",
+  "passed": true,
+  "modules_imported": 9,
+  "hardcoded_value_hits": 0,
+  "seconds": 1.5
+ },
+ {
+  "test": "T3 promoted adapter byte-identical; runner differs from Phase 0 only in REAP",
+  "passed": true,
+  "engine_appium": "byte-identical to Phase 0",
+  "me_runner": "differs from Phase 0 only in the REAP script",
+  "baseline_sha256": "35c4735c55a3f68041cb333d14eb0526ca24e491d61e40f052b44a7ce88d9f37",
+  "current_sha256": "23bf1ee1c3d01e0bfb4ede4e207d2c3a6ebebdc74605e14ffe3cb19d3f2f53ce",
+  "seconds": 0.0
+ },
+ {
+  "test": "T4 configuration validation and precedence",
+  "passed": true,
+  "invalid_cases_rejected": 10,
+  "precedence": "cli > env > file > default",
+  "seconds": 0.0
+ },
+ {
+  "test": "T5 CLI configuration/authorization errors",
+  "passed": true,
+  "doctor_no_config": 64,
+  "bad_alias": 64,
+  "no_authorization": 64,
+  "bad_package": 64,
+  "bad_budget": 64,
+  "bad_regex": 64,
+  "runs_dir_in_skill": 64,
+  "missing_config_file": 64,
+  "doctor_skip_remote": 0,
+  "seconds": 1.0
+ },
+ {
+  "test": "T6 unavailable runner behaviour",
+  "passed": true,
+  "doctor": {
+   "exit": 69,
+   "seconds": 0.3,
+   "code": "runner_unavailable"
+  },
+  "devices": {
+   "exit": 69,
+   "seconds": 0.4,
+   "code": "runner_unavailable"
+  },
+  "select": {
+   "exit": 69,
+   "seconds": 0.3,
+   "code": "runner_unavailable"
+  },
+  "explore": {
+   "exit": 69,
+   "run_status": "failed",
+   "error": "runner_unavailable"
+  },
+  "seconds": 1.5
+ },
+ {
+  "test": "T7 device discovery/selection logic (no hardcoded device)",
+  "passed": true,
+  "cases": "parse(2) + choose(9)",
+  "seconds": 0.0
+ },
+ {
+  "test": "T8 adapter identity enforcement (stub scope)",
+  "passed": true,
+  "no_lock": "rejected",
+  "init_mismatch": "rejected",
+  "ui_init_mismatch": "rejected",
+  "session_udid_mismatch": "rejected before any HTTP call",
+  "adb_forward": "rejected",
+  "own_forward": "rejected",
+  "device_shell": "rejected",
+  "seconds": 0.0
+ },
+ {
+  "test": "T9 promoted lock scripts (local temp HOME)",
+  "passed": true,
+  "competing_engine": "BUSY",
+  "heartbeat": "renewed",
+  "heartbeat_not_owner": "LOST",
+  "stale": "reported, not taken",
+  "takeover_wrong_owner": "refused",
+  "takeover_matching": "ok",
+  "takeover_live_lock": "refused",
+  "ambiguous": "fail closed",
+  "seconds": 1.4
+ },
+ {
+  "test": "T10 promoted reap + daemon layers (local)",
+  "passed": true,
+  "reap": "reap run=me-20260101T000010-bbbbbbb1 found=3 survivors=0 passes=1",
+  "max_lifetime_layer_s": 5.0,
+  "lease_layer_s": 9.1,
+  "seconds": 18.6
+ },
+ {
+  "test": "T11 hierarchy parser and fingerprint",
+  "passed": true,
+  "ok": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "T12 DFS demonstration on simulated app",
+  "passed": true,
+  "discovery_order": [
+   ".Home",
+   ".Alpha",
+   ".AlphaOne",
+   ".AlphaLeaf",
+   ".AlphaTwo",
+   ".Beta",
+   ".BetaOne",
+   ".Gamma",
+   ".G2"
+  ],
+  "bfs_order": [
+   ".Home",
+   ".Alpha",
+   ".Beta",
+   ".Gamma",
+   ".AlphaOne",
+   ".AlphaTwo",
+   ".BetaOne",
+   ".G2",
+   ".AlphaLeaf"
+  ],
+  "descend_depths": [
+   0,
+   1,
+   2,
+   3,
+   2,
+   1,
+   2,
+   1,
+   2
+  ],
+  "backtracks": 8,
+  "outcomes": {
+   "new_state": 8,
+   "known_state": 2,
+   "skipped_destructive": 1,
+   "skipped_risky": 1,
+   "skipped_input": 1,
+   "left_app": 1,
+   "failed": 1
+  },
+  "run_dir": "runs/dev/phase2-20261021-033553/02-phase1-offline/run3/test-runs/dfs-demo/me-20261021T035110-43fb1174",
+  "seconds": 0.3
+ },
+ {
+  "test": "T13 DFS safety: never-tapped actions, no blind retry",
+  "passed": true,
+  "taps": 12,
+  "flaky_taps": 1,
+  "risky_allowed_taps_send_report": true,
+  "seconds": 0.1
+ },
+ {
+  "test": "T14 budgets and depth limits",
+  "passed": true,
+  "max_actions": 3,
+  "max_states": 3,
+  "max_depth": 0,
+  "linear_reaches_bottom": 3,
+  "linear_depth_limit": 2,
+  "max_seconds": 3,
+  "seconds": 1.0
+ },
+ {
+  "test": "T15 recovery: replay and recovery_failed",
+  "passed": true,
+  "replay_used": [
+   "back",
+   "back+activate",
+   "none",
+   "replay"
+  ],
+  "recovery_failed": {
+   "exit": 3,
+   "states_saved": 4
+  },
+  "seconds": 0.3
+ },
+ {
+  "test": "T16 failure reporting and interruption",
+  "passed": true,
+  "engine_failure": 70,
+  "interrupt": {
+   "exit": 130,
+   "partial_states": 4,
+   "partial_actions": 4
+  },
+  "seconds": 1.9
+ },
+ {
+  "test": "T17 run output outside the skill, schemas, distinct runs",
+  "passed": true,
+  "runs": [
+   "me-20261021T035113-0e6a73d2",
+   "me-20261021T035114-e7902b87"
+  ],
+  "states": 9,
+  "files": {
+   "png": 9,
+   "xml": 9,
+   "state_json": 9
+  },
+  "seconds": 0.3
+ },
+ {
+  "test": "T18 Phase 0 code and evidence preserved",
+  "passed": true,
+  "phase0_files_compared": 471,
+  "identical": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "T19 labels of text-less elements and the destructive-label policy (live-run regression)",
+  "passed": true,
+  "menu_labels": [
+   "Settings",
+   "Contact"
+  ],
+  "tapped_candidates": [
+   "Dark Mode",
+   "Open item"
+  ],
+  "skipped": {
+   "CLEAR FLAGS": "skipped_destructive",
+   "Clear all data": "skipped_destructive",
+   "Delete account": "skipped_destructive",
+   "Submit": "skipped_risky"
+  },
+  "seconds": 0.0
+ },
+ {
+  "test": "T20 no default exploration caps",
+  "passed": true,
+  "cli_budget": {
+   "max_depth": null,
+   "max_actions": null,
+   "max_states": null,
+   "max_seconds": null
+  },
+  "chain": {
+   "states": 76,
+   "actions_attempted": 75,
+   "actions_skipped": 0,
+   "actions_in_flight_at_interruption": 0,
+   "outcomes": {
+    "new_state": 75
+   },
+   "backtracks": 75,
+   "restores": 75,
+   "max_depth_seen": 75,
+   "termination": {
+    "reason": "completed",
+    "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+   }
+  },
+  "simulated_elapsed_over_old_limit": true,
+  "seconds": 0.6
+ },
+ {
+  "test": "T21 destructive descriptions and labels never reach tap",
+  "passed": true,
+  "allow_risky_variants": 2,
+  "actual_taps": [
+   "Clearance info"
+  ],
+  "destructive_taps": 0,
+  "seconds": 0.0
+ },
+ {
+  "test": "T22 Appium ports and daemon lifetime reach the adapter (observed at the real call site)",
+  "passed": true,
+  "config_defaults": [
+   4733,
+   14733,
+   8211,
+   86400
+  ],
+  "observed_at_call_site": {
+   "serial": "SER-Z",
+   "ports": [
+    5733,
+    15733,
+    9211
+   ],
+   "daemon": 7200
+  },
+  "seconds": 0.0
+ },
+ {
+  "test": "T23 Appium daemon lifetime: explicit, lease-bound, wrapper removed, runner range enforced",
+  "passed": true,
+  "promoted_default_max_s": 1800,
+  "skill_default_max_s": 86400,
+  "runner_accepts": "10..86400",
+  "wrapper_removed_after_call_and_on_failure": true,
+  "still_in_effect": "lock/heartbeat, lease-bound termination, ownership reaping, command timeouts (promoted files byte-identical, T3)",
+  "seconds": 0.0
+ },
+ {
+  "test": "T24 archived real hierarchies: menu identity (no navigation) and live filter",
+  "passed": true,
+  "menu_labels": [
+   "Settings",
+   "Contact"
+  ],
+  "contact_opened": false,
+  "main_screen_candidates": 11,
+  "main_screen_excluded": [
+   "More options",
+   "fav"
+  ],
+  "settings_screen_candidates": 0,
+  "seconds": 0.0
+ },
+ {
+  "test": "T25 replay spy on archived hierarchies: CLEAR FLAGS never tapped, allow_risky, live filter",
+  "passed": true,
+  "default_policy": {
+   "clear_flags_tapped": false,
+   "dark_mode_switch_tapped": false,
+   "settings_screen_reached": true,
+   "dark_mode_skip_reason": "skipped_state_change",
+   "taps": 16
+  },
+  "allow_risky": {
+   "clear_flags_tapped": false
+  },
+  "live_filter": {
+   "taps": [
+    "FLAG EIGHT - AWS",
+    "FLAG FIVE - EXPORTED BROADCAST RECEIVER",
+    "FLAG FOUR - LOGIN 2",
+    "FLAG NINE - FIREBASE",
+    "FLAG ONE - LOGIN",
+    "FLAG SEVEN - SQLITE",
+    "FLAG SIX - LOGIN 3",
+    "FLAG TEN - UNICODE",
+    "FLAG THREE - RESOURCES",
+    "FLAG TWO - EXPORTED ACTIVITY",
+    "XSSTEXT"
+   ],
+   "states_reached": [
+    "MAIN"
+   ],
+   "settings_screen_reached": false
+  },
+  "seconds": 0.1
+ },
+ {
+  "test": "T26 destructive content description hidden by harmless text is never tapped",
+  "passed": true,
+  "never_tapped": true,
+  "with_allow_risky": true,
+  "seconds": 0.1
+ },
+ {
+  "test": "T27 live-suite safety helpers: evidence sync, ownership cleanup, preflight, static review, compare",
+  "passed": true,
+  "evidence_ready": "waits for 2 attempted taps; ignores skipped lines and partial lines",
+  "emergency_cleanup": "reap by run id, then lock release for that run id; malformed ids refused",
+  "preflight": "clean passes; 13 ambiguity/collision cases each block",
+  "online_suite_static_review": {
+   "explore_invocations": 4,
+   "all_use_live_filter": true,
+   "timed_sleep_before_sigterm": false
+  },
+  "compare": "ignores only foreground and WebView-internal prefs; detects app prefs, settings and package-list changes",
+  "prefs_verdict": "verified/changed/unverified; failed or empty probes are never 'unchanged'",
+  "seconds": 0.0
+ },
+ {
+  "test": "T29 toggle/settings policy from Android metadata (archived Settings + synthetic cases)",
+  "passed": true,
+  "archived_dark_mode_toggle": true,
+  "archived_clear_flags_toggle": false,
+  "cases_skipped": [
+   "checkbox",
+   "clickable row holding a switch",
+   "custom class marked checkable",
+   "material switch",
+   "radio",
+   "switch class",
+   "switchcompat",
+   "togglebutton"
+  ],
+  "plain_button_still_candidate": true,
+  "limitation": "spinners, seek bars, custom views that change state without Android toggle metadata are not distinguishable; keyword and metadata heuristics do not prove every eligible action safe",
+  "seconds": 0.0
+ },
+ {
+  "test": "T30 interruption leaves manifest, traversal, actions and CLI summary consistent",
+  "passed": true,
+  "tap-in-flight": {
+   "attempts": 3,
+   "skips": 0,
+   "last_outcome": "interrupted_unknown",
+   "traversal_counts_equal_summary": true
+  },
+  "between-actions-backtrack": {
+   "attempts": 3,
+   "skips": 0,
+   "last_outcome": "new_state",
+   "traversal_counts_equal_summary": true
+  },
+  "pre_tap": "recorded as interrupted_before_tap",
+  "outcome_known_restore_cut_short": "keeps the observed outcome, marks the restore as unfinished",
+  "cli": {
+   "exit": 130,
+   "counts": {
+    "states": 3,
+    "actions_attempted": 3,
+    "actions_skipped": 0,
+    "actions_in_flight_at_interruption": 1,
+    "outcomes": {
+     "new_state": 2,
+     "interrupted_unknown": 1
+    },
+    "backtracks": 0,
+    "restores": 0,
+    "max_depth_seen": 2,
+    "termination": {
+     "reason": "interrupted",
+     "detail": "Cancelled"
+    }
+   }
+  },
+  "seconds": 0.9
+ },
+ {
+  "test": "T28 REAP removes a child forked after its first scan (T9a root cause; pre-change defect reproduced)",
+  "passed": true,
+  "pre_change_reap": {
+   "reported": "reap run=me-20260101T000020-cccccccc found=2 survivors=0",
+   "orphan_pids_alive": 1
+  },
+  "corrected_reap": "reap run=me-20260101T000021-dddddddd found=3 survivors=0 passes=2",
+  "others_untouched": true,
+  "seconds": 17.2
+ }
+]

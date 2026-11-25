@@ -1,0 +1,74 @@
+{
+ "mode": "proxy",
+ "capture_host": "execution",
+ "proxy": {
+  "confdir": "$HOME/me-engines/mitmproxy-conf",
+  "mitmdump": "$HOME/me-engines/mitmproxy/bin/mitmdump",
+  "port": 18090,
+  "device_endpoint": "127.0.0.1:18090",
+  "device_route": "adb_reverse",
+  "reverse": {
+   "device_port": 18090
+  },
+  "connection_strategy": "eager",
+  "upstream_cert": true
+ },
+ "https": {
+  "provisioning": "system",
+  "mode": "auto"
+ },
+ "bodies": {
+  "enabled": false
+ },
+ "raw": {
+  "retain": false
+ },
+ "drop_hosts": [
+  "(^|\\.)1rivet\\.com$",
+  "(^|\\.)forge-d\\.com$"
+ ],
+ "allowed_upstream": [
+  "^firebasestorage\\.googleapis\\.com$",
+  "^i\\.ytimg\\.com$",
+  "^firebaseremoteconfig\\.googleapis\\.com$",
+  "^firebaseinstallations\\.googleapis\\.com$",
+  "^app-measurement\\.com$",
+  "^firebase-settings\\.crashlytics\\.com$"
+ ],
+ "preflight": {
+  "internet_probes": [
+   {
+    "url": "http://connectivitycheck.gstatic.com/generate_204",
+    "expect_status": 204
+   }
+  ],
+  "require_internet": false
+ },
+ "attribution_headers": [
+  "X-Android-Package"
+ ],
+ "poll_seconds": 5,
+ "preauthorized": {
+  "proxy_change": {
+   "serial": "emulator-5556",
+   "endpoint": "127.0.0.1:18090",
+   "allow_alternate_port": true
+  },
+  "system_ca_reprovision": {
+   "serial": "emulator-5556",
+   "ca_sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c"
+  }
+ },
+ "fallback": {
+  "after_tls_failures": 15,
+  "tls_failure_hosts": [
+   "^firebasestorage\\.googleapis\\.com$",
+   "^i\\.ytimg\\.com$",
+   "^firebaseremoteconfig\\.googleapis\\.com$",
+   "^firebaseinstallations\\.googleapis\\.com$",
+   "^app-measurement\\.com$"
+  ]
+ },
+ "start_order": "before_engine",
+ "lease_seconds": 180
+}

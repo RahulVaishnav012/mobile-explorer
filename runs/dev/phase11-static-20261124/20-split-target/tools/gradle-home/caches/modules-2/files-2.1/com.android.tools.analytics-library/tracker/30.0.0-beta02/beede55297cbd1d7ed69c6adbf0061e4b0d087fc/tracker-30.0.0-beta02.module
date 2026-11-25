@@ -1,0 +1,171 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.analytics-library",
+    "module": "tracker",
+    "version": "30.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools.analytics-library",
+          "module": "protos",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.analytics-library",
+          "module": "shared",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "tracker-30.0.0-beta02.jar",
+          "url": "tracker-30.0.0-beta02.jar",
+          "size": 39049,
+          "sha512": "2f2da5efceca93d9c734f6e3ac6dee1c7fe84930760966bab9efac9dd6fb14268d13693c259c20330012be6f547f3f8bfdbd84950e06b9ae484d60fbc2a11673",
+          "sha256": "6cc4a772113e98bbb332e17d1455d6d2a752013aa0f29d8afa1f29fcb10e7cc7",
+          "sha1": "ee3ed88ab9bc6d25697e7b2c220b5420241e526c",
+          "md5": "a1b7500b47fe4b09133fc1efc283d727"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools",
+          "module": "annotations",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools",
+          "module": "common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-java",
+          "version": {
+            "requires": "3.10.0"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "30.1-jre"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.4.32"
+          }
+        },
+        {
+          "group": "com.android.tools.analytics-library",
+          "module": "protos",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.analytics-library",
+          "module": "shared",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "tracker-30.0.0-beta02.jar",
+          "url": "tracker-30.0.0-beta02.jar",
+          "size": 39049,
+          "sha512": "2f2da5efceca93d9c734f6e3ac6dee1c7fe84930760966bab9efac9dd6fb14268d13693c259c20330012be6f547f3f8bfdbd84950e06b9ae484d60fbc2a11673",
+          "sha256": "6cc4a772113e98bbb332e17d1455d6d2a752013aa0f29d8afa1f29fcb10e7cc7",
+          "sha1": "ee3ed88ab9bc6d25697e7b2c220b5420241e526c",
+          "md5": "a1b7500b47fe4b09133fc1efc283d727"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "tracker-30.0.0-beta02-javadoc.jar",
+          "url": "tracker-30.0.0-beta02-javadoc.jar",
+          "size": 402628,
+          "sha512": "87b6ebff38524ca1f7fe9131f22a5f989091f92ad46998610ce7515a56370972852d93aa78fa5d55e49ba65ad736a70bd060bb69f29a972850b9bb58f8449c4a",
+          "sha256": "fe683373d85c5411bd10c3bc8edd0ae433d82fb19fd19236a854ff88e136505c",
+          "sha1": "35dd39783011384530a878da0eef2fb4ab12580c",
+          "md5": "c6f18e8675790247d15f35176912bc20"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "tracker-30.0.0-beta02-sources.jar",
+          "url": "tracker-30.0.0-beta02-sources.jar",
+          "size": 18097,
+          "sha512": "b48cecedc31e3d92aa10cd5c6a7b2255d5b68de1b4c02890191b4803e83f11274f4ada725c3748f34ab7b993085fb5cdec37b561ddd062de0e30bd1f1b535545",
+          "sha256": "9bb0a9a5a067a6713e453e4f765605aa028a42d02bf1aa4c7cdc84c1d3c5347e",
+          "sha1": "93a6c7558ba78d753eefbba0081627b7bd3b5fd4",
+          "md5": "7e0989b338861546483d50a7403750ad"
+        }
+      ]
+    }
+  ]
+}

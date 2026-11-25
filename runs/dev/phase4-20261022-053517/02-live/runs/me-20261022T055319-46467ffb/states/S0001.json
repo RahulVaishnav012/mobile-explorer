@@ -1,0 +1,308 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "21736c6e2bea3adc",
+ "fingerprint": "21736c6e2bea3adc",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "21736c6e2bea3adc"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_tick",
+   "text": "Tick",
+   "label": "Tick",
+   "desc": "",
+   "bounds": [
+    0,
+    507,
+    1080,
+    639
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "b9989e82e7"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_dialog",
+   "text": "Show dialog",
+   "label": "Show dialog",
+   "desc": "",
+   "bounds": [
+    0,
+    639,
+    1080,
+    771
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "fd30ad5bfc"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "me.fixture.statelab:id/btn_sheet",
+   "text": "Show bottom sheet",
+   "label": "Show bottom sheet",
+   "desc": "",
+   "bounds": [
+    0,
+    771,
+    1080,
+    903
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "0d3c772aea"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "me.fixture.statelab:id/list",
+   "text": "",
+   "label": "Item 01 Item 02 Item 03 Item 04 Item 05 Item 06 Item 07 Item 08 Item 09 Item 10 Item 11 Item 12 Item 13",
+   "desc": "",
+   "bounds": [
+    0,
+    903,
+    1080,
+    2028
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "3d2521397d"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0002",
+  "C0003",
+  "C0004",
+  "C0005",
+  "C0007",
+  "C0008",
+  "C0010"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "0280943612f96794",
+  "l2": "7080a4768527dc03",
+  "l3": "2af60d6421773041",
+  "content_outside": "f8050040ef6c8d16",
+  "viewport": "8d85420fc2dddfff",
+  "order": "1cbe3809eb887798",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "8562134b930a876f",
+   "containers": 1,
+   "viewport_items": 13
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView|me.fixture.statelab:id/list|0",
+   "axis": "vertical",
+   "stop": "engine_end",
+   "resolved": true,
+   "viewports": 4,
+   "gestures": 3,
+   "stall_k": 3,
+   "back": "up",
+   "fwd": "down"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 25,
+  "observations": 30,
+  "changed_observations": 24,
+  "first": {
+   "t": "2026-10-22T05:53:50-0400",
+   "values": {
+    "TextView#counter_seconds": "Seconds: 17"
+   }
+  },
+  "last": {
+   "t": "2026-10-22T05:59:07-0400",
+   "values": {
+    "TextView#counter_seconds": "Seconds: 14"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-10-22T05:53:50-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 17"
+    }
+   },
+   {
+    "t": "2026-10-22T05:53:58-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 24"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:05-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 31"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:16-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 39"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:25-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 50"
+    }
+   },
+   {
+    "t": "2026-10-22T05:58:15-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 43"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:36-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 65"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:43-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 70"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:52-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 77"
+    }
+   },
+   {
+    "t": "2026-10-22T05:54:57-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 85"
+    }
+   },
+   {
+    "t": "2026-10-22T05:55:06-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 92"
+    }
+   },
+   {
+    "t": "2026-10-22T05:55:20-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 107"
+    }
+   },
+   {
+    "t": "2026-10-22T05:55:25-0400",
+    "values": {
+     "TextView#counter_ticks": "Ticks: 1",
+     "TextView#counter_seconds": "Seconds: 111"
+    }
+   },
+   {
+    "t": "2026-10-22T05:57:51-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 19"
+    }
+   },
+   {
+    "t": "2026-10-22T05:55:58-0400",
+    "values": {
+     "TextView#counter_ticks": "Ticks: 1",
+     "TextView#counter_seconds": "Seconds: 143"
+    }
+   },
+   {
+    "t": "2026-10-22T05:56:06-0400",
+    "values": {
+     "TextView#counter_ticks": "Ticks: 1",
+     "TextView#counter_seconds": "Seconds: 152"
+    }
+   },
+   {
+    "t": "2026-10-22T05:56:49-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 15"
+    }
+   },
+   {
+    "t": "2026-10-22T05:56:55-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 20"
+    }
+   },
+   {
+    "t": "2026-10-22T05:58:24-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 53"
+    }
+   },
+   {
+    "t": "2026-10-22T05:59:07-0400",
+    "values": {
+     "TextView#counter_seconds": "Seconds: 14"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 4,
+  "counts_exact": true
+ }
+}

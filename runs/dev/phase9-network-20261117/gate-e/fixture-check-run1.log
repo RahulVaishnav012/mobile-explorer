@@ -1,0 +1,46 @@
+PASS mitmdump available and listen port free 
+PASS managed proxy started 
+PASS curl large_text_http 
+PASS curl large_gzip_http 
+PASS curl binary_http 
+FAIL curl binary_upload_http curl: Failed to open ~/me-engines/gate-e/work/upload.bin
+curl: option --data-binary: error encountered when reading a file
+curl: try 'curl --help' or 'curl --ma
+PASS curl large_gzip_https 
+PASS curl binary_https 
+PASS curl sensitive_http 
+PASS curl redirect_followed 
+PASS large_text_http: state complete 
+PASS large_text_http: length equals fixture truth 
+PASS large_text_http: host-computed file hash equals fixture truth 
+PASS large_text_http: fixture server's own log agrees 
+PASS large_gzip_http: state complete 
+PASS large_gzip_http: length equals fixture truth 
+FAIL large_gzip_http: host-computed file hash equals fixture truth 50a1a8ef8e96ab92fcf8c322d4580f8c5d81479161131af0e346ea855b4b9dcc
+FAIL large_gzip_http: fixture server's own log agrees None
+PASS large_gzip_http: decoded copy separate and equals the uncompressed truth 
+PASS large_gzip_http: content-encoding recorded 
+PASS binary_http: state complete 
+PASS binary_http: length equals fixture truth 
+PASS binary_http: host-computed file hash equals fixture truth 
+PASS binary_http: fixture server's own log agrees 
+PASS large_gzip_https: state complete 
+PASS large_gzip_https: length equals fixture truth 
+FAIL large_gzip_https: host-computed file hash equals fixture truth ccc1f603dfe0f74972510bec11bbf5f3298d197c5c4ccb15be8245ae979dc3e6
+FAIL large_gzip_https: fixture server's own log agrees None
+PASS large_gzip_https: decoded copy separate and equals the uncompressed truth 
+PASS large_gzip_https: content-encoding recorded 
+PASS binary_https: state complete 
+PASS binary_https: length equals fixture truth 
+PASS binary_https: host-computed file hash equals fixture truth 
+PASS binary_https: fixture server's own log agrees 
+PASS redirect and its target are two exchanges 
+PASS empty redirect body recorded as empty, not omitted 
+PASS protected exchange keeps the credentials and the query value 
+PASS redacted export holds none of the synthetic secrets 
+PASS client-left-early exchange is not labelled complete 
+PASS addon summary: capture not incomplete, manifest hash present 
+PASS manifest hash in the redacted summary equals the host-computed hash 
+FAIL protected files are 0600 and directories 0700 ['0', '1']
+PASS no CA private key in the protected evidence 
+37 passed, 6 failed

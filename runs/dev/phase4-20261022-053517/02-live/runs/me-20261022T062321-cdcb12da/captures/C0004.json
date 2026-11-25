@@ -1,0 +1,263 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0004",
+ "ts": "2026-10-22T06:24:22-0400",
+ "source": "device",
+ "device": {
+  "model": "Android SDK built for x86_64",
+  "android_release": "10",
+  "sdk": "29",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2028
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "",
+    "bounds": [
+     0,
+     66,
+     1080,
+     1836
+    ]
+   }
+  ],
+  "gesture_index": 0,
+  "gesture": null,
+  "position": {
+   "status": "gesture_history",
+   "gesture_index": 0,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 9,
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "",
+   "text": "",
+   "desc": "Forms-screen",
+   "bounds": [
+    0,
+    66,
+    1080,
+    1836
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "5d7cc42d3c"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Form components",
+   "desc": "",
+   "bounds": [
+    207,
+    216,
+    874,
+    327
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "91ab39825d"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Input field:",
+   "desc": "",
+   "bounds": [
+    137,
+    575,
+    942,
+    634
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "e8aa93aa8b"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "RNE__Input__text-input",
+   "text": "ME-test-1",
+   "desc": "text-input",
+   "bounds": [
+    138,
+    634,
+    943,
+    744
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "a8310759bd"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "You have typed:",
+   "desc": "",
+   "bounds": [
+    110,
+    818,
+    970,
+    871
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "8f40e59677"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "ME-test-1",
+   "desc": "input-text-result",
+   "bounds": [
+    137,
+    898,
+    942,
+    995
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "664be3bc0e"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Switch:",
+   "desc": "",
+   "bounds": [
+    137,
+    1081,
+    283,
+    1140
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "421086ff07"
+  },
+  {
+   "class": "android.widget.Switch",
+   "resource_id": "",
+   "text": "OFF",
+   "desc": "switch",
+   "bounds": [
+    137,
+    1167,
+    265,
+    1241
+   ],
+   "flags": [
+    "clickable",
+    "checkable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "eeec0b9da7"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Click to turn the switch ON",
+   "desc": "switch-text",
+   "bounds": [
+    137,
+    1269,
+    597,
+    1322
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "845c6e9893"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "d2d2613914358277",
+  "l2": "6ebff48f03b9516b",
+  "l3": "108b1b165a1bb2ac",
+  "content_outside": "c0de9f08743b5ef3",
+  "viewport": "198d1f486fc02ec7",
+  "order": "a60cfecfd7d1be8d",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "ffa368d71d777b13",
+   "containers": 1,
+   "viewport_items": 8
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0004.png",
+   "sha256": "26cc19dcd153cfdd398b368779823b900b6a50e588156df5f4f258f3c190a103",
+   "bytes": 126863
+  },
+  "hierarchy": {
+   "path": "captures/C0004.xml",
+   "sha256": "196808274aba34b544e099717fc3dd58be4bf393add02a5e4bcc899fe844de6d",
+   "bytes": 21700
+  }
+ },
+ "note": "explicit capture"
+}

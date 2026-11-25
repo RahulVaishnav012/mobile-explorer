@@ -1,0 +1,25 @@
+device now: Wed Oct 21 14:59:52 IST 2026   marker: 10-21 14:59:05.000
+## lines since marker (main+system+crash): 325
+## app-related activity manager lines (start/displayed/crash/died), activity names only:
+10-21 14:59:17.565 I/ActivityTaskManager( 1989): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=b3nac.injuredandroid/.MainActivity} from uid 2000
+10-21 14:59:17.803 I/ActivityTaskManager( 1989): Displayed b3nac.injuredandroid/.MainActivity: +235ms
+10-21 14:59:28.581 I/ActivityTaskManager( 1989): START u0 {cmp=b3nac.injuredandroid/.MainActivity} from uid 10155
+## decryption / keystore / crash indicators since marker (counts):
+   AEADBadTag: 0
+   InvalidProtocolBufferException: 0
+   GeneralSecurityException: 0
+   KeyStoreException: 0
+   UnrecoverableKey: 0
+   androidx.security: 0
+   MasterKey: 0
+   EncryptedSharedPreferences: 0
+   FATAL EXCEPTION: 0
+   AndroidRuntime: 5
+   Process: b3nac.injuredandroid: 0
+   keystore: 0
+## matching lines (exception class names and the app process only; first 20):
+## foreground / pids now
+fg:     mResumedActivity: ActivityRecord{1abe6e0 u0 b3nac.injuredandroid/.MainActivity t299}
+pids: [13502]
+keystore names for uids 10150/10155 AFTER: []
+prefs AFTER: -rw-rw---- 1 10155 10155 1282 2026-10-19 17:56 b3nac.injuredandroid.encrypted.xml 5de5b011c313ea2ab5f89f86f991cfd1e59caa4bc0adf90c77eac15eb42bb3bb  /data/data/b3nac.injuredandroid/sh 

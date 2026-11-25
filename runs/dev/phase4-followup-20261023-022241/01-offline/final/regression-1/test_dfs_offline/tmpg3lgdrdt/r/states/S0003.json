@@ -1,0 +1,113 @@
+{
+ "schema": "me.state/2",
+ "id": "S0003",
+ "family": "886964820f1a5368",
+ "fingerprint": "886964820f1a5368",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "886964820f1a5368"
+ },
+ "package": "com.sim.app",
+ "activity": ".Mail",
+ "depth": 2,
+ "parent": "S0002",
+ "via_action": "A0002",
+ "elements": [],
+ "captures": [
+  "C0003"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "f22c53dd4ec608bf",
+  "l2": "c369c149e9a29caf",
+  "l3": "4373239289184805",
+  "content_outside": "8dc1d42134e0cb2d",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Mail",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "323e48758d643546",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0003.png",
+ "hierarchy": "hierarchy/S0003.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 4,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 5,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "dead_end",
+ "actions": [
+  {
+   "n": 1,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "116894d21aeecef7",
+   "ref": null,
+   "to_family": "9034e10f942ba1b6",
+   "from_state": "S0001"
+  },
+  {
+   "type": "tap",
+   "key": "f0ab16c289230d38",
+   "ref": null,
+   "to_family": "886964820f1a5368",
+   "from_state": "S0002"
+  }
+ ]
+}

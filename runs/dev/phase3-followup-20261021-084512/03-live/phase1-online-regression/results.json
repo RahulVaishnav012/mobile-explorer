@@ -1,0 +1,91 @@
+[
+ {
+  "test": "O0 preflight: device ready, target installed, no locks/forwards/automation, no fixed-name collisions",
+  "passed": true,
+  "serial": "emulator-5554",
+  "foreground": "b3nac.injuredandroid",
+  "seconds": 2.4
+ },
+ {
+  "test": "O1 doctor against the real host",
+  "passed": true,
+  "checks": {
+   "configuration": "runs_dir=/home/kali/Desktop/Mobile Exploration/runs/dev/phas",
+   "python": "3.13.12",
+   "ssh client": "/usr/bin/ssh",
+   "runner connectivity": "status=ok",
+   "android sdk / adb": "Android Debug Bridge version 1.0.41",
+   "appium engine install": "present",
+   "devices": "1 listed, 1 ready"
+  },
+  "seconds": 1.2
+ },
+ {
+  "test": "O2/O3 devices, select (auto, explicit, missing)",
+  "passed": true,
+  "ready": [
+   {
+    "serial": "emulator-5554",
+    "ro.build.version.release": "10",
+    "ro.build.version.sdk": "29",
+    "ro.product.cpu.abi": "x86_64",
+    "ro.product.model": "Android SDK built for x86_64"
+   }
+  ],
+  "seconds": 2.8
+ },
+ {
+  "test": "O4 default (uncapped) exploration of the authorized app with the test-only filter",
+  "passed": true,
+  "exit": 0,
+  "status": "completed",
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"
+  },
+  "states": 12,
+  "taps": 20,
+  "tapped": [
+   "XSSTEXT  XSSTEXT",
+   "FLAG ONE - LOGIN  FLAG ONE - LOGIN",
+   "",
+   "FLAG TWO - EXPORTED ACTIVITY  FLAG TWO - EXPORTED ACTIVITY",
+   "",
+   "FLAG THREE - RESOURCES  FLAG THREE - RESOURCES",
+   "",
+   "FLAG FOUR - LOGIN 2  FLAG FOUR - LOGIN 2",
+   "",
+   "FLAG FIVE - EXPORTED BROADCAST RECEIVER  FLAG FIVE - EXPORTED BROADCAST RECEIVER",
+   "FLAG SIX - LOGIN 3  FLAG SIX - LOGIN 3",
+   "",
+   "FLAG SEVEN - SQLITE  FLAG SEVEN - SQLITE",
+   "",
+   "FLAG EIGHT - AWS  FLAG EIGHT - AWS",
+   "",
+   "FLAG NINE - FIREBASE  FLAG NINE - FIREBASE",
+   "",
+   "FLAG TEN - UNICODE  FLAG TEN - UNICODE",
+   ""
+  ],
+  "skipped_by_filter": [
+   "More options",
+   "fav"
+  ],
+  "max_depth_seen": 1,
+  "note": "an exhausted eligible graph under the test filter; NOT complete application coverage (no scrolling, input, menu, settings)",
+  "run_dir": "runs/dev/phase3-followup-20261021-084512/03-live/phase1-online-regression/test-runs/me-20261021T090126-c6bfa095",
+  "seconds": 198.6
+ },
+ {
+  "test": "O5 explicit operator cap still works",
+  "passed": false,
+  "failure": "TypeError: 'NoneType' object is not subscriptable",
+  "seconds": 22.7
+ },
+ {
+  "test": "O6 package not installed: refused, nothing left behind",
+  "passed": false,
+  "failure": "assertion: (69, {'ok': False, 'command': 'explore', 'status': 'failed', 'termination_reason': 'runner_unavailable', 'run_id': 'me-20261021T090504-512a1344', 'run_dir': '/home/kali/Desktop/Mobile Exploration/runs/dev/phase3-followup-20261021-084512/03-live/phase1-online-regression/test-runs/me-20261021T090504-512a1344', 'counts': {}, 'device': None, 'error': {'code': 'runner_unavailable', 'message': 'execution host not reachable or command timed out (status ssh_disconnect)'}, 'exit_code': 69})",
+  "seconds": 0.2
+ }
+]

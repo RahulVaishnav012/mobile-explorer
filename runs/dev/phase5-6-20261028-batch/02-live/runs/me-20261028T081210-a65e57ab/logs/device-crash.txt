@@ -1,0 +1,19 @@
+# logcat crash buffer, last 300 lines
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: FATAL EXCEPTION: Instr: androidx.test.runner.AndroidJUnitRunner
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: Process: io.appium.uiautomator2.server, PID: 7175
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: java.lang.IllegalStateException: UiAutomation not connected!
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: 	at android.app.UiAutomation.throwIfNotConnectedLocked(UiAutomation.java:1198)
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:294)
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: 	at android.app.Instrumentation.finish(Instrumentation.java:248)
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: 	at androidx.test.runner.MonitoringInstrumentation.finish(MonitoringInstrumentation.java:409)
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:476)
+10-28 10:54:55.776  7175  7196 E AndroidRuntime: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: FATAL EXCEPTION: Instr: androidx.test.runner.AndroidJUnitRunner
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: Process: io.appium.uiautomator2.server, PID: 12178
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: java.lang.IllegalStateException: UiAutomation not connected!
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: 	at android.app.UiAutomation.throwIfNotConnectedLocked(UiAutomation.java:1198)
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:294)
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: 	at android.app.Instrumentation.finish(Instrumentation.java:248)
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: 	at androidx.test.runner.MonitoringInstrumentation.finish(MonitoringInstrumentation.java:409)
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:476)
+10-28 12:12:34.682 12178 12199 E AndroidRuntime: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)

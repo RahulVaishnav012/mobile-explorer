@@ -1,0 +1,39 @@
+PASS T1 skill structure and SKILL.md 
+PASS T2 syntax, imports, no hardcoded device/host values 
+PASS T3 promoted adapter byte-identical; runner differs from Phase 0 only in REAP 
+PASS T4 configuration validation and precedence 
+PASS T5 CLI configuration/authorization errors 
+PASS T6 unavailable runner behaviour 
+PASS T7 device discovery/selection logic (no hardcoded device) 
+PASS T8 adapter identity enforcement (stub scope) 
+PASS T9 promoted lock scripts (local temp HOME) 
+daemon watcher: max_lifetime, terminating process group
+daemon watcher: lease_lost, terminating process group
+PASS T10 promoted reap + daemon layers (local) 
+PASS T11 hierarchy parser and fingerprint 
+PASS T12 DFS demonstration on simulated app 
+PASS T13 DFS safety: never-tapped actions, no blind retry 
+PASS T14 budgets and depth limits 
+PASS T15 recovery: replay and recovery_failed 
+PASS T16 failure reporting and interruption 
+PASS T17 run output outside the skill, schemas, distinct runs 
+PASS T18 Phase 0 code and evidence preserved 
+PASS T19 labels of text-less elements and the destructive-label policy (live-run regression) 
+PASS T20 no default exploration caps 
+PASS T21 destructive descriptions and labels never reach tap 
+[me 05:23:09] run me-20261021T052309-e4fffcb6 -> /home/kali/Desktop/Mobile Exploration/runs/dev/phase2-followup-20261021-050020/04-final/phase1-offline/test-runs/port-plumbing/me-20261021T052309-e4fffcb6
+[me 05:23:09] device SER-Z locked; metadata {}
+[me 05:23:09] A0001 S0001 -> new S0002 depth 1
+[me 05:23:09] A0002 S0002 -> new S0003 depth 2
+[me 05:23:09] A0003 S0003 -> new S0004 depth 3
+PASS T22 Appium ports and daemon lifetime reach the adapter (observed at the real call site) 
+PASS T23 Appium daemon lifetime: explicit, lease-bound, wrapper removed, runner range enforced 
+PASS T24 archived real hierarchies: menu identity (no navigation) and live filter 
+PASS T25 replay spy on archived hierarchies: CLEAR FLAGS never tapped, allow_risky, live filter 
+PASS T26 destructive content description hidden by harmless text is never tapped 
+PASS T27 live-suite safety helpers: evidence sync, ownership cleanup, preflight, static review, compare 
+PASS T29 toggle/settings policy from Android metadata (archived Settings + synthetic cases) 
+PASS T30 interruption leaves manifest, traversal, actions and CLI summary consistent 
+PASS T28 REAP removes a child forked after its first scan (T9a root cause; pre-change defect reproduced) 
+
+SUMMARY: 30 passed, 0 failed (evidence: /home/kali/Desktop/Mobile Exploration/runs/dev/phase2-followup-20261021-050020/04-final/phase1-offline)

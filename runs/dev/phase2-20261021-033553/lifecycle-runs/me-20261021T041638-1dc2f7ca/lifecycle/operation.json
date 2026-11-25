@@ -1,0 +1,260 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "reinstall",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-20261021T034650-b2671a39/lifecycle/apk",
+  "mode": "clean",
+  "backup": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0
+ },
+ "result": {
+  "mode_requested": "clean",
+  "mode_performed": "clean",
+  "data_preserved": false,
+  "uid_before": 10150,
+  "uid_after": 10155,
+  "first_install_before": "2026-03-18 18:05:24",
+  "first_install_after": "2026-10-21 13:57:59",
+  "version_before": 17,
+  "version_after": 17,
+  "keystore_entries_before": 0,
+  "keystore_entries_after": 0,
+  "backup": "/home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json",
+  "uninstall_output": "Success",
+  "install_output": "Success"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-TJUBMgA6YY51ofKHGSBOFQ==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10155,
+  "first_install": "2026-10-21 13:57:59",
+  "last_update": "2026-10-21 13:57:59",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.29
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.46
+  },
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.26
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.36
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.25
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.53
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.26
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  },
+  {
+   "step": "reinstall_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "uninstall",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.48
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  },
+  {
+   "step": "install_after_uninstall",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.48
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.46
+  },
+  {
+   "step": "installed_apk_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.31
+  },
+  {
+   "step": "reinstall_post_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.46
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "uninstall_reported_success",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "package_gone_after_uninstall",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "data_dir_gone_after_uninstall",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "install_command_reported_success",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "installed_after",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "version_code_equals_apk",
+   "expected": 17,
+   "observed": 17,
+   "ok": true
+  },
+  {
+   "check": "installed_apk_sha256_equals_apk_set",
+   "expected": {
+    "base.apk": "b6b8d2dbd7a428b7754e6e537ba5790c35a73253533454e0768dbf1520a7ed15"
+   },
+   "observed": {
+    "base.apk": "b6b8d2dbd7a428b7754e6e537ba5790c35a73253533454e0768dbf1520a7ed15"
+   },
+   "ok": true
+  },
+  {
+   "check": "data_removed_by_clean_reinstall(original data files absent)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "same_signing_identity",
+   "expected": "signatures:[4b5abae7]",
+   "observed": "signatures:[4b5abae7]",
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

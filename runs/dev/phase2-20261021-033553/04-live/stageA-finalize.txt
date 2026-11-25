@@ -1,0 +1,8 @@
+state keys: ['apk_set_dir', 'apk_set_source_run', 'backup_dir', 'backup_inventory_digest', 'backup_local', 'backup_manifest', 'backup_sha256', 'initial_state', 'old_backup_before', 'stage_a_done']
+status before vs after the refusals (installed,version,uid,first_install,data_dir,keystore): {'installed': (True, True), 'version_code': (17, 17), 'uid': (10150, 10150), 'data_dir_present': (True, True), 'first_install': ('2026-03-18 18:05:24', '2026-03-18 18:05:24'), 'keystore_entries_for_uid': (1, 1)}
+app still stopped after refusals: True
+refuse-protected-package: exit_code=64 code=protected_package | com.android.settings is a system or automation-engine package; lifecycle operations are refused
+refuse-not-installed: exit_code=64 code=not_installed | com.example.notinstalled is not installed on emulator-5554; nothing was changed
+refuse-wrong-package-apk: exit_code=64 code=package_mismatch | the APK set is for 'b3nac.injuredandroid', not the requested 'com.example.notinstalled'; nothing was changed
+refuse-corrupt-apk: exit_code=64 code=apk_set_invalid | the APK set failed validation: base.apk: not a readable zip (BadZipFile); base.apk: aapt2 could not read the p
+busy: 75 device_busy 

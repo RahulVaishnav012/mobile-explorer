@@ -1,0 +1,246 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools",
+    "module": "sdk-common",
+    "version": "30.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "sdk-common-30.0.0-beta02.jar",
+          "url": "sdk-common-30.0.0-beta02.jar",
+          "size": 1304071,
+          "sha512": "8caa51306c62a0c41c3432d7fb09b2a8fc49142b57a07d9e0601b9069fe1b34f366b9a67394439900ee275cbd3b8013786eafc53c1edc968dff8ca5d57c81aed",
+          "sha256": "5ff5e0c42cfb57a10f36e2fc65b7ef408bc8cd712d5f18b54e78b9d629f9ec69",
+          "sha1": "9e60c8746db51ef6695d61578b9e9ad477107919",
+          "md5": "0b3c7512646cdfb0d467e522a96fa002"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools",
+          "module": "sdklib",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.build",
+          "module": "builder-test-api",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.build",
+          "module": "builder-model",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.ddms",
+          "module": "ddmlib",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.layoutlib",
+          "module": "layoutlib-api",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools",
+          "module": "common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools.analytics-library",
+          "module": "shared",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "org.bouncycastle",
+          "module": "bcpkix-jdk15on",
+          "version": {
+            "requires": "1.56"
+          }
+        },
+        {
+          "group": "org.bouncycastle",
+          "module": "bcprov-jdk15on",
+          "version": {
+            "requires": "1.56"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.4.32"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "30.1-jre"
+          }
+        },
+        {
+          "group": "org.glassfish.jaxb",
+          "module": "jaxb-runtime",
+          "version": {
+            "requires": "2.3.2"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.8.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect",
+          "version": {
+            "requires": "1.4.32"
+          }
+        },
+        {
+          "group": "com.google.protobuf",
+          "module": "protobuf-java",
+          "version": {
+            "requires": "3.10.0"
+          }
+        },
+        {
+          "group": "javax.inject",
+          "module": "javax.inject",
+          "version": {
+            "requires": "1"
+          }
+        },
+        {
+          "group": "net.sf.kxml",
+          "module": "kxml2",
+          "version": {
+            "requires": "2.3.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.intellij.deps",
+          "module": "trove4j",
+          "version": {
+            "requires": "1.0.20181211"
+          }
+        },
+        {
+          "group": "com.android.tools.build",
+          "module": "aapt2-proto",
+          "version": {
+            "requires": "4.1.0-alpha01-6193524"
+          }
+        },
+        {
+          "group": "xerces",
+          "module": "xercesImpl",
+          "version": {
+            "requires": "2.12.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-common-30.0.0-beta02.jar",
+          "url": "sdk-common-30.0.0-beta02.jar",
+          "size": 1304071,
+          "sha512": "8caa51306c62a0c41c3432d7fb09b2a8fc49142b57a07d9e0601b9069fe1b34f366b9a67394439900ee275cbd3b8013786eafc53c1edc968dff8ca5d57c81aed",
+          "sha256": "5ff5e0c42cfb57a10f36e2fc65b7ef408bc8cd712d5f18b54e78b9d629f9ec69",
+          "sha1": "9e60c8746db51ef6695d61578b9e9ad477107919",
+          "md5": "0b3c7512646cdfb0d467e522a96fa002"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "sdk-common-30.0.0-beta02-javadoc.jar",
+          "url": "sdk-common-30.0.0-beta02-javadoc.jar",
+          "size": 1512356,
+          "sha512": "ffe67a04d1e0061268340330f182253796abb95099e1c7afa7168ba8e80c0b1a06c30fc5933ee19c80aba621d7e3d7e7a2634dadb98125dacf63a3b2feeb7ef6",
+          "sha256": "1764fae37af9193f5a35f936bffe70c466f6e83a8239f36d173f8b129e6ac306",
+          "sha1": "be0bb96e8a8ed1bd49f4c97cb061b0b77414a6a3",
+          "md5": "c6824fec01479da0ca92546fe51ef58f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "sdk-common-30.0.0-beta02-sources.jar",
+          "url": "sdk-common-30.0.0-beta02-sources.jar",
+          "size": 758506,
+          "sha512": "1514b5bcd4dfaffe4308e48cfe335608613042797bfb99fd34c1571fe3324549c707f66cb0ac39a2cb1e1bc5991f9568decf06e140c1f4e8afb43b3b07ecf13f",
+          "sha256": "4a50b1db71b01f7ab3e51ef3a5d65ea0c847bbf55d739deaabcd97fc6855e9c2",
+          "sha1": "f77169d6d41e5711249d6e199cc88ad1a6df8bd7",
+          "md5": "8d714b99ae444ba857c6c29e753fe062"
+        }
+      ]
+    }
+  ]
+}

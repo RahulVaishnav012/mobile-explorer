@@ -1,0 +1,131 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0003",
+   "action": "A0003",
+   "to": "S0004",
+   "outcome": "new_state"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "discover",
+   "state": "S0004",
+   "depth": 3
+  },
+  {
+   "event": "descend",
+   "state": "S0004",
+   "depth": 3
+  },
+  {
+   "event": "backtrack",
+   "state": "S0003",
+   "depth": 2,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "backtrack",
+   "state": "S0002",
+   "depth": 1,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  }
+ ],
+ "backtracks": 3,
+ "restores": 3,
+ "max_depth_seen": 3,
+ "skipped": [],
+ "counts": {
+  "states": 4,
+  "actions_attempted": 3,
+  "outcomes": {
+   "new_state": 3
+  },
+  "backtracks": 3,
+  "restores": 3,
+  "max_depth_seen": 3,
+  "termination": {
+   "reason": "completed",
+   "detail": "all reachable actions within depth were tried"
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "all reachable actions within depth were tried"
+ },
+ "budget": {
+  "max_depth": 6,
+  "max_actions": 60,
+  "max_states": 40,
+  "max_seconds": 300
+ }
+}

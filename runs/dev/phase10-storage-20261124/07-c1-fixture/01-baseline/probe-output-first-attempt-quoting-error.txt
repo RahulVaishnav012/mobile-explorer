@@ -1,0 +1,70 @@
+== identity
+emulator-5556	device
+
+avd=ME_Android14_API34
+serial_prop=EMULATOR36X4X9X0
+fingerprint=google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+sdk=34
+current_user=0
+== package
+package:/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk
+    versionCode=1 minSdk=24 targetSdk=29
+    versionName=1.0
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    dataDir=/data/user/0/me.fixture.statelab
+    lastUpdateTime=2026-11-17 15:55:29
+    installerPackageName=null
+    signatures=PackageSignatures{fa27d03 version:3, signatures:[4e03bf6c], past signatures:[]}
+      firstInstallTime=2026-11-17 15:55:29
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+== process / foreground
+pid=
+      topResumedActivity=ActivityRecord{bab470f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t114}
+== runtime grants
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+Failed to write while dumping service activity: Broken pipe
+== data dirs
+-- /data/data/me.fixture.statelab
+drwx------ 4 u0_a195 u0_a195 u:object_r:app_data_file:s0:c195,c256,c512,c768  4096 2026-11-17 15:55 /data/data/me.fixture.statelab
+inode=139853
+-- /data/user/0/me.fixture.statelab
+stat: 'uid=%u': No such file or directory
+stat: 'gid=%g': No such file or directory
+stat: 'mode=%a': No such file or directory
+drwx------ 4 u0_a195 u0_a195 u:object_r:app_data_file:s0:c195,c256,c512,c768  4096 2026-11-17 15:55 /data/user/0/me.fixture.statelab
+inode=139853
+-- /data/user_de/0/me.fixture.statelab
+drwx------ 4 u0_a195 u0_a195 u:object_r:app_data_file:s0:c195,c256,c512,c768  4096 2026-11-17 15:55 /data/user_de/0/me.fixture.statelab
+inode=278942
+== data tree (type|size|mode|uid|gid|mtime|ctx|path)
+== sha256 of regular files
+229e868784777627a25ab0fda81b1c7c90af65f2094e8a840cc76b9b80f33741  ./cache/oat_primary/x86_64/base.art
+== system-side
+jobs=0
+channels:
+Unknown command: list_channels
+stat: 'uid=%u': No such file or directory
+stat: 'gid=%g': No such file or directory
+stat: 'mode=%a': No such file or directory
+stat: 'uid=%u': No such file or directory
+stat: 'gid=%g': No such file or directory
+stat: 'mode=%a': No such file or directory
+/system/bin/sh: %a: inaccessible or not found
+/system/bin/sh: %s: inaccessible or not found
+/system/bin/sh: %C: inaccessible or not found
+/system/bin/sh: %g: inaccessible or not found
+/system/bin/sh: %u: inaccessible or not found
+/system/bin/sh: %Y: inaccessible or not found
+/system/bin/sh: %n {} +: inaccessible or not found
+find: -exec without {}
+standby=20
+appops:
+Uid mode: POST_NOTIFICATION: ignore
+keystore2_entries=unknown (not enumerable on Android 14)

@@ -1,0 +1,125 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261028T014642-4f432d6a",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-28T01:46:42-0400",
+ "finished_at": "2026-10-28T01:56:26-0400",
+ "status": "completed",
+ "termination_reason": "agent_stop",
+ "errors": [],
+ "mode": "agent_led",
+ "engine": "appium",
+ "authorized": true,
+ "target": {
+  "package": "com.wdiodemoapp",
+  "activity": "com.wdiodemoapp.MainActivity"
+ },
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase4b-continuation-20261027-084147/runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "appium",
+  "props": {
+   "ro.build.version.release": "10",
+   "ro.build.version.sdk": "29",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "Android SDK built for x86_64"
+  }
+ },
+ "counts": {
+  "states": 7,
+  "actions_attempted": 17,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "known_state": 15,
+   "no_change": 2
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 5,
+  "termination": {
+   "reason": "agent_stop",
+   "detail": "frontier empty; only S0004 keyboard-variant container deliberately unvisited (needs replayed typing); stopping",
+   "evidence": [
+    "S0001",
+    "S0002",
+    "S0003",
+    "S0004",
+    "S0005",
+    "S0006",
+    "S0007"
+   ]
+  },
+  "strategy": "family",
+  "families": 7,
+  "scroll_gestures": 0,
+  "containers_scanned": 6,
+  "unresolved_coverage": 1,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 7,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 2,
+  "repeated_transitions": 0,
+  "inputs_typed": 1,
+  "pending_frontier": 0,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3",
+  "agent_memory": "me.agent-memory/1"
+ },
+ "agent": {
+  "idle_minutes": 30.0,
+  "allow_text_only": false,
+  "allow_engines": [],
+  "policy": {
+   "file": "setup/policies/com.wdiodemoapp.json",
+   "target": "com.wdiodemoapp",
+   "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+   "dialog_actions": null
+  },
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "resume_from": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase4b-continuation-20261027-084147/runs/me-20261028T011233-304784fe",
+  "note": "every action in this run was requested by the agent; the service chooses nothing (see agent/requests.jsonl and agent/device-calls.jsonl)"
+ }
+}

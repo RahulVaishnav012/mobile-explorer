@@ -1,0 +1,3 @@
+- 01:11 owner asked for agent-led first: Maestro continuation resume2 (run me-20261028T010915-d31216cf) interrupted by SIGINT on purpose; memory saved, resumable later.
+- 01:57 agent-led continuation finished (audit ok); started Maestro resume3 from me-20261028T010915-d31216cf after 3 clean link checks (0% loss)
+- 02:01 resume3 (me-20261028T015724-6a043e78) ended 'completed' after 0 actions with 16 pending: defect = resume from an empty saved stack; fixed in me_dfs (_pending_chain/_resume_next_frames, resume_pending_unattempted guard), test R6; offline phase4 76 passed. Evidence kept. Starting resume4 from me-20261028T010915-d31216cf

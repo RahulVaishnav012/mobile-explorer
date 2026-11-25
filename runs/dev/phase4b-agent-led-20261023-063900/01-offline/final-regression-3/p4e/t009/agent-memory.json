@@ -1,0 +1,57 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "t009",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-23T07:09:07-0400",
+ "engine": "engine",
+ "final": false,
+ "current_state": "S0001",
+ "version": 4,
+ "decisions": 6,
+ "refusals": [
+  {
+   "rule": "skipped_destructive",
+   "detail": "label matches the destructive/deny pattern",
+   "action": "tap",
+   "element": "E2",
+   "at": "2026-10-23T07:09:07-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "skipped_risky",
+   "detail": "label suggests submit/send/spend; needs --allow-risky",
+   "action": "tap",
+   "element": "E3",
+   "at": "2026-10-23T07:09:07-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "skipped_destructive",
+   "detail": "label matches the destructive/deny pattern",
+   "action": "tap",
+   "element": "E5",
+   "at": "2026-10-23T07:09:07-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|id/list|0": [
+   1120,
+   0
+  ]
+ },
+ "stop": null,
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "settings": {
+  "settle_s": 0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

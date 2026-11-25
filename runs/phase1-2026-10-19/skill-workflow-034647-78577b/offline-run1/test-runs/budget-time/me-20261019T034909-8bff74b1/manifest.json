@@ -1,0 +1,55 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261019T034909-8bff74b1",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-19T03:49:09-0400",
+ "finished_at": "2026-10-19T03:49:09-0400",
+ "status": "partial",
+ "termination_reason": "budget_time",
+ "errors": [],
+ "engine": "simulated",
+ "authorized": false,
+ "target": {
+  "package": "com.sim.app",
+  "activity": null
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": 0.001
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": null,
+  "settle_seconds": 0.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": null,
+  "sdk_root": null,
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": null,
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/phase1-2026-10-19/skill-workflow-034647-78577b/offline-run1/test-runs/budget-time",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211
+ },
+ "device": null,
+ "counts": {
+  "states": 2,
+  "actions_attempted": 1,
+  "outcomes": {
+   "new_state": 1,
+   "skipped_budget": 4
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "budget_time",
+   "detail": "budget {'max_depth': None, 'max_actions': None, 'max_states': None, 'max_seconds': 0.001}"
+  }
+ }
+}

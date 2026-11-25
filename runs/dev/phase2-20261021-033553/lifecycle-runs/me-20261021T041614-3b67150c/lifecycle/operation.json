@@ -1,0 +1,204 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "backup",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {},
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0
+ },
+ "result": {
+  "manifest": "/home/kali/.me-runs/me-20261021T041614-3b67150c/lifecycle/backup/20261021T041621-backup/backup.json",
+  "dir": "/home/kali/.me-runs/me-20261021T041614-3b67150c/lifecycle/backup/20261021T041621-backup",
+  "tar": "/home/kali/.me-runs/me-20261021T041614-3b67150c/lifecycle/backup/20261021T041621-backup/b3nac.injuredandroid.tar",
+  "tar_sha256": "d71b5ec537b25929ed6ece93d471b462424c5998e7327b582811def2922a813a",
+  "tar_bytes": 6656,
+  "members": 8,
+  "regular_files": 1,
+  "inventory_digest": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396",
+  "entries": [
+   ".",
+   "app_sslcache",
+   "cache",
+   "code_cache",
+   "databases",
+   "files",
+   "shared_prefs",
+   "shared_prefs/b3nac.injuredandroid.encrypted.xml"
+  ]
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.58
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.28
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.08
+  },
+  {
+   "step": "inventory_before_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.67
+  },
+  {
+   "step": "backup_tar",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.01
+  },
+  {
+   "step": "backup_tarinfo",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.62
+  },
+  {
+   "step": "inventory_after_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.94
+  },
+  {
+   "step": "backup_read_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.92
+  },
+  {
+   "step": "backup_manifest_0",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.59
+  },
+  {
+   "step": "backup_verify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.97
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "tar_command_exit_zero",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "check": "tar_readable_without_problems",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "data_unchanged_while_copying(device inventory before == after)",
+   "expected": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396",
+   "observed": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396",
+   "ok": true
+  },
+  {
+   "check": "backup_matches_device_data(paths, types, sizes, modes, owners, sha256)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backup_verified_after_write(readable, sha256, size, inventory re-derived from the tar)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

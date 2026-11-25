@@ -1,0 +1,907 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004",
+  "S0005",
+  "S0006"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "prev:A0003",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:A0010",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0002",
+   "action": "prev:A0012",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:A0020",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:A0021",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d",
+   "carried_over": true
+  },
+  {
+   "from": "S0003",
+   "action": "prev:A0023",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a",
+   "carried_over": true
+  },
+  {
+   "from": "S0004",
+   "action": "prev:A0025",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "carried_over": true
+  },
+  {
+   "from": "S0004",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d"
+  },
+  {
+   "from": "S0004",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64"
+  },
+  {
+   "from": "S0004",
+   "action": "A0004",
+   "to": "S0005",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "e7a0261d9b1542a9"
+  },
+  {
+   "from": "S0005",
+   "action": "A0007",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "a3ef998b1a5d3a88"
+  },
+  {
+   "from": "S0005",
+   "action": "A0008",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "2081fcab1527878d"
+  },
+  {
+   "from": "S0005",
+   "action": "A0009",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "75993294c521db64"
+  },
+  {
+   "from": "S0005",
+   "action": "A0010",
+   "to": "S0004",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "18e10371e09f4b6a"
+  },
+  {
+   "from": "S0005",
+   "action": "A0012",
+   "to": "S0006",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "cc0fdb4e2d728e8d"
+  }
+ ],
+ "trace": [
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  },
+  {
+   "event": "discover",
+   "state": "S0005",
+   "depth": 4,
+   "family": "06fe7ed05f30d6ce"
+  },
+  {
+   "event": "transition",
+   "id": "T0004",
+   "action": "A0004"
+  },
+  {
+   "event": "descend",
+   "state": "S0005",
+   "depth": 4
+  },
+  {
+   "event": "transition",
+   "id": "T0005",
+   "action": "A0007"
+  },
+  {
+   "event": "transition",
+   "id": "T0006",
+   "action": "A0008"
+  },
+  {
+   "event": "transition",
+   "id": "T0007",
+   "action": "A0009"
+  },
+  {
+   "event": "transition",
+   "id": "T0008",
+   "action": "A0010"
+  },
+  {
+   "event": "transition",
+   "id": "T0009",
+   "action": "A0011"
+  },
+  {
+   "event": "discover",
+   "state": "S0006",
+   "depth": 5,
+   "family": "5bc55d792cdfe4d9"
+  },
+  {
+   "event": "transition",
+   "id": "T0010",
+   "action": "A0012"
+  },
+  {
+   "event": "descend",
+   "state": "S0006",
+   "depth": 5
+  },
+  {
+   "event": "transition",
+   "id": "T0011",
+   "action": "A0023"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 6,
+ "max_depth_seen": 5,
+ "skipped": [
+  {
+   "state": "S0005",
+   "element": "f6e51b284e7fd331",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0005",
+   "element": "1fc7744e8d463619",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "25a36c3aaea43864",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "d6cbe1318a993bbf",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "25f549f8c888abe3",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "3bfc963e38552e18",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "33b3a884764b6c56",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "95dfa43c02bc3f31",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "af6091cc98235106",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "3e8b31be441cab53",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "45173374902913b8",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0006",
+   "element": "fe9153c1230b0a98",
+   "reason": "skipped_destructive"
+  }
+ ],
+ "counts": {
+  "states": 6,
+  "actions_attempted": 11,
+  "actions_skipped": 12,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "known_state": 6,
+   "no_change": 2,
+   "new_state": 2,
+   "skipped_destructive": 12
+  },
+  "backtracks": 0,
+  "restores": 6,
+  "max_depth_seen": 5,
+  "termination": {
+   "reason": "engine_failure",
+   "detail": "maestro inspect_screen failed: Failed to inspect screen: 'viewHierarchy' failed: INTERNAL - UiAutomation not connected!\n  error-type=java.lang.IllegalStateException\n  error-message=UiAutomation not connected!"
+  },
+  "strategy": "family",
+  "families": 6,
+  "scroll_gestures": 0,
+  "containers_scanned": 5,
+  "unresolved_coverage": 2,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 6,
+  "retries": 1,
+  "dead_ends": 0,
+  "ineffective_actions": 2,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 22,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 8,
+   "back_presses": 1,
+   "replays": 1,
+   "app_exits": 0,
+   "activations": 0,
+   "direct": 6
+  }
+ },
+ "termination": {
+  "reason": "engine_failure",
+  "detail": "maestro inspect_screen failed: Failed to inspect screen: 'viewHierarchy' failed: INTERNAL - UiAutomation not connected!\n  error-type=java.lang.IllegalStateException\n  error-message=UiAutomation not connected!"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "59053019112168db": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Home-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 4,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "947a558ecdea7745": {
+   "state": "S0002",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Login-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 6,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "73d8c0b4297b7a99": {
+   "state": "S0003",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Forms-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 9,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "9e60e2bde90cda26": {
+   "state": "S0004",
+   "labels": [
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview",
+    "android.widget.ScrollView||Swipe-screen"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 13,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "06fe7ed05f30d6ce": {
+   "state": "S0005",
+   "labels": [
+    "android.view.ViewGroup||renew",
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 12,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "5bc55d792cdfe4d9": {
+   "state": "S0006",
+   "labels": [
+    "android.view.ViewGroup||",
+    "android.widget.ScrollView||"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 1,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.widget.ScrollView||0",
+   "axis": "none",
+   "stop": "static",
+   "resolved": true,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "no gesture changed the container's items on either axis (content fits, or the container is not gesture-scrollable)",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  },
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView||0",
+   "axis": "none",
+   "stop": "static",
+   "resolved": true,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "no gesture changed the container's items on either axis (content fits, or the container is not gesture-scrollable)",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  },
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView||0",
+   "axis": "vertical",
+   "stop": "repeated_viewport",
+   "resolved": false,
+   "viewports": 2,
+   "gestures": 2,
+   "stall_k": 3,
+   "note": "a gesture changed nothing and the engine did not confirm the end (it reported None); not proof that nothing lies further",
+   "back": "up",
+   "fwd": "down",
+   "offsets": [
+    0,
+    227
+   ],
+   "identity": {
+    "multi_label_groups": 4,
+    "ambiguous_groups": 0,
+    "merged_same_row": 4
+   }
+  },
+  {
+   "state": "S0004",
+   "container": "android.widget.ScrollView||0",
+   "axis": "none",
+   "stop": "static",
+   "resolved": true,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "no gesture changed the container's items on either axis (content fits, or the container is not gesture-scrollable)",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  },
+  {
+   "state": "S0006",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "failure",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "maestro run failed: Failed to run flow: Device server died during 'deviceInfo' on emulator-5554 (14543ms since last byte, connection age 698093ms): StatusRuntimeException: UNAVAILABLE",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "unresolved_coverage": [
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView||0",
+   "axis": "vertical",
+   "stop": "repeated_viewport",
+   "resolved": false,
+   "viewports": 2,
+   "gestures": 2,
+   "stall_k": 3,
+   "note": "a gesture changed nothing and the engine did not confirm the end (it reported None); not proof that nothing lies further",
+   "back": "up",
+   "fwd": "down",
+   "offsets": [
+    0,
+    227
+   ],
+   "identity": {
+    "multi_label_groups": 4,
+    "ambiguous_groups": 0,
+    "merged_same_row": 4
+   }
+  },
+  {
+   "state": "S0006",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "failure",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "maestro run failed: Failed to run flow: Device server died during 'deviceInfo' on emulator-5554 (14543ms since last byte, connection age 698093ms): StatusRuntimeException: UNAVAILABLE",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [
+  {
+   "action": "A0003",
+   "state": "S0004",
+   "key": "18e10371e09f4b6a",
+   "label": "Swipe"
+  },
+  {
+   "action": "A0011",
+   "state": "S0005",
+   "key": "e7a0261d9b1542a9",
+   "label": "Drag"
+  }
+ ],
+ "repeated_transitions": [],
+ "retries": 1,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "23ea202f7e55111b",
+   "type": "input",
+   "label": "Type something",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "281332e225357ecb",
+   "type": "input",
+   "label": "Type something",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0004",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0004",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0005",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "a65c5b9fb9d423b5",
+   "type": "tap",
+   "label": "side-menu-item-home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "9ea0bb613002f25e",
+   "type": "tap",
+   "label": "side-menu-item-login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "982ae0c2ddad0dd1",
+   "type": "tap",
+   "label": "side-menu-item-forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "f8b6c4eb02f14a3f",
+   "type": "tap",
+   "label": "side-menu-item-swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "4b047d72faa6bdb7",
+   "type": "tap",
+   "label": "side-menu-item-drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0006",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": {
+  "from": "me-20261023T051854-e0b6b646",
+  "status": "restored",
+  "validated_root": true,
+  "replayed": 3
+ },
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 8,
+  "back_presses": 1,
+  "replays": 1,
+  "app_exits": 0,
+  "activations": 0,
+  "direct": 6
+ },
+ "engine_capabilities": {
+  "engine": "Maestro",
+  "package_per_node": "assigned per root window from the system (systemui roots by id)",
+  "activity": "system query",
+  "window_kind": "not provided by the engine",
+  "scroll_end_signal": "not provided (unknown)",
+  "keyboard": "system query (single source)",
+  "run_overhead": "each action is a Maestro command through the MCP server"
+ },
+ "note": "an exhausted graph is not complete application coverage"
+}

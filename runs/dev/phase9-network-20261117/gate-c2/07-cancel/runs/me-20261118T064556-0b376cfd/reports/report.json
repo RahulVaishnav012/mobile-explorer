@@ -1,0 +1,843 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-18T06:47:09-0500",
+ "run_id": "me-20261118T064556-0b376cfd",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase9-network-20261117/gate-c2/07-cancel/runs/me-20261118T064556-0b376cfd",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "interrupted",
+ "termination": {
+  "reason": "interrupted",
+  "detail": "signal"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "me.fixture.netlab",
+  "launch_activity": "me.fixture.netlab.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk_level": "34",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-18T06:45:57-0500",
+  "finished_at": "2026-11-18T06:47:09-0500",
+  "duration_s": 72
+ },
+ "numbers": {
+  "states_discovered": 1,
+  "transitions_attempted": 0,
+  "transitions_completed": 0,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {},
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 9,
+  "open_frontier_by_status": {
+   "pending": 9
+  },
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": false
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "http://netlab.test:18081",
+    "https://netlab.test:18443",
+    "http://127.0.0.1:18081",
+    "GET item",
+    "POST item",
+    "GET sensitive"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [
+  {
+   "file": "errors/error-001.json",
+   "code": "interrupted",
+   "message": "interrupted by signal",
+   "t": "2026-11-18T06:47:09-0500"
+  }
+ ],
+ "logs": {
+  "device-crash.txt": 13236,
+  "device-logcat.txt": 2164,
+  "events.jsonl": 4320
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "The run did not finish normally (interrupted); everything recorded before it stopped is kept.",
+  "9 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 0,
+  "images_acknowledged": 0,
+  "summary": {
+   "termination": {
+    "reason": "interrupted",
+    "detail": "signal"
+   },
+   "result_class": "incomplete_stopped",
+   "exploration_complete": false,
+   "states": 1,
+   "decisions": 0,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 9,
+   "unresolved_coverage": 0,
+   "resumable": true,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "network": {
+  "summary": {
+   "schema": "me.netcapture-summary/2",
+   "run_id": "me-20261118T064556-0b376cfd",
+   "device": {
+    "serial": "emulator-5556",
+    "android_release": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "kind": "emulator",
+    "android_user": "0"
+   },
+   "requested_mode": "proxy",
+   "active_mode_at_end": "proxy",
+   "state": {
+    "requested_mode": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "passive_fallback": null,
+    "degraded": null,
+    "proxy_start": {
+     "pid": 266316,
+     "ready": true,
+     "https_mode": "intercept",
+     "owned_pids": [
+      266317
+     ]
+    },
+    "route": {
+     "mode": "adb_reverse",
+     "created": [
+      [
+       18080,
+       18080
+      ]
+     ],
+     "resolved": {
+      "18080": 18080
+     },
+     "status": "applied",
+     "device_endpoint": "127.0.0.1:18080"
+    },
+    "proxy_apply": {
+     "status": "applied",
+     "endpoint": "127.0.0.1:18080"
+    },
+    "proxy_applied_at": 1795002391.652,
+    "device_to_proxy": {
+     "state": "verified",
+     "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+    },
+    "passive_start": {
+     "pid": 267136
+    },
+    "begun_at": 1795002393.661,
+    "last_health": {
+     "alive": true,
+     "owned_pids": [
+      266317
+     ],
+     "heartbeat_age_s": 1.7,
+     "flows": 0,
+     "healthy": true,
+     "at": 1795002400.095
+    },
+    "proxy_restore": {
+     "status": "restored",
+     "note": null
+    },
+    "route_restore": {
+     "status": "restored"
+    },
+    "setup_required": [],
+    "notices_once_per_run": []
+   },
+   "plan": {
+    "requested": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "setup_required": [],
+    "reasons": []
+   },
+   "capture_altered_application_behavior": [],
+   "proxy_restore": {
+    "status": "restored",
+    "note": null
+   },
+   "route": {
+    "mode": "adb_reverse",
+    "created": [
+     [
+      18080,
+      18080
+     ]
+    ],
+    "resolved": {
+     "18080": 18080
+    },
+    "status": "applied",
+    "device_endpoint": "127.0.0.1:18080"
+   },
+   "route_restore": {
+    "status": "restored"
+   },
+   "clock": {
+    "offsets_host_minus_me_s": {
+     "host_clock": 22.423,
+     "capture_host_clock": 22.423,
+     "series": [
+      [
+       1795002367.378,
+       22.533,
+       0.205
+      ],
+      [
+       1795002398.986,
+       21.057,
+       0.162
+      ],
+      [
+       1795002423.492,
+       22.313,
+       0.155
+      ]
+     ]
+    },
+    "uncertainty_s": 0.705,
+    "begin": {
+     "offset_s": 22.533,
+     "uncertainty_s": 0.205,
+     "measured_at": 1795002367.378
+    },
+    "end": {
+     "offset_s": 22.313,
+     "uncertainty_s": 0.155,
+     "measured_at": 1795002423.492
+    }
+   },
+   "counts": {
+    "events": 27,
+    "proxy_flows": 0,
+    "decrypted_https": 0,
+    "plain_http": 0,
+    "tls_failures": 0,
+    "metadata_only_connections": 0,
+    "endpoints": 8,
+    "correlation": null
+   },
+   "bodies": {
+    "policy": {
+     "enabled": true,
+     "max_encoded_bytes": 262144,
+     "max_decoded_bytes": 262144,
+     "aggregate_bytes": 16777216,
+     "websocket_samples": 10
+    },
+    "addon": {
+     "captured": 0,
+     "truncated": 0,
+     "omitted": 0,
+     "unavailable": 0,
+     "redaction_failed": 0
+    },
+    "stored_body_bytes": 0,
+    "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+   },
+   "raw_retention": {
+    "retained": false,
+    "dir": null,
+    "note": "no raw flows were kept"
+   },
+   "protocols": {
+    "http1_plain": {
+     "implemented": true,
+     "validated": false
+    },
+    "https_decrypted_http1": {
+     "implemented": true,
+     "validated": false
+    },
+    "http2": {
+     "implemented": "carried by mitmproxy; recorded as http_version",
+     "validated": false
+    },
+    "websocket": {
+     "implemented": "handshake and message counts; samples when bodies are enabled",
+     "validated": false
+    },
+    "tls_metadata_and_failures": {
+     "implemented": true,
+     "validated": false
+    },
+    "dns": {
+     "implemented": "passive log mentions only",
+     "validated": false
+    },
+    "quic_http3": {
+     "implemented": false,
+     "validated": false,
+     "note": "UDP is not carried by the HTTP proxy: traffic is invisible to it; passive sockets may show UDP endpoints"
+    },
+    "physical_usb_device": {
+     "implemented": "routing design and checks only",
+     "validated": false,
+     "note": "no physical device available at this stage"
+    },
+    "physical_wifi_device": {
+     "implemented": "routing design and checks only",
+     "validated": false,
+     "note": "no physical device available at this stage"
+    }
+   },
+   "completeness": {
+    "ui_exploration": "see the exploration section of this report: coverage, unresolved areas and stop reason are reported there; this capture says nothing about it",
+    "network_capture": "mode at end: proxy; sources: {'sockets': 'collected', 'counters': 'unavailable', 'logcat': 'collected', 'har': 'not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md', 'proxy': 'not_collected: the proxy produced no events'}; intervals where capture may have altered behavior: 0",
+    "api_discovery": "8 endpoint(s) observed in captured exchanges; this is what was seen, not the application's API surface",
+    "https_inspection": "0 decrypted exchange(s), 0 TLS failure(s), 0 metadata-only connection(s); decrypted traffic is verified as the target's only where evidence ties it to the package"
+   },
+   "limitations": [
+    "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+    "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+    "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+    "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+    "No event observed in a window is not evidence that no request was made.",
+    "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+    "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+    "per-uid traffic counters were not readable on this device: byte volumes are not available"
+   ],
+   "addon_errors": 0,
+   "manager_errors": 1
+  },
+  "inventory": {
+   "schema": "me.api-inventory/1",
+   "endpoints": [
+    {
+     "endpoint": "E001",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "http",
+     "host": "127.0.0.1",
+     "port": 18081,
+     "path_pattern": "/api/items/44",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/items/44"
+     ],
+     "query_param_names": [],
+     "request_count": 2,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1,
+      "none": 1
+     },
+     "failures": 1,
+     "timing_ms": {
+      "min": 10,
+      "median": 10,
+      "max": 10
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 2
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0015",
+      "N0025"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E002",
+     "kind": "observed",
+     "method": "POST",
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "path_pattern": "/api/items",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/items"
+     ],
+     "query_param_names": [],
+     "request_count": 3,
+     "response_count": 3,
+     "status_codes": {
+      "502": 1,
+      "201": 2
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 16,
+      "median": 21,
+      "max": 24
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 3
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0005",
+      "N0006",
+      "N0018"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E003",
+     "kind": "observed",
+     "method": "POST",
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443,
+     "path_pattern": "/api/items",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/items"
+     ],
+     "query_param_names": [],
+     "request_count": 2,
+     "response_count": 2,
+     "status_codes": {
+      "201": 2
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 88,
+      "median": 122.0,
+      "max": 156
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 2
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0011",
+      "N0024"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E004",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "path_pattern": "/api/items/42",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/items/42"
+     ],
+     "query_param_names": [
+      "page",
+      "token"
+     ],
+     "request_count": 5,
+     "response_count": 4,
+     "status_codes": {
+      "200": 4,
+      "none": 1
+     },
+     "failures": 1,
+     "timing_ms": {
+      "min": 20,
+      "median": 31.5,
+      "max": 1132
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 5
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0001",
+      "N0012",
+      "N0014",
+      "N0017",
+      "N0027"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E005",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "netlab.test",
+     "port": 18443,
+     "path_pattern": "/api/items/43",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/items/43"
+     ],
+     "query_param_names": [],
+     "request_count": 7,
+     "response_count": 4,
+     "status_codes": {
+      "none": 3,
+      "200": 4
+     },
+     "failures": 3,
+     "timing_ms": {
+      "min": 66,
+      "median": 129.5,
+      "max": 713
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 7
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0002",
+      "N0003",
+      "N0004",
+      "N0013",
+      "N0016",
+      "N0023",
+      "N0026"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E006",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "path_pattern": "/api/large",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/large"
+     ],
+     "query_param_names": [
+      "gzip",
+      "kb"
+     ],
+     "request_count": 4,
+     "response_count": 4,
+     "status_codes": {
+      "200": 4
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 40,
+      "median": 54.0,
+      "max": 75
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 4
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0008",
+      "N0009",
+      "N0020",
+      "N0021"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E007",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "path_pattern": "/api/missing",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/missing"
+     ],
+     "query_param_names": [],
+     "request_count": 2,
+     "response_count": 1,
+     "status_codes": {
+      "404": 1,
+      "none": 1
+     },
+     "failures": 1,
+     "timing_ms": {
+      "min": 47,
+      "median": 47,
+      "max": 47
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 2
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0010",
+      "N0022"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E008",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "http",
+     "host": "netlab.test",
+     "port": 18081,
+     "path_pattern": "/api/sensitive",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/api/sensitive"
+     ],
+     "query_param_names": [],
+     "request_count": 2,
+     "response_count": 2,
+     "status_codes": {
+      "200": 2
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 15,
+      "median": 21.0,
+      "max": 27
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 2
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0007",
+      "N0019"
+     ],
+     "evidence_flows": []
+    }
+   ],
+   "inferred_endpoints": [],
+   "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+  },
+  "capability": {
+   "schema": "me.https-capability/1",
+   "stage": "end",
+   "device": {
+    "serial": "emulator-5556",
+    "android_release": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "kind": "emulator",
+    "android_user": "0"
+   },
+   "proxy_ca": {
+    "subject": "CN=mitmproxy, O=mitmproxy",
+    "sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c",
+    "not_after": "Nov 13 12:49:33 2036 GMT",
+    "state": "available",
+    "public_cert_present": true,
+    "private_key_present": true,
+    "origin": "$HOME/me-engines/mitmproxy-conf/mitmproxy-ca-cert.pem"
+   },
+   "capture_tool": {
+    "state": "available",
+    "path": "/home/kali/me-engines/mitmproxy/bin/mitmdump",
+    "version": "Mitmproxy: 12.2.3 Python:    3.13.12 "
+   },
+   "device_proxy": {
+    "requested_endpoint": "127.0.0.1:18080",
+    "journal": "restored",
+    "device_to_proxy": {
+     "state": "verified",
+     "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+    },
+    "route": {
+     "mode": "adb_reverse",
+     "created": [
+      [
+       18080,
+       18080
+      ]
+     ],
+     "resolved": {
+      "18080": 18080
+     },
+     "status": "applied",
+     "device_endpoint": "127.0.0.1:18080"
+    },
+    "route_journal": "restored"
+   },
+   "device_ca": {
+    "state": "not_installed",
+    "basis": "/data/misc/user/0/cacerts-added/c8750f0d.0 does not exist (user 0)"
+   },
+   "device_system_ca": {
+    "state": "applied_verified",
+    "namespaces": [
+     {
+      "pid": 363,
+      "certificates": 135,
+      "ca_present": true,
+      "me_mounts": 1
+     },
+     {
+      "pid": 14654,
+      "certificates": 135,
+      "ca_present": true,
+      "me_mounts": 1
+     }
+    ],
+    "originals_missing_in_init": [],
+    "ca_visible_in_init_namespace": false,
+    "permissions": "-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0",
+    "lifetime": "temporary: tmpfs and bind mounts inside the mount namespaces of the zygotes and the named apps; lost when the emulator reboots or the mounts are removed; apps already running when it is applied keep the old view until they restart; reapply after every reboot with `network ca-system apply`",
+    "effective_trust_observed": "not_observed (file and mount evidence only; observe it from an app process)",
+    "raw_excerpt": "@@before\n134\n@@now_init\n134\nca_in_init=0\nns pid=363 name=main certs=135 ca_present=1 me_mounts=1\nns pid=14654 name=.fixture.netlab certs=135 ca_present=1 me_mounts=1\n@@orig_all_present\n@@perm\n-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0\n"
+   },
+   "provisioning_method": "system",
+   "trust_evidence_kept_apart": [
+    "certificate file and mount evidence (device_ca / device_system_ca)",
+    "effective trust observed from an app process (a decrypted exchange from that app)",
+    "controlled HTTPS capture success (fixture)",
+    "target application capture success (target_app_https)"
+   ],
+   "controlled_https_test": {
+    "state": "not_run",
+    "note": "a fixture or browser success shows the device and that client trust the CA; it never marks the target app as trusting it"
+   },
+   "target_trust_assessment": {
+    "system_ca_trust": "trusted",
+    "user_ca_trust": "trusted",
+    "basis": [
+     "base-config trust anchors: ['system', 'user']",
+     "system CAs: trusted by base-config"
+    ],
+    "config_declared": true,
+    "pinning_declared": false,
+    "evidence_kind": "network_security_config",
+    "domain_configs": [
+     {
+      "domains": [],
+      "anchors": null,
+      "cleartext": true,
+      "pin_set": false
+     }
+    ]
+   },
+   "plan": {
+    "requested": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "setup_required": [],
+    "reasons": []
+   },
+   "provisioning": {
+    "decision": "unknown",
+    "note": "remembered information is a cache; it is re-checked on every run"
+   },
+   "target_app_https": {
+    "state": "no_https_traffic_observed",
+    "decrypted_exchanges": 0,
+    "verified_as_target": 0,
+    "tls_failures": 0
+   },
+   "possible_pinning_or_custom_trust": [],
+   "possible_proxy_bypass": {
+    "direct_public_connections_seen": [],
+    "basis": "none seen by the passive observer (which cannot see short connections)"
+   }
+  },
+  "correlation": null,
+  "guide": false
+ },
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

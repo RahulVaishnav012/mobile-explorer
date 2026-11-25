@@ -1,0 +1,33 @@
+{
+ "_note": "Facts parsed from REAL captured prompts (stored dev evidence: runs/dev/phase7-wdio-switch-20261105 run me-20261105T061908-c2711b9c, Android 10; runs/dev/phase7-notif-20261106 run me-20261106T011309-58ad43ee, Android 14). The raw dumpsys text was not kept; these are the parser's results on it.",
+ "android10": {
+  "requesting": {
+   "launched_from": [
+    "com.wdiodemoapp"
+   ],
+   "resumed": {
+    "package": "com.google.android.permissioncontroller",
+    "activity": "com.android.packageinstaller.permission.ui.GrantPermissionsActivity"
+   }
+  },
+  "message": "Allow wdiodemoapp to take pictures and record video?",
+  "package": "com.wdiodemoapp"
+ },
+ "android14": {
+  "requesting": {
+   "launched_from": [
+    "com.google.samples.apps.nowinandroid.demo.debug"
+   ],
+   "resumed": {
+    "package": "com.google.android.permissioncontroller",
+    "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity"
+   }
+  },
+  "message": "Allow Now in Android to send you notifications?",
+  "package": "com.google.samples.apps.nowinandroid.demo.debug",
+  "launch_post_state_foreground": "com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+  "launch_post_state_pids": [
+   7783
+  ]
+ }
+}

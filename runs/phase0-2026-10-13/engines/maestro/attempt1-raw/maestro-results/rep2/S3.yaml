@@ -1,0 +1,11 @@
+appId: b3nac.injuredandroid
+---
+- launchApp:
+    stopApp: false
+- assertVisible: "InjuredAndroid"
+- tapOn: "FLAG ONE - LOGIN"
+- assertNotVisible: "InjuredAndroid"
+- assertVisible: "Enter flag"
+- takeScreenshot: S3-flag-one
+- back
+- assertVisible: "InjuredAndroid"

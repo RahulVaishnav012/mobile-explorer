@@ -1,0 +1,53 @@
+{
+ "schema": "me.proxy-journal/1",
+ "run_id": "me-20261119T024859-13fe4aa5",
+ "serial": "emulator-5556",
+ "owner": "me",
+ "endpoint": "127.0.0.1:18090",
+ "status": "restored",
+ "before": {
+  "http_proxy": "127.0.0.1:18080",
+  "global_http_proxy_host": "127.0.0.1",
+  "global_http_proxy_port": "18080",
+  "global_http_proxy_exclusion_list": null,
+  "global_proxy_pac_url": null
+ },
+ "planned": [
+  "settings put global http_proxy 127.0.0.1:18090"
+ ],
+ "restore_plan": "settings put global http_proxy 127.0.0.1:18080",
+ "created_at": "2026-11-19T02:49:26-0500",
+ "steps": [
+  {
+   "step": "apply",
+   "t": 1795074569.452,
+   "rc": 0,
+   "read_back": "127.0.0.1:18090",
+   "ok": true
+  },
+  {
+   "step": "restore",
+   "t": 1795074592.885,
+   "rc": [
+    0
+   ],
+   "read_back": "127.0.0.1:18080",
+   "ok": true
+  }
+ ],
+ "applied_value": "127.0.0.1:18090",
+ "after": {
+  "http_proxy": "127.0.0.1:18090",
+  "global_http_proxy_host": "127.0.0.1",
+  "global_http_proxy_port": "18090",
+  "global_http_proxy_exclusion_list": null,
+  "global_proxy_pac_url": null
+ },
+ "after_restore": {
+  "http_proxy": "127.0.0.1:18080",
+  "global_http_proxy_host": "127.0.0.1",
+  "global_http_proxy_port": "18080",
+  "global_http_proxy_exclusion_list": null,
+  "global_proxy_pac_url": null
+ }
+}

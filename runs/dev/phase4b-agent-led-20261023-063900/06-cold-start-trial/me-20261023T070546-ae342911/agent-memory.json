@@ -1,0 +1,47 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261023T070546-ae342911",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-23T07:06:38-0400",
+ "engine": "simulated",
+ "final": false,
+ "current_state": "S0001",
+ "version": 8,
+ "decisions": 8,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|id/list|0": [
+   480,
+   0
+  ]
+ },
+ "stop": {
+  "reason": "Explored Alpha, Beta, Gamma chain; list only partly scrolled, stopping with coverage open",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003",
+   "S0004"
+  ],
+  "at": "2026-10-23T07:06:38-0400"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Explored Alpha, Beta, Gamma chain; list only partly scrolled, stopping with coverage open",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003",
+   "S0004"
+  ]
+ },
+ "settings": {
+  "settle_s": 0.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

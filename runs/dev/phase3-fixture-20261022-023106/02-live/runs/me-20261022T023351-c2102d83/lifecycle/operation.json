@@ -1,0 +1,70 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "me.fixture.statelab",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-20261022T023500-f1x7ure0/lifecycle/apk"
+ },
+ "pre_state": null,
+ "result": {
+  "apk_set_dir": "/home/kali/.me-runs/me-20261022T023500-f1x7ure0/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-20261022T023500-f1x7ure0/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 12689,
+     "sha256": "2f14c35fc7e1ccc93251b0ec19dec9735e4457dfd9c9612facb10d3d3791bfb7",
+     "zip_ok": true,
+     "package": "me.fixture.statelab",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": null,
+     "launchable_activity": "me.fixture.statelab.MainActivity",
+     "permissions": [],
+     "target_sdk": 29,
+     "signature_verified": true,
+     "signer_sha256": [
+      "357cb47ab8689692dc3ac444d0c692ba627a1336747683432788c9783dcce2f6"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "me.fixture.statelab",
+   "version_code": 1,
+   "version_name": "1.0",
+   "launchable_activity": "me.fixture.statelab.MainActivity",
+   "signer_sha256": [
+    "357cb47ab8689692dc3ac444d0c692ba627a1336747683432788c9783dcce2f6"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.09
+  }
+ ],
+ "checks": [
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.statelab",
+   "observed": "me.fixture.statelab",
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

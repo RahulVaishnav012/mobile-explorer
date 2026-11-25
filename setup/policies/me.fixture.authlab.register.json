@@ -1,0 +1,38 @@
+{
+ "target": "me.fixture.authlab",
+ "version": "1.0 (1)",
+ "written": "2026-11-13 from the fixture source (runs/dev/phase8-fixture-20261113/source): local registration with synthetic data",
+ "deny_pattern": "",
+ "auth_flow": {
+  "id": "authlab-register",
+  "account": "acct-fixture-1",
+  "serial": "emulator-5554",
+  "screen_texts": [
+   "AuthLab registration"
+  ],
+  "max_inputs": 1,
+  "fields": [
+   {
+    "id": "reg-email",
+    "desc": "input-reg-email",
+    "secret": "env:ME_FIX_EMAIL"
+   },
+   {
+    "id": "reg-password",
+    "desc": "input-reg-password",
+    "secret": "env:ME_FIX_PW"
+   }
+  ],
+  "controls": [
+   {
+    "kind": "submit",
+    "label": "Register",
+    "max_taps": 1
+   }
+  ]
+ },
+ "notes": {
+  "account": "a clearly synthetic account used only inside this fixture; values are generated locally and passed through the environment references below, never written here",
+  "limits": "the policy authorizes only the named fields and controls on the named screens of the fixture on the named device"
+ }
+}

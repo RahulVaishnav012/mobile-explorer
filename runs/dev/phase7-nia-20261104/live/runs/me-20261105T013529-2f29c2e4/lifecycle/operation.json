@@ -1,0 +1,75 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "device-behavior",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5554",
+ "dry_run": true,
+ "intended": {
+  "scenario": "background-foreground"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10156,
+  "first_install": "2026-11-04 13:14:34",
+  "last_update": "2026-11-04 13:14:34",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   5835
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "scenario": "background-foreground",
+  "dry_run": true,
+  "planned_commands": [
+   "input keyevent KEYCODE_HOME",
+   "am start -W -n <launcher activity of com.google.samples.apps.nowinandroid.demo.debug>"
+  ],
+  "original": {
+   "foreground": {
+    "package": "com.google.samples.apps.nowinandroid.demo.debug",
+    "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+    "is_target_app": true
+   }
+  },
+  "recovery_commands": [],
+  "artifact_file": "device/device-behavior.json"
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.58
+  },
+  {
+   "step": "device_state_before",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 4.99
+  }
+ ],
+ "checks": [
+  {
+   "check": "device_state_before_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "dry_run"
+}

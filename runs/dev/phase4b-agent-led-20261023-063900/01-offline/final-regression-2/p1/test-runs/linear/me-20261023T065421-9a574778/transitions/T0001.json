@@ -1,0 +1,45 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-10-23T06:54:21-0400",
+ "action": {
+  "action_id": "A0001",
+  "type": "tap",
+  "element": {
+   "key": "a2707426ad",
+   "class": "android.widget.Button",
+   "resource_id": "id/Next",
+   "text": "Next",
+   "label": "Next",
+   "desc": "",
+   "bounds": [
+    100,
+    200,
+    980,
+    320
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0002"
+ },
+ "from_capture": "C0001",
+ "to_capture": "C0002",
+ "outcome": "new_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed difference in activity: .L0 vs .L1"
+  ],
+  "differs_in": []
+ }
+}

@@ -1,0 +1,17 @@
+== code (.py) files vs the tested hashes after the documentation edits
+  scripts OK: 10
+  tests OK: 7
+== documents vs the hashes recorded at the final offline runs (expected: exactly one differs, lifecycle.md, by the recovery-wording sentence)
+mobile-explorer/reference/lifecycle.md: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+== format audit
+35/35 checks pass
+violations: 0
+== every evidence path cited in Section N exists
+  cited: 4 missing: []
+== preserved: old backup / Phase 0 / earlier evidence dirs
+  Phase 0 474 files IDENTICAL
+  runs/dev/phase2-20261021-033553: 4134 files
+  runs/dev/phase2-followup-20261021-050020: 846 files
+  runs/dev/phase1-audit-20261021-032431: 731 files
+  bytecode dirs in the skill: 0

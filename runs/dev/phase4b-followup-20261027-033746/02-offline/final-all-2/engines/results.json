@@ -1,0 +1,69 @@
+{
+ "results": [
+  {
+   "name": "E1 adapters: device lock binding, tool allow-lists, command hygiene, synthetic text only, BACK only",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "E2 conversion of real Mobile MCP and Maestro output into the shared hierarchy model",
+   "passed": true,
+   "info": {
+    "mobilemcp_items": 57,
+    "maestro_root_nodes": 67
+   }
+  },
+  {
+   "name": "E3 the same reusable DFS core runs on both adapters; unsupported end-of-scroll signal reported, not hidden",
+   "passed": true,
+   "info": {
+    "mobilemcp": {
+     "states": 6,
+     "calls": 157,
+     "stop": "repeated_viewport"
+    },
+    "maestro": {
+     "states": 6,
+     "calls": 212,
+     "stop": "repeated_viewport"
+    }
+   }
+  },
+  {
+   "name": "E4 allow-listed text input through both adapters, nothing submitted",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "E5 engine comparison: screens matched by label signature, capabilities listed, no equivalence claimed",
+   "passed": true,
+   "info": {
+    "rows": [
+     "appium",
+     "mobilemcp",
+     "maestro"
+    ]
+   }
+  },
+  {
+   "name": "E6 CLI: real engines need --authorized",
+   "passed": true,
+   "info": {}
+  },
+  {
+   "name": "E8 Maestro: own session re-opened on a schedule and after a lost UiAutomation read; actions never retried",
+   "passed": true,
+   "info": {
+    "recycles": 3
+   }
+  },
+  {
+   "name": "E7 flat element lists: the app's top-level nodes form one window (no false dialog)",
+   "passed": true,
+   "info": {
+    "raw_kind": "partial_window",
+    "grouped_kind": "main"
+   }
+  }
+ ]
+}

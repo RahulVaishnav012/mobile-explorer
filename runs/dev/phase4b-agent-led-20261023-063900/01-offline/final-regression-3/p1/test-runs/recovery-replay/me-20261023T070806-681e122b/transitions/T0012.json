@@ -1,0 +1,47 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0012",
+ "ts": "2026-10-23T07:08:06-0400",
+ "action": {
+  "action_id": "A0015",
+  "type": "tap",
+  "element": {
+   "key": "cf28afc047",
+   "class": "android.widget.Button",
+   "resource_id": "id/Gamma_Next",
+   "text": "Gamma Next",
+   "label": "Gamma Next",
+   "desc": "",
+   "bounds": [
+    100,
+    1160,
+    980,
+    1280
+   ]
+  },
+  "from_state": "S0008",
+  "to_state": "S0009"
+ },
+ "from_capture": "C0010",
+ "to_capture": "C0012",
+ "outcome": "new_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

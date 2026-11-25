@@ -1,0 +1,268 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "1fc7744e8d463619"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "a083473e026b8e65"
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "0d76412f0abea614"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 1,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "c5c960c12a5a5354",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0001",
+   "element": "1cce88a798aadf18",
+   "reason": "skipped_input"
+  },
+  {
+   "state": "S0002",
+   "element": "a3ef998b1a5d3a88",
+   "reason": "skipped_risky"
+  }
+ ],
+ "counts": {
+  "states": 2,
+  "actions_attempted": 2,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 1,
+   "failed": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "client_end",
+   "detail": "ended by the client"
+  },
+  "strategy": "family",
+  "families": 2,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 2,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 7,
+  "frontier_needs_review": 1,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "a083473e026b8e65": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||Forgot password",
+    "android.widget.Button||Login",
+    "android.widget.Button||My bookings",
+    "android.widget.Button||Settings",
+    "android.widget.Button||Sign up",
+    "android.widget.EditText||",
+    "android.widget.EditText||"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 3,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "0d76412f0abea614": {
+   "state": "S0002",
+   "labels": [
+    "android.widget.Button||Back",
+    "android.widget.Button||Register",
+    "android.widget.EditText||",
+    "android.widget.EditText||"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 3,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "Login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Forgot password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "My bookings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "c5c960c12a5a5354",
+   "type": "input",
+   "label": "Email",
+   "status": "unknown_delivery",
+   "reason": "refusing to type: the value is not plain synthetic ASCII"
+  },
+  {
+   "state": "S0002",
+   "action": "1cce88a798aadf18",
+   "type": "input",
+   "label": "Password",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "1fc7744e8d463619",
+   "type": "tap",
+   "label": "Back",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

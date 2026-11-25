@@ -1,0 +1,47 @@
+## 2026-10-13T16:28:05+05:30 target ONLY: b3nac.injuredandroid  (pm clear ERASES this app's local data: shared_prefs, files, databases, caches, webview)
+## competing-use check: foreground=    mResumedActivity: ActivityRecord{bab6fdc u0 b3nac.injuredandroid/.MainActivity t259}
+## BEFORE: file list (size path)
+24 ./app_webview/GPUCache/index
+48 ./app_webview/GPUCache/index-dir/the-real-index
+stat: './app_webview/Web': No such file or directory
+stat: 'Data': No such file or directory
+ ./app_webview/Web Data
+stat: './app_webview/Web': No such file or directory
+stat: 'Data-journal': No such file or directory
+ ./app_webview/Web Data-journal
+36 ./app_webview/metrics_guid
+56 ./app_webview/pref_store
+0 ./app_webview/variations_seed_new
+0 ./app_webview/variations_stamp
+0 ./app_webview/webview_data.lock
+40 ./cache/WebView/Crashpad/settings.dat
+stat: './cache/org.chromium.android_webview/Code': No such file or directory
+stat: 'Cache/js/index': No such file or directory
+ ./cache/org.chromium.android_webview/Code Cache/js/index
+stat: './cache/org.chromium.android_webview/Code': No such file or directory
+stat: 'Cache/js/index-dir/the-real-index': No such file or directory
+ ./cache/org.chromium.android_webview/Code Cache/js/index-dir/the-real-index
+127 ./shared_prefs/WebViewChromiumPrefs.xml
+3262 ./shared_prefs/com.google.firebase.auth.api.Store.W0RFRkFVTFRd+MTo0MzA5NDMwMDYzMTY6YW5kcm9pZDpkOTdkYjU3ZTExZTQyYTFhMDM3MjQ5.xml
+files before: 22
+## shared_prefs/files names
+/data/data/b3nac.injuredandroid/files:
+drwxrwx--x 2 u0_a150 u0_a150 4096 2026-03-18 18:30 .
+drwx------ 9 u0_a150 u0_a150 4096 2026-03-18 18:49 ..
+
+/data/data/b3nac.injuredandroid/shared_prefs:
+drwxrwx--x 2 u0_a150 u0_a150 4096 2026-03-18 18:49 .
+drwx------ 9 u0_a150 u0_a150 4096 2026-03-18 18:49 ..
+-rw-rw---- 1 u0_a150 u0_a150  127 2026-03-18 18:49 WebViewChromiumPrefs.xml
+-rw-rw---- 1 u0_a150 u0_a150 3262 2026-03-18 18:30 com.google.firebase.auth.api.Store.W0RFRkFVTFRd+MTo0MzA5NDMwMDYzMTY6YW5kcm9pZDpkOTdkYjU3ZTExZTQyYTFhMDM3MjQ5.xml
+## BACKUP of app data tar -> host (reversible; not copied into the repo)
+/data/local/tmp/me_ia_backup.tar: 1 file pulled, 0 skipped. 91.1 MB/s (86528 bytes in 0.001s)
+total 88
+-rw-r--r-- 1 kali kali 86528 Oct 13 16:28 injuredandroid-data-before-clear.tar
+## force-stop + pm clear
+force-stop exit=0
+Success
+## AFTER: file list
+files after: 0
+## diff summary: removed files: 22
+## package still installed: package:/data/app/b3nac.injuredandroid-AQDujytEzNrnECaKZOYiIQ==/base.apk

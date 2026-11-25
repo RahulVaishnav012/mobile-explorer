@@ -1,0 +1,704 @@
+{
+ "schema": "me.network/2",
+ "label": "capture",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "collected_at": "2026-11-19T02:50:17-0500",
+ "clock": {
+  "offset_s": -0.952,
+  "uncertainty_s": 1.469,
+  "samples": 21,
+  "definition": "device clock minus host clock, in seconds; the device reports whole seconds",
+  "rate": 1.0023
+ },
+ "observation": {
+  "host_start": 1795074570.7696905,
+  "host_end": 1795074612.533,
+  "sample_count": 21,
+  "app_pids": [
+   4926
+  ]
+ },
+ "sources": [
+  {
+   "kind": "sockets",
+   "name": "samples",
+   "sha256": "83c152500252ab696e46c506023ad045f621cdf34858920fd24c46c17ee2568e",
+   "bytes": 194330,
+   "note": "uid-owned TCP and UDP sockets from the kernel tables, sampled at an interval: addresses and ports only; no host names, methods, paths or status codes.",
+   "samples": 21,
+   "interval_s": "2",
+   "uid": 10194
+  },
+  {
+   "kind": "logcat",
+   "name": "logcat",
+   "sha256": "94657a3bed480c8bc2a62762e0c2b85bf4909881f942cf06dc3ede237f14cf95",
+   "bytes": 60247,
+   "note": "log lines of the app's processes: only what the app or its libraries chose to log.",
+   "lines": 369,
+   "parsed": 368,
+   "other_process_lines_skipped": 0,
+   "without_timestamp_year": 0
+  },
+  {
+   "kind": "proxy",
+   "name": "flows.jsonl",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "note": "flows seen by the capture proxy: decrypted only where the client trusts the proxy CA and the traffic uses the system proxy; metadata-only otherwise; the proxy also carries other apps and services, so ownership is a separate, evidenced question.",
+   "flows": 0,
+   "connections": 0
+  }
+ ],
+ "source_status": {
+  "sockets": "collected",
+  "counters": "unavailable",
+  "logcat": "collected",
+  "har": "not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md",
+  "proxy": "not_collected: the proxy produced no events"
+ },
+ "events": [
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1795074570.799,
+   "t_end": 1795074612.533,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.06,
+   "observed": {
+    "destination": {
+     "ip": "127.0.0.1",
+     "port": 18090,
+     "scope": "loopback"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "CLOSE_WAIT"
+    ],
+    "local_ports_seen": 1,
+    "samples_seen": 21,
+    "present_in_first_sample": true
+   },
+   "id": "N0001"
+  },
+  {
+   "source": "sockets",
+   "kind": "connection_seen",
+   "t": 1795074570.799,
+   "t_end": 1795074612.533,
+   "t_basis": "host_clock",
+   "uncertainty_s": 2.06,
+   "observed": {
+    "destination": {
+     "ip": "172.217.119.4",
+     "port": 443,
+     "scope": "public"
+    },
+    "transport": "tcp",
+    "states_seen": [
+     "ESTABLISHED"
+    ],
+    "local_ports_seen": 1,
+    "samples_seen": 21,
+    "present_in_first_sample": true
+   },
+   "id": "N0002"
+  }
+ ],
+ "mentions": [
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074419.853,
+   "evidence": {
+    "file": "logcat",
+    "line": 53
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4975,
+    "tag": "FA"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "goo.gl",
+    "port": null,
+    "path": "/NAOOOI.",
+    "query_names": []
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074423.68,
+   "evidence": {
+    "file": "logcat",
+    "line": 277
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074423.682,
+   "evidence": {
+    "file": "logcat",
+    "line": 278
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074423.693,
+   "evidence": {
+    "file": "logcat",
+    "line": 279
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074423.776,
+   "evidence": {
+    "file": "logcat",
+    "line": 280
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074423.779,
+   "evidence": {
+    "file": "logcat",
+    "line": 281
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074423.781,
+   "evidence": {
+    "file": "logcat",
+    "line": 282
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074470.907,
+   "evidence": {
+    "file": "logcat",
+    "line": 330
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4966,
+    "tag": "TRuntime.CctTransportBackend"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebaselogging-pa.googleapis.com",
+    "port": null,
+    "path": "/v1/firelog/legacy/batchlog",
+    "query_names": []
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.065,
+   "evidence": {
+    "file": "logcat",
+    "line": 346
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.076,
+   "evidence": {
+    "file": "logcat",
+    "line": 347
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.092,
+   "evidence": {
+    "file": "logcat",
+    "line": 348
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.185,
+   "evidence": {
+    "file": "logcat",
+    "line": 350
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "MemoryCacheService"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.372,
+   "evidence": {
+    "file": "logcat",
+    "line": 353
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.373,
+   "evidence": {
+    "file": "logcat",
+    "line": 354
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.375,
+   "evidence": {
+    "file": "logcat",
+    "line": 355
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.376,
+   "evidence": {
+    "file": "logcat",
+    "line": 356
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.377,
+   "evidence": {
+    "file": "logcat",
+    "line": 357
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.378,
+   "evidence": {
+    "file": "logcat",
+    "line": 358
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.379,
+   "evidence": {
+    "file": "logcat",
+    "line": 359
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.38,
+   "evidence": {
+    "file": "logcat",
+    "line": 360
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.381,
+   "evidence": {
+    "file": "logcat",
+    "line": 361
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  },
+  {
+   "source": "logcat",
+   "request": false,
+   "t_device": 1795074473.39,
+   "evidence": {
+    "file": "logcat",
+    "line": 362
+   },
+   "process": {
+    "pid": 4926,
+    "tid": 4926,
+    "tag": "RealImageLoader"
+   },
+   "url": {
+    "scheme": "https",
+    "host": "firebasestorage.googleapis.com",
+    "port": null,
+    "path": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+    "query_names": [
+     "alt",
+     "token"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "events": 2,
+  "by_kind": {
+   "connection_seen": 2
+  },
+  "destinations": {
+   "127.0.0.1:18090": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   },
+   "172.217.119.4:443": {
+    "events": 1,
+    "kinds": {
+     "connection_seen": 1
+    },
+    "methods": [],
+    "statuses": [],
+    "failures": []
+   }
+  },
+  "mentions": 22,
+  "repeated": []
+ },
+ "capabilities": {
+  "destination_host": [],
+  "destination_ip": [
+   "sockets"
+  ],
+  "port": [
+   "sockets"
+  ],
+  "method": [],
+  "path": [],
+  "status": [],
+  "timing": [],
+  "bytes": [],
+  "failure": []
+ },
+ "omitted": [
+  "request and response bodies",
+  "header values",
+  "cookies",
+  "query-string values",
+  "URL user information"
+ ],
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ]
+ },
+ "limitations": [
+  "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+  "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+  "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+  "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+  "No event observed in a window is not evidence that no request was made.",
+  "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+  "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+  "per-uid traffic counters were not readable on this device: byte volumes are not available"
+ ],
+ "id": "NW-513b706d",
+ "attribution": {}
+}

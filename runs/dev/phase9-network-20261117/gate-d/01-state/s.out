@@ -1,0 +1,52 @@
+2026-11-19T07:31:54Z
+emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:3
+
+== qemu
+   5144    01:59:41 /home/kali/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64 -avd ME_Android14_API34 -port 5556 -no-snapshot-load -no-boot-anim
+ME_Android14_API34
+== boot
+ 13:01:51 up  1:05,  0 users,  load average: 0.34, 0.26, 0.28
+1
+google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys
+
+enforcing
+1
+userdebug
+== proxy
+http_proxy=127.0.0.1:18080
+global_http_proxy_host=127.0.0.1
+global_http_proxy_port=18080
+captive_portal_mode=0
+captive_portal_detection_enabled=0
+== reverse
+host-19 tcp:18080 tcp:18080
+
+(end)
+== mitmdump processes
+  53595    4986       29:06 kali     /home/kali/me-engines/mitmproxy/bin/python3 /home/kali/me-engines/mitmproxy/bin/mitmdump --mode regular --listen-host 127.0.0.1 --listen-port 18080 --set confdir=/home/kali/me-engines/mitmproxy-conf
+== listeners
+LISTEN 0      100             127.0.0.1:18080      0.0.0.0:*    users:(("mitmdump",pid=53595,fd=6))
+== ME CA public fingerprint
+8bbe0e8d
+sha256 Fingerprint=63:06:A0:76:55:8C:25:C7:20:56:2F:DB:89:60:63:44:F7:55:52:AA:F2:E3:10:96:88:52:45:68:73:19:66:5C
+notAfter=Nov 13 12:49:33 2036 GMT
+drwx------ .
+drwxrwxr-x ..
+-rw-r--r-- mitmproxy-ca-cert.cer
+-rw-r--r-- mitmproxy-ca-cert.p12
+-rw-r--r-- mitmproxy-ca-cert.pem
+-rw------- mitmproxy-ca.p12
+-rw------- mitmproxy-ca.pem
+-rw-rw-r-- mitmproxy-dhparam.pem
+== system CA state (init ns / zygote ns)
+init: 134
+0
+zygote: 134
+134
+ls: /data/misc/user/0/cacerts-added: No such file or directory
+/dev/block/dm-28 on /apex/com.android.conscrypt@340818082 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-28 on /apex/com.android.conscrypt type ext4 (ro,dirsync,seclabel,nodev,noatime)
+total 76
+drwx------ 3 root  root   4096 2026-11-18 12:52 .
+drwxrwx--x 4 shell shell  4096 2026-11-19 11:25 ..
+-rw-rw-rw- 1 root  root  13410 2026-11-18 12:52 before-apex-cacerts.txt

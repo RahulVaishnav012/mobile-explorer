@@ -1,0 +1,215 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "06fe7ed05f30d6ce"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "f6e51b284e7fd331",
+   "reason": "skipped_destructive"
+  },
+  {
+   "state": "S0001",
+   "element": "1fc7744e8d463619",
+   "reason": "skipped_destructive"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 0,
+  "actions_skipped": 2,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {},
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "client_end",
+   "detail": "experiment 2"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 1,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 6,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "client_end",
+  "detail": "experiment 2"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "06fe7ed05f30d6ce": {
+   "state": "S0001",
+   "labels": [
+    "android.view.ViewGroup||renew",
+    "android.widget.Button||Drag",
+    "android.widget.Button||Forms",
+    "android.widget.Button||Home",
+    "android.widget.Button||Login",
+    "android.widget.Button||Menu",
+    "android.widget.Button||Swipe",
+    "android.widget.Button||Webview"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 1,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "a3ef998b1a5d3a88",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "2081fcab1527878d",
+   "type": "tap",
+   "label": "Login",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "75993294c521db64",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "18e10371e09f4b6a",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "e7a0261d9b1542a9",
+   "type": "tap",
+   "label": "Drag",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "cc0fdb4e2d728e8d",
+   "type": "tap",
+   "label": "Menu",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "engine_capabilities": {
+  "engine": "Maestro",
+  "package_per_node": "assigned per root window from the system (systemui roots by id)",
+  "activity": "system query",
+  "window_kind": "not provided by the engine",
+  "scroll_end_signal": "not provided (unknown)",
+  "keyboard": "system query (single source)",
+  "run_overhead": "each action is a Maestro command through the MCP server"
+ },
+ "note": "an exhausted graph is not complete application coverage"
+}

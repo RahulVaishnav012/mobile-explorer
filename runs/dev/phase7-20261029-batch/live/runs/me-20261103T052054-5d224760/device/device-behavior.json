@@ -1,0 +1,262 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "device-behavior",
+ "scenario": "network",
+ "package": "com.wdiodemoapp",
+ "dry_run": false,
+ "before": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.wdiodemoapp",
+   "activity": "com.wdiodemoapp.MainActivity",
+   "is_target_app": true
+  },
+  "process": {
+   "pids": [
+    10427
+   ],
+   "running": true
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "WEBDRIVER",
+   "Demo app for the appium-boilerplate",
+   "\udb80\udc35",
+   "\udb80\udc32",
+   "Support",
+   "\udb81\udea1",
+   "Home",
+   "\udb81\udd9f",
+   "Web",
+   "\udb80\udf42",
+   "Login",
+   "\udb80\udfeb",
+   "Forms",
+   "\udb82\udd3c",
+   "Swipe",
+   "\udb80\udddb",
+   "Drag",
+   "\udb80\udf5c",
+   "Menu"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ },
+ "plan": {
+  "schema": "me.recovery-plan/1",
+  "operation": "device-behavior",
+  "scenario": "network",
+  "package": "com.wdiodemoapp",
+  "serial": "emulator-5554",
+  "created_at": "2026-11-03T05:20:58-0500",
+  "dry_run": false,
+  "not_touched": [
+   "airplane mode",
+   "host networking",
+   "ssh configuration",
+   "unrelated settings"
+  ],
+  "not_restorable_by_tool": [
+   "app state lost when the process stops"
+  ],
+  "original": {
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "planned_commands": [
+   "svc wifi disable",
+   "svc data disable"
+  ],
+  "recovery_commands": [
+   "adb -s emulator-5554 shell svc wifi enable"
+  ],
+  "note": "a connection that was originally off stays off; airplane mode is never touched"
+ },
+ "steps": [
+  {
+   "step": "offline",
+   "snapshot": {
+    "orientation": {
+     "accelerometer_rotation": 1,
+     "user_rotation": 0,
+     "current_rotation_degrees": 0
+    },
+    "keyboard": {
+     "input_shown": false
+    },
+    "connectivity": {
+     "airplane_mode": 0,
+     "wifi_on": 0,
+     "mobile_data": 0
+    },
+    "foreground": {
+     "package": "com.wdiodemoapp",
+     "activity": "com.wdiodemoapp.MainActivity",
+     "is_target_app": true
+    },
+    "process": {
+     "pids": [
+      10427
+     ],
+     "running": true
+    },
+    "settings_raw": {
+     "accelerometer_rotation": "1",
+     "user_rotation": "0",
+     "airplane_mode_on": "0",
+     "wifi_on": "0",
+     "mobile_data": "0"
+    },
+    "visible_texts": [
+     "WEBDRIVER",
+     "Demo app for the appium-boilerplate",
+     "\udb80\udc35",
+     "\udb80\udc32",
+     "Support",
+     "\udb81\udea1",
+     "Home",
+     "\udb81\udd9f",
+     "Web",
+     "\udb80\udf42",
+     "Login",
+     "\udb80\udfeb",
+     "Forms",
+     "\udb82\udd3c",
+     "Swipe",
+     "\udb80\udddb",
+     "Drag",
+     "\udb80\udf5c",
+     "Menu"
+    ],
+    "screen_dump_available": true,
+    "sources": {
+     "orientation": "device:settings, dumpsys window",
+     "keyboard": "device:dumpsys input_method",
+     "connectivity": "device:settings",
+     "foreground": "device:dumpsys activity activities",
+     "visible_texts": "device:uiautomator dump"
+    }
+   }
+  }
+ ],
+ "difference_online_vs_offline": [
+  {
+   "field": "connectivity.wifi_on",
+   "was": 1,
+   "now": 0
+  }
+ ],
+ "after_restore": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.wdiodemoapp",
+   "activity": "com.wdiodemoapp.MainActivity",
+   "is_target_app": true
+  },
+  "process": {
+   "pids": [
+    10427
+   ],
+   "running": true
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "WEBDRIVER",
+   "Demo app for the appium-boilerplate",
+   "\udb80\udc35",
+   "\udb80\udc32",
+   "Support",
+   "\udb81\udea1",
+   "Home",
+   "\udb81\udd9f",
+   "Web",
+   "\udb80\udf42",
+   "Login",
+   "\udb80\udfeb",
+   "Forms",
+   "\udb82\udd3c",
+   "Swipe",
+   "\udb80\udddb",
+   "Drag",
+   "\udb80\udf5c",
+   "Menu"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ },
+ "restoration": {
+  "original": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "now": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "complete": true,
+  "raw_settings_now": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  }
+ },
+ "scope_notes": [
+  "A snapshot is the device's recorded state, not proof of how the app behaves; the visible texts come from one UI dump."
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-03T05:13:46-0500",
+ "run_id": "me-20261103T045003-1de7e58e",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/runs/me-20261103T045003-1de7e58e",
+ "is_exploration": true,
+ "kind": "exploration",
+ "mode": "runtime-led depth-first search",
+ "engine": "appium",
+ "status": "partial",
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage; scroll coverage is unresolved for some containers"
+ },
+ "result_class": "partial_unresolved_or_blocked",
+ "completeness": "partial",
+ "application": {
+  "package": "com.wdiodemoapp",
+  "launch_activity": "com.wdiodemoapp.MainActivity",
+  "version_name": "2.2.0",
+  "version_code": 21,
+  "source": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/runs/me-20261103T044308-5dde2b90/device/platform.json"
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "android_release": "10",
+  "sdk_level": "29",
+  "model": "Android SDK built for x86_64",
+  "abi": "x86_64",
+  "kind": "emulator"
+ },
+ "times": {
+  "started_at": "2026-11-03T04:50:03-0500",
+  "finished_at": "2026-11-03T05:09:19-0500",
+  "duration_s": 1156
+ },
+ "numbers": {
+  "states_discovered": 6,
+  "transitions_attempted": 42,
+  "transitions_completed": 42,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 26,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 19,
+  "containers_scanned": 5
+ },
+ "outcomes": {
+  "skipped_destructive": 23,
+  "no_change": 6,
+  "new_state": 5,
+  "skipped_input": 3,
+  "known_state": 30,
+  "input_done": 1
+ },
+ "skipped_by_outcome": {
+  "skipped_destructive": 23,
+  "skipped_input": 3
+ },
+ "recovery": {
+  "restores": 36,
+  "back_presses": 2,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "routes": 25,
+  "direct": 10
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [
+   {
+    "state": "S0006",
+    "stop": "screen_changed"
+   }
+  ],
+  "open_frontier": 0,
+  "open_frontier_by_status": {},
+  "blocked": 0,
+  "containers_scanned": 5,
+  "scroll_gestures": 19,
+  "eligible_traversal_finished": true
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0003",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "button-login-container",
+    "button-sign-up-container",
+    "Email",
+    "Password",
+    "button-LOGIN",
+    "Home"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0012",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "Type something",
+    "OFF",
+    "Dropdown",
+    "Select an item...",
+    "button-Active",
+    "button-Inactive"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0022",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0004.png",
+   "state_file": "states/S0004.json",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  },
+  {
+   "id": "S0005",
+   "depth": 4,
+   "parent": "S0004",
+   "via_action": "A0028",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0005.png",
+   "state_file": "states/S0005.json",
+   "hierarchy": "hierarchy/S0005.xml",
+   "clickable_labels": [
+    "renew",
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe"
+   ]
+  },
+  {
+   "id": "S0006",
+   "depth": 5,
+   "parent": "S0005",
+   "via_action": "A0036",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0006.png",
+   "state_file": "states/S0006.json",
+   "hierarchy": "hierarchy/S0006.xml",
+   "clickable_labels": [
+    "side-menu-item-home",
+    "side-menu-star-webview",
+    "side-menu-item-webview",
+    "side-menu-star-login",
+    "side-menu-item-login"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "events.jsonl": 9679,
+  "run.log": 2330
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "1 scrolling area(s) could not be fully scanned: S0006 (screen_changed).",
+  "Device logs were not collected for this run (the log capture failed or the run ended before it; see logs/run.log)."
+ ],
+ "agent": null,
+ "unreadable_evidence": [],
+ "platform_attached": true,
+ "integrity": "integrity.json",
+ "evidence_base": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/runs/me-20261103T045003-1de7e58e"
+}

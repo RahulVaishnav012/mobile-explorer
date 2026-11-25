@@ -1,0 +1,123 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android",
+    "module": "signflinger",
+    "version": "7.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "signflinger-7.0.0-beta02.jar",
+          "url": "signflinger-7.0.0-beta02.jar",
+          "size": 14878,
+          "sha512": "59ce880b28727faf4ed3050496817a9e679bf52f640a9c6c9590067fb4eb20bc875e3f688a9661270dd3cc5e4a13c7739332e91d6e55a35c796f1e486987a7ad",
+          "sha256": "1e2c827cf4b626f8f746a46f6d927f7f5231ccfd45a0581ef4aea01f73fec716",
+          "sha1": "d7830d6afd06640dc4b7b2e18175a19bad72b054",
+          "md5": "3937a086c773067f3624922530031593"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools.build",
+          "module": "apksig",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android",
+          "module": "zipflinger",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools",
+          "module": "annotations",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "signflinger-7.0.0-beta02.jar",
+          "url": "signflinger-7.0.0-beta02.jar",
+          "size": 14878,
+          "sha512": "59ce880b28727faf4ed3050496817a9e679bf52f640a9c6c9590067fb4eb20bc875e3f688a9661270dd3cc5e4a13c7739332e91d6e55a35c796f1e486987a7ad",
+          "sha256": "1e2c827cf4b626f8f746a46f6d927f7f5231ccfd45a0581ef4aea01f73fec716",
+          "sha1": "d7830d6afd06640dc4b7b2e18175a19bad72b054",
+          "md5": "3937a086c773067f3624922530031593"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "signflinger-7.0.0-beta02-javadoc.jar",
+          "url": "signflinger-7.0.0-beta02-javadoc.jar",
+          "size": 405349,
+          "sha512": "c554ca21913542c743fbf5cfe549976878f9de3cb8fb4dabccaf13f88ea3e115fa6fcb8663175357e70b94aa746641abc84cd0c5da03680af02b1506cffa3f9e",
+          "sha256": "c302c3424c3c8deaddaa59d32b90083579af4b4f5ab9a2f0cef072549b1580d5",
+          "sha1": "9034c16c1db380e16f08d3c5768b7cc1890690c4",
+          "md5": "917fca6e7aac6c55d93fbad5d5685c40"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "signflinger-7.0.0-beta02-sources.jar",
+          "url": "signflinger-7.0.0-beta02-sources.jar",
+          "size": 9347,
+          "sha512": "3ea954a922c210557cab0f31157f0e188470e7a18438774aaa13432d4fe0b623251ef3cdee97f739c49930ed2bd0c4ef6870b3356c808dcd4775960d0d2d1f47",
+          "sha256": "d0ea2264a8cf1ba29e03bc94d7e7e504c461067e59ac331304354300b9d4a7c0",
+          "sha1": "386648f2edd86d052ad27e6225ae7c38412fa5e9",
+          "md5": "f3fd05167ce293cf9f92add652ad41b8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1416 @@
+{
+ "manifest_sha256": "b45b45807ff1ef448237426ed359211657919857ad66be96fee6fd8496dfe948",
+ "flows": [
+  {
+   "flow": "F0001",
+   "method": "POST",
+   "host": "firebaseinstallations.googleapis.com",
+   "path": "/v1/projects/crewhubapp-mobile-app/installations",
+   "status": 403,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 141,
+    "bytes_stored": 141,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 128,
+    "bytes_stored": 128,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "cache-control",
+    "connection",
+    "content-encoding",
+    "content-length",
+    "content-type",
+    "host",
+    "user-agent",
+    "x-android-cert",
+    "x-android-package",
+    "x-firebase-client",
+    "x-goog-api-key"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [
+    "vary"
+   ],
+   "package_name_in_request": true,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": true,
+    "request_json": null,
+    "response_json": null
+   }
+  },
+  {
+   "flow": "F0002",
+   "method": "POST",
+   "host": "android.apis.google.com",
+   "path": "/c2dm/register3",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 459,
+    "bytes_stored": 459,
+    "bytes_lost": 0,
+    "content_type": "application/x-www-form-urlencoded",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 40,
+    "bytes_stored": 40,
+    "bytes_lost": 0,
+    "content_type": "text/plain",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "app",
+    "app_ver",
+    "authorization",
+    "content-length",
+    "content-type",
+    "gcm_ver",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": true,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": true,
+    "request_json": null,
+    "response_json": null
+   }
+  },
+  {
+   "flow": "F0003",
+   "method": "POST",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/login",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 214,
+    "bytes_stored": 214,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 197,
+    "bytes_stored": 197,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "content-length",
+    "content-type",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": true,
+    "request_json": {
+     "type": "object",
+     "keys": [
+      "device_app_version",
+      "device_id",
+      "device_locale",
+      "device_model",
+      "device_os_version",
+      "password",
+      "username"
+     ],
+     "nkeys": 7
+    },
+    "response_json": {
+     "type": "object",
+     "keys": [
+      "access_token",
+      "token_type"
+     ],
+     "nkeys": 2
+    }
+   }
+  },
+  {
+   "flow": "F0004",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/user-details",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 356,
+    "bytes_stored": 356,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": true,
+    "request_json": null,
+    "response_json": {
+     "type": "object",
+     "keys": [
+      "crew_id",
+      "email",
+      "first_name",
+      "full_name",
+      "last_name",
+      "manager_details",
+      "mobile_id",
+      "permission",
+      "phone_number",
+      "role",
+      "user_id",
+      "username"
+     ],
+     "nkeys": 12
+    }
+   }
+  },
+  {
+   "flow": "F0005",
+   "method": "POST",
+   "host": "www.google.com",
+   "path": "/m/voice-search/down",
+   "status": 400,
+   "exchange_state": "partial_received",
+   "capture_incomplete": false,
+   "error": {
+    "message": "stream reset by client (CANCEL)",
+    "incomplete": false
+   },
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "unavailable",
+    "reason": "exchange_ended_before_the_message_finished",
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": "text/html",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "cache-control",
+    "content-length",
+    "user-agent",
+    "x-device-elapsed-time"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0006",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/jso/load_jsos_trips_stops",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1782,
+    "bytes_stored": 1782,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0007",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/jso/load_jsos_trips_stops",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1925,
+    "bytes_stored": 1925,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0008",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/jso/details/load_trips",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1032,
+    "bytes_stored": 1032,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0009",
+   "method": "GET",
+   "host": "ymsbackofficestorage.blob.core.windows.net",
+   "path": "/media-develop/crewapp/images/074eb672ed584ec59e06.jpg",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 48529,
+    "bytes_stored": 48529,
+    "bytes_lost": 0,
+    "content_type": "image/jpeg",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "connection",
+    "host",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0010",
+   "method": "GET",
+   "host": "ymsbackofficestorage.blob.core.windows.net",
+   "path": "/media-develop/crewapp/images/0f8be702a1d84dceb5fb.jpg",
+   "status": 200,
+   "exchange_state": "partial_received",
+   "capture_incomplete": false,
+   "error": {
+    "message": "Client disconnected.",
+    "incomplete": false
+   },
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "partial",
+    "reason": "exchange_ended_before_the_message_finished",
+    "bytes_seen": 64939,
+    "bytes_stored": 64939,
+    "bytes_lost": 0,
+    "content_type": "image/jpeg",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "connection",
+    "host",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0011",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/inventory_counts/locations",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 294970,
+    "bytes_stored": 294970,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0012",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/credit_card/select_equipment_number",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 46741,
+    "bytes_stored": 46741,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0013",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/jso/load_jsos_trips_stops",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1558,
+    "bytes_stored": 1558,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0014",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/jso/load_jsos_trips_stops",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1471,
+    "bytes_stored": 1471,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0015",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/jso/details/load_trips",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 581,
+    "bytes_stored": 581,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0016",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/credit_card/list-receipts",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 15,
+    "bytes_stored": 15,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0017",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/list-managed-employees",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 3208,
+    "bytes_stored": 3208,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0018",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/credit_card/list-receipts",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 15,
+    "bytes_stored": 15,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0019",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/credit_card/list-receipts",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 15,
+    "bytes_stored": 15,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "if-modified-since",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0020",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/credit_card/payment_methods",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 201,
+    "bytes_stored": 201,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0021",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/credit_card/card_holders/names",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1018,
+    "bytes_stored": 1018,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0022",
+   "method": "GET",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/wo/vendors",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 1586,
+    "bytes_stored": 1586,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0023",
+   "method": "POST",
+   "host": "yms-security-backoffice.actbi.com",
+   "path": "/crewapi/logout",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 2,
+    "bytes_stored": 2,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 37,
+    "bytes_stored": 37,
+    "bytes_lost": 0,
+    "content_type": "application/json",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "content-length",
+    "content-type",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": true,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": true,
+    "request_json": {
+     "type": "object",
+     "keys": [],
+     "nkeys": 0
+    },
+    "response_json": {
+     "type": "object",
+     "keys": [
+      "message"
+     ],
+     "nkeys": 1
+    }
+   }
+  },
+  {
+   "flow": "F0024",
+   "method": "GET",
+   "host": "www.google.com",
+   "path": "/complete/search",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 3423,
+    "bytes_stored": 3423,
+    "bytes_lost": 0,
+    "content_type": "application/x-protobuffer",
+    "content_encoding": "br",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "user-agent",
+    "x-client-data"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0025",
+   "method": "GET",
+   "host": "www.google.com",
+   "path": "/complete/search",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": null,
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 3408,
+    "bytes_stored": 3408,
+    "bytes_lost": 0,
+    "content_type": "application/x-protobuffer",
+    "content_encoding": "br",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "user-agent",
+    "x-client-data"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0026",
+   "method": "POST",
+   "host": "www.googleapis.com",
+   "path": "/androidantiabuse/v1/x/create",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 855,
+    "bytes_stored": 855,
+    "bytes_lost": 0,
+    "content_type": "application/x-protobuf",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 68924,
+    "bytes_stored": 68924,
+    "bytes_lost": 0,
+    "content_type": "application/x-protobuf",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "content-length",
+    "content-type",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [
+    "vary"
+   ],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  },
+  {
+   "flow": "F0027",
+   "method": "POST",
+   "host": "android.googleapis.com",
+   "path": "/auth/devicekey",
+   "status": 400,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 32515,
+    "bytes_stored": 32515,
+    "bytes_lost": 0,
+    "content_type": "application/x-protobuf",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 801,
+    "bytes_stored": 801,
+    "bytes_lost": 0,
+    "content_type": "text/html",
+    "content_encoding": "gzip",
+    "decoded_copy": true,
+    "hash_ok": true
+   },
+   "request_header_names": [
+    "accept-encoding",
+    "app",
+    "content-length",
+    "content-type",
+    "device",
+    "gmscoreflow",
+    "gmsversion",
+    "user-agent"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": true,
+    "request_json": null,
+    "response_json": null
+   }
+  },
+  {
+   "flow": "F0028",
+   "method": "POST",
+   "host": "android-context-data.googleapis.com",
+   "path": "/google.internal.android.location.kollektomat.v1.KollektomatService/Offer",
+   "status": 200,
+   "exchange_state": "complete",
+   "capture_incomplete": false,
+   "error": null,
+   "request_body": {
+    "state": "complete",
+    "reason": null,
+    "bytes_seen": 303,
+    "bytes_stored": 303,
+    "bytes_lost": 0,
+    "content_type": "application/grpc",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": true
+   },
+   "response_body": {
+    "state": "empty",
+    "reason": null,
+    "bytes_seen": 0,
+    "bytes_stored": 0,
+    "bytes_lost": 0,
+    "content_type": "application/grpc",
+    "content_encoding": null,
+    "decoded_copy": false,
+    "hash_ok": null
+   },
+   "request_header_names": [
+    "content-type",
+    "grpc-accept-encoding",
+    "grpc-encoding",
+    "te",
+    "user-agent",
+    "x-goog-spatula"
+   ],
+   "request_repeated_header_names": [],
+   "response_repeated_header_names": [],
+   "package_name_in_request": false,
+   "auth": {
+    "authorization_header": false,
+    "cookie_header": false,
+    "set_cookie_in_response": false,
+    "auth_related_path": false
+   }
+  }
+ ],
+ "integrity": {
+  "exchange_hash_mismatch": [],
+  "body_hash_mismatch": [],
+  "missing_body_files": []
+ }
+}

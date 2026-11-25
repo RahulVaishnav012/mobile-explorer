@@ -1,0 +1,87 @@
+{
+ "schema": "me.api-inventory/1",
+ "endpoints": [
+  {
+   "endpoint": "E001",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "connectivitycheck.gstatic.com",
+   "port": 80,
+   "path_pattern": "/generate_204",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/generate_204"
+   ],
+   "query_param_names": [],
+   "request_count": 2,
+   "response_count": 0,
+   "status_codes": {
+    "none": 2
+   },
+   "failures": 2,
+   "timing_ms": null,
+   "content_types": [],
+   "decryption": {
+    "failed": 2
+   },
+   "attribution": {
+    "unknown": 2
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0002",
+    "N0004"
+   ],
+   "evidence_flows": [
+    "F0002",
+    "F0003"
+   ]
+  },
+  {
+   "endpoint": "E002",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "www.google.com",
+   "port": 80,
+   "path_pattern": "/gen_204",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/gen_204"
+   ],
+   "query_param_names": [],
+   "request_count": 2,
+   "response_count": 0,
+   "status_codes": {
+    "none": 2
+   },
+   "failures": 2,
+   "timing_ms": null,
+   "content_types": [],
+   "decryption": {
+    "failed": 2
+   },
+   "attribution": {
+    "unknown": 2
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0001",
+    "N0006"
+   ],
+   "evidence_flows": [
+    "F0001",
+    "F0004"
+   ]
+  }
+ ],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

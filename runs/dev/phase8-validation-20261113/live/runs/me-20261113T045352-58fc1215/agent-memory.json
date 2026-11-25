@@ -1,0 +1,53 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261113T045352-58fc1215",
+ "package": "me.fixture.authlab",
+ "mode": "agent_led",
+ "updated": "2026-11-13T04:54:20-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 2,
+ "decisions": 0,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": null,
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.authlab.register.json",
+  "target": "me.fixture.authlab",
+  "deny_pattern": "",
+  "dialog_actions": null,
+  "control_actions": null,
+  "auth_flow": [
+   {
+    "id": "authlab-register",
+    "account": "acct-fixture-1",
+    "serial": "emulator-5554",
+    "fields": [
+     "reg-email",
+     "reg-password"
+    ],
+    "controls": [
+     {
+      "kind": "submit",
+      "label": "Register",
+      "max_taps": 1,
+      "screen_desc": null,
+      "screen_texts": []
+     }
+    ]
+   }
+  ]
+ }
+}

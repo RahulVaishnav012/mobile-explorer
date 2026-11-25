@@ -1,0 +1,53 @@
+{
+ "mode": "proxy",
+ "capture_host": "execution",
+ "proxy": {
+  "confdir": "$HOME/me-engines/mitmproxy-conf",
+  "mitmdump": "$HOME/me-engines/mitmproxy/bin/mitmdump",
+  "port": 18080,
+  "device_endpoint": "127.0.0.1:18080",
+  "device_route": "adb_reverse",
+  "reverse": {
+   "device_port": 18080
+  },
+  "map_remote": [],
+  "connection_strategy": "eager",
+  "upstream_cert": true,
+  "route_upstream": []
+ },
+ "https": {
+  "provisioning": "system",
+  "mode": "auto"
+ },
+ "bodies": {
+  "enabled": true,
+  "max_encoded_bytes": 262144,
+  "max_decoded_bytes": 262144,
+  "aggregate_bytes": 16777216
+ },
+ "raw": {
+  "retain": false
+ },
+ "drop_hosts": [
+  "(^|\\.)1rivet\\.com$",
+  "(^|\\.)forge-d\\.com$"
+ ],
+ "allowed_upstream": [
+  "^(www\\.)?hackerone\\.com$"
+ ],
+ "poll_seconds": 5,
+ "preauthorized": {
+  "proxy_change": {
+   "serial": "emulator-5556",
+   "endpoint": "127.0.0.1:18080",
+   "allow_alternate_port": true
+  }
+ },
+ "fallback": {
+  "after_tls_failures": 50,
+  "tls_failure_hosts": [
+   "^(www\\.)?hackerone\\.com$"
+  ]
+ },
+ "start_order": "after_engine"
+}

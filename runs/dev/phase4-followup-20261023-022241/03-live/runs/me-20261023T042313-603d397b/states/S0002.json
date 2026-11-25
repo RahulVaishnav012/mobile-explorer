@@ -1,0 +1,281 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "8c0fab8eba329527",
+ "fingerprint": "8c0fab8eba329527",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "8c0fab8eba329527"
+ },
+ "package": "me.fixture.statelab",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0002",
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "android:id/scrollView",
+   "text": "",
+   "label": "A standard dialog.",
+   "desc": "",
+   "bounds": [
+    72,
+    977,
+    1008,
+    1036
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "3950d88f10"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "android:id/buttonPanel",
+   "text": "",
+   "label": "Cancel OK",
+   "desc": "",
+   "bounds": [
+    72,
+    1109,
+    1008,
+    1263
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": false,
+   "key": "ed5fcba8c3"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    615,
+    1120,
+    799,
+    1252
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6d2980efd4"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "label": "OK",
+   "desc": "",
+   "bounds": [
+    799,
+    1120,
+    975,
+    1252
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c005ead78b"
+  }
+ ],
+ "captures": [
+  "C0006"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "314cf83afa050c1c",
+  "l2": "cf8039db70f09aba",
+  "l3": "afc22bb2a372b7fc",
+  "content_outside": "706a40f959fa5810",
+  "viewport": "ff9ace668ba4b184",
+  "order": "52502aff85574b83",
+  "parts": {
+   "package": "me.fixture.statelab",
+   "activity": ".MainActivity",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "2c71f96721694ac2",
+   "containers": 2,
+   "viewport_items": 3
+  }
+ },
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2,buttonPanel",
+   "partial_window"
+  ],
+  "bounds": [
+   72,
+   831,
+   1008,
+   1263
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2,buttonPanel, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine keyboard query",
+  "sources": {
+   "engine_query": false,
+   "independent_check": null
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView|android:id/buttonPanel|0",
+   "axis": "none",
+   "stop": "static",
+   "resolved": true,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "no gesture changed the container's items on either axis (content fits, or the container is not gesture-scrollable)",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  },
+  {
+   "state": "S0002",
+   "container": "android.widget.ScrollView|android:id/scrollView|0",
+   "axis": "none",
+   "stop": "static",
+   "resolved": true,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": 3,
+   "note": "no gesture changed the container's items on either axis (content fits, or the container is not gesture-scrollable)",
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   }
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 16,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": {
+  "supported": true,
+  "reason": "dialog text and actions are understood and local",
+  "texts": [
+   "Fixture dialog",
+   "A standard dialog."
+  ],
+  "policy_exceptions_used": null
+ },
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "2ea05aa700403549",
+   "label": "Cancel",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "2ea05aa700403549",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button2",
+    "text": "Cancel",
+    "label": "Cancel",
+    "desc": "",
+    "bounds": [
+     615,
+     1120,
+     799,
+     1252
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "40d14d150393a11f",
+   "label": "OK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0004",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "40d14d150393a11f",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button1",
+    "text": "OK",
+    "label": "OK",
+    "desc": "",
+    "bounds": [
+     799,
+     1120,
+     975,
+     1252
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0005",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "ef68465155d445db",
+   "ref": null,
+   "to_family": "8c0fab8eba329527",
+   "from_state": "S0001"
+  }
+ ]
+}

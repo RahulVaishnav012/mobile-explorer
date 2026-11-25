@@ -1,0 +1,8 @@
+PASS root verified by the bounded probe | uid=0 verified through `su -c id`
+PASS same package and user: uid unchanged, user 0, /data/data and /data/user/0 are one directory | {'running': False, 'uid': 10195, 'data_dir_inode': ['139853'], 'same_dir_as_user0_path': True, 'current_user': '0'}
+PASS me-c1-ae7d56b3.txt: present with the recorded length and sha256 | {'type': 'regular file', 'size': 241, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}
+PASS me-c1-ae7d56b3.txt: owner, group, mode and SELinux label as recorded | {'now': {'type': 'regular file', 'size': 241, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}, 'recorded': {'type': 'regular file', 'size': 241, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}}
+PASS me-c1-ae7d56b3.db: present with the recorded length and sha256 | {'type': 'regular file', 'size': 12288, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}
+PASS me-c1-ae7d56b3.db: owner, group, mode and SELinux label as recorded | {'now': {'type': 'regular file', 'size': 12288, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}, 'recorded': {'type': 'regular file', 'size': 12288, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}}
+PASS database after transfer: integrity_check ok, same tables and row counts as recorded | {'marker_rows': 5}
+{"mode": "verify", "expect": "present", "all_ok": true}

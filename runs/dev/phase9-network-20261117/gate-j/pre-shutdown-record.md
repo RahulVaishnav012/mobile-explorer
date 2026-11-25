@@ -1,0 +1,12 @@
+# Gate J: record before the controlled shutdown (2026-11-23 14:38-14:40, execution host clock)
+
+Authorized by the owner: one controlled shutdown and cold start of ME_Android14_API34, app data preserved.
+
+- Identity: `emulator-5556`, AVD `ME_Android14_API34`, one emulator process (pid 5220, up 2 h 30 min, boot_id `db4e57e3-8f14-4a90-baec-9dba9d6df6e1`), command line `-avd ME_Android14_API34 -port 5556 -no-snapshot-load -no-boot-anim`.
+- AVD config (read-only): `fastboot.forceColdBoot=yes`, `forceFastBoot=no`; an old `snapshots/default_boot` exists and is not loaded (the script passes `-no-snapshot-load`).
+- Launch options of the corrected start script: `ME_AVD_NAME`, `ME_EMU_PORT`, `ME_EMU_HEADLESS`, `ME_BOOT_TIMEOUT`, `MITM_CERT_PATH`, `ME_MANUAL_PROXY`, `ME_EMULATOR_CONFIG`, `ME_MANUAL_LISTENER`, `ME_MANUAL_LISTENER_SCRIPT`, `ME_ROOT_CHECK_TIMEOUT`, `ME_DRY_RUN`. No display from an ssh session (`DISPLAY` unset), so the start uses `ME_EMU_HEADLESS=1`. `MITM_CERT_PATH` points at nothing so the script's own certificate-injection step (which could add a temporary mount) is skipped and cannot make the persistence test pass for the wrong reason.
+- Proxy and listener: device `http_proxy=10.0.2.2:8080`, `adb reverse` empty; managed listener pid 26974 on 127.0.0.1:8080, CA fingerprint 63:06:A0:76:55:8C:25:C7:20:56:2F:DB:89:60:63:44:F7:55:52:AA:F2:E3:10:96:88:52:45:68:73:19:66:5C (matches the ME confdir CA and the expected identity).
+- Owned sessions: no ME agent session, no Appium, no fixture process. Now in Android was running (pid 8728) and was stopped through `me.py stop --authorize stop:<package>` (data kept; `gate-j/stop-before-shutdown.json`). The managed listener was stopped with `manual_listener.sh stop` (clean, port free).
+- Owner's setup on the device (read-only root): Magisk module list `cert-fixer`; module files hash `fcefd8912571b37e`; user store `c8750f0d.0` sha256 prefix `6306a076558c25c7`; Cert-Fixer log last run 2026-11-23 12:08.
+- App data baseline (names only, no contents), Now in Android after stop: 47 files, 21 directories, names hash `96530c462ac743a7` (68 names); 10 third-party packages, hash `d46be85b0add7dd7`; 233 entries under /data/data, names hash `baa6940b441f69b3`.
+- Shutdown: Android's own power-off (`reboot -p`) at 14:39:54, the emulator process exited at 14:40:04, no `emu kill` needed; no emulator process and no adb device afterwards.

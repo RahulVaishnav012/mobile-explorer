@@ -1,0 +1,28 @@
+2026-10-21T06:55:19-04:00 stage L0-status-baseline: me.py status --package b3nac.injuredandroid
+2026-10-21T06:55:21-04:00 stage L0-status-baseline rc=0
+2026-10-21T06:55:44-04:00 stage L0b-compare-baseline: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-21T06:55:48-04:00 stage L0b-compare-baseline rc=0
+2026-10-21T06:55:55-04:00 stage L1-main-scroll: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact --step capture --step capture --step capture --step scroll-down:end --step scroll-up:end --step capture
+2026-10-21T06:57:09-04:00 stage L1-main-scroll rc=0
+2026-10-21T06:57:23-04:00 stage L2-menu-settings: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact|clear|dark --step tap:More options --step back --step tap:More options --step tap:Settings --step back --step capture
+2026-10-21T06:58:20-04:00 stage L2-menu-settings rc=0
+2026-10-21T06:58:36-04:00 stage L3-flags-overview: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact|clear|dark --step scroll-down:end --step tap:FLAGS OVERVIEW --step capture --step back --step scroll-up:end --step capture
+2026-10-21T06:59:40-04:00 stage L3-flags-overview rc=0
+2026-10-21T06:59:48-04:00 stage L3b-compare-after-overview: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-21T06:59:52-04:00 stage L3b-compare-after-overview rc=0
+2026-10-21T07:00:23-04:00 stage L4-keyboard: me.py observe --package b3nac.injuredandroid --authorized --allow-focus --deny-pattern contact|clear|dark|submit --step tap:FLAG ONE - LOGIN --step focus:Enter flag --step capture --step back --step back --step capture
+2026-10-21T07:01:17-04:00 stage L4-keyboard rc=0
+2026-10-21T07:01:30-04:00 stage L5-repeat-transition: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact|clear|dark|submit --step tap:FLAG THREE - RESOURCES --step back --step tap:FLAG THREE - RESOURCES --step back --step tap:FLAG THREE - RESOURCES --step back
+2026-10-21T07:02:14-04:00 stage L5-repeat-transition rc=0
+2026-10-21T07:02:39-04:00 stage L6a-stop: me.py stop --package b3nac.injuredandroid --authorize stop:b3nac.injuredandroid
+2026-10-21T07:02:46-04:00 stage L6a-stop rc=0
+2026-10-21T07:02:49-04:00 stage L6b-launch: me.py launch --package b3nac.injuredandroid --authorize launch:b3nac.injuredandroid
+2026-10-21T07:02:54-04:00 stage L6b-launch rc=0
+2026-10-21T07:02:59-04:00 stage L6c-observe-after-launch: me.py observe --package b3nac.injuredandroid --authorized --step capture --step capture
+2026-10-21T07:03:32-04:00 stage L6c-observe-after-launch rc=0
+2026-10-21T07:03:34-04:00 stage L6d-restart: me.py restart --package b3nac.injuredandroid --authorize restart:b3nac.injuredandroid
+2026-10-21T07:03:43-04:00 stage L6d-restart rc=0
+2026-10-21T07:03:48-04:00 stage L6e-observe-after-restart: me.py observe --package b3nac.injuredandroid --authorized --step capture
+2026-10-21T07:04:11-04:00 stage L6e-observe-after-restart rc=0
+2026-10-21T08:25:27-04:00 stage F1-compare-final: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-21T08:25:31-04:00 stage F1-compare-final rc=0

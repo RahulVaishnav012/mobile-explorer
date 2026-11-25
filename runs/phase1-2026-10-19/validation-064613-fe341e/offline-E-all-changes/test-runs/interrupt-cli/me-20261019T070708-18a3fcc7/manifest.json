@@ -1,0 +1,64 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261019T070708-18a3fcc7",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-19T07:07:08-0400",
+ "finished_at": "2026-10-19T07:07:09-0400",
+ "status": "interrupted",
+ "termination_reason": "interrupted",
+ "errors": [
+  {
+   "code": "interrupted",
+   "message": "interrupted by signal",
+   "t": "2026-10-19T07:07:09-0400"
+  }
+ ],
+ "engine": "simulated",
+ "authorized": true,
+ "target": {
+  "package": "com.example.sim",
+  "activity": null
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "policy": {
+  "allow_risky": false,
+  "deny_pattern": null,
+  "settle_seconds": 0.0,
+  "default_destructive_pattern": "see reference/evidence-and-recovery.md"
+ },
+ "config": {
+  "ssh_alias": null,
+  "sdk_root": null,
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": null,
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/phase1-2026-10-19/validation-064613-fe341e/offline-E-all-changes/test-runs/interrupt-cli",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "states": 3,
+  "actions_attempted": 3,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 1,
+  "outcomes": {
+   "new_state": 2,
+   "interrupted_unknown": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "interrupted",
+   "detail": "Cancelled"
+  }
+ }
+}

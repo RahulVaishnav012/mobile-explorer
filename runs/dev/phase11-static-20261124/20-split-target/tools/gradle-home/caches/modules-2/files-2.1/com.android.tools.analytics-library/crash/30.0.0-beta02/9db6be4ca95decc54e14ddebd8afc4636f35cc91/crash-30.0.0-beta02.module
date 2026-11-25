@@ -1,0 +1,137 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.analytics-library",
+    "module": "crash",
+    "version": "30.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "crash-30.0.0-beta02.jar",
+          "url": "crash-30.0.0-beta02.jar",
+          "size": 13628,
+          "sha512": "ed24b22e082773389cc17db5133329372164642d9c1d688caf1d3847059ea5927e99bc842060d9f7b31998433f0c2d069d3b634ffd75504c1468c5c244262a02",
+          "sha256": "bc42b3ab83a44cf1944d38856ff4ae7c0dffffff0aa484a0a6c3c885193cc2f0",
+          "sha1": "4eb3c397c475dd4ebaea0768b18e8aafb369eedc",
+          "md5": "1cbb7dbb08127dda3bacf0f12c226e57"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools",
+          "module": "annotations",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "30.1-jre"
+          }
+        },
+        {
+          "group": "org.apache.httpcomponents",
+          "module": "httpmime",
+          "version": {
+            "requires": "4.5.6"
+          }
+        },
+        {
+          "group": "org.apache.httpcomponents",
+          "module": "httpcore",
+          "version": {
+            "requires": "4.4.10"
+          }
+        },
+        {
+          "group": "org.apache.httpcomponents",
+          "module": "httpclient",
+          "version": {
+            "requires": "4.5.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "crash-30.0.0-beta02.jar",
+          "url": "crash-30.0.0-beta02.jar",
+          "size": 13628,
+          "sha512": "ed24b22e082773389cc17db5133329372164642d9c1d688caf1d3847059ea5927e99bc842060d9f7b31998433f0c2d069d3b634ffd75504c1468c5c244262a02",
+          "sha256": "bc42b3ab83a44cf1944d38856ff4ae7c0dffffff0aa484a0a6c3c885193cc2f0",
+          "sha1": "4eb3c397c475dd4ebaea0768b18e8aafb369eedc",
+          "md5": "1cbb7dbb08127dda3bacf0f12c226e57"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "crash-30.0.0-beta02-javadoc.jar",
+          "url": "crash-30.0.0-beta02-javadoc.jar",
+          "size": 408765,
+          "sha512": "97fa2e551bc8d889004737e83a3781d44993862a1a7584729ba0b189fe8baa58f1105d6644250dcd13ecdef10263f3e24ac00e28e3f5b9c468a4b6d133370595",
+          "sha256": "38a677a192da7bf5cf54edf8967df9d02b96390f01d220582612f697ae663699",
+          "sha1": "3353f3d7e65b11a059e47f29f8b5e2469843fdf9",
+          "md5": "d545a9452373bc31297375125ce53453"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "crash-30.0.0-beta02-sources.jar",
+          "url": "crash-30.0.0-beta02-sources.jar",
+          "size": 10684,
+          "sha512": "9cc216cb0c285351364aca75e38de6daad7ff9a08123a32ee547ff60da2a411ac72a8d9e9b9392f705434a36ab32008923c416b1aeb36fc73a05b46e91c5e954",
+          "sha256": "8a78885b6e4e9c2ee534c3c73e8bb7293e97660f69ce7d99fdade1011f8d54f5",
+          "sha1": "16aac2a3cc050ba8e7559ea4ca64b4ad5c62029a",
+          "md5": "fd94d95c88bc5b3da057d813a649a405"
+        }
+      ]
+    }
+  ]
+}

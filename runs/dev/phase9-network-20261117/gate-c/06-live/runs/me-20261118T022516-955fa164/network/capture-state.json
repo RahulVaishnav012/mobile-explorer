@@ -1,0 +1,30 @@
+{
+ "requested_mode": "proxy",
+ "active_mode": "proxy",
+ "https_mode": "intercept",
+ "passive_fallback": null,
+ "degraded": null,
+ "proxy_start": {
+  "pid": 52264,
+  "ready": true,
+  "https_mode": "intercept",
+  "owned_pids": [
+   52265
+  ]
+ },
+ "proxy_apply": {
+  "status": "applied",
+  "endpoint": "10.0.2.2:18080"
+ },
+ "proxy_applied_at": 1794986771.766,
+ "device_to_proxy": {
+  "state": "failed",
+  "basis": "device-side TCP connect to 10.0.2.2:18080: nc: connect: Connection refused\nrc=1"
+ },
+ "passive_start": {
+  "pid": 53302
+ },
+ "begun_at": 1794986783.766,
+ "setup_required": [],
+ "notices_once_per_run": []
+}

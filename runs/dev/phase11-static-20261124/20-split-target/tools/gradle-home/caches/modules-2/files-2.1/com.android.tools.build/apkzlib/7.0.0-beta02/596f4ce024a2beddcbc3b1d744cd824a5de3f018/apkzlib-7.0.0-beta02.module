@@ -1,0 +1,137 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.build",
+    "module": "apkzlib",
+    "version": "7.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "apkzlib-7.0.0-beta02.jar",
+          "url": "apkzlib-7.0.0-beta02.jar",
+          "size": 202778,
+          "sha512": "f939ef25038fb5d7fe358556185b3cdd2f8fe580c3f081cfdc55a4d41abfd16ffb251276cdd02f774b5872ccde405f3aa87110d8a6f20544b73415f3df5ea072",
+          "sha256": "28bab6c268267df3592fdbff3727158c0b8f12f2cbb2d6ca9ab70f72bcb05c31",
+          "sha1": "813a7edd515062f35f41bd612940970182826dfc",
+          "md5": "9f346626a87fcb6390de05a9c9919e2a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.code.findbugs",
+          "module": "jsr305",
+          "version": {
+            "requires": "1.3.9"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "23.0"
+          }
+        },
+        {
+          "group": "org.bouncycastle",
+          "module": "bcpkix-jdk15on",
+          "version": {
+            "requires": "1.56"
+          }
+        },
+        {
+          "group": "org.bouncycastle",
+          "module": "bcprov-jdk15on",
+          "version": {
+            "requires": "1.56"
+          }
+        },
+        {
+          "group": "com.android.tools.build",
+          "module": "apksig",
+          "version": {
+            "requires": "7.0.0-beta02"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "apkzlib-7.0.0-beta02.jar",
+          "url": "apkzlib-7.0.0-beta02.jar",
+          "size": 202778,
+          "sha512": "f939ef25038fb5d7fe358556185b3cdd2f8fe580c3f081cfdc55a4d41abfd16ffb251276cdd02f774b5872ccde405f3aa87110d8a6f20544b73415f3df5ea072",
+          "sha256": "28bab6c268267df3592fdbff3727158c0b8f12f2cbb2d6ca9ab70f72bcb05c31",
+          "sha1": "813a7edd515062f35f41bd612940970182826dfc",
+          "md5": "9f346626a87fcb6390de05a9c9919e2a"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "apkzlib-7.0.0-beta02-javadoc.jar",
+          "url": "apkzlib-7.0.0-beta02-javadoc.jar",
+          "size": 699285,
+          "sha512": "ef6e99cbcd9d2137cd9cf9ed91227971728093e4636f3a4e4a4d3bd99a0eda9547128b88bfd6893af9d81eb784b7b7443aec59e33e6daedb6f0db1618795fd99",
+          "sha256": "1a7c6baa6162471565908a6051e5a9d79b58fc68e990d0fcd9e38f1cb015a8cc",
+          "sha1": "70126f42667c4a4b76a8502bea3ac1fd5f9f3cc8",
+          "md5": "62d4ce774d1b98e6d6ad6139bc58203d"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "apkzlib-7.0.0-beta02-sources.jar",
+          "url": "apkzlib-7.0.0-beta02-sources.jar",
+          "size": 175631,
+          "sha512": "f4883efa051a6c912513657a268ad71f12060ba620b69a6c882186144d9db4dbf562a74110bbb36d5a68a6299a9a11b5b3f567f23b90b24799713b115c465627",
+          "sha256": "a094db9c1888023ac00fd07113a60489ad882dbf17e9ed13fbfaf7cfdc78b9b4",
+          "sha1": "2bafd7f9951a172b6d29e22364e70fb0adb8ac31",
+          "md5": "da788cfb0ee32d9651e6ffb90da499d8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0003",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "411e354e89b3be48"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "65e0780d35473910"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "a8c19db67c826377"
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 1,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "3f4ca39cb937463b",
+   "reason": "skipped_state_change"
+  },
+  {
+   "state": "S0002",
+   "element": "40a979f5a02613dc",
+   "reason": "skipped_state_change"
+  },
+  {
+   "state": "S0002",
+   "element": "05e67adeda31298d",
+   "reason": "skipped_state_change"
+  }
+ ],
+ "counts": {
+  "states": 2,
+  "actions_attempted": 3,
+  "actions_skipped": 3,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "no_change": 2,
+   "new_state": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "agent_stop",
+   "detail": "Followed Compose and saved one item (verified under Saved); ending to start the undo session with exceptions for the observed labels",
+   "evidence": [
+    "S0001",
+    "S0002"
+   ]
+  },
+  "strategy": "family",
+  "families": 2,
+  "scroll_gestures": 0,
+  "containers_scanned": 2,
+  "unresolved_coverage": 2,
+  "coverage_complete": false,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 2,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 7,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Followed Compose and saved one item (verified under Saved); ending to start the undo session with exceptions for the observed labels",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ]
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "65e0780d35473910": {
+   "state": "S0001",
+   "labels": [
+    "android.view.View||",
+    "android.view.View||",
+    "android.view.View||"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 7,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "a8c19db67c826377": {
+   "state": "S0002",
+   "labels": [
+    "android.view.View|bookmarks:feed|",
+    "android.view.View||",
+    "android.view.View||",
+    "android.view.View||",
+    "android.view.View||"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 1,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [
+  {
+   "state": "S0001",
+   "container": "android.view.View||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0002",
+   "container": "android.view.View|bookmarks:feed|0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 2,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "unresolved_coverage": [
+  {
+   "state": "S0001",
+   "container": "android.view.View||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 0,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  },
+  {
+   "state": "S0002",
+   "container": "android.view.View|bookmarks:feed|0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 2,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "96164cd2215e6dfe@66:0",
+   "type": "tap",
+   "label": "Back",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "9703e2bdaeb8dfc9",
+   "type": "tap",
+   "label": "For you",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "91d9ded3c933434a",
+   "type": "tap",
+   "label": "Search",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "9703e2bdaeb8dfc9",
+   "type": "tap",
+   "label": "Settings",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "411e354e89b3be48",
+   "type": "tap",
+   "label": "For you",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "50fc378e04faabb8",
+   "type": "tap",
+   "label": "Interests",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "partial_unresolved_or_blocked",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

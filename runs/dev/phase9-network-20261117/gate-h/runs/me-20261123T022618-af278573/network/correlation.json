@@ -1,0 +1,219 @@
+{
+ "schema": "me.network.correlation/2",
+ "record": "NW-5dc19e0b",
+ "run": "me-20261123T022618-af278573",
+ "parameters": {
+  "lookback_s": 10.0,
+  "settle_s": 3.0,
+  "offsets": {
+   "host_clock": -16.669,
+   "capture_host_clock": -16.669,
+   "series": [
+    [
+     1795418801.576,
+     -16.697,
+     0.208
+    ],
+    [
+     1795418846.744,
+     -16.512,
+     0.37
+    ],
+    [
+     1795418874.216,
+     -16.478,
+     0.41
+    ],
+    [
+     1795418912.661,
+     -16.642,
+     0.208
+    ]
+   ]
+  },
+  "uncertainty_s": 0.91
+ },
+ "actions": [
+  {
+   "action": "A0001",
+   "label": "GET item",
+   "type": "tap",
+   "source_state": "S0001",
+   "destination_state": null,
+   "interval": {
+    "start": 1795418871.231,
+    "end": 1795418874.529,
+    "basis": "gesture_start_end"
+   },
+   "links": [
+    {
+     "event": "N0002",
+     "flow_id": "F0002",
+     "class": "directly_correlated",
+     "destination": "netlab.test:18081"
+    },
+    {
+     "event": "N0003",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "127.0.0.1:18081"
+    },
+    {
+     "event": "N0004",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "netlab.test:18081"
+    },
+    {
+     "event": "N0005",
+     "flow_id": null,
+     "class": "temporally_associated",
+     "destination": "127.0.0.1:18080"
+    }
+   ],
+   "note": null
+  }
+ ],
+ "chains": [
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0002",
+   "flow_id": "F0002",
+   "endpoint": "GET netlab.test:18081/api/items/42",
+   "status": 200,
+   "class": "directly_correlated",
+   "attribution": "verified"
+  },
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0003",
+   "flow_id": null,
+   "endpoint": "127.0.0.1:18081",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": "unknown"
+  },
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0004",
+   "flow_id": null,
+   "endpoint": "GET netlab.test:18081/api/items/42",
+   "status": 200,
+   "class": "temporally_associated",
+   "attribution": null
+  },
+  {
+   "action": "A0001",
+   "source_state": "S0001",
+   "destination_state": null,
+   "event": "N0005",
+   "flow_id": null,
+   "endpoint": "127.0.0.1:18080",
+   "status": null,
+   "class": "temporally_associated",
+   "attribution": null
+  }
+ ],
+ "events": [
+  {
+   "event": "N0001",
+   "source": "proxy",
+   "kind": "http_failure",
+   "flow_id": "F0001",
+   "destination": "clientservices.googleapis.com:80",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795418844.497,
+   "actions": [],
+   "class": "background",
+   "reasons": [
+    "outside every action interval (before the first action)"
+   ]
+  },
+  {
+   "event": "N0002",
+   "source": "proxy",
+   "kind": "http_exchange",
+   "flow_id": "F0002",
+   "destination": "netlab.test:18081",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795418871.043,
+   "actions": [
+    "A0001"
+   ],
+   "class": "directly_correlated",
+   "reasons": [
+    "the app's own log names the exchange and exactly one action interval fits; this is the strongest class available and still does not prove the action caused it"
+   ]
+  },
+  {
+   "event": "N0003",
+   "source": "proxy",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18081",
+   "time_basis": "capture_host_clock",
+   "me_time": 1795418871.045,
+   "actions": [
+    "A0001"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0004",
+   "source": "logcat",
+   "kind": "http_exchange",
+   "flow_id": null,
+   "destination": "netlab.test:18081",
+   "time_basis": "device_clock_aligned",
+   "me_time": 1795418871.535,
+   "actions": [
+    "A0001"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  },
+  {
+   "event": "N0005",
+   "source": "sockets",
+   "kind": "connection_seen",
+   "flow_id": null,
+   "destination": "127.0.0.1:18080",
+   "time_basis": "host_clock",
+   "me_time": 1795418871.905,
+   "actions": [
+    "A0001"
+   ],
+   "class": "temporally_associated",
+   "reasons": [
+    "inside an action interval; timing does not show cause"
+   ]
+  }
+ ],
+ "repeated_or_background": [
+  {
+   "destination": "clientservices.googleapis.com:80",
+   "occurrences": 1,
+   "outside_action_intervals": 1,
+   "median_interval_s": null,
+   "periodic": false,
+   "basis": "observed repetition; periodic is inferred from spacing"
+  }
+ ],
+ "counts": {
+  "background": 1,
+  "directly_correlated": 1,
+  "temporally_associated": 3
+ },
+ "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+}

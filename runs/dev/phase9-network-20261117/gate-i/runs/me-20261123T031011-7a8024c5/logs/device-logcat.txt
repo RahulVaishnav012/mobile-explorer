@@ -1,0 +1,576 @@
+# logcat (main, system, crash buffers as dumped), last 6000 lines, filtered to lines that mention com.google.samples.apps.nowinandroid.demo.debug or its process ids [8728], plus FATAL EXCEPTION and ANR lines; 575 of 575 matching lines kept
+11-23 12:56:19.311   622   810 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ed7da18 io.appium.uiautomator2.server/10199} BLOCKED
+11-23 12:56:19.316   622   684 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} BLOCKED
+11-23 12:56:21.806   622   684 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{858b0a3 me.fixture.netlab/10200} BLOCKED
+11-23 12:57:48.031   622  1971 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6757aa io.appium.uiautomator2.server/10199} BLOCKED
+11-23 12:57:48.036   622  1992 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} BLOCKED
+11-23 12:58:20.605   622  1772 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6757aa io.appium.uiautomator2.server/10199} BLOCKED
+11-23 13:40:04.752  8469  8470 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:04.752  8469  8470 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:26.423  8567  8568 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:26.423  8567  8568 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:31.466   622  1772 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6757aa io.appium.uiautomator2.server/10199} BLOCKED
+11-23 13:40:31.472   622  1772 I AppsFilter: interaction: PackageSetting{d88313a com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} BLOCKED
+11-23 13:40:32.619  8672  8701 I appium  : Created the new session with id 8ffae5ed-66b6-4649-a189-a1f0952b4a65 and capabilities {appPackage=com.google.samples.apps.nowinandroid.demo.debug, networkConnectionEnabled=true, noReset=true, warnings={}, databaseEnabled=false, deviceName=emulator-5556, platform=LINUX, deviceUDID=emulator-5556, appActivity=com.google.samples.apps.nowinandroid.MainActivity, desired={platformName=Android, automationName=UiAutomator2, udid=emulator-5556, noReset=true, newCommandTimeout=60.0, adbExecTimeout=30000.0, systemPort=8211.0, appPackage=com.google.samples.apps.nowinandroid.demo.debug, appActivity=com.google.samples.apps.nowinandroid.MainActivity}, newCommandTimeout=60.0, adbExecTimeout=30000.0, automationName=UiAutomator2, webStorageEnabled=false, locationContextEnabled=false, takesScreenshot=true, javascriptEnabled=true, platformName=Android, udid=emulator-5556, systemPort=8211.0}
+11-23 13:40:32.863   622  1772 I ActivityManager: Force stopping com.google.samples.apps.nowinandroid.demo.debug appid=10194 user=0: from pid 8725
+11-23 13:40:32.865   622  1772 I AppsFilter: interaction: PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} -> PackageSetting{a12954a com.google.samples.apps.nowinandroid.demo.debug/10194} BLOCKED
+11-23 13:40:32.865   622  1772 I AppsFilter: interaction: PackageSetting{ed8d1eb io.appium.settings/10197} -> PackageSetting{a12954a com.google.samples.apps.nowinandroid.demo.debug/10194} BLOCKED
+11-23 13:40:32.869  1033  1033 D CarrierSvcBindHelper: onHandleForceStop: [com.google.samples.apps.nowinandroid.demo.debug]
+11-23 13:40:33.167   825   871 V WindowManagerShell: Transition requested: android.os.BinderProxy@e7f2552 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=108 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity } baseActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} topActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} origActivity=null realActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} numActivities=1 lastActiveTime=5509970 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8ee1023} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{459b920 com.google.samples.apps.nowinandroid.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-23 13:40:33.168   622  1772 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-23 13:40:33.190   622   654 I ActivityManager: Start proc 8728:com.google.samples.apps.nowinandroid.demo.debug/u0a194 for next-top-activity {com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}
+11-23 13:40:33.349  8728  8728 I roid.demo.debug: Late-enabling -Xcheck:jni
+11-23 13:40:33.381  8728  8728 I roid.demo.debug: Using CollectorTypeCC GC.
+11-23 13:40:33.382  8728  8728 W roid.demo.debug: Unexpected CPU variant for x86: x86_64.
+11-23 13:40:33.382  8728  8728 W roid.demo.debug: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+11-23 13:40:33.421   622   641 V WindowManager: Sent Transition #11 createdAt=11-23 13:40:33.125 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=108 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity } baseActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} topActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} origActivity=null realActivity=ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} numActivities=1 lastActiveTime=5509970 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{12a56c6 Task{7083a2 #108 type=standard A=10194:com.google.samples.apps.nowinandroid.demo.debug}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{89b7687 com.google.samples.apps.nowinandroid.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+11-23 13:40:33.421   622   641 V WindowManager:     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{12a56c6 Task{7083a2 #108 type=standard A=10194:com.google.samples.apps.nowinandroid.demo.debug}}} m=OPEN f=NONE leash=Surface(name=Task=108)/@0x11e6508 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{2a736da Task{97e5015 #107 type=standard A=10200:me.fixture.netlab}}} m=TO_BACK f=NONE leash=Surface(name=Task=107)/@0xad3f9fc sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+11-23 13:40:33.452  8728  8728 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10194; state: ENABLED
+11-23 13:40:33.453  8728  8728 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10194; state: ENABLED
+11-23 13:40:33.463  8728  8728 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-23 13:40:33.463  8728  8728 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-23 13:40:33.464  8728  8728 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:33.464  8728  8728 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:34.426  8728  8728 D nativeloader: Configuring clns-6 for other apk /data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/lib/x86_64:/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:34.457  8728  8728 V GraphicsEnvironment: Currently set values for:
+11-23 13:40:34.458  8728  8728 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-23 13:40:34.458  8728  8728 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-23 13:40:34.458  8728  8728 V GraphicsEnvironment: ANGLE GameManagerService for com.google.samples.apps.nowinandroid.demo.debug: false
+11-23 13:40:34.458  8728  8728 V GraphicsEnvironment: com.google.samples.apps.nowinandroid.demo.debug is not listed in per-application setting
+11-23 13:40:34.458  8728  8728 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-23 13:40:34.474  8728  8728 W roid.demo.debug: Method void com.google.android.gms.common.api.internal.BackgroundDetector.initialize(android.app.Application) failed lock verification and will run slower.
+11-23 13:40:34.474  8728  8728 W roid.demo.debug: Common causes for lock verification issues are non-optimized dex code
+11-23 13:40:34.474  8728  8728 W roid.demo.debug: and incorrect proguard optimizations.
+11-23 13:40:34.477  8728  8728 W roid.demo.debug: Method void com.google.android.gms.common.api.internal.BackgroundDetector.zza(boolean) failed lock verification and will run slower.
+11-23 13:40:34.477  8728  8728 W roid.demo.debug: Method void com.google.android.gms.common.api.internal.BackgroundDetector.addListener(com.google.android.gms.common.api.internal.BackgroundDetector$BackgroundStateChangeListener) failed lock verification and will run slower.
+11-23 13:40:34.491  8728  8728 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10194; state: ENABLED
+11-23 13:40:34.519  8728  8728 D SessionsDependencies: Dependency to CRASHLYTICS added.
+11-23 13:40:34.536  8728  8728 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-23 13:40:34.621  8728  8728 D FirebaseSessions: Initializing Firebase Sessions SDK.
+11-23 13:40:34.641  8728  8728 W roid.demo.debug: Method void com.google.android.gms.tasks.zzw.zzi() failed lock verification and will run slower.
+11-23 13:40:34.641  8728  8728 W roid.demo.debug: Method void com.google.android.gms.tasks.zzr.zza(com.google.android.gms.tasks.zzq) failed lock verification and will run slower.
+11-23 13:40:34.699  8728  8728 D CompatibilityChangeReporter: Compat change id reported: 3400644; UID 10194; state: ENABLED
+11-23 13:40:34.702  8728  8728 I FirebaseCrashlytics: Initializing Firebase Crashlytics 19.3.0 for com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:34.810  8728  8728 D SessionsDependencies: Subscriber CRASHLYTICS registered.
+11-23 13:40:34.820  8728  8728 W roid.demo.debug: Method void com.google.android.gms.tasks.zzn.zzc() failed lock verification and will run slower.
+11-23 13:40:34.821  8728  8728 W roid.demo.debug: Method void com.google.android.gms.tasks.zzm.run() failed lock verification and will run slower.
+11-23 13:40:34.821  8728  8728 W roid.demo.debug: Method void com.google.android.gms.tasks.zzl.zzc() failed lock verification and will run slower.
+11-23 13:40:34.823  8728  8728 W roid.demo.debug: Method void com.google.android.gms.tasks.zzh.zzc() failed lock verification and will run slower.
+11-23 13:40:34.851  8728  8760 W roid.demo.debug: Method java.lang.ClassLoader com.google.android.gms.dynamite.zzb.zza() failed lock verification and will run slower.
+11-23 13:40:34.851  8728  8760 W roid.demo.debug: Method void com.google.android.gms.dynamite.zza.run() failed lock verification and will run slower.
+11-23 13:40:34.853  8728  8760 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+11-23 13:40:34.853  8728  8760 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.dm': No such file or directory
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6fc07e4 com.android.cts.priv.ctsshim/10170} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{20f044d com.google.android.youtube/10138} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{4427b02 com.android.internal.display.cutout.emulation.corner/10023} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7552c13 com.android.internal.display.cutout.emulation.double/10051} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ed8d1eb io.appium.settings/10197} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{c63be50 com.google.android.googlequicksearchbox/10132} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{c549849 com.google.android.onetimeinitializer/10125} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7e1454e com.google.android.ext.shared/10101} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{65c766f com.android.internal.systemui.navbar.gestural_wide_back/10005} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{a4e6f7c com.android.virtualmachine.res/10186} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f457005 com.google.android.federatedcompute/10190} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{190685a com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9e40a8b com.android.carrierconfig.auto_generated_rro_vendor__/10081} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{3d10768 com.android.systemui.emulation.pixel_3_xl/10031} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{2b20781 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{2dcb026 com.android.systemui.emulation.pixel_fold/10010} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{906c467 me.fixture.authlab/10196} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6633214 com.android.simappdialog.auto_generated_rro_product__/10034} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f69abd com.android.htmlviewer/10114} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{753a8b2 com.google.android.health.connect.backuprestore/10180} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7b14003 com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{d4b5b80 com.google.android.apps.messaging/10131} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{3f725b9 com.google.android.soundpicker/10137} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{3cf9dfe com.google.android.marvin.talkbackoverlay/10076} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{1fdd95f com.google.android.configupdater/10129} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{fcaafac com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5db6475 com.android.internal.emulation.pixel_6_pro/10015} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{e839c0a com.android.internal.emulation.pixel_7_pro/10009} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{150ac7b com.android.internal.emulation.pixel_8_pro/10055} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6091a98 io.appium.uiautomator2.server/10199} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{18ad2f1 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{bc76ed6 com.android.internal.emulation.pixel_4a/10008} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7339557 com.android.internal.emulation.pixel_6a/10026} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{c14844 com.android.internal.emulation.pixel_7a/10030} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ee8ad2d com.google.android.overlay.googlewebview/10049} BLOCKED
+11-23 13:40:34.861   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ba3a262 com.google.android.hotspot2.osulogin/10184} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9f22ff3 com.android.simappdialog/10111} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{faca4b0 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6cfef29 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{41d82ae com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ef5d84f com.android.camera2/10144} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{2af5bdc com.android.systemui.auto_generated_rro_vendor__/10077} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{acf54e5 com.google.android.deskclock/10153} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{4431bba com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ee1aa6b com.google.android.as/10128} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{74d5065 com.google.android.gm/10146} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{1c459c8 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ca55a61 com.android.systemui.emulation.pixel_3/10022} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{bf73986 com.android.systemui.emulation.pixel_4/10038} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f6e8247 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7a94a74 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{17c3b9d com.android.systemui.emulation.pixel_7/10072} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{47d6812 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f06fbe3 com.android.nfc.auto_generated_rro_product__/10025} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{b4a99e0 com.android.printspooler/10105} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ce5f499 com.android.emergency.auto_generated_rro_product__/10040} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5c5f35e com.google.android.connectivity.resources.goldfish.overlay/10078} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{e23733f com.android.dreams.basic/10103} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{3ef740c com.google.android.networkstack.tethering.emulator/10021} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f984155 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{479e76a com.google.android.as.oss/10121} BLOCKED
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{266045b com.android.traceur.auto_generated_rro_product__/10004} BLOCKED
+11-23 13:40:34.875  8728  8763 W roid.demo.debug: Method void com.google.android.gms.tasks.zzj.zzc() failed lock verification and will run slower.
+11-23 13:40:34.875  8728  8763 W roid.demo.debug: Method void com.google.android.gms.tasks.zzj.zzd(com.google.android.gms.tasks.Task) failed lock verification and will run slower.
+11-23 13:40:34.879  8728  8757 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+11-23 13:40:34.862   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{425c4f8 com.google.android.devicelockcontroller/10172} BLOCKED
+11-23 13:40:34.888   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5e89dd1 com.google.android.dialer/10130} BLOCKED
+11-23 13:40:34.888   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{4c71036 com.android.internal.emulation.pixel_3/10046} BLOCKED
+11-23 13:40:34.888   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f768b37 com.android.internal.emulation.pixel_4/10060} BLOCKED
+11-23 13:40:34.888   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{76e38a4 com.android.internal.emulation.pixel_5/10018} BLOCKED
+11-23 13:40:34.888   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{208460d com.android.internal.emulation.pixel_6/10035} BLOCKED
+11-23 13:40:34.888   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{debf9c2 com.android.internal.emulation.pixel_7/10067} BLOCKED
+11-23 13:40:34.889   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{19ea3d3 com.android.internal.emulation.pixel_8/10039} BLOCKED
+11-23 13:40:34.889   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ea83b10 com.google.android.captiveportallogin/10115} BLOCKED
+11-23 13:40:34.889   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{e003609 com.android.musicfx/10089} BLOCKED
+11-23 13:40:34.889   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9092b48 com.google.android.apps.docs/10156} BLOCKED
+11-23 13:40:34.889   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7e44d6a com.google.android.apps.maps/10152} BLOCKED
+11-23 13:40:34.889   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{a83f00e com.google.android.modulemetadata/10147} BLOCKED
+11-23 13:40:34.890   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{625aa2f com.google.android.markup/10135} BLOCKED
+11-23 13:40:34.890   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{73df83c com.android.providers.settings.auto_generated_rro_vendor__/10079} BLOCKED
+11-23 13:40:34.890   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{16d29c5 com.google.android.webview/10133} BLOCKED
+11-23 13:40:34.894   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{192ff1a com.google.android.rkpdapp/10177} BLOCKED
+11-23 13:40:34.895   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{d6cba4b com.google.android.contacts/10154} BLOCKED
+11-23 13:40:34.895   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9105c28 com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+11-23 13:40:34.895   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6fb9d41 com.google.android.overlay.googleconfig/10058} BLOCKED
+11-23 13:40:34.895   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{451f2e6 com.android.chrome/10149} BLOCKED
+11-23 13:40:34.895   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{2cab027 b3nac.injuredandroid/10192} BLOCKED
+11-23 13:40:34.896   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{72312d4 com.android.bips.auto_generated_rro_product__/10033} BLOCKED
+11-23 13:40:34.896   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{da3cc7d com.google.android.apps.customization.pixel/10143} BLOCKED
+11-23 13:40:34.896   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{cba5772 com.google.android.tag/10084} BLOCKED
+11-23 13:40:34.896   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{62827c3 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+11-23 13:40:34.899   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f088840 com.google.android.partnersetup/10126} BLOCKED
+11-23 13:40:34.899   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{1a5b379 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+11-23 13:40:34.899   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{8d278be com.google.android.apps.nexuslauncher/10169} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{35b7d1f com.google.android.nearby.halfsheet/10176} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{30de86c com.android.theme.font.notoserifsource/10066} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9450e35 com.google.android.safetycenter.resources/10173} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{eb962ca com.android.internal.display.cutout.emulation.waterfall/10041} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{344cc3b com.android.internal.systemui.navbar.transparent/10032} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{b271f58 com.google.android.connectivity.resources/10175} BLOCKED
+11-23 13:40:34.900   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{14558b1 com.android.providers.contacts.auto_generated_rro_product__/10016} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{572e196 com.google.android.feedback/10162} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{2a9f117 com.topjohnwu.magisk/10202} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{89ad904 com.google.android.printservice.recommendation/10110} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{525ceed com.google.android.apps.photos/10142} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{b35f95e com.google.android.calendar/10140} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{e738122 com.google.android.documentsui/10099} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ad287b3 com.android.systemui.emulation.pixel_3a_xl/10020} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{86e8170 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+11-23 13:40:34.901   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{f1d6ce9 com.android.systemui.emulation.pixel_7_pro/10057} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{bec8d6e com.android.systemui.emulation.pixel_8_pro/10000} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7e3ec0f com.google.mainline.telemetry/10151} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{92449c com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{bd6eea5 com.android.providers.partnerbookmarks/10100} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{fd8127a com.android.wallpaper.livepicker/10091} BLOCKED
+11-23 13:40:34.902   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{8fd3a2b com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+11-23 13:40:34.918   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{decd021 com.android.phone.auto_generated_rro_vendor__/10080} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{fc4dc46 com.google.mainline.adservices/10136} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{6134e07 com.android.imsserviceentitlement/10117} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{8688b34 com.google.android.healthconnect.controller/10179} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{d254d5d com.android.internal.emulation.pixel_2_xl/10014} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{96276d2 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{78cc3a3 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{d9d26a0 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{d6e6259 com.android.bookmarkprovider/10113} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{3cd2e1e com.google.android.overlay.pixelconfigcommon/10011} BLOCKED
+11-23 13:40:34.919   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{b9df6ff com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{bbe0ccc com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{999cb15 com.android.systemui.emulation.pixel_4a/10001} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{99a0e2a com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{565041b com.android.systemui.emulation.pixel_7a/10019} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{b2529b8 com.google.android.settings.intelligence/10118} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{a0f5e6c com.google.android.projection.gearhead/10123} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{4fb33ee me.fixture.netlab/10200} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{dd90391 com.google.android.uwb.resources/10181} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ad84c35 com.android.cts.ctsshim/10171} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{7a2e2f6 com.google.android.wifi.resources/10183} BLOCKED
+11-23 13:40:34.920   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{1c5c6f7 com.google.android.wifi.dialog/10185} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ddf2964 com.google.android.apps.wallpaper/10161} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{df947cd com.google.android.odad/10122} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{c923882 com.android.settings.auto_generated_rro_product__/10027} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{e05db93 com.android.internal.systemui.navbar.gestural/10048} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{81777d0 com.google.android.apps.youtube.music/10155} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{35f93c9 com.android.bluetoothmidiservice/10108} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{52f5ace com.android.storagemanager.auto_generated_rro_product__/10037} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{c289def com.google.android.cellbroadcastreceiver/10182} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{34440fc com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{ec4a385 android.auto_generated_rro_product__/10069} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{16a55da me.fixture.statelab/10195} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{10b2a0b com.wdiodemoapp/10193} BLOCKED
+11-23 13:40:34.921   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{81270e8 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+11-23 13:40:34.922   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9b0f301 com.google.android.inputmethod.latin/10145} BLOCKED
+11-23 13:40:34.922   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{e27f5a6 android.auto_generated_rro_vendor__/10075} BLOCKED
+11-23 13:40:34.922   622  1193 I AppsFilter: interaction: PackageSetting{4e90f77 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{3804171 com.google.android.apps.restore/10119} BLOCKED
+11-23 13:40:34.923  8728  8728 I FirebaseInitProvider: FirebaseApp initialization successful
+11-23 13:40:34.929  8728  8760 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:127 and remote module com.google.android.gms.measurement.dynamite:90
+11-23 13:40:34.929  8728  8760 I DynamiteModule: Selected local version of com.google.android.gms.measurement.dynamite
+11-23 13:40:34.947  8728  8728 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+11-23 13:40:34.947  8728  8756 D TrafficStats: tagSocket(77) with statsTag=0x8001, statsUid=-1
+11-23 13:40:35.012  8728  8728 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+11-23 13:40:35.012  8728  8728 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+11-23 13:40:35.048  8728  8780 D WM-ForceStopRunnable: The default process name was not specified.
+11-23 13:40:35.049  8728  8780 D WM-ForceStopRunnable: Performing cleanup operations.
+11-23 13:40:35.067  8728  8753 I FirebaseCrashlytics: No version control information found
+11-23 13:40:35.067  8728  8778 I FA      : App measurement deactivated via the manifest
+11-23 13:40:35.069  8728  8778 I FA      : App measurement initialized, version: 106000
+11-23 13:40:35.071  8728  8778 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+11-23 13:40:35.073  8728  8778 I FA      : To enable faster debug mode event logging run:
+11-23 13:40:35.073  8728  8778 I FA      :   adb shell setprop debug.firebase.analytics.app com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:35.087  8728  8778 E FA      : Invalid google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI. provided id: Your:App:Id
+11-23 13:40:35.102  8728  8785 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+11-23 13:40:35.105  8728  8785 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+11-23 13:40:35.118  8728  8785 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+11-23 13:40:35.234  8728  8780 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10194; state: ENABLED
+11-23 13:40:35.270  8728  8790 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10194; state: ENABLED
+11-23 13:40:35.287  8728  8790 D CompatibilityChangeReporter: Compat change id reported: 253665015; UID 10194; state: ENABLED
+11-23 13:40:35.289  8728  8790 D WM-SystemJobScheduler: Scheduling work ID cec7eff2-0129-403c-9720-8246bb370436Job ID 10
+11-23 13:40:35.296  8728  8790 D WM-GreedyScheduler: Starting tracking for cec7eff2-0129-403c-9720-8246bb370436
+11-23 13:40:35.337  8728  8789 D WM-ConstraintTracker: NetworkStateTracker24: initial state = NetworkState(isConnected=true, isValidated=true, isMetered=false, isNotRoaming=true)
+11-23 13:40:35.338  8728  8789 D WM-NetworkStateTracker: Registering network callback
+11-23 13:40:35.341   622  1193 D ConnectivityService: requestNetwork for uid/pid:10194/8728 activeRequest: null callbackRequest: 183 [NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10194 RequestorUid: 10194 RequestorPkg: com.google.samples.apps.nowinandroid.demo.debug UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+11-23 13:40:35.343   622   747 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10194 RequestorUid: 10194 RequestorPkg: com.google.samples.apps.nowinandroid.demo.debug UnderlyingNetworks: Null] ]
+11-23 13:40:35.344   622   747 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10194 RequestorUid: 10194 RequestorPkg: com.google.samples.apps.nowinandroid.demo.debug UnderlyingNetworks: Null] ]
+11-23 13:40:35.344   622   747 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10194 RequestorUid: 10194 RequestorPkg: com.google.samples.apps.nowinandroid.demo.debug UnderlyingNetworks: Null] ]
+11-23 13:40:35.345   622   747 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=184, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10194 RequestorUid: 10194 RequestorPkg: com.google.samples.apps.nowinandroid.demo.debug UnderlyingNetworks: Null] ]
+11-23 13:40:35.348  8728  8789 D WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver enabled
+11-23 13:40:35.353  8728  8791 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: 1, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+11-23 13:40:35.366  8728  8789 D WM-GreedyScheduler: Constraints met: Scheduling work ID WorkGenerationalId(workSpecId=cec7eff2-0129-403c-9720-8246bb370436, generation=0)
+11-23 13:40:35.382  8728  8789 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=cec7eff2-0129-403c-9720-8246bb370436, generation=0)
+11-23 13:40:35.388  8728  8728 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10194; state: DISABLED
+11-23 13:40:35.392  8728  8728 W OpenGLRenderer: Unknown dataspace 0
+11-23 13:40:35.400  8728  8780 D CompatibilityChangeReporter: Compat change id reported: 263076149; UID 10194; state: ENABLED
+11-23 13:40:35.417  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.BaseGmsClient.zzp(int, android.os.IInterface) failed lock verification and will run slower.
+11-23 13:40:35.418  8728  8728 D StrictMode: StrictMode policy violation; ~duration=50 ms: android.os.strictmode.DiskReadViolation
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8054)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:313)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at java.io.File.exists(File.java:813)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:790)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:781)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:737)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:962)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:583)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:221)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.getMetadataClient(RemoteConfigComponent.java:313)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.get(RemoteConfigComponent.java:169)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.isFirebaseRemoteConfigAvailable(RemoteConfigManager.java:401)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.triggerRemoteConfigFetchIfNecessary(RemoteConfigManager.java:337)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getRemoteConfigValue(RemoteConfigManager.java:301)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getBoolean(RemoteConfigManager.java:213)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getRemoteConfigBoolean(ConfigResolver.java:867)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getIsExperimentTTIDEnabled(ConfigResolver.java:826)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.firebase.perf.metrics.AppStartTrace.onActivityResumed(AppStartTrace.java:355)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.Application.dispatchActivityResumed(Application.java:431)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.Activity.dispatchActivityResumed(Activity.java:1483)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.Activity.onResume(Activity.java:2065)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.google.samples.apps.nowinandroid.MainActivity.onResume(MainActivity.kt:179)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1603)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.Activity.performResume(Activity.java:8743)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:4952)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ActivityThread.handleResumeActivity(ActivityThread.java:4995)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.servertransaction.ResumeActivityItem.execute(ResumeActivityItem.java:57)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:180)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:205)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.os.Looper.loop(Looper.java:294)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+11-23 13:40:35.418  8728  8728 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+11-23 13:40:35.426  8728  8728 D StrictMode: StrictMode policy violation; ~duration=49 ms: android.os.strictmode.DiskReadViolation
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1666)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.SharedPreferencesImpl.awaitLoadedLocked(SharedPreferencesImpl.java:275)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.SharedPreferencesImpl.getLong(SharedPreferencesImpl.java:328)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.remoteconfig.internal.ConfigMetadataClient.getFetchTimeoutInSeconds(ConfigMetadataClient.java:92)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.getFrcBackendApiClient(RemoteConfigComponent.java:264)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.getFetchHandler(RemoteConfigComponent.java:278)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.remoteconfig.RemoteConfigComponent.get(RemoteConfigComponent.java:190)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.isFirebaseRemoteConfigAvailable(RemoteConfigManager.java:401)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.triggerRemoteConfigFetchIfNecessary(RemoteConfigManager.java:337)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getRemoteConfigValue(RemoteConfigManager.java:301)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.RemoteConfigManager.getBoolean(RemoteConfigManager.java:213)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getRemoteConfigBoolean(ConfigResolver.java:867)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.config.ConfigResolver.getIsExperimentTTIDEnabled(ConfigResolver.java:826)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.firebase.perf.metrics.AppStartTrace.onActivityResumed(AppStartTrace.java:355)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.Application.dispatchActivityResumed(Application.java:431)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.Activity.dispatchActivityResumed(Activity.java:1483)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.Activity.onResume(Activity.java:2065)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.google.samples.apps.nowinandroid.MainActivity.onResume(MainActivity.kt:179)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1603)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.Activity.performResume(Activity.java:8743)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:4952)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.ActivityThread.handleResumeActivity(ActivityThread.java:4995)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.servertransaction.ResumeActivityItem.execute(ResumeActivityItem.java:57)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:180)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:205)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.os.Looper.loop(Looper.java:294)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+11-23 13:40:35.426  8728  8728 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+11-23 13:40:35.427  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.GmsClientSupervisor.setDefaultBindExecutor(java.util.concurrent.Executor) failed lock verification and will run slower.
+11-23 13:40:35.427  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.GmsClientSupervisor.setUseHandlerThreadForCallbacks() failed lock verification and will run slower.
+11-23 13:40:35.428  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzs.zza(com.google.android.gms.common.internal.zzo, android.content.ServiceConnection, java.lang.String) failed lock verification and will run slower.
+11-23 13:40:35.428  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzs.zzi(java.util.concurrent.Executor) failed lock verification and will run slower.
+11-23 13:40:35.428  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzs.zzj(android.os.Looper) failed lock verification and will run slower.
+11-23 13:40:35.436   622  1193 D CoreBackPreview: Window{fb09f73 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@febed5c, mPriority=-1, mIsAnimationCallback=false}
+11-23 13:40:35.440  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzp.onServiceConnected(android.content.ComponentName, android.os.IBinder) failed lock verification and will run slower.
+11-23 13:40:35.440  8728  8778 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzp.onServiceDisconnected(android.content.ComponentName) failed lock verification and will run slower.
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: Settings request failed.
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: java.io.FileNotFoundException: https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/Your:App:Id/settings?instance=8dadf8600b595dafc0675a0aff64e281c95f355d&build_version=8&display_version=0.1.2&source=1
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getInputStream(HttpURLConnectionImpl.java:255)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getInputStream(DelegatingHttpsURLConnection.java:211)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:30)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.network.HttpGetRequest.execute(HttpGetRequest.java:84)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.settings.DefaultSettingsSpiCall.invoke(DefaultSettingsSpiCall.java:114)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.settings.SettingsController$1.lambda$then$0$com-google-firebase-crashlytics-internal-settings-SettingsController$1(SettingsController.java:204)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.google.firebase.crashlytics.internal.settings.SettingsController$1$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-23 13:40:35.464  8728  8757 E FirebaseCrashlytics: 	at java.lang.Thread.run(Thread.java:1012)
+11-23 13:40:35.484  8728  8756 W Firebase-Installations: Error when communicating with the Firebase Installations server API. HTTP response: [400 Bad Request: {
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:   "error": {
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:     "code": 400,
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:     "message": "API key not valid. Please pass a valid API key.",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:     "status": "INVALID_ARGUMENT",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:     "details": [
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:       {
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "reason": "API_KEY_INVALID",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "domain": "googleapis.com",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "metadata": {
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:           "service": "firebaseinstallations.googleapis.com"
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         }
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:       },
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:       {
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "locale": "en-US",
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:         "message": "API key not valid. Please pass a valid API key."
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:       }
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:     ]
+11-23 13:40:35.484  8728  8756 W Firebase-Installations:   }
+11-23 13:40:35.484  8728  8756 W Firebase-Installations: }
+11-23 13:40:35.484  8728  8756 W Firebase-Installations: ]
+11-23 13:40:35.485  8728  8756 W Firebase-Installations: Firebase options used while communicating with Firebase server APIs: APlaceholderAPIKeyWith-ThirtyNineCharsX, abc, Your:App:Id
+11-23 13:40:35.485  8728  8756 E Firebase-Installations: Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.
+11-23 13:40:35.494  8728  8756 W roid.demo.debug: Method void com.google.android.gms.tasks.zzi.run() failed lock verification and will run slower.
+11-23 13:40:35.499  8728  8749 W InstallationId: Error getting authentication token.
+11-23 13:40:35.499  8728  8749 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:414)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-23 13:40:35.499  8728  8749 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+11-23 13:40:35.502  8728  8749 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10194; state: ENABLED
+11-23 13:40:35.502  8728  8749 D SessionConfigFetcher: Fetching settings from server.
+11-23 13:40:35.511  8728  8756 D TrafficStats: tagSocket(76) with statsTag=0xffffffff, statsUid=-1
+11-23 13:40:35.773  8728  8728 W roid.demo.debug: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+11-23 13:40:35.774  8728  8728 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10194; state: ENABLED
+11-23 13:40:35.903  8728  8756 E SessionConfigFetcher: Error failing to fetch the remote configs: Bad response code: 400
+11-23 13:40:35.905  8728  8748 D LifecycleServiceBinder: Binding service to application.
+11-23 13:40:35.910  8728  8763 D SessionLifecycleClient: Queued message 1. Queue size 1
+11-23 13:40:36.347   622   676 I AppsFilter: interaction: PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} -> PackageSetting{9223abf com.google.samples.apps.nowinandroid.demo.debug/10194} BLOCKED
+11-23 13:40:36.347   622   676 I AppsFilter: interaction: PackageSetting{ed8d1eb io.appium.settings/10197} -> PackageSetting{9223abf com.google.samples.apps.nowinandroid.demo.debug/10194} BLOCKED
+11-23 13:40:36.355  1033  1033 D CarrierSvcBindHelper: onPackageModified: com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:36.382  1033  1283 D ImsResolver: maybeAddedImsService, packageName: com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:36.407  8728  8728 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=ForYou)])
+11-23 13:40:36.442  1557  1557 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.samples.apps.nowinandroid.demo.debug.
+11-23 13:40:36.447  1557  8808 I AiAiEcho: AppIndexer Package:[com.google.samples.apps.nowinandroid.demo.debug] UserProfile:[0] Enabled:[true].
+11-23 13:40:36.447  1557  8808 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.samples.apps.nowinandroid.demo.debug], userId:[0], reason:[package is updated.].
+11-23 13:40:36.507  8728  8783 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-23 13:40:36.507  8728  8783 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-23 13:40:36.614  8728  8783 I Gralloc4: mapper 4.x is not supported
+11-23 13:40:36.696  8728  8783 E OpenGLRenderer: Unable to match the desired swap behavior.
+11-23 13:40:36.704  8728  8728 D WM-WorkerWrapper: Starting work for com.google.samples.apps.nowinandroid.sync.workers.DelegatingWorker
+11-23 13:40:36.708  8728  8728 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzc.zzf() failed lock verification and will run slower.
+11-23 13:40:36.709  8728  8728 W roid.demo.debug: Method void com.google.android.gms.common.internal.zzc.zzg() failed lock verification and will run slower.
+11-23 13:40:36.709  8728  8767 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=network_sync_started, extras=[])
+11-23 13:40:36.710  8728  8767 D StubSyncSubscriber: Subscribing to sync
+11-23 13:40:36.814  8728  8789 W roid.demo.debug: Accessing hidden method Landroid/database/sqlite/SQLiteDatabase;->getThreadSession()Landroid/database/sqlite/SQLiteSession; (unsupported, reflection, allowed)
+11-23 13:40:36.815  8728  8789 W roid.demo.debug: Accessing hidden method Landroid/database/sqlite/SQLiteSession;->beginTransaction(ILandroid/database/sqlite/SQLiteTransactionListener;ILandroid/os/CancellationSignal;)V (unsupported, reflection, allowed)
+11-23 13:40:36.834  8728  8728 I Choreographer: Skipped 76 frames!  The application may be doing too much work on its main thread.
+11-23 13:40:37.169  8728  8728 D SessionLifecycleService: Service bound to new client on process 8728
+11-23 13:40:37.205  8728  8852 D SessionLifecycleService: App has not yet foregrounded. Using previously stored session.
+11-23 13:40:37.212   622   641 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:37.215  7797  7830 W GmscoreIpa: Can't build MobileApplication indexable: URL too long intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.samples.apps.nowinandroid.demo.debug;component=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity;end [CONTEXT service_id=255 ]
+11-23 13:40:37.232  8728  8728 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=cec7eff2-0129-403c-9720-8246bb370436, generation=0)
+11-23 13:40:37.236   622   641 I ActivityTaskManager: Displayed com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity for user 0: +4s62ms
+11-23 13:40:37.240  8728  8852 D SessionLifecycleService: Client android.os.Messenger@27be880 bound at 5513975. Clients: 1
+11-23 13:40:37.250  8728  8745 I OpenGLRenderer: Davey! duration=1596ms; Flags=1, FrameTimelineVsyncId=2288318, IntendedVsync=5512366237978, Vsync=5513632904594, InputEventId=0, HandleInputStart=5513639172291, AnimationStart=5513639180225, PerformTraversalsStart=5513696757663, DrawStart=5513700145786, FrameDeadline=5512382904644, FrameInterval=5513638549563, FrameStartTime=16666666, SyncQueued=5513764333999, SyncStart=5513766864113, IssueDrawCommandsStart=5513768511361, SwapBuffers=5513854080223, FrameCompleted=5513965255817, DequeueBufferDuration=4408, QueueBufferDuration=415509, GpuCompleted=5513965146332, SwapBuffersCompleted=5513965255817, DisplayPresentTime=0, CommandSubmissionCompleted=5513854080223, 
+11-23 13:40:37.253  8728  8798 V NiA Jank: FrameData(frameStartNanos=5512366237978, frameDurationUiNanos=1399743269, frameDurationCpuNanos=1599127324, frameDurationTotalNanos=1599017839, frameOverrunNanos=1582351173, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-23 13:40:37.301  8728  8790 D WM-Processor: Work WorkGenerationalId(workSpecId=cec7eff2-0129-403c-9720-8246bb370436, generation=0) is already enqueued for processing
+11-23 13:40:37.518  8728  8728 D SessionLifecycleClient: Connected to SessionLifecycleService. Queue size 1
+11-23 13:40:37.524  8728  8763 D SessionLifecycleClient: Sending lifecycle 1 to service
+11-23 13:40:37.525   622  1772 I ImeTracker: com.google.samples.apps.nowinandroid.demo.debug:2b50a3bb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+11-23 13:40:37.525   622  1772 I ImeTracker: com.google.samples.apps.nowinandroid.demo.debug:2b50a3bb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-23 13:40:37.529  8728  8852 D SessionLifecycleService: Activity foregrounding at 5514329.
+11-23 13:40:37.530  8728  8852 D SessionLifecycleService: Cold start detected.
+11-23 13:40:37.538  8728  8852 D SessionLifecycleService: Generated new session.
+11-23 13:40:37.545  1489  1489 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.samples.apps.nowinandroid.demo.debug fieldId=0 fieldName=null extras=null}, false)
+11-23 13:40:37.569  8728  8852 D SessionLifecycleService: Broadcasting new session
+11-23 13:40:37.574  8728  8748 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+11-23 13:40:37.586  8728  8753 W InstallationId: Error getting authentication token.
+11-23 13:40:37.586  8728  8753 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:154)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-23 13:40:37.586  8728  8753 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+11-23 13:40:37.624   622  1991 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+11-23 13:40:37.628   825   871 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}
+11-23 13:40:37.634  8728  8798 V NiA Jank: FrameData(frameStartNanos=5513982904580, frameDurationUiNanos=256939940, frameDurationCpuNanos=339173499, frameDurationTotalNanos=362086090, frameOverrunNanos=345419424, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-23 13:40:37.703  8728  8753 D SessionConfigFetcher: Fetching settings from server.
+11-23 13:40:37.717  8728  8757 D TrafficStats: tagSocket(133) with statsTag=0xffffffff, statsUid=-1
+11-23 13:40:37.727   622  1991 W InputManager-JNI: Input channel object 'c61848f Splash Screen com.google.samples.apps.nowinandroid.demo.debug (client)' was disposed without first being removed with the input manager!
+11-23 13:40:38.059  8728  8757 E SessionConfigFetcher: Error failing to fetch the remote configs: Bad response code: 400
+11-23 13:40:38.063  8728  8748 W InstallationId: Error getting authentication token.
+11-23 13:40:38.063  8728  8748 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:154)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-23 13:40:38.063  8728  8748 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+11-23 13:40:38.076  8728  8748 D EventGDTLogger: Session Event Type: SESSION_START
+11-23 13:40:38.077  8728  8748 D SessionFirelogPublisher: Successfully logged Session Start event.
+11-23 13:40:38.343  8728  8791 I NetworkObserver: ONLINE
+11-23 13:40:38.414  8728  8728 D SessionLifecycleClient: Session update received.
+11-23 13:40:38.416  8728  8728 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+11-23 13:40:38.448  8728  8753 D SessionLifecycleClient: Notified CRASHLYTICS of new session 1cdb8293b6e44831bce9096376a411be
+11-23 13:40:38.526  8728  8783 D EGL_emulation: app_time_stats: avg=455.34ms min=77.22ms max=931.96ms count=3
+11-23 13:40:38.592  8728  8745 I OpenGLRenderer: Davey! duration=1054ms; Flags=0, FrameTimelineVsyncId=2288435, IntendedVsync=5514199571238, Vsync=5514366237898, InputEventId=0, HandleInputStart=5514367574525, AnimationStart=5514367578512, PerformTraversalsStart=5514493814655, DrawStart=5514494077668, FrameDeadline=5514366237898, FrameInterval=5514367244265, FrameStartTime=16666666, SyncQueued=5515177312904, SyncStart=5515177566880, IssueDrawCommandsStart=5515177680663, SwapBuffers=5515187761645, FrameCompleted=5515254096252, DequeueBufferDuration=5410, QueueBufferDuration=504776, GpuCompleted=5515253977329, SwapBuffersCompleted=5515254096252, DisplayPresentTime=72057628414509145, CommandSubmissionCompleted=5515187761645, 
+11-23 13:40:38.593  8728  8798 V NiA Jank: FrameData(frameStartNanos=5514239844520, frameDurationUiNanos=977855449, frameDurationCpuNanos=1054643937, frameDurationTotalNanos=1054525014, frameOverrunNanos=887858354, isJank=true, states=[Navigation: ForYouNavKey(linkedNewsResourceId=null)])
+11-23 13:40:38.638  8728  8745 I OpenGLRenderer: Davey! duration=1014ms; Flags=0, FrameTimelineVsyncId=2288478, IntendedVsync=5514382904564, Vsync=5515216237864, InputEventId=0, HandleInputStart=5515221231802, AnimationStart=5515221235208, PerformTraversalsStart=5515245618416, DrawStart=5515245873204, FrameDeadline=5515282904528, FrameInterval=5515220661913, FrameStartTime=16666666, SyncQueued=5515265400408, SyncStart=5515265463075, IssueDrawCommandsStart=5515265581668, SwapBuffers=5515270682061, FrameCompleted=5515397374409, DequeueBufferDuration=54908343, QueueBufferDuration=272030, GpuCompleted=5515396631245, SwapBuffersCompleted=5515397374409, DisplayPresentTime=0, CommandSubmissionCompleted=5515270682061, 
+11-23 13:40:38.795  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f
+11-23 13:40:38.799  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg?alt=media&token=0ee1842b-12e8-435f-87ba-a5bb02c47594
+11-23 13:40:38.808  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269
+11-23 13:40:38.810  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48
+11-23 13:40:38.811  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg?alt=media&token=a11533c4-7cc8-4b11-91a3-806158ebf428
+11-23 13:40:38.813  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac
+11-23 13:40:39.365  8728  8737 I roid.demo.debug: JIT allocated 54KB for compiled code of void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+11-23 13:40:39.366  8728  8737 I roid.demo.debug: Compiler allocated 5381KB to compile void androidx.compose.ui.platform.AndroidComposeViewAccessibilityDelegateCompat.populateAccessibilityNodeInfoProperties(int, androidx.core.view.accessibility.AccessibilityNodeInfoCompat, androidx.compose.ui.semantics.SemanticsNode)
+11-23 13:40:39.536  8728  8783 D EGL_emulation: app_time_stats: avg=90.73ms min=57.89ms max=149.25ms count=9
+11-23 13:40:40.624  8728  8783 D EGL_emulation: app_time_stats: avg=63.21ms min=49.29ms max=79.55ms count=11
+11-23 13:40:41.170  8728  8879 D ProfileInstaller: Installing profile for com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:41.193  8728  8823 D ProfileInstaller: Status code: 327680
+11-23 13:40:41.194  8728  8823 D ProfileInstaller: Profile enqueued for compilation
+11-23 13:40:41.657  8728  8783 D EGL_emulation: app_time_stats: avg=65.03ms min=43.34ms max=88.02ms count=11
+11-23 13:40:42.704  8728  8783 D EGL_emulation: app_time_stats: avg=73.22ms min=40.45ms max=95.35ms count=11
+11-23 13:40:43.321  8728  8737 I roid.demo.debug: Compiler allocated 5642KB to compile boolean androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation(java.util.Set)
+11-23 13:40:43.811  8728  8783 D EGL_emulation: app_time_stats: avg=63.30ms min=41.14ms max=81.22ms count=12
+11-23 13:40:43.865  8728  8738 I roid.demo.debug: Background concurrent copying GC freed 622760(25MB) AllocSpace objects, 39(1036KB) LOS objects, 49% free, 12MB/25MB, paused 74us,48us total 465.647ms
+11-23 13:40:43.918  8728  8740 W System  : A resource failed to call end. 
+11-23 13:40:43.949  8728  8740 W System  : A resource failed to call end. 
+11-23 13:40:43.951  8728  8740 W System  : A resource failed to call end. 
+11-23 13:40:44.863  8728  8783 D EGL_emulation: app_time_stats: avg=64.41ms min=43.91ms max=85.24ms count=11
+11-23 13:40:45.212  8728  8765 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=network_sync_successful, extras=[])
+11-23 13:40:45.623  8728  8780 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=cec7eff2-0129-403c-9720-8246bb370436, tags={ com.google.samples.apps.nowinandroid.sync.workers.DelegatingWorker } ]
+11-23 13:40:45.655  8728  8789 D WM-PackageManagerHelper: androidx.work.impl.background.systemalarm.RescheduleReceiver disabled
+11-23 13:40:45.700  8728  8728 D WM-Processor: Processor cec7eff2-0129-403c-9720-8246bb370436 executed; reschedule = false
+11-23 13:40:45.701  8728  8728 D WM-GreedyScheduler: Stopping tracking for WorkGenerationalId(workSpecId=cec7eff2-0129-403c-9720-8246bb370436, generation=0)
+11-23 13:40:45.703  8728  8728 D WM-SystemJobService: cec7eff2-0129-403c-9720-8246bb370436 executed on JobScheduler
+11-23 13:40:45.716  8728  8789 D WM-GreedyScheduler: Cancelling work ID cec7eff2-0129-403c-9720-8246bb370436
+11-23 13:40:45.724  8728  8790 D WM-NetworkStateTracker: Unregistering network callback
+11-23 13:40:45.779   622   898 W JobScheduler: Job didn't exist in JobStore: ce2e0df {androidx.work.systemjobscheduler} #u0a194/10 @androidx.work.systemjobscheduler@com.google.samples.apps.nowinandroid.demo.debug/androidx.work.impl.background.systemjob.SystemJobService
+11-23 13:40:45.860  8728  8728 D WM-SystemJobService: onStopJob for WorkGenerationalId(workSpecId=cec7eff2-0129-403c-9720-8246bb370436, generation=0)
+11-23 13:40:45.885   622   641 I ActivityTaskManager: Fully drawn com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity: +12s768ms
+11-23 13:40:45.885   622   641 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+11-23 13:40:45.913  8728  8783 D EGL_emulation: app_time_stats: avg=59.43ms min=43.00ms max=80.95ms count=12
+11-23 13:40:46.074  8728  8737 I roid.demo.debug: Compiler allocated 4147KB to compile kotlin.Unit androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2(androidx.compose.runtime.Recomposer, androidx.collection.MutableScatterSet, androidx.collection.MutableScatterSet, java.util.List, java.util.List, androidx.collection.MutableScatterSet, java.util.List, androidx.collection.MutableScatterSet, java.util.Set, long)
+11-23 13:40:46.656   622   676 I AppsFilter: interaction: PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} -> PackageSetting{4e1ccf3 com.google.samples.apps.nowinandroid.demo.debug/10194} BLOCKED
+11-23 13:40:46.657   622   676 I AppsFilter: interaction: PackageSetting{ed8d1eb io.appium.settings/10197} -> PackageSetting{4e1ccf3 com.google.samples.apps.nowinandroid.demo.debug/10194} BLOCKED
+11-23 13:40:46.665  1033  1033 D CarrierSvcBindHelper: onPackageModified: com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:46.688  1033  1283 D ImsResolver: maybeAddedImsService, packageName: com.google.samples.apps.nowinandroid.demo.debug
+11-23 13:40:46.749  1557  1557 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.samples.apps.nowinandroid.demo.debug.
+11-23 13:40:46.752  1557  8926 I AiAiEcho: AppIndexer Package:[com.google.samples.apps.nowinandroid.demo.debug] UserProfile:[0] Enabled:[true].
+11-23 13:40:46.752  1557  8926 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.samples.apps.nowinandroid.demo.debug], userId:[0], reason:[package is updated.].
+11-23 13:40:47.225  7797  7830 W GmscoreIpa: Can't build MobileApplication indexable: URL too long intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.google.samples.apps.nowinandroid.demo.debug;component=com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity;end [CONTEXT service_id=255 ]
+11-23 13:41:15.525  8728  8773 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+11-23 13:41:15.529  8728  8773 D TrafficStats: tagSocket(137) with statsTag=0xffffffff, statsUid=-1
+11-23 13:41:15.691  8728  8773 D TrafficStats: tagSocket(137) with statsTag=0xffffffff, statsUid=-1
+11-23 13:41:19.095  8728  8773 I TRuntime.CctTransportBackend: Status Code: 200
+11-23 13:41:27.506   622  2233 D CoreBackPreview: Window{fb09f73 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@27cad88, mPriority=0, mIsAnimationCallback=true}
+11-23 13:41:27.578  8728  8783 D EGL_emulation: app_time_stats: avg=5932.77ms min=48.53ms max=41093.34ms count=7
+11-23 13:41:27.590  8728  8728 D StubAnalyticsHelper: Received analytics event: AnalyticsEvent(type=screen_view, extras=[Param(key=screen_name, value=Interests)])
+11-23 13:41:27.671  8728  8798 V NiA Jank: FrameData(frameStartNanos=5564232902570, frameDurationUiNanos=94695300, frameDurationCpuNanos=150766825, frameDurationTotalNanos=166781753, frameOverrunNanos=150115087, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:27.800  8728  8798 V NiA Jank: FrameData(frameStartNanos=5564466235894, frameDurationUiNanos=14025921, frameDurationCpuNanos=92618722, frameDurationTotalNanos=92424448, frameOverrunNanos=109091114, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.030  8728  8798 V NiA Jank: FrameData(frameStartNanos=5564664793276, frameDurationUiNanos=9194914, frameDurationCpuNanos=107147604, frameDurationTotalNanos=107423001, frameOverrunNanos=124089667, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.237  8728  8798 V NiA Jank: FrameData(frameStartNanos=5564832902546, frameDurationUiNanos=3443638, frameDurationCpuNanos=101397811, frameDurationTotalNanos=100609954, frameOverrunNanos=133943286, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.336  8728  8798 V NiA Jank: FrameData(frameStartNanos=5564932902542, frameDurationUiNanos=3271949, frameDurationCpuNanos=105570659, frameDurationTotalNanos=105254687, frameOverrunNanos=171921351, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.424  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565032902538, frameDurationUiNanos=5597484, frameDurationCpuNanos=108781283, frameDurationTotalNanos=108275715, frameOverrunNanos=158275713, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.531  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565132902534, frameDurationUiNanos=8491063, frameDurationCpuNanos=96775226, frameDurationTotalNanos=96183356, frameOverrunNanos=146183354, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.589  8728  8783 D EGL_emulation: app_time_stats: avg=71.78ms min=58.14ms max=89.39ms count=11
+11-23 13:41:28.616  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565216235864, frameDurationUiNanos=13265475, frameDurationCpuNanos=119444361, frameDurationTotalNanos=119240188, frameOverrunNanos=152573520, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.728  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565332902526, frameDurationUiNanos=2734377, frameDurationCpuNanos=88094167, frameDurationTotalNanos=87806648, frameOverrunNanos=154473312, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.795  8728  8728 D MemoryCacheService: https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac: Cached image's request size (84, 84) is smaller than the requested size (126, 126, FIT).
+11-23 13:41:28.813  8728  8728 D MemoryCacheService: https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269: Cached image's request size (84, 84) is smaller than the requested size (126, 126, FIT).
+11-23 13:41:28.832  8728  8728 D MemoryCacheService: https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48: Cached image's request size (84, 84) is smaller than the requested size (126, 126, FIT).
+11-23 13:41:28.859  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565416235856, frameDurationUiNanos=4619011, frameDurationCpuNanos=101159815, frameDurationTotalNanos=102161253, frameOverrunNanos=135494585, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:28.919  8728  8728 D MemoryCacheService: https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f: Cached image's request size (84, 84) is smaller than the requested size (126, 126, FIT).
+11-23 13:41:28.990  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565516235852, frameDurationUiNanos=16180353, frameDurationCpuNanos=136474203, frameDurationTotalNanos=136358877, frameOverrunNanos=186358875, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:29.068  8728  8728 I Choreographer: Skipped 77 frames!  The application may be doing too much work on its main thread.
+11-23 13:41:29.141  8728  8798 V NiA Jank: FrameData(frameStartNanos=5565666235846, frameDurationUiNanos=2167845, frameDurationCpuNanos=127768005, frameDurationTotalNanos=133556178, frameOverrunNanos=250222840, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:29.178  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg?alt=media&token=56453754-14a5-4953-b596-66d63c56c196
+11-23 13:41:29.180  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg?alt=media&token=5b783a03-dd3b-4d0c-9e0c-16ae8350295f
+11-23 13:41:29.183  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg?alt=media&token=9f0228e8-fdf2-45ee-9fd0-7e51fda23b48
+11-23 13:41:29.186  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg?alt=media&token=a78ca0df-f1ba-44a6-a89d-3912c82ef661
+11-23 13:41:29.188  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg?alt=media&token=73adea20-20d4-4f4c-8f3b-eb47c1097496
+11-23 13:41:29.190  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg?alt=media&token=e69ed228-fa91-49ae-9017-c8b7331f4269
+11-23 13:41:29.192  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg?alt=media&token=c9f78039-f371-4ce1-ba82-2c0c1e20d180
+11-23 13:41:29.195  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg?alt=media&token=506faab0-617a-4668-9e63-4a2fb996603f
+11-23 13:41:29.197  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg?alt=media&token=b28b82dc-5aa1-4098-9eff-deb04636d3ac
+11-23 13:41:29.200  8728  8728 I RealImageLoader: 💾 Successful (DISK) - https://firebasestorage.googleapis.com/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg?alt=media&token=4effa537-cc42-4d7f-b6bd-f1f14568db07
+11-23 13:41:29.381  8728  8814 I OpenGLRenderer: Davey! duration=1437ms; Flags=0, FrameTimelineVsyncId=2301194, IntendedVsync=5564582902556, Vsync=5565866235838, InputEventId=0, HandleInputStart=5565874101374, AnimationStart=5565874106644, PerformTraversalsStart=5565888164092, DrawStart=5565888423197, FrameDeadline=5565966235834, FrameInterval=5565873306283, FrameStartTime=16666666, SyncQueued=5565895160871, SyncStart=5565948988858, IssueDrawCommandsStart=5565949216154, SwapBuffers=5565951280014, FrameCompleted=5566073786774, DequeueBufferDuration=42459532, QueueBufferDuration=183665, GpuCompleted=5566073786774, SwapBuffersCompleted=5566073243275, DisplayPresentTime=0, CommandSubmissionCompleted=5565951280014, 
+11-23 13:41:29.488  8728  8798 V NiA Jank: FrameData(frameStartNanos=5567116437556, frameDurationUiNanos=7755588, frameDurationCpuNanos=119996099, frameDurationTotalNanos=120677436, frameOverrunNanos=204010766, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:29.572  8728  8798 V NiA Jank: FrameData(frameStartNanos=5567124193144, frameDurationUiNanos=4756141, frameDurationCpuNanos=109124011, frameDurationTotalNanos=108977336, frameOverrunNanos=175644000, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:29.621  8728  8783 D EGL_emulation: app_time_stats: avg=77.22ms min=49.09ms max=108.26ms count=9
+11-23 13:41:29.656  8728  8798 V NiA Jank: FrameData(frameStartNanos=5567128949285, frameDurationUiNanos=9716506, frameDurationCpuNanos=94070560, frameDurationTotalNanos=94023452, frameOverrunNanos=144023450, isJank=true, states=[Navigation: InterestsNavKey(initialTopicId=null)])
+11-23 13:41:34.865   622  2233 I AppsFilter: interaction: PackageSetting{4e1ccf3 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{5c2155c io.appium.uiautomator2.server.test/10198} BLOCKED
+11-23 13:41:34.869   622  1991 I AppsFilter: interaction: PackageSetting{4e1ccf3 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{9907606 io.appium.uiautomator2.server/10199} BLOCKED

@@ -1,0 +1,46 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-10-22T06:24:05-0400",
+ "action": {
+  "type": "input",
+  "rule": "forms-type-something",
+  "value": "ME-test-1",
+  "element": {
+   "class": "android.widget.EditText",
+   "resource_id": "RNE__Input__text-input",
+   "desc": "text-input",
+   "label": "Type something",
+   "bounds": [
+    138,
+    634,
+    943,
+    744
+   ]
+  }
+ },
+ "from_capture": "C0002",
+ "to_capture": "C0003",
+ "outcome": "performed",
+ "kind": [
+  "keyboard_hidden_to_shown"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "0f393894b81b4285"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "61d940fa7a2b95b0"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "770eeef9a3c77d21"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "b62465a726183725"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2,
+   "family": "948caa20dec97812"
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 2
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 2,
+ "skipped": [],
+ "counts": {
+  "states": 3,
+  "actions_attempted": 3,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 1,
+  "outcomes": {
+   "new_state": 2,
+   "interrupted_before_tap": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "interrupted",
+   "detail": "Cancelled"
+  },
+  "strategy": "family",
+  "families": 3,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 3,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 6,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "interrupted",
+  "detail": "Cancelled"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "770eeef9a3c77d21": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/Alpha|Alpha",
+    "android.widget.Button|id/Beta|Beta",
+    "android.widget.Button|id/Gamma|Gamma"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 2,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "b62465a726183725": {
+   "state": "S0002",
+   "labels": [
+    "android.widget.Button|id/Alpha_One|Alpha One",
+    "android.widget.Button|id/Alpha_Two|Alpha Two"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 2,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "948caa20dec97812": {
+   "state": "S0003",
+   "labels": [
+    "android.widget.Button|id/Deep_One|Deep One"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 2,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "0db6eaf9a5d87d9b",
+   "type": "tap",
+   "label": "Beta",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "451ee020e2902698",
+   "type": "tap",
+   "label": "Gamma",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "201b22f8bdd90478",
+   "type": "tap",
+   "label": "Alpha Two",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "1f4b59042672fb79",
+   "type": "tap",
+   "label": "Deep One",
+   "status": "pending",
+   "reason": "interrupted before the tap was sent"
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

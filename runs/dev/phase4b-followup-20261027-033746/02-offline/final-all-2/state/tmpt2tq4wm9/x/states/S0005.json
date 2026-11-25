@@ -1,0 +1,99 @@
+{
+ "id": "S0005",
+ "fingerprint": "efc9111cfc835b11",
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0010",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "label": "OK",
+   "desc": "",
+   "bounds": [
+    200,
+    1000,
+    500,
+    1100
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c005ead78b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    520,
+    1000,
+    880,
+    1100
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6d2980efd4"
+  }
+ ],
+ "screenshot": "screenshots/S0005.png",
+ "hierarchy": "hierarchy/S0005.xml",
+ "schema": "me.state/2",
+ "dfs_identity": "efc9111cfc835b11",
+ "captures": [
+  "C0010"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "34f876b81b65e4b0",
+  "l2": "216b6a2b1d20a648",
+  "l3": "4955c436f5c36317",
+  "content_outside": "5c9893c2db946d59",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "af4a97a7a80d5a41",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:alertTitle,button1,button2",
+   "partial_window"
+  ],
+  "bounds": [
+   150,
+   700,
+   930,
+   1200
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:alertTitle,button1,button2, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ }
+}

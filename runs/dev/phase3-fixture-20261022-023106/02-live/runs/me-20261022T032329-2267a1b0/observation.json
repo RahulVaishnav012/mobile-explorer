@@ -1,0 +1,125 @@
+{
+ "schema": "me.observation/1",
+ "steps": [
+  {
+   "step": "initial",
+   "capture": "C0001"
+  },
+  {
+   "step": "scroll-up:end",
+   "gestures": [
+    {
+     "capture": "C0002",
+     "transition": "T0001",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "step": "capture",
+   "capture": "C0003",
+   "status": "ok"
+  },
+  {
+   "step": "scroll-down:end",
+   "gestures": [
+    {
+     "capture": "C0004",
+     "transition": "T0002",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0005",
+     "transition": "T0003",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0006",
+     "transition": "T0004",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "step": "capture",
+   "capture": "C0007",
+   "status": "ok"
+  },
+  {
+   "step": "scroll-down:3",
+   "gestures": [
+    {
+     "capture": "C0008",
+     "transition": "T0005",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    },
+    {
+     "capture": "C0009",
+     "transition": "T0006",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0010",
+     "transition": "T0007",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "step": "scroll-up:end",
+   "gestures": [
+    {
+     "capture": "C0011",
+     "transition": "T0008",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0012",
+     "transition": "T0009",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": true
+    },
+    {
+     "capture": "C0013",
+     "transition": "T0010",
+     "class": "content-only",
+     "effective": true,
+     "can_scroll_more": false
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "step": "capture",
+   "capture": "C0014",
+   "status": "ok"
+  },
+  {
+   "step": "scroll-down:2",
+   "gestures": [],
+   "status": "failed",
+   "error": "appium unreachable: <urlopen error [Errno 111] Connection refused>"
+  }
+ ],
+ "stopped": "engine_failure"
+}

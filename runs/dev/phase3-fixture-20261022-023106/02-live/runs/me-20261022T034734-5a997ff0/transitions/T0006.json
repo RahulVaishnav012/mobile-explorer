@@ -1,0 +1,39 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0006",
+ "ts": "2026-10-22T03:50:35-0400",
+ "action": {
+  "type": "scroll",
+  "index": 4,
+  "container": 0,
+  "container_resource_id": "me.fixture.statelab:id/list",
+  "direction": "down",
+  "percent": 0.6,
+  "engine_result": {
+   "performed": true,
+   "can_scroll_more": false
+  }
+ },
+ "from_capture": "C0008",
+ "to_capture": "C0009",
+ "outcome": "performed",
+ "kind": [
+  "content-only"
+ ],
+ "comparison": {
+  "class": "content-only",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": true,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "same structure; content outside scroll containers differs"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

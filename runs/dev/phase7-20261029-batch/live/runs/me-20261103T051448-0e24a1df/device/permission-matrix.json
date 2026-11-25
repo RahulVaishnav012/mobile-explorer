@@ -1,0 +1,405 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "permission-matrix",
+ "package": "com.wdiodemoapp",
+ "dry_run": false,
+ "original": {
+  "android.permission.CAMERA": {
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED"
+   ],
+   "appop_mode": null
+  },
+  "android.permission.ACCESS_FINE_LOCATION": {
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED"
+   ],
+   "appop_mode": null
+  }
+ },
+ "restoration": {
+  "android.permission.CAMERA": {
+   "state_restored": true,
+   "flags_equal": true,
+   "appop_mode_equal": true,
+   "differences": [],
+   "final": {
+    "state": "granted",
+    "flags": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED"
+    ],
+    "appop_mode": null
+   },
+   "complete": true
+  },
+  "android.permission.ACCESS_FINE_LOCATION": {
+   "state_restored": true,
+   "flags_equal": true,
+   "appop_mode_equal": true,
+   "differences": [],
+   "final": {
+    "state": "granted",
+    "flags": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED"
+    ],
+    "appop_mode": null
+   },
+   "complete": true
+  }
+ },
+ "entries": [
+  {
+   "permission": "android.permission.CAMERA",
+   "original": {
+    "state": "granted",
+    "flags": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED"
+    ],
+    "appop_mode": null
+   },
+   "steps": [
+    {
+     "action": "revoke",
+     "result": {
+      "permission": "android.permission.CAMERA",
+      "action": "revoke",
+      "before": {
+       "state": "granted",
+       "decision": "granted_without_recorded_user_decision",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      },
+      "changed": true,
+      "after": {
+       "state": "denied",
+       "decision": "not_granted_no_decision_recorded",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      }
+     },
+     "snapshot": {
+      "orientation": {
+       "accelerometer_rotation": 1,
+       "user_rotation": 0,
+       "current_rotation_degrees": 0
+      },
+      "keyboard": {
+       "input_shown": false
+      },
+      "connectivity": {
+       "airplane_mode": 0,
+       "wifi_on": 1,
+       "mobile_data": 0
+      },
+      "foreground": {
+       "package": "com.google.android.apps.nexuslauncher",
+       "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+       "is_target_app": false
+      },
+      "process": {
+       "pids": [],
+       "running": false
+      },
+      "settings_raw": {
+       "accelerometer_rotation": "1",
+       "user_rotation": "0",
+       "airplane_mode_on": "0",
+       "wifi_on": "1",
+       "mobile_data": "0"
+      },
+      "visible_texts": [
+       "Tuesday, Nov 3",
+       "Messages",
+       "Chrome"
+      ],
+      "screen_dump_available": true,
+      "sources": {
+       "orientation": "device:settings, dumpsys window",
+       "keyboard": "device:dumpsys input_method",
+       "connectivity": "device:settings",
+       "foreground": "device:dumpsys activity activities",
+       "visible_texts": "device:uiautomator dump"
+      }
+     }
+    },
+    {
+     "action": "grant",
+     "result": {
+      "permission": "android.permission.CAMERA",
+      "action": "grant",
+      "before": {
+       "state": "denied",
+       "decision": "not_granted_no_decision_recorded",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      },
+      "changed": true,
+      "after": {
+       "state": "granted",
+       "decision": "granted_without_recorded_user_decision",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      }
+     },
+     "snapshot": {
+      "orientation": {
+       "accelerometer_rotation": 1,
+       "user_rotation": 0,
+       "current_rotation_degrees": 0
+      },
+      "keyboard": {
+       "input_shown": false
+      },
+      "connectivity": {
+       "airplane_mode": 0,
+       "wifi_on": 1,
+       "mobile_data": 0
+      },
+      "foreground": {
+       "package": "com.google.android.apps.nexuslauncher",
+       "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+       "is_target_app": false
+      },
+      "process": {
+       "pids": [],
+       "running": false
+      },
+      "settings_raw": {
+       "accelerometer_rotation": "1",
+       "user_rotation": "0",
+       "airplane_mode_on": "0",
+       "wifi_on": "1",
+       "mobile_data": "0"
+      },
+      "visible_texts": [
+       "Tuesday, Nov 3",
+       "Messages",
+       "Chrome"
+      ],
+      "screen_dump_available": true,
+      "sources": {
+       "orientation": "device:settings, dumpsys window",
+       "keyboard": "device:dumpsys input_method",
+       "connectivity": "device:settings",
+       "foreground": "device:dumpsys activity activities",
+       "visible_texts": "device:uiautomator dump"
+      }
+     }
+    }
+   ],
+   "behavior_difference_revoked_vs_granted": []
+  },
+  {
+   "permission": "android.permission.ACCESS_FINE_LOCATION",
+   "original": {
+    "state": "granted",
+    "flags": [
+     "USER_SENSITIVE_WHEN_DENIED",
+     "USER_SENSITIVE_WHEN_GRANTED"
+    ],
+    "appop_mode": null
+   },
+   "steps": [
+    {
+     "action": "revoke",
+     "result": {
+      "permission": "android.permission.ACCESS_FINE_LOCATION",
+      "action": "revoke",
+      "before": {
+       "state": "granted",
+       "decision": "granted_without_recorded_user_decision",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      },
+      "changed": true,
+      "after": {
+       "state": "denied",
+       "decision": "not_granted_no_decision_recorded",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      }
+     },
+     "snapshot": {
+      "orientation": {
+       "accelerometer_rotation": 1,
+       "user_rotation": 0,
+       "current_rotation_degrees": 0
+      },
+      "keyboard": {
+       "input_shown": false
+      },
+      "connectivity": {
+       "airplane_mode": 0,
+       "wifi_on": 1,
+       "mobile_data": 0
+      },
+      "foreground": {
+       "package": "com.google.android.apps.nexuslauncher",
+       "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+       "is_target_app": false
+      },
+      "process": {
+       "pids": [],
+       "running": false
+      },
+      "settings_raw": {
+       "accelerometer_rotation": "1",
+       "user_rotation": "0",
+       "airplane_mode_on": "0",
+       "wifi_on": "1",
+       "mobile_data": "0"
+      },
+      "visible_texts": [
+       "Tuesday, Nov 3",
+       "Messages",
+       "Chrome"
+      ],
+      "screen_dump_available": true,
+      "sources": {
+       "orientation": "device:settings, dumpsys window",
+       "keyboard": "device:dumpsys input_method",
+       "connectivity": "device:settings",
+       "foreground": "device:dumpsys activity activities",
+       "visible_texts": "device:uiautomator dump"
+      }
+     }
+    },
+    {
+     "action": "grant",
+     "result": {
+      "permission": "android.permission.ACCESS_FINE_LOCATION",
+      "action": "grant",
+      "before": {
+       "state": "denied",
+       "decision": "not_granted_no_decision_recorded",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      },
+      "changed": true,
+      "after": {
+       "state": "granted",
+       "decision": "granted_without_recorded_user_decision",
+       "flags": [
+        "USER_SENSITIVE_WHEN_GRANTED",
+        "USER_SENSITIVE_WHEN_DENIED"
+       ],
+       "appop_mode": null
+      }
+     },
+     "snapshot": {
+      "orientation": {
+       "accelerometer_rotation": 1,
+       "user_rotation": 0,
+       "current_rotation_degrees": 0
+      },
+      "keyboard": {
+       "input_shown": false
+      },
+      "connectivity": {
+       "airplane_mode": 0,
+       "wifi_on": 1,
+       "mobile_data": 0
+      },
+      "foreground": {
+       "package": "com.google.android.apps.nexuslauncher",
+       "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+       "is_target_app": false
+      },
+      "process": {
+       "pids": [],
+       "running": false
+      },
+      "settings_raw": {
+       "accelerometer_rotation": "1",
+       "user_rotation": "0",
+       "airplane_mode_on": "0",
+       "wifi_on": "1",
+       "mobile_data": "0"
+      },
+      "visible_texts": [
+       "Tuesday, Nov 3",
+       "Messages",
+       "Chrome"
+      ],
+      "screen_dump_available": true,
+      "sources": {
+       "orientation": "device:settings, dumpsys window",
+       "keyboard": "device:dumpsys input_method",
+       "connectivity": "device:settings",
+       "foreground": "device:dumpsys activity activities",
+       "visible_texts": "device:uiautomator dump"
+      }
+     }
+    }
+   ],
+   "behavior_difference_revoked_vs_granted": []
+  }
+ ],
+ "confirmations": {
+  "android.permission.CAMERA": {
+   "requested_on_device": true,
+   "dangerous_runtime_permission": true,
+   "declared_in_manifest": true,
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "appop": null,
+   "changeable": true,
+   "refusal_reasons": []
+  },
+  "android.permission.ACCESS_FINE_LOCATION": {
+   "requested_on_device": true,
+   "dangerous_runtime_permission": true,
+   "declared_in_manifest": true,
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "appop": null,
+   "changeable": true,
+   "refusal_reasons": []
+  }
+ },
+ "unrestorable_by_tool": [
+  "permission flags (for example the user-set and user-fixed bits): `pm grant` and `pm revoke` may set them and no shell command here clears them",
+  "app-op modes and access times: not changed by this tool; compared and reported only"
+ ],
+ "meaning": "Each snapshot is a read-only picture of the device after the permission change (foreground activity, process, orientation, keyboard, connectivity, visible texts). Revoking a permission stops the app process, so the snapshots show what is on screen afterwards, not how the app behaves while using the feature, and a permission-state change is not a grant/deny flow through the UI.",
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the permission inventory is complete.",
+  "Granted and denied are the device's recorded state at collection time. \"No decision recorded\" is inferred from the flags: it does not prove that a prompt was never shown.",
+  "A permission group, category or appop is the device's own classification or a keyword map; a category says nothing about which screens use the permission.",
+  "Nothing here proves how the app behaves with or without a permission; that needs the observed states of an exploration or the behavior snapshots of a matrix run."
+ ]
+}

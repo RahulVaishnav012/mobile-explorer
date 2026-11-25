@@ -1,0 +1,72 @@
+## @mobilenext/mobile-mcp (npm view, read-only)
+name = '@mobilenext/mobile-mcp'
+version = '1.0.10'
+engines = { node: '>=20' }
+bin = { 'mcp-server-mobile': 'lib/index.js' }
+dependencies = {
+  qs: '^6.15.0',
+  ajv: '^8.18.0',
+  zod: '^4.2.0',
+  express: '5.1.0',
+  commander: '14.0.0',
+  mobilewright: '0.0.65',
+  'fast-xml-parser': '5.8.0',
+  'zod-to-json-schema': '3.25.0',
+  '@modelcontextprotocol/node': '2.0.0',
+  '@modelcontextprotocol/server': '2.0.0',
+  '@modelcontextprotocol/express': '2.0.0'
+}
+license = 'Apache-2.0'
+repository.url = 'git+https://github.com/mobile-next/mobile-mcp.git'
+time.modified = '2026-10-11T20:43:02.218Z'
+
+## appium / uiautomator2 driver
+version = '3.8.0'
+engines = { npm: '>=10', node: '^20.19.0 || ^22.12.0 || >=24.0.0' }
+version = '8.7.0'
+engines = { npm: '>=10', node: '^20.19.0 || ^22.12.0 || >=24.0.0' }
+peerDependencies = { appium: '^3.0.0-rc.2' }
+
+## maestro latest release
+  "tag_name": "cli-2.11.0",
+  "published_at": "2026-09-29T13:36:34Z",
+HTTP/2 308 
+location: https://storage.googleapis.com/mobile.dev/maestro/install.sh
+
+## mobile-mcp README (android/transport sections)
+1:# Mobile Next - 用于移动开发与自动化的 MCP 服务器 | iOS、Android、模拟器、仿真器与真机
+5:这是一个 MCP 服务器，它通过与平台无关的接口实现可扩展的移动自动化与开发，让你无需掌握 iOS 或 Android 的专门知识。你可以在仿真器、模拟器以及真机（iOS 和 Android）上运行它。
+7:该服务器让智能体和 LLM 能够通过结构化的无障碍（accessibility）快照，或基于截图的坐标点击，来与原生 iOS/Android 应用和设备交互。
+11:你可以在自己机器上的设备运行它，也可以通过 **[Mobile Next Cloud](https://mobilenext.ai/cloud?utm_source=github&utm_medium=readme&utm_campaign=mobile-mcp&utm_content=intro)** 在云端真实 iOS 和 Android 设备上运行 —— 工具完全相同，无需本地环境配置。
+35:https://github.com/user-attachments/assets/***
+40:        <img alt="mobile-mcp" src="https://raw.githubusercontent.com/mobile-next/mobile-next-assets/refs/heads/main/mobile-mcp-banner.png" width="600" />
+48:- 📲 面向测试或数据录入场景的原生应用自动化（iOS 和 Android）
+57:- 📱 **一套 API，覆盖所有目标**: 同一套工具同时适用于 iOS 和 Android —— 模拟器、仿真器和真机皆可。
+64:    <img alt="/mobile-mirror showing an iOS simulator beside a Claude Code session" src="docs/screenshots/mobile-mirror.png" width="800" />
+73:| Android 仿真器 | ✅ | Android SDK 以及运行中的仿真器 (`adb`) |
+74:| Android 真机 | ✅ | `adb`，并已启用并授权 USB 调试 |
+101:- **`mobile_take_screenshot`** - 截取屏幕截图以了解屏幕上的内容
+102:- **`mobile_save_screenshot`** - 将截图保存为文件
+117:- **`mobile_get_device_logs`** - 采集设备实时日志（Android 上为 logcat，iOS 上为 unified log），可选择保存到文件
+125:    <a href="https://raw.githubusercontent.com/mobile-next/mobile-next-assets/refs/heads/main/mobile-mcp-arch-1.png">
+126:        <img alt="mobile-mcp" src="https://raw.githubusercontent.com/mobile-next/mobile-next-assets/refs/heads/main/mobile-mcp-arch-1.png" width="600">
+141:- [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools)
+142:- [node.js](https://nodejs.org/en/download/) v20 及以上
+321:[![Install in Goose](https://goose-docs.ai/img/extension-install-dark.svg)](https://goose-docs.ai/extension?cmd=npx&arg=-y&arg=%40mobilenext%2Fmobile-mcp%40latest&id=mobile-mcp&name=Mobile%20MCP&description=Mobile%20automation%20and%20development%20for%20iOS%2C%20Android%2C%20simulators%2C%20emulators%2C%20and%20real%20devices)
+325:依次进入 `Advanced settings` -> `Extensions` -> `Add custom extension`。名称可自定义，类型选择 `STDIO`，并将 `command` 设为 `npx -y @mobilenext/mobile-mcp@latest`。然后点击 “Add Extension”。
+407:Mobile MCP 默认通过 stdio 运行。若要改为启动 [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) 服务器，请使用 `--listen` 参数:
+410:npx @mobilenext/mobile-mcp@latest --listen 3000
+416:npx @mobilenext/mobile-mcp@latest --listen 0.0.0.0:3000
+421:> **迁移说明:** 此前 `--listen` 在 `/mcp` 上提供已弃用的 HTTP+SSE。客户端需对 `http(s)://host:port/mcp` 使用 Streamable HTTP。`/mcp` 上原有的纯 SSE 流程已不再可用。
+430:MOBILEMCP_AUTH=my-secret-token npx @mobilenext/mobile-mcp@latest --listen 3000
+474:Open ClassPass, search for yoga classes tomorrow morning within 2 miles,
+506:| `MOBILEMCP_AUTH` | 要求 Streamable HTTP 服务器（`--listen`）使用 Bearer token —— 设置后每个请求都必须发送 `Authorization: Bearer <token>`。 | `MOBILEMCP_AUTH=my-secret-token` |
+509:| `MOBILEMCP_LEGACY_ROBOT` | 对 Android 设备和 iOS 真机使用旧版的平台专用 robot。iOS 模拟器仍然使用 `mobilecli`。 | `MOBILEMCP_LEGACY_ROBOT=1` |
+515:- Linux/Windows/macOS 上的 Android 仿真器
+516:- iOS 或 Android 真机（需要相应的平台工具和驱动）
+518:在运行 Mobile Next Mobile MCP 之前，请确保已正确安装并配置移动平台 SDK（Xcode、Android SDK）。
+548:例如在 Android 上:
+549:1. 启动一个仿真器（avdmanager / emulator 命令）。
+552:在 iOS 上，你需要安装 Xcode，并在通过 Mobile MCP 使用某个模拟器实例之前先启动 Simulator。
+560:- **[mobilewright](https://github.com/mobile-next/mobilewright)** —— “移动端的 Playwright”。当你准备把智能体驱动的探索式操作变成 iOS 和 Android 上**可重复、确定性的测试**时，就该升级到 mobilewright。
+562:- **[Mobile Next Cloud](https://mobilenext.ai/cloud?utm_source=github&utm_medium=readme&utm_campaign=mobile-mcp&utm_content=part-of-mobile-next)** —— 同一套技术栈，按需租用: 随时可用的真实 iOS 和 Android 设备。只需向你的智能体输入提示词 `log in to mobile next cloud and then show me which remote devices are available to me` 即可开始。

@@ -1,0 +1,23 @@
+{
+  "target": "com.wdiodemoapp",
+  "version": "2.2.0 (21)",
+  "written": "2026-10-22 after a read-only inspection (runs/dev/phase4-*/02-live W3-inspect, W4-tabs); amended the same day after DFS attempt 1 (dropdown pattern)",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "notes": {
+    "navigation_candidates": "bottom tab buttons Home, Login, Forms, Swipe, Drag, Menu and the side-menu items for Home, Login, Forms, Swipe, Drag (all local navigation inside the app); the side menu's scrim (closes the menu)",
+    "excluded_and_why": {
+      "Webview tab and side-menu webview item": "loads web content over the network (D-P4-7: external destinations excluded for initial testing)",
+      "side-menu Permissions item": "leads to permission request flows (permissions are never granted or denied by ME)",
+      "side-menu Data item": "data management screen; impact unclear",
+      "side-menu star controls": "favourite toggles (state-changing)",
+      "button-Active / button-Inactive": "demonstration buttons whose effect (an alert) is not navigation; impact unclear",
+      "button-LOGIN, button-sign-up-container, button-login-container": "submit and form-mode controls of the login form: never operated",
+      "Dropdown (Select an item...)": "opens an in-app picker and changes a value; not navigation. Run 1 of the first attempt tapped the ViewGroup labelled 'Dropdown' because the first pattern only matched 'select an item'; the picker was recognised as an unsupported dialog and left with BACK (no value selected); the pattern now matches 'dropdown'",
+      "Switch": "state-changing toggle (also skipped by the default policy)",
+      "renew (Drag screen)": "resets the drag puzzle; not navigation",
+      "Email and Password fields": "credentials: never typed into (input policy refuses them)"
+    },
+    "expected_impacts": "navigation changes the visible screen only; the app may write its own preferences on start; no network content is opened by the allowed controls (not independently verified: background traffic of the app is neither blocked nor observed by a deny pattern)",
+    "limits": "a deny pattern cannot prevent background network traffic; unknown labels not matched here fall back to the default safety policy"
+  }
+}

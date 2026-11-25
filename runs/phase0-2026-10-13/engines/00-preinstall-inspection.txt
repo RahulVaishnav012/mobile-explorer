@@ -1,0 +1,85 @@
+##### DEV VM 2026-10-13T06:24:56-04:00
+node: /usr/bin/node v22.22.2 
+npm: /usr/bin/npm 11.13.0 
+appium: /usr/local/bin/appium 3.8.0 
+maestro: 
+java: /usr/bin/java openjdk 25.0.3 2026-04-21 
+python3: /usr/bin/python3 Python 3.13.12 
+adb: /home/kali/Android/Sdk/platform-tools/adb Android Debug Bridge version 1.0.41 
+appium home: <unset>; ~/.appium: /home/kali/.appium
+- Listing installed drivers (rerun with --verbose for more info)
+✔ Listing installed drivers (rerun with --verbose for more info)
+- uiautomator2@8.7.0 [installed (npm)]
+- Listing installed plugins (rerun with --verbose for more info)
+✔ Listing installed plugins (rerun with --verbose for more info)
+npm prefix: /usr/local  writable: no
+disk: /dev/sda1        79G   74G 1001M  99% /
+mobile-mcp on dev npm: none
+
+##### HOST 2026-10-13T15:55:03+05:30
+node: /usr/bin/node v22.22.2 
+npm: /usr/bin/npm 11.12.1 
+npx: /usr/bin/npx 11.12.1 
+appium: 
+maestro: 
+java: /usr/bin/java openjdk 25.0.3-ea 2026-04-21 
+python3: /usr/bin/python3 Python 3.13.12 
+curl: /usr/bin/curl curl 8.19.0 (x86_64-pc-linux-gnu) libcurl/8.19.0 OpenSSL/3.6.2 zlib/1.3.2 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.69.0 ngtcp2/1.22.1 nghttp3/1.15.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10 
+git: /usr/bin/git git version 2.53.0 
+unzip: /usr/bin/unzip caution:  both -n and -o specified; ignoring -o 
+java home candidates:
+default-java
+java-1.21.0-openjdk-amd64
+java-1.25.0-openjdk-amd64
+java-21-openjdk-amd64
+java-25-openjdk-amd64
+openjdk-21
+openjdk-25
+/usr/lib/jvm/java-21-openjdk-amd64/bin/java
+/usr/lib/jvm/java-25-openjdk-amd64/bin/java
+~/.appium: ls: cannot access '/home/kali/.appium': No such file or directory; ~/.maestro: ls: cannot access '/home/kali/.maestro': No such file or directory
+npm prefix: /usr/local  writable: no
+disk home: /dev/sda2       442G   72G  348G  18% /
+mem: Mem:            14Gi       5.1Gi       2.0Gi       108Mi       7.9Gi       9.5Gi
+network: npm registry: 200; github: 200; maestro installer host: 308
+npm registry config: https://registry.npmjs.org/
+
+##### ACTIVE-USE CHECK (read-only)
+adb clients/servers:
+6268 adb -L tcp:5037 fork-server server --reply-fd 4
+7643 [adb] <defunct>
+7837 [adb] <defunct>
+8039 [adb] <defunct>
+TCP connections to adb server 5037/emulator ports:
+ESTAB      0      0               127.0.0.1:5555           127.0.0.1:34051 users:(("qemu-system-x86",pid=6328,fd=139))
+ESTAB      0      0               127.0.0.1:34051          127.0.0.1:5555  users:(("adb",pid=6268,fd=10))
+MobSF processes:
+   6214    04:38:07  0.0 /bin/bash ./mobsf_starter_script.sh
+   9228    04:36:31  0.0 /home/kali/Mobile-Security-Framework-MobSF/venv/bin/python /home/kali/Mobile-Security-Framework-MobSF/venv/bin/gunicorn -b [:
+   9249    04:36:30  0.0 /home/kali/Mobile-Security-Framework-MobSF/venv/bin/python /home/kali/Mobile-Security-Framework-MobSF/venv/bin/gunicorn -b [:
+MobSF debug.log tail (dynamic-analysis related, last 8):
+  File [35m"/home/kali/Mobile-Security-Framework-MobSF/venv/lib/python3.13/site-packages/frida/core.py"[0m, line [35m1049[0m, in [35mattach[0m
+  File [35m"/home/kali/Mobile-Security-Framework-MobSF/mobsf/DynamicAnalyzer/views/android/frida_core.py"[0m, line [35m204[0m, in [35msession[0m
+    session = device.attach(_FPID)
+  File [35m"/home/kali/Mobile-Security-Framework-MobSF/venv/lib/python3.13/site-packages/frida/core.py"[0m, line [35m94[0m, in [35mwrapper[0m
+  File [35m"/home/kali/Mobile-Security-Framework-MobSF/venv/lib/python3.13/site-packages/frida/core.py"[0m, line [35m1049[0m, in [35mattach[0m
+[INFO] 11/Sep/2026 12:28:03 - Stopping ADB server
+[INFO] 11/Sep/2026 12:28:03 - Dynamic Analysis Report Generation
+[INFO] 11/Sep/2026 12:28:03 - Dynamic File Analysis
+debug.log mtime: 2026-09-11 17:58:19
+MobSF dynamic-analysis dirs: /home/kali/.MobSF/downloads /home/kali/.MobSF/screen 
+recent screen files:
+total 0
+guest: top activity and instrumentation
+    mResumedActivity: ActivityRecord{ed8a37d u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t236}
+guest instrumentation running:
+Unknown command: instrumentation
+Bad activity command, or no activities match: instrumentation
+Use -h for help.
+emulator proxy: :0
+logcat last-30s activity (non-system chatter count by tag, top 5):
+     70 audio_hw_generic:
+     47 LogUtils:
+     26 memtrack:
+     26 android.os.Debug:
+     21 KeyguardClockSwitch:

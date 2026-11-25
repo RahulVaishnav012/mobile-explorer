@@ -1,0 +1,153 @@
+{
+ "schema": "me.state/2",
+ "id": "S0003",
+ "family": "948caa20dec97812",
+ "fingerprint": "948caa20dec97812",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "948caa20dec97812"
+ },
+ "package": "com.example.sim",
+ "activity": ".AlphaOne",
+ "depth": 2,
+ "parent": "S0002",
+ "via_action": "A0002",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Deep_One",
+   "text": "Deep One",
+   "label": "Deep One",
+   "desc": "",
+   "bounds": [
+    100,
+    200,
+    980,
+    320
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "13f19f9235"
+  }
+ ],
+ "captures": [
+  "C0003"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "80acaca1d1578cb4",
+  "l2": "33251a470a4d1bf2",
+  "l3": "0bb3d0ba0f268560",
+  "content_outside": "298e6814f007353b",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.example.sim",
+   "activity": ".AlphaOne",
+   "window": "unknown",
+   "keyboard": "unknown",
+   "structure": "59ca47a9774c1ea4",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "unknown",
+  "marking": "unknown",
+  "confidence": "none",
+  "signals": [],
+  "basis": "window bounds or display size missing",
+  "missing": [
+   "display size"
+  ]
+ },
+ "keyboard": {
+  "state": "unknown",
+  "marking": "unknown",
+  "basis": "no keyboard query is supported",
+  "sources": {}
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0003.png",
+ "hierarchy": "hierarchy/S0003.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 2,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "1f4b59042672fb79",
+   "label": "Deep One",
+   "ref": null,
+   "status": "pending",
+   "attempts": 1,
+   "outcome": null,
+   "reason": "interrupted before the tap was sent",
+   "aid": "A0003",
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1f4b59042672fb79",
+    "class": "android.widget.Button",
+    "resource_id": "id/Deep_One",
+    "text": "Deep One",
+    "label": "Deep One",
+    "desc": "",
+    "bounds": [
+     100,
+     200,
+     980,
+     320
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "0f393894b81b4285",
+   "ref": null,
+   "to_family": "b62465a726183725",
+   "from_state": "S0001"
+  },
+  {
+   "type": "tap",
+   "key": "61d940fa7a2b95b0",
+   "ref": null,
+   "to_family": "948caa20dec97812",
+   "from_state": "S0002"
+  }
+ ]
+}

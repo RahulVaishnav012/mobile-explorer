@@ -1,0 +1,63 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261116T022000-aec51d3f",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "mode": "agent_led",
+ "updated": "2026-11-16T02:21:07-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 3,
+ "decisions": 1,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.view.View|interests:topics|0": [
+   0,
+   0
+  ]
+ },
+ "stop": {
+  "reason": "Policy deny pattern shadowed the scoped exception; ending to restart with a corrected policy",
+  "evidence": [
+   "S0001"
+  ],
+  "at": "2026-11-16T02:21:07-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Policy deny pattern shadowed the scoped exception; ending to restart with a corrected policy",
+  "evidence": [
+   "S0001"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "follow interest|\\bfollow\\b|\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/com.google.samples.apps.nowinandroid.demo.debug.nav-topic.json",
+  "target": "com.google.samples.apps.nowinandroid.demo.debug",
+  "deny_pattern": "follow interest|\\bfollow\\b|\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "dialog_actions": null,
+  "control_actions": [
+   {
+    "id": "open-topic-page",
+    "package": "com.google.samples.apps.nowinandroid.demo.debug",
+    "serial": "emulator-5554",
+    "control_desc": "",
+    "control_label": "Compose Follow interest",
+    "control_class": "View",
+    "screen_desc": "",
+    "screen_texts": [
+     "Interests"
+    ],
+    "max_taps": 1,
+    "note": "the Compose ROW of the Interests list opens its topic page (navigation); the separate toggle labelled only 'Follow interest' is NOT included"
+   }
+  ],
+  "auth_flow": null
+ }
+}

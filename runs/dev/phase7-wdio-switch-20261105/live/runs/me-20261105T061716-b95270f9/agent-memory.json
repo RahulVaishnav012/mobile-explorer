@@ -1,0 +1,72 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261105T061716-b95270f9",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-11-05T06:18:53-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": null,
+ "version": 5,
+ "decisions": 5,
+ "refusals": [
+  {
+   "rule": "evidence_required",
+   "detail": "name existing state ids or capture ids that support the reason (comma separated)",
+   "action": "stop",
+   "element": null,
+   "at": "2026-11-05T06:18:42-0500",
+   "state": null
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView||0": [
+   0,
+   0
+  ],
+  "S0002|android.widget.ScrollView||0": null,
+  "S0003|android.widget.ScrollView||0": null
+ },
+ "stop": {
+  "reason": "Camera switch tap raised the system CAMERA prompt; ending the session so the prompt can be inspected and answered by the guarded operation",
+  "evidence": [
+   "S0003"
+  ],
+  "at": "2026-11-05T06:18:53-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Camera switch tap raised the system CAMERA prompt; ending the session so the prompt can be inspected and answered by the guarded operation",
+  "evidence": [
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|\\bdata\\b|dropdown|select an item|renew",
+  "input_policy": null
+ },
+ "policy": {
+  "file": "runs/dev/phase7-wdio-switch-20261105/live/policy-camera-switch.json",
+  "target": "com.wdiodemoapp",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|\\bdata\\b|dropdown|select an item|renew",
+  "dialog_actions": null,
+  "control_actions": [
+   {
+    "id": "camera-switch-trigger",
+    "package": "com.wdiodemoapp",
+    "serial": "emulator-5554",
+    "control_desc": "permission-switch-camera",
+    "control_class": "Switch",
+    "screen_desc": "Permissions-screen",
+    "screen_texts": [
+     "Permissions"
+    ],
+    "max_taps": 1,
+    "note": "owner authorization 2026-11-05: up to two camera-switch trigger taps in total, one per session"
+   }
+  ]
+ }
+}

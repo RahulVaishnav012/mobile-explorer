@@ -1,0 +1,72 @@
+{
+ "schema": "me.prompt-inspection/1",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "created_at_epoch": 1793945280.9956074,
+ "created_at": "2026-11-06T01:08:00-0500",
+ "prompt_present": true,
+ "prompt": {
+  "is_permission_dialog": true,
+  "message": "Allow Now in Android to send you notifications?",
+  "category": "notifications",
+  "page_total": null,
+  "buttons": [
+   {
+    "choice": "allow",
+    "id": "permission_allow_button",
+    "text": "Allow",
+    "bounds": [
+     133,
+     1198,
+     947,
+     1345
+    ],
+    "center": [
+     540,
+     1271
+    ],
+    "clickable": true
+   },
+   {
+    "choice": "deny",
+    "id": "permission_deny_button",
+    "text": "Don\u2019t allow",
+    "bounds": [
+     133,
+     1355,
+     947,
+     1502
+    ],
+    "center": [
+     540,
+     1428
+    ],
+    "clickable": true
+   }
+  ],
+  "other_buttons": [],
+  "message_nodes": 1,
+  "problems": []
+ },
+ "requesting": {
+  "launched_from": [
+   "com.google.samples.apps.nowinandroid.demo.debug"
+  ],
+  "resumed": {
+   "package": "com.google.android.permissioncontroller",
+   "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity"
+  }
+ },
+ "scope_notes": [
+  "The prompt facts come from one UI dump and the dumpsys record of the activity that launched the permission screen; they are not a guarantee about other windows.",
+  "The code is only in the image banner; this file keeps a salted hash of it. Open the image and pass the banner code to `permission-prompt --seen`."
+ ],
+ "evidence": {
+  "hierarchy": "device/prompt/inspect.xml",
+  "screenshot": "device/prompt/inspect.png"
+ },
+ "view": "views/P0001.jpg",
+ "nonce": "5c5e7d73662c0a11",
+ "code_sha256": "7f3e8e51b80122dffd6bd4857ea290872994ae0be5d41b898d9da0ff90add631",
+ "fingerprint": "59d323656911f6b90f7e5e6bada848dfc5774165eb9d1f7d8dec8145a3ae7320"
+}

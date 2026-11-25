@@ -1,0 +1,494 @@
+{
+ "schema": "me.static-analysis/1",
+ "label": "host-netlab",
+ "created": "2026-11-24T03:15:15-0500",
+ "identity": {
+  "package": "me.fixture.netlab",
+  "version_code": 1,
+  "version_name": "1.0",
+  "min_sdk": 24,
+  "target_sdk": 29,
+  "launchable_activity": "me.fixture.netlab.MainActivity",
+  "base_apk_sha256": "03d1ed0193e851fb1e13d8c2b3ba40b9ae6c2cadefd976d57761e247ef111344",
+  "signer_sha256": [
+   "fd2be74a33dc825978bdf64a1bf633e9679f062ae6dd6c41302630d558a5ae28"
+  ],
+  "signer_state": [
+   "verified"
+  ],
+  "files": [
+   {
+    "name": "base.apk",
+    "bytes": 12794,
+    "sha256": "03d1ed0193e851fb1e13d8c2b3ba40b9ae6c2cadefd976d57761e247ef111344",
+    "split": null,
+    "zip_ok": true,
+    "version_code": 1,
+    "package": "me.fixture.netlab"
+   }
+  ]
+ },
+ "coverage": {
+  "files_analyzed": [
+   "base.apk"
+  ],
+  "base_present": true,
+  "splits_analyzed": [],
+  "note": "a base APK only: split APKs of the installed application, if any, were not supplied and are not covered",
+  "installed_coverage": "unknown until compared with a runtime inventory"
+ },
+ "manifest": {
+  "parsed": true,
+  "source_apk": "base.apk",
+  "application": {
+   "label": "NetLab",
+   "allowBackup": false,
+   "networkSecurityConfig": "@0x7f010000"
+  },
+  "declared_permissions": [],
+  "compile_sdk": 29,
+  "uses_permissions": [
+   {
+    "name": "android.permission.INTERNET",
+    "ref": {
+     "apk": "base.apk",
+     "kind": "manifest",
+     "entry": "AndroidManifest.xml",
+     "locator": "line:3:uses-permission",
+     "digest": "b6564ef7e72bf868"
+    }
+   }
+  ],
+  "components": [
+   {
+    "kind": "activity",
+    "name": "me.fixture.netlab.MainActivity",
+    "exported": true,
+    "exported_basis": "explicit",
+    "enabled": true,
+    "permission": null,
+    "intent_filters": [
+     {
+      "actions": [
+       "android.intent.action.MAIN"
+      ],
+      "categories": [
+       "android.intent.category.LAUNCHER"
+      ],
+      "data": []
+     }
+    ],
+    "entry_point": "launcher",
+    "ref": {
+     "apk": "base.apk",
+     "kind": "manifest",
+     "entry": "AndroidManifest.xml",
+     "locator": "line:5:activity",
+     "digest": "8f78ba1bd04e4645"
+    }
+   }
+  ],
+  "meta_data": [],
+  "split_manifests": []
+ },
+ "network_security_config": [
+  {
+   "entry": "res/xml/network_security_config.xml",
+   "apk": "base.apk",
+   "base_cleartext_permitted": false,
+   "domain_configs": [
+    {
+     "cleartext_permitted": true,
+     "domains": [
+      {
+       "domain": "netlab.test",
+       "include_subdomains": false
+      },
+      {
+       "domain": "127.0.0.1",
+       "include_subdomains": false
+      }
+     ],
+     "has_pin_set": false
+    }
+   ],
+   "pin_sets": 0,
+   "trust_anchor_sources": [
+    "system",
+    "user"
+   ]
+  }
+ ],
+ "resources": {
+  "counts_by_type": {
+   "xml": 1
+  },
+  "default_string_values": 0
+ },
+ "zip": {
+  "base.apk": {
+   "entries_total": 7,
+   "by_class": {
+    "dex": {
+     "count": 1,
+     "size": 7580
+    },
+    "manifest": {
+     "count": 1,
+     "size": 2112
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 2136
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 600
+    },
+    "resource_xml": {
+     "count": 1,
+     "size": 944
+    }
+   }
+  }
+ },
+ "assets": [],
+ "native_libraries": [],
+ "dex": [
+  {
+   "apk": "base.apk",
+   "entry": "classes.dex",
+   "status": "ok",
+   "reason": null,
+   "dex_version": "037",
+   "strings_total": 177,
+   "classes_total": 4,
+   "truncated": {},
+   "cross_check": {
+    "count_equal": true,
+    "mismatches": 0,
+    "printable_compared": 177,
+    "status": "ok",
+    "strings_baksmali": 177,
+    "strings_reported": 177,
+    "tool": "dexdump"
+   }
+  }
+ ],
+ "libraries": {
+  "signature_source": "static-library-signatures.generic.json",
+  "identified": [],
+  "by_confidence": {},
+  "unmatched_version_files": [],
+  "unmatched_version_files_total": 0,
+  "unmatched_native_libraries": [],
+  "unmatched_package_groups_top": [
+   {
+    "group": "me/fixture/netlab",
+    "classes": 4
+   }
+  ],
+  "obfuscation_hint": {
+   "defined_classes": 4,
+   "classes_in_short_name_groups": 4,
+   "note": "a high share suggests shrinking or renaming; names may then say little"
+  }
+ },
+ "references": {
+  "exact_urls": [
+   {
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "127.0.0.1",
+    "kind": "url",
+    "path": "",
+    "port": 18081,
+    "query_names": [],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false,
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "b528746506c397e7",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[124]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "netlab.test",
+    "kind": "url",
+    "path": "",
+    "port": 18081,
+    "query_names": [],
+    "scheme": "http",
+    "userinfo_present": false,
+    "well_known_namespace": false,
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "06c2eb4f65af7765",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[125]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "fragment_dropped": false,
+    "host": "netlab.test",
+    "kind": "url",
+    "path": "",
+    "port": 18443,
+    "query_names": [],
+    "scheme": "https",
+    "userinfo_present": false,
+    "well_known_namespace": false,
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "e33c06b9a992cb69",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[128]",
+      "apk": "base.apk"
+     }
+    ]
+   }
+  ],
+  "exact_path_strings": [
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/items/{num}",
+    "query_names": [],
+    "occurrences": 2,
+    "refs": [
+     {
+      "digest": "3d7f52142cd8418f",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[13]",
+      "apk": "base.apk"
+     },
+     {
+      "digest": "6b2871564af0ca61",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[14]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/items",
+    "query_names": [],
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "562195172cec40ee",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[11]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/items/{num}",
+    "query_names": [
+     "page",
+     "token"
+    ],
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "f4bdca6ed6c1432a",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[12]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/large",
+    "query_names": [
+     "kb"
+    ],
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "f38303bc3e889c91",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[15]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/large",
+    "query_names": [
+     "gzip",
+     "kb"
+    ],
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "2e8ccfd34b782b2b",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[16]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/missing",
+    "query_names": [],
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "0d3058776bd0f71f",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[17]",
+      "apk": "base.apk"
+     }
+    ]
+   },
+   {
+    "evidence": "exact_string",
+    "kind": "path_string",
+    "note": "a path-like string: the host and the role are not known",
+    "path": "/api/sensitive",
+    "query_names": [],
+    "occurrences": 1,
+    "refs": [
+     {
+      "digest": "702add85a874790c",
+      "entry": "classes.dex",
+      "kind": "dex_string",
+      "locator": "string_ids[18]",
+      "apk": "base.apk"
+     }
+    ]
+   }
+  ],
+  "inferred_endpoint_patterns": [],
+  "heuristic_host_candidates": [],
+  "heuristic_ip_candidates": [],
+  "config_keys": [],
+  "well_known_namespace_urls_omitted": 0,
+  "other_uri_strings_not_network": 0,
+  "definitions": {
+   "exact_path_strings": "path-like strings starting with a slash (exact observed text, masked, OS paths excluded); the host and the role are not known, so they are not endpoints without further evidence",
+   "exact_urls": "complete URL strings found in the APK (exact observed text, masked); not APIs and not requests that were made",
+   "inferred_endpoint_patterns": "strings shaped like path templates (placeholders or a version segment); inferred, low confidence",
+   "heuristic_host_candidates": "dotted names with a common top-level label; may be class names or text",
+   "heuristic_ip_candidates": "four dotted numbers; may be version strings",
+   "config_keys": "resource names that look like keys, ids or endpoints; the value is never output, only its shape and length"
+  },
+  "declared_hosts": [
+   {
+    "host": "netlab.test",
+    "source": "network-security-config",
+    "ref": {
+     "apk": "base.apk",
+     "kind": "resource_xml",
+     "entry": "res/xml/network_security_config.xml",
+     "locator": "domain-config",
+     "digest": "3d348187bf1fe1da"
+    },
+    "kind": "declared_host",
+    "evidence": "exact_declared"
+   },
+   {
+    "host": "127.0.0.1",
+    "source": "network-security-config",
+    "ref": {
+     "apk": "base.apk",
+     "kind": "resource_xml",
+     "entry": "res/xml/network_security_config.xml",
+     "locator": "domain-config",
+     "digest": "3d348187bf1fe1da"
+    },
+    "kind": "declared_host",
+    "evidence": "exact_declared"
+   }
+  ]
+ },
+ "tools": {
+  "available": {
+   "aapt2": true,
+   "apksigner": true,
+   "baksmali": true,
+   "dexdump": true,
+   "strings": true
+  },
+  "versions": {
+   "aapt2": "Android Asset Packaging Tool (aapt) 2.19-debian",
+   "apksigner": "0.9",
+   "baksmali": "baksmali 2.5.2.git2771eae-debian (http://smali.org)"
+  }
+ },
+ "scan_problems": [],
+ "limitations": [
+  "Static presence is not runtime use: an item found in the APK may be unused, conditional or unreachable, and an item not found may be built at run time, hidden by obfuscation, packed or loaded from elsewhere. `static_only` never means unused; `runtime_only` never means absent from the app.",
+  "A URL string found in the APK is an exact observed string, not an API and not a request that was made; an inferred endpoint pattern is a guess from the shape of a string; host-like and IP-like strings are heuristic candidates (a dotted name or four numbers may not be an address).",
+  "A package prefix that matches the external signature file is a candidate; it becomes `corroborated` only with a second kind of evidence (a version file or a native library), and even then it is evidence, not a verified dependency list.",
+  "Obfuscation and shrinking hide names; reflection, dynamic code loading, strings assembled at run time, encrypted or packed assets and native code are not resolved; native libraries and bundles (Hermes, Flutter) are only string-scanned.",
+  "The manifest analysed is the one in the supplied APK files; components registered at run time are not enumerated; resources are what aapt2 exposes (default configuration for values).",
+  "Only the supplied files are analysed: base-APK analysis is not the whole installed application when splits exist, and the comparison states which installed APK paths had no supplied file."
+ ],
+ "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+ "evidence_states": [
+  "static_and_runtime",
+  "static_only",
+  "runtime_only",
+  "not_comparable"
+ ],
+ "counts": {
+  "apk_files": 1,
+  "components": 1,
+  "permissions": 1,
+  "exact_urls": 3,
+  "exact_path_strings": 7,
+  "inferred_endpoint_patterns": 0,
+  "host_candidates": 0,
+  "ip_candidates": 0,
+  "declared_hosts": 2,
+  "config_keys": 0,
+  "libraries_identified": 0,
+  "libraries_by_confidence": {},
+  "dex_files": 1,
+  "dex_analysed": 1,
+  "native_libraries": 0,
+  "assets": 0,
+  "complete_scan": true
+ }
+}

@@ -1,0 +1,31 @@
+01-status-initial: exit=0 status=ok checks=0 failed=[] attempts=1
+02-install-dryrun: exit=0 status=dry_run checks=0 failed=[] attempts=1
+03-status-after-dryrun: exit=0 status=ok checks=0 failed=[] attempts=1
+04-install-replace: exit=0 status=ok checks=6 failed=[] attempts=1
+05-launch-1: exit=0 status=ok checks=2 failed=[] attempts=1
+06-stop-1: exit=0 status=ok checks=2 failed=[] attempts=1
+07-restart-1: exit=0 status=ok checks=5 failed=[] attempts=1
+08-stop-after-restart-1: exit=0 status=ok checks=2 failed=[] attempts=1
+09-launch-2: exit=0 status=ok checks=2 failed=[] attempts=1
+10-stop-2: exit=0 status=ok checks=2 failed=[] attempts=1
+11-restart-2: exit=0 status=ok checks=5 failed=[] attempts=1
+12-stop-after-restart-2: exit=0 status=ok checks=2 failed=[] attempts=1
+13-launch-3: exit=0 status=ok checks=2 failed=[] attempts=1
+14-stop-3: exit=0 status=ok checks=2 failed=[] attempts=1
+15-restart-3: exit=0 status=ok checks=5 failed=[] attempts=1
+16-stop-after-restart-3: exit=0 status=ok checks=2 failed=[] attempts=1
+17-backup: exit=0 status=ok checks=7 failed=[] attempts=1
+18-backup-verify: exit=0 status=ok checks=0 failed=[] attempts=1
+19-status-before-refusals: exit=0 status=ok checks=0 failed=[] attempts=1
+20-refuse-wrong-authorization: exit=64 status=None checks=None failed=None attempts=1
+21-refuse-token-for-other-package: exit=64 status=None checks=None failed=None attempts=1
+22-refuse-busy-device: exit=75 status=device_busy checks=None failed=None attempts=1
+23-status-after-refusals: exit=0 status=ok checks=0 failed=[] attempts=1
+Traceback (most recent call last):
+  File "/home/kali/Desktop/Mobile Exploration/tests/phase2/live_sequence.py", line 275, in <module>
+    {"A": stage_a, "B": stage_b}[STAGE]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/kali/Desktop/Mobile Exploration/tests/phase2/live_sequence.py", line 227, in stage_a
+    assert st_before[k] == st_after[k], f"refusals changed {k}: {st_before[k]} -> {st_after[k]}"
+           ~~~~~~~~~^^^
+KeyError: 'last_update'

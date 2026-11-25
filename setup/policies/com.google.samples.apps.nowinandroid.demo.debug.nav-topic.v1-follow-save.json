@@ -1,0 +1,53 @@
+{
+  "target": "com.google.samples.apps.nowinandroid.demo.debug",
+  "version": "0.1.2 (8)",
+  "written": "2026-11-16: owner-authorized Phase 8 business workflow on the default target (follow ONE topic, save ONE item, undo only those): done on the Compose topic page reached from the Interests list; exceptions name the exact toggle labels observed there",
+  "deny_pattern": "\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+  "control_actions": [
+    {
+      "id": "follow-compose",
+      "serial": "emulator-5554",
+      "control_label": "NOT FOLLOWING",
+      "control_class": "View",
+      "screen_texts": [
+        "Compose"
+      ],
+      "max_taps": 1,
+      "note": "follow the Compose topic (the topic page toggle labelled NOT FOLLOWING)"
+    },
+    {
+      "id": "save-one-item",
+      "serial": "emulator-5554",
+      "control_label": "Bookmark",
+      "control_class": "View",
+      "screen_texts": [
+        "Compose"
+      ],
+      "max_taps": 2,
+      "note": "bookmark ONE news item on the Compose topic page (tap 1) and remove that bookmark (tap 2)"
+    },
+    {
+      "id": "unfollow-compose",
+      "serial": "emulator-5554",
+      "control_label": "FOLLOWING",
+      "control_class": "View",
+      "screen_texts": [
+        "Compose"
+      ],
+      "max_taps": 1,
+      "note": "undo the follow of Compose"
+    }
+  ],
+  "notes": {
+    "navigation_candidates": "bottom tabs For you, Saved, Interests; top bar Search and Settings; Back",
+    "excluded_and_why": {
+      "topic follow controls (For you onboarding and Interests)": "change the stored followed-topics preference; not authorized",
+      "Done": "submits the onboarding selection",
+      "Settings radio buttons": "change the theme and dark-mode preferences",
+      "Privacy policy, Licenses, Brand Guidelines, Feedback": "open external destinations or other activities",
+      "Search text field": "typing needs an input policy; none authorized"
+    },
+    "limits": "A deny pattern cannot prevent background network traffic. The row label contains the word follow because its accessibility text merges the row and the toggle; the exception names the exact row label.",
+    "deny_pattern_change": "the earlier pattern's follow terms also matched the merged row label; follow toggles stay denied by the explorer's own state-change rule unless a scoped exception names them"
+  }
+}

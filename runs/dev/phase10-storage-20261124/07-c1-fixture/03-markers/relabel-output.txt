@@ -1,0 +1,5 @@
+PASS root verified by the bounded probe | uid=0 verified through `su -c id`
+PASS data directory label readable | {'type': 'directory', 'size': 4096, 'uid': 10195, 'gid': 10195, 'mode': '700', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}
+PASS me-c1-ae7d56b3.txt: label was 'u:object_r:app_data_file:s0', now equals the directory's (restorecon) | {'type': 'regular file', 'size': 241, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}
+PASS me-c1-ae7d56b3.db: label was 'u:object_r:app_data_file:s0', now equals the directory's (restorecon) | {'type': 'regular file', 'size': 12288, 'uid': 10195, 'gid': 10195, 'mode': '600', 'ctx': 'u:object_r:app_data_file:s0:c195,c256,c512,c768'}
+{"mode": "relabel", "all_ok": true}

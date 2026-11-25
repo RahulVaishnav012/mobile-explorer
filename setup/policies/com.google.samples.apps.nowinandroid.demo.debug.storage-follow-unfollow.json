@@ -1,0 +1,18 @@
+{
+ "target": "com.google.samples.apps.nowinandroid.demo.debug",
+ "version": "0.1.2 (8)",
+ "written": "2026-11-24: owner-authorized Phase 10 proposal B on the default target: follow ONE currently unfollowed topic (Compose, observed not followed) and unfollow that same topic. Pre-state: no topic followed, onboarding prompt shown, Done disabled. Exact labels observed in the live session; one tap each.",
+ "deny_pattern": "\\bdone\\b|^(light|dark|android|default)$|privacy policy|licenses|brand guidelines|feedback",
+ "control_actions": [
+  {"id": "open-compose-topic-page", "serial": "emulator-5556", "control_label": "Compose Follow interest", "control_class": "View", "screen_texts": ["Interests"], "max_taps": 1,
+   "note": "open the Compose topic page from the Interests list (the row tap); no external destination"},
+  {"id": "follow-compose", "serial": "emulator-5556", "control_label": "NOT FOLLOWING", "control_class": "View", "screen_texts": ["Compose"], "max_taps": 1,
+   "note": "follow Compose (topic page toggle labelled NOT FOLLOWING)"},
+  {"id": "unfollow-compose", "serial": "emulator-5556", "control_label": "FOLLOWING", "control_class": "View", "screen_texts": ["Compose"], "max_taps": 1,
+   "note": "unfollow the same topic (toggle labelled FOLLOWING)"}
+ ],
+ "notes": {
+  "excluded_and_why": {"other topic follow controls": "not authorized", "Done": "submits the onboarding selection", "Settings radio buttons": "change theme and mode preferences", "Privacy policy, Licenses, Brand Guidelines, Feedback": "open external destinations", "Search field": "typing needs an input policy; none authorized"},
+  "limits": "A deny pattern cannot prevent background network traffic. Exact label matching: the other rows' toggles carry the label 'Follow interest' and are not named here."
+ }
+}

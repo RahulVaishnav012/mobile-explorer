@@ -1,0 +1,45 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261103T051429-81c34462",
+ "skill_version": "0.1.0",
+ "started_at": "2026-11-03T05:14:29-0500",
+ "finished_at": "2026-11-03T05:14:34-0500",
+ "status": "dry_run",
+ "termination_reason": "dry_run",
+ "errors": [],
+ "engine": "lifecycle",
+ "command": "device-behavior",
+ "authorized": "device-behavior:network:com.wdiodemoapp",
+ "target": {
+  "package": "com.wdiodemoapp"
+ },
+ "dry_run": true,
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "lifecycle",
+  "props": {
+   "ro.build.version.release": "10",
+   "ro.build.version.sdk": "29",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "Android SDK built for x86_64"
+  }
+ },
+ "counts": {
+  "steps": 2,
+  "checks": 1,
+  "checks_failed": 0
+ },
+ "integrity": "integrity.json"
+}

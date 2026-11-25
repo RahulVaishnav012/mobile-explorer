@@ -1,0 +1,7 @@
+{"account": {"ref": "acct-fixture-1", "approved": true},
+ "auth_state_before": {"state": "authenticated", "evidence_texts": ["Signed in", "Welcome back"]},
+ "auth_state_after": {"state": "authenticated", "evidence_texts": ["AuthLab my bookings"]},
+ "expect_texts": ["AuthLab my bookings", "Bookings placed: 1", "Booking confirmed: 1001", "Booking 1001: confirmed"],
+ "preconditions": ["signed in", "no booking placed yet (bookings placed: 0)"],
+ "secret_env": ["ME_FIX_EMAIL", "ME_FIX_PW", "ME_FIX_PW2", "ME_FIX_PW_WRONG", "ME_FIX_RESET_CODE"],
+ "notes": "local fixture workflow; the booking number is 1000 plus the number of bookings placed"}

@@ -1,0 +1,10 @@
+== NEGATIVE CONTROL: plain `timeout 3 ssh host sleep M` (no runner)
+local rc=124 after 4.8s; remote sleeps still alive (probe) = 2  (expected 2 => probe can see survivors)
+my negative-control processes removed; remaining = 0
+== REPEAT x5: runner timeout T=3 on a process tree (+ setsid escapee)
+{'i': 1, 'status': 'timeout', 'elapsed': 3.923, 'left': [0, 0, 0], 'owned_left': 0, 'control': 'ok'}
+{'i': 2, 'status': 'timeout', 'elapsed': 3.879, 'left': [0, 0, 0], 'owned_left': 0, 'control': 'ok'}
+{'i': 3, 'status': 'timeout', 'elapsed': 4.104, 'left': [0, 0, 0], 'owned_left': 0, 'control': 'ok'}
+{'i': 4, 'status': 'timeout', 'elapsed': 3.984, 'left': [0, 0, 0], 'owned_left': 0, 'control': 'ok'}
+{'i': 5, 'status': 'timeout', 'elapsed': 3.964, 'left': [0, 0, 0], 'owned_left': 0, 'control': 'ok'}
+REPEAT RESULT: 5/5 ok | elapsed range 3.9-4.1 s

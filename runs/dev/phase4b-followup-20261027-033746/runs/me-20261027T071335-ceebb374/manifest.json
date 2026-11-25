@@ -1,0 +1,113 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261027T071335-ceebb374",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-27T07:13:35-0400",
+ "finished_at": "2026-10-27T07:25:49-0400",
+ "status": "partial",
+ "termination_reason": "client_end",
+ "errors": [],
+ "mode": "agent_led",
+ "engine": "maestro",
+ "authorized": true,
+ "target": {
+  "package": "com.wdiodemoapp",
+  "activity": "com.wdiodemoapp.MainActivity"
+ },
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5554",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase4b-followup-20261027-033746/runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5554",
+  "engine": "maestro",
+  "props": {
+   "ro.build.version.release": "10",
+   "ro.build.version.sdk": "29",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "Android SDK built for x86_64"
+  }
+ },
+ "counts": {
+  "states": 1,
+  "actions_attempted": 0,
+  "actions_skipped": 2,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {},
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "client_end",
+   "detail": "idle Maestro experiment finished: adbd was killed by the livelock watchdog"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 1,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 6,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3",
+  "agent_memory": "me.agent-memory/1"
+ },
+ "agent": {
+  "idle_minutes": null,
+  "allow_text_only": false,
+  "allow_engines": [],
+  "policy": {
+   "file": "setup/policies/com.wdiodemoapp.json",
+   "target": "com.wdiodemoapp",
+   "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|permission|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+   "dialog_actions": null
+  },
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  },
+  "resume_from": null,
+  "note": "every action in this run was requested by the agent; the service chooses nothing (see agent/requests.jsonl and agent/device-calls.jsonl)"
+ }
+}

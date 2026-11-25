@@ -1,0 +1,35 @@
+# Phase 4 traceability: original roadmap 4.1-4.5, exit criteria and later decisions
+
+Source of the requirements: the owner's original roadmap text (verbatim copy: the Phase 4 development evidence, `00-design/original-roadmap-phase4-sections.txt`), plus decisions D-P4-1 to D-P4-8 and the scope correction of 2026-10-22 (DEC-068). Offline tests are in `tests/phase4/` (`test_dfs_offline.py` = P-series, `test_requirements_offline.py` = Q-series). "Live" evidence is listed in the Phase 4 `RESULTS_SUMMARY.md`; a gap is stated explicitly. Status updated 2026-10-22 with the live evidence of `runs/dev/phase4-20261022-053517/RESULTS_SUMMARY.md` (fixture x2 identical graphs, interrupt+resume on the fixture, wdiodemoapp x2 identical graphs with one typed field). Nothing here is a claim of closure; item 3b is unmet.
+
+| Req | Requirement (original wording) | Implementation | Offline tests | Live evidence / gap |
+|---|---|---|---|---|
+| 4.1a | Tapping visible controls | `me_dfs.GraphExplorer._keys/_policy/_act`; safety policy unchanged | P1, P2, P10, Q0 | see RESULTS_SUMMARY (fixture, wdiodemoapp) |
+| 4.1b | Opening menus | menu items are taps; overflow popup is a state (window kind `popup_menu`) | Q0 (`g-menu`: popup state, Contact excluded by policy) | see RESULTS_SUMMARY; InjuredAndroid popup in earlier phases |
+| 4.1c | **Entering text into fields** | `me_input.InputPolicy` (opt-in allow-list), `UIEngine.input_text`, `AppiumUI.input_text`, input entries in the action table, `observe type:` | Q1 (policy), Q2 (exploration: typed once, recorded, nothing submitted, never in dialogs), Q3 (observe step, engine refusals), Q11 (mutant) | live on wdiodemoapp only after UI inspection; see RESULTS_SUMMARY. Gap: engine typing path (W3C key actions / `mobile: type`) is verified live only where a field is allow-listed |
+| 4.1d | Scrolling lists | automatic scrolling of vertical and horizontal containers, stop reasons, viewport restore | P1-P4, P8 | fixture live DFS (list of 30 items); see RESULTS_SUMMARY |
+| 4.1e | Navigating back | BACK is a candidate action in each non-root screen (`--no-back-actions` to disable) and the backtracking primitive | Q6, Q0 | fixture live DFS |
+| 4.1f | **Interacting with supported dialogs** | `_dialog_assess`: understood, non-consequential local dialogs are operated; unsupported or ambiguous dialogs are blocked and reported; permission dialogs never operated | Q4 (`g-dialogs`), P10, Q11 (mutant) | fixture AlertDialog live; Gap: a Material bottom sheet and a dialog-themed full-screen activity remain untested (accepted Phase 3 limitations) |
+| 4.1g | Actions bounded and configurable; no indiscriminate submits, deletions, purchases | policy regexes, deny patterns, `--policy-file`, input allow-list, `--allow-risky` default off | P10, Q1, Q2 | wdiodemoapp target policy file (setup/policies) |
+| 4.2 | Explore depth-first (capture, candidates, choose, execute, capture, record transition, continue deeper, backtrack) | `GraphExplorer.explore/_act`; `captures/`, `transitions/` | P1, P9, Q10 | fixture, wdiodemoapp DFS runs |
+| 4.3a | Track visited states | `states/`, `memory.json` | Q5 | live runs |
+| 4.3b | Available actions per state | per-state action table in `states/S*.json` and `memory.json` (every candidate with status) | Q5 | live runs |
+| 4.3c | Attempted, successful and failed actions | table `status` (`done`, `failed`, `unknown_delivery`, `skipped`, `blocked`), `actions/actions.jsonl` | Q5 (reconciles table and log), Q6 | live runs |
+| 4.3d | Transitions between states | `edges`, `transitions/T*.json` with from/after captures | Q5, P12 | live runs |
+| 4.3e | Backtracking history | `trace` events `backtrack` with restore details; counters | Q5 | live runs |
+| 4.3f | Retry counts | `attempts` per action, `retries` in counts and traversal; positioning retries bounded (default 1), a sent action never repeated | Q6 | live: only if a positioning retry occurs |
+| 4.3g | Reasons for stopping | `termination`, per-container scroll stop reasons, skip reasons, `frontier` | P3, Q5, Q9 | live runs |
+| 4.4a | Detect repeated state transitions | edge counts (`repeated_transitions`) and `parallel_actions` | Q5 | live runs |
+| 4.4b | Avoid infinite navigation loops | family identity, visited memory, loop flag on edges, stall rule | P1, P5, Q10 (cyclic graph) | live runs |
+| 4.4c | Identify states with no eligible actions | `dead_ends`, state status `dead_end` | Q5 | live runs |
+| 4.4d | Detect repeated or ineffective taps | `ineffective_actions` (no change at all), `local_content` effect for taps that only change content | Q5, P5 | live runs |
+| 4.4e | Bound retries and exploration depth | retries bounded; optional depth cap retained. *Conflict with D-P4-1 (depth uncapped by default) resolved: no default cap, optional operator cap* | Q6, Q9 | n/a (design) |
+| 4.4f | Record why exploration stopped or skipped an action | skip outcomes with reasons, termination, coverage stops | P3, P10, Q4, Q5 | live runs |
+| 4.5a | Set action and run time limits | optional `--max-actions`, `--max-seconds` (and states, depth), per-command timeouts. *Conflict with D-P4-1 resolved: optional only* | Q9, P10 | Phase 1 online O5 (live, unchanged) |
+| 4.5b | Support cancellation | SIGINT/SIGTERM handling of the runner (Phase 1), in-flight action recorded | P9, Q7 | Phase 1 online O8 (live, unchanged); fixture/wdiodemoapp interruption test if authorized runs permit |
+| 4.5c | Preserve collected evidence when a run stops | traversal and memory written on every exit path | P9, Q7 | live interruption (see RESULTS_SUMMARY) |
+| 4.5d | **Record incomplete states so exploration can be resumed where practical** | `memory.json` after every action (frontier, stack, statuses); `explore --resume` validates the root, replays the verified navigation path, continues pending actions; unknown-delivery actions stay on the frontier | Q7, Q8, Q11 | live resume on the fixture (see RESULTS_SUMMARY). **Limits:** only family runs can be resumed; typed values or in-screen state that navigation cannot restore are not reconstructed; a path containing typing is not replayed |
+| Exit | ME traverses a controlled application's state graph with DFS, recording transitions and backtracking, without being trapped in loops | all of the above; `compare-graphs` for reproducibility | Q10 (5 scenario graphs x 3 runs identical), P11, P1 (loops), P3 (stop reasons) | fixture (controlled) repeated DFS and wdiodemoapp x3: see RESULTS_SUMMARY |
+| Deliverable | DFS exploration engine and reproducible traversal logs | `me_dfs.py`, `me_graph.py`, `traversal.json`, `memory.json`, `actions/` | P11 | see RESULTS_SUMMARY |
+| 3b (ADR-ME-015) | Same DFS through the three engine adapters and a comparison | adapter contract and engine-agnostic core only | P15 | **UNMET**: needs adapters for Maestro and Mobile MCP and the owner's authorization to operate those engines |
+| D-P4-1..8 | scroll heuristic, variants, horizontal, permissions, fixture, 3b, network exclusion, baseline backup | see PHASE4_SCOPE.md section 9 | P3, P5, P6, P4, P10 | see RESULTS_SUMMARY |

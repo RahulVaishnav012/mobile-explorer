@@ -1,0 +1,48 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0010",
+ "ts": "2026-10-28T02:28:37-0400",
+ "action": {
+  "action_id": "A0013",
+  "type": "tap",
+  "element": {
+   "key": "064642d9da",
+   "class": "android.widget.Button",
+   "resource_id": "id/Open_web",
+   "text": "Open web",
+   "label": "Open web",
+   "desc": "",
+   "bounds": [
+    100,
+    840,
+    980,
+    960
+   ]
+  },
+  "from_state": "S0008",
+  "to_state": null
+ },
+ "from_capture": "C0010",
+ "to_capture": "C0011",
+ "outcome": "left_app",
+ "kind": [
+  "activity_changed",
+  "window_unknown_to_other_package"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content"
+  ]
+ }
+}

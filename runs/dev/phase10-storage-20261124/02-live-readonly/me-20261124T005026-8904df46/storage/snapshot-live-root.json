@@ -1,0 +1,1182 @@
+{
+ "schema": "me.storage-snapshot/1",
+ "label": "live-root",
+ "series": "nia-live-20261124b",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "created": "2026-11-24T00:50:30-0500",
+ "references": [],
+ "access": {
+  "requested": "root",
+  "internal_and_device_protected": "su -c",
+  "shared_dirs": "shell",
+  "run_as": {
+   "state": "ok",
+   "detail": "run-as works"
+  },
+  "root": {
+   "state": "ok",
+   "detail": "uid=0 verified through `su -c id`"
+  }
+ },
+ "capabilities": [
+  {
+   "capability": "storage_inspection_run_as",
+   "state": "available_authorized",
+   "reason": "the application is debuggable and run-as works"
+  },
+  {
+   "capability": "storage_inspection_root",
+   "state": "available_authorized",
+   "reason": "root verified (uid=0 verified through `su -c id`)"
+  },
+  {
+   "capability": "storage_inspection_shared_app_dirs",
+   "state": "available_authorized",
+   "reason": "the application's own shared-storage directories are listed with the shell identity"
+  }
+ ],
+ "areas": [
+  {
+   "access": "su -c",
+   "area": "internal",
+   "entries": 68,
+   "reason": null,
+   "state": "ok"
+  },
+  {
+   "access": "su -c",
+   "area": "device_protected",
+   "entries": 5,
+   "reason": null,
+   "state": "ok"
+  },
+  {
+   "access": "shell",
+   "area": "external_app",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  },
+  {
+   "access": "shell",
+   "area": "external_media",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  },
+  {
+   "access": "shell",
+   "area": "external_obb",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  }
+ ],
+ "entries": [
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": ".",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1795073884,
+   "path": "cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user/0",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug/no_backup",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "c45ed9ce434cc31c4511258c",
+   "mode": "600",
+   "mtime": 1795425370,
+   "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug/no_backup/androidx.work.workdb.lck",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "c45ed9ce434cc31c4511258c",
+   "mode": "600",
+   "mtime": 1795425372,
+   "path": "cache/nia-database.lck",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1795074182,
+   "path": "cache/image_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "42751bbe3c704bf90308251b",
+   "magic": "6c6962636f72652e696f2e4469736b4c",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/journal",
+   "size": 2892,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "e66012cc1a6f9bcdec96cd32",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/fecb2eb1055c705122c19b715392190127fec2e427e1d347a8609858ae370a0f.1",
+   "size": 2839,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "8591df2359ad3ace5bee1a17",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/8ffcd63a1afa87e271e902c98d2d0083a199d662b1acfd8faec02bceded182f4.1",
+   "size": 631,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "9c22f35a24462e32d6f92006",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/a7974734bc356268ad8005214ddd3cf2149e7e7c72764fe381fc48b3adb87ee0.1",
+   "size": 1575,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "c776871e50e477f46014b457",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/3c11ec461ab0c28cad670af6f867447570f4ae3940559fc68754da3bf5b0aaca.1",
+   "size": 1617,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "926fbd21a8e3957bafff1295",
+   "magic": "313739353037343133313538320a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/a7974734bc356268ad8005214ddd3cf2149e7e7c72764fe381fc48b3adb87ee0.0",
+   "size": 858,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "ca3ff86b6e6ad8f2d2bd8ee4",
+   "magic": "313739353037343133313633300a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/8ffcd63a1afa87e271e902c98d2d0083a199d662b1acfd8faec02bceded182f4.0",
+   "size": 861,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "b16cf11a7fe0f246afae35f5",
+   "magic": "313739353037343133313637390a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/fecb2eb1055c705122c19b715392190127fec2e427e1d347a8609858ae370a0f.0",
+   "size": 865,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "1344a7d9dbcdcd1dbf4873c6",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/0ecfa90cfb27ba665df0b8ce5cde18a2ff8677fdb0ea23a59c372a30208e5068.1",
+   "size": 1926,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "21e3d471cf91193b00e159c7",
+   "magic": "313739353037343133313630300a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/3c11ec461ab0c28cad670af6f867447570f4ae3940559fc68754da3bf5b0aaca.0",
+   "size": 863,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "8d745173812cd7cc0f7ec2a4",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/c7abf14f63260337c4e0b27d9f547f2244d4fbf517b7ee9ce9ad9173d6d25f1d.1",
+   "size": 3507,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "0201c92a87dbb1f7fac65e3e",
+   "magic": "313739353037343133313634320a3137",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/0ecfa90cfb27ba665df0b8ce5cde18a2ff8677fdb0ea23a59c372a30208e5068.0",
+   "size": 868,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "304dfdf97454c20a3c991fe3",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074178,
+   "path": "cache/image_cache/cba43716c2f7e0f5eb025f52c76e93f31f542d791dc0b2c4f02684527c236709.1",
+   "size": 1275,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "8d0e78e7a4a60909905de714",
+   "magic": "313739353037343133343738350a3137",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/c7abf14f63260337c4e0b27d9f547f2244d4fbf517b7ee9ce9ad9173d6d25f1d.0",
+   "size": 870,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "12a0f92aa0406593b9bbab1b",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074180,
+   "path": "cache/image_cache/97a87e37188469f797149c0d9d50d9a4e4674f3285bc2c578a094f919e675cde.1",
+   "size": 1844,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "d01d8acd4a6ebd95d49336f2",
+   "magic": "313739353037343137373731360a3137",
+   "mode": "600",
+   "mtime": 1795074178,
+   "path": "cache/image_cache/cba43716c2f7e0f5eb025f52c76e93f31f542d791dc0b2c4f02684527c236709.0",
+   "size": 869,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "b513309a6b1a7be3580df8e3",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2216cf57f515bfb71c6dfa514829591c8c78db496eeccbff4b46342638b57be9.1",
+   "size": 1533,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "b05b0d98335e94474bd5ae6e",
+   "magic": "313739353037343137373738360a3137",
+   "mode": "600",
+   "mtime": 1795074180,
+   "path": "cache/image_cache/97a87e37188469f797149c0d9d50d9a4e4674f3285bc2c578a094f919e675cde.0",
+   "size": 866,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "b16493982731e611318f0086",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/e32e2a2077f0818f4cb6b6d23cd548614d6bb0efaab08fd96a1a8ca7fa947557.1",
+   "size": 2208,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "e3f1b751bebfcc20c606f1b9",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2ef476b88313a7afa87fa8d42d4239088e8a7637f2764b087b703fdf74bdbf8f.1",
+   "size": 1905,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "80936b4fda8fa433782a6464",
+   "magic": "313739353037343137383732370a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/98c5afbcc1ecd39b882954ad8d01ef5486b5028add15245506a5510edb186ddb.0",
+   "size": 868,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "d3dd4f740dea20557506e6bb",
+   "magic": "313739353037343137373839310a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2216cf57f515bfb71c6dfa514829591c8c78db496eeccbff4b46342638b57be9.0",
+   "size": 870,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "b4e73730d887d9312de2b3af",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/98c5afbcc1ecd39b882954ad8d01ef5486b5028add15245506a5510edb186ddb.1",
+   "size": 2351,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "20fd0a2304a33d9b608f791d",
+   "magic": "313739353037343137373932340a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2ef476b88313a7afa87fa8d42d4239088e8a7637f2764b087b703fdf74bdbf8f.0",
+   "size": 861,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "a55f1c7104f01452739eebe4",
+   "magic": "313739353037343137373733300a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/e32e2a2077f0818f4cb6b6d23cd548614d6bb0efaab08fd96a1a8ca7fa947557.0",
+   "size": 868,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1794911129,
+   "path": "code_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1795425370,
+   "path": "shared_prefs",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "9c452c0cee1e2e8566b803ee",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1795425370,
+   "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "size": 655,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "2bd179513b3357f9db14e3bb",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1795421435,
+   "path": "shared_prefs/com.google.android.gms.measurement.prefs.xml",
+   "size": 340,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "854f6021ed695d77d6a5283c",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1794916174,
+   "path": "shared_prefs/com.google.firebase.crashlytics.xml",
+   "size": 235,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "d8cd8481d23fabe9fb1aeb1e",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1794995681,
+   "path": "shared_prefs/frc_Your:App:Id_fireperf_settings.xml",
+   "size": 117,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1795425374,
+   "path": "files",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1795425370,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1795425370,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory",
+   "name_hint": "sensitive_name_pattern"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1795425375,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B04045A01C90001185FF2F7664FEECC",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "43967c2f3e7ec292f4a6f51b",
+   "magic": "7b2273646b56657273696f6e223a2231",
+   "mode": "600",
+   "mtime": 1795425370,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B04045A01C90001185FF2F7664FEECC/report",
+   "size": 808,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "c45ed9ce434cc31c4511258c",
+   "mode": "600",
+   "mtime": 1795425370,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B04045A01C90001185FF2F7664FEECC/start-time",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "c45ed9ce434cc31c4511258c",
+   "mode": "600",
+   "mtime": 1795425375,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B04045A01C90001185FF2F7664FEECC/aqs.69186e14d87347b38598effb491717d1",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/reports",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/priority-reports",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/native-reports",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "c45ed9ce434cc31c4511258c",
+   "mode": "600",
+   "mtime": 1794916174,
+   "path": "files/generatefid.lock",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1795425375,
+   "path": "files/datastore",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "ca6609da13bb13b4beacf26e",
+   "magic": "181230b6024001a201050a01311001a2",
+   "mode": "600",
+   "mtime": 1795005884,
+   "path": "files/datastore/user_preferences.pb",
+   "size": 3009,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "datastore"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "d7992fe3b34a53e93dfb214a",
+   "mode": "600",
+   "mtime": 1795425375,
+   "path": "files/datastore/firebase_session_Y29tLmdvb2dsZS5zYW1wbGVzLmFwcHMubm93aW5hbmRyb2lkLmRlbW8uZGVidWc=_data.preferences_pb",
+   "size": 50,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "datastore",
+   "name_hint": "sensitive_name_pattern"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "0c49df38c82ebd8098c42438",
+   "mode": "600",
+   "mtime": 1795170879,
+   "path": "files/profileInstalled",
+   "size": 24,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "a2451d6f8fe2770b6f1562fa",
+   "magic": "7b22466964223a2264545f7a6b543257",
+   "mode": "600",
+   "mtime": 1795425374,
+   "path": "files/PersistedInstallation.W0RFRkFVTFRd+WW91cjpBcHA6SWQ.json",
+   "size": 114,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916176,
+   "path": "databases",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "eceec01d66de902c0e7cb11e",
+   "magic": "53514c69746520666f726d6174203300",
+   "mode": "660",
+   "mtime": 1795425434,
+   "path": "databases/com.google.android.datatransport.events",
+   "size": 57344,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_db"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "c45ed9ce434cc31c4511258c",
+   "mode": "660",
+   "mtime": 1795425434,
+   "path": "databases/com.google.android.datatransport.events-journal",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "sqlite_sidecar"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "fef8c4ef274553b9a4425196",
+   "magic": "53514c69746520666f726d6174203300",
+   "mode": "660",
+   "mtime": 1795425382,
+   "path": "databases/nia-database",
+   "size": 2777088,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_db"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "587ed436c1b867141265684d",
+   "magic": "377f0682002de2180000100000000007",
+   "mode": "600",
+   "mtime": 1795425382,
+   "path": "databases/nia-database-wal",
+   "size": 524288,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_sidecar"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "c836b17567dc823b48462932",
+   "magic": "18e22d00000000000b00000001000010",
+   "mode": "600",
+   "mtime": 1795425374,
+   "path": "databases/nia-database-shm",
+   "size": 32768,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_sidecar"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916174,
+   "path": "no_backup",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "c25c42cc60504b4eca463a22",
+   "magic": "53514c69746520666f726d6174203300",
+   "mode": "660",
+   "mtime": 1795425382,
+   "path": "no_backup/androidx.work.workdb",
+   "size": 106496,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_db"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "f651e48d2a55655bc0baa4bf",
+   "magic": "377f0682002de2180000100000000003",
+   "mode": "600",
+   "mtime": 1795425382,
+   "path": "no_backup/androidx.work.workdb-wal",
+   "size": 416152,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "no_backup"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "1dd913df1264a5223462cccb",
+   "magic": "18e22d00000000000600000001000010",
+   "mode": "600",
+   "mtime": 1795425382,
+   "path": "no_backup/androidx.work.workdb-shm",
+   "size": 32768,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "no_backup"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": ".",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1794911129,
+   "path": "cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1794911129,
+   "path": "code_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916174,
+   "path": "shared_prefs",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916174,
+   "path": "app_phenotype_hermetic",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  }
+ ],
+ "databases": [
+  {
+   "area": "internal",
+   "consistency": {
+    "attempts": 1,
+    "files": [
+     "main",
+     "journal"
+    ],
+    "stable": true
+   },
+   "path": "databases/com.google.android.datatransport.events",
+   "reason": "DatabaseError: database disk image is malformed",
+   "state": "unreadable",
+   "temp_copy_removed": true
+  },
+  {
+   "area": "internal",
+   "consistency": {
+    "attempts": 1,
+    "files": [
+     "main",
+     "wal"
+    ],
+    "stable": true
+   },
+   "path": "databases/nia-database",
+   "reason": "DatabaseError: database disk image is malformed",
+   "state": "unreadable",
+   "temp_copy_removed": true
+  },
+  {
+   "area": "internal",
+   "consistency": {
+    "attempts": 1,
+    "files": [
+     "main",
+     "wal"
+    ],
+    "stable": true
+   },
+   "path": "no_backup/androidx.work.workdb",
+   "reason": "DatabaseError: database disk image is malformed",
+   "state": "unreadable",
+   "temp_copy_removed": true
+  }
+ ],
+ "preferences": [
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "ffd7aaa8af9b64f0ed3392ef",
+     "name": "last-used-date",
+     "type": "string"
+    },
+    {
+     "mac": "c736d92ff15a7ce252e9bcdc",
+     "name": "fire-count",
+     "type": "long"
+    },
+    {
+     "mac": "ff3357c57d8742bdf3818acf",
+     "name": "fire-global",
+     "type": "long"
+    },
+    {
+     "mac": "aac458ad0fde7d62017b3815",
+     "name": "fire-cls/19.3.0 device-name/sdk_gphone64_x86_64 fire-installations/18.0.0 android-min-sdk/24 android-installer/ fire-rc/22.0.1 kotlin/2.3.0 fire-abt/21.1.1 fire-android/34 fire-core/21.0.0 device-brand/google fire-core-ktx/21.0.0 fire-perf/21.0.3 fire-analytics/22.1.2 android-platform/ fire-transport/19.0.0 android-target-sdk/36 fire-sessions/2.0.7 device-model/emu64xa",
+     "size": 1,
+     "type": "string_set",
+     "name_hint": "sensitive_name_pattern"
+    }
+   ],
+   "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "dde5ddf552735e6bba916904",
+     "name": "first_open_time",
+     "type": "long"
+    },
+    {
+     "mac": "8b5291226493ae6f550cb814",
+     "name": "has_been_opened",
+     "type": "boolean"
+    },
+    {
+     "mac": "dbafdfe16c9515041de98b5b",
+     "name": "app_backgrounded",
+     "type": "boolean"
+    },
+    {
+     "mac": "8b5291226493ae6f550cb814",
+     "name": "allow_remote_dynamite",
+     "type": "boolean"
+    },
+    {
+     "mac": "8b5291226493ae6f550cb814",
+     "name": "use_service",
+     "type": "boolean"
+    }
+   ],
+   "path": "shared_prefs/com.google.android.gms.measurement.prefs.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "5e565d67ff9372143b653a66",
+     "name": "firebase.installation.id",
+     "type": "string"
+    },
+    {
+     "mac": "a6351dea83c4c47ff78b76f9",
+     "name": "crashlytics.installation.id",
+     "type": "string"
+    }
+   ],
+   "path": "shared_prefs/com.google.firebase.crashlytics.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "930b3e988ee0c7d32555026e",
+     "name": "last_fetch_status",
+     "type": "int"
+    }
+   ],
+   "path": "shared_prefs/frc_Your:App:Id_fireperf_settings.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "preferences_datastore_protobuf",
+   "keys": [],
+   "path": "files/datastore/firebase_session_Y29tLmdvb2dsZS5zYW1wbGVzLmFwcHMubm93aW5hbmRyb2lkLmRlbW8uZGVidWc=_data.preferences_pb",
+   "reason": "not a Preferences DataStore message",
+   "state": "unparsed"
+  }
+ ],
+ "evidence_completeness": {
+  "state": "partial",
+  "gaps": [
+   {
+    "area": "internal",
+    "gap": "db_unreadable",
+    "path": "databases/com.google.android.datatransport.events"
+   },
+   {
+    "area": "internal",
+    "gap": "db_unreadable",
+    "path": "databases/nia-database"
+   },
+   {
+    "area": "internal",
+    "gap": "db_unreadable",
+    "path": "no_backup/androidx.work.workdb"
+   }
+  ],
+  "areas_collected": [
+   "internal",
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb"
+  ],
+  "areas_not_collected": []
+ },
+ "app_state": {
+  "running_when_read": false,
+  "note": "an application that is running can write while it is read; consistency is recorded per database"
+ },
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows). Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host).",
+ "limitations": [
+  "Only what the chosen access method can read is listed; an unreadable area is reported as such, never as empty.",
+  "Shared storage means this application's own directories under Android/data, Android/media and Android/obb; files other applications or MediaStore own are not enumerated per application.",
+  "Row counts and sizes are observations at one moment; an application that writes while it is read can make a snapshot differ from the next one (consistency is recorded per database).",
+  "Encrypted stores (SQLCipher, EncryptedSharedPreferences, other encrypted files) are recognised only by their shape; their content is never decrypted.",
+  "Preferences DataStore is parsed for key names and value types only; other protobuf files are classified, not parsed.",
+  "A diff between two snapshots is not a proof of which action changed what; link it to the workflow or state that was exercised."
+ ],
+ "counts": {
+  "entries": 73,
+  "databases": 3,
+  "preference_files": 5,
+  "preference_keys": 12,
+  "by_class": {
+   "cache": 27,
+   "datastore": 2,
+   "directory": 26,
+   "files": 6,
+   "no_backup": 2,
+   "shared_preferences": 4,
+   "sqlite_db": 3,
+   "sqlite_sidecar": 3
+  },
+  "by_area": {
+   "device_protected": 5,
+   "internal": 68
+  }
+ },
+ "series_key_created": false
+}

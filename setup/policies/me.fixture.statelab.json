@@ -1,0 +1,12 @@
+{
+  "target": "me.fixture.statelab",
+  "version": "1.0",
+  "written": "2026-10-23 (owner authorization: the known fixture's 'Close sheet' button is a local dismissal action)",
+  "notes": {
+    "purpose": "controlled fixture for Phase 3/4 validation; no deny pattern: the default safety policy applies unchanged",
+    "dialog_actions": "an explicit, fixture-specific exception: the button labelled exactly 'Close sheet' on a bottom sheet only dismisses the sheet; arbitrary buttons containing 'close' stay unsupported"
+  },
+  "dialog_actions": [
+    {"label": "^Close sheet$", "window_kinds": ["bottom_sheet"], "note": "dismisses the fixture's bottom sheet; local, non-consequential"}
+  ]
+}

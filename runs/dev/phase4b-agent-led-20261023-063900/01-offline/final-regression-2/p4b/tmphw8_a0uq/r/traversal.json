@@ -1,0 +1,415 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0004",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "d0c07e72c2eafd01"
+  },
+  {
+   "from": "S0003",
+   "action": "A0005",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "tap",
+   "key": "c112256fc99f5075"
+  },
+  {
+   "from": "S0003",
+   "action": "A0006",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0007",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "e3587cd4f9a0ca40"
+  },
+  {
+   "from": "S0004",
+   "action": "A0008",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0001",
+   "action": "A0009",
+   "to": "S0004",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "2b700d4a605cfbf8"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "44f9248c73b9d21e"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1,
+   "family": "3a42415ca36f571f"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "transition",
+   "id": "T0002",
+   "action": "A0002"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "transition",
+   "id": "T0003",
+   "action": "A0003"
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 1,
+   "family": "23391256e2483b11"
+  },
+  {
+   "event": "transition",
+   "id": "T0004",
+   "action": "A0004"
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 1
+  },
+  {
+   "event": "transition",
+   "id": "T0005",
+   "action": "A0005"
+  },
+  {
+   "event": "transition",
+   "id": "T0006",
+   "action": "A0006"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0004",
+   "depth": 1,
+   "family": "b6bf4e748b01c14d"
+  },
+  {
+   "event": "transition",
+   "id": "T0007",
+   "action": "A0007"
+  },
+  {
+   "event": "descend",
+   "state": "S0004",
+   "depth": 1
+  },
+  {
+   "event": "transition",
+   "id": "T0008",
+   "action": "A0008"
+  },
+  {
+   "event": "backtrack",
+   "state": "S0001",
+   "depth": 0,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "transition",
+   "id": "T0009",
+   "action": "A0009"
+  }
+ ],
+ "backtracks": 3,
+ "restores": 8,
+ "max_depth_seen": 1,
+ "skipped": [],
+ "counts": {
+  "states": 4,
+  "actions_attempted": 9,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 3,
+   "known_state": 5,
+   "no_change": 1
+  },
+  "backtracks": 3,
+  "restores": 8,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "completed",
+   "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+  },
+  "strategy": "family",
+  "families": 4,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 4,
+  "retries": 0,
+  "dead_ends": 2,
+  "ineffective_actions": 1,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 0,
+  "frontier_needs_review": 0,
+  "exploration_complete": true,
+  "result_class": "complete_no_unresolved",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 8,
+   "back_presses": 4,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0,
+   "direct": 4
+  }
+ },
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "44f9248c73b9d21e": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/btn|Dead end",
+    "android.widget.Button|id/btn|Loop",
+    "android.widget.Button|id/noop|Nothing",
+    "android.widget.Button|id/twin|Twin one",
+    "android.widget.Button|id/twin|Twin two"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 19,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "3a42415ca36f571f": {
+   "state": "S0002",
+   "labels": [],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 4,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "23391256e2483b11": {
+   "state": "S0003",
+   "labels": [
+    "android.widget.Button|id/btn|Back to home"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 6,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  },
+  "b6bf4e748b01c14d": {
+   "state": "S0004",
+   "labels": [],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 6,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [
+  {
+   "state": "S0002",
+   "reason": "no eligible action (all skipped or blocked)"
+  },
+  {
+   "state": "S0004",
+   "reason": "no eligible action (all skipped or blocked)"
+  }
+ ],
+ "ineffective_actions": [
+  {
+   "action": "A0003",
+   "state": "S0001",
+   "key": "8afe5af749e017e2",
+   "label": "Nothing"
+  }
+ ],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {
+  "S0003->S0001": [
+   "A0005",
+   "A0006"
+  ],
+  "S0001->S0004": [
+   "A0007",
+   "A0009"
+  ]
+ },
+ "inputs": [],
+ "frontier": [],
+ "resume": null,
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "graph_exhausted",
+ "result_class": "complete_no_unresolved",
+ "eligible_traversal_finished": true,
+ "recovery": {
+  "restores": 8,
+  "back_presses": 4,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "direct": 4
+ },
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

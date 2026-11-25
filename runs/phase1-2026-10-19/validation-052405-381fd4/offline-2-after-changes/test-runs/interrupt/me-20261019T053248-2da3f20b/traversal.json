@@ -1,0 +1,138 @@
+{
+ "schema": "me.traversal/1",
+ "strategy": "dfs",
+ "root": "S0001",
+ "visit_order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004",
+  "S0005"
+ ],
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0003",
+   "action": "A0003",
+   "to": "S0004",
+   "outcome": "new_state"
+  },
+  {
+   "from": "S0002",
+   "action": "A0004",
+   "to": "S0005",
+   "outcome": "new_state"
+  }
+ ],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  },
+  {
+   "event": "discover",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "descend",
+   "state": "S0002",
+   "depth": 1
+  },
+  {
+   "event": "discover",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "descend",
+   "state": "S0003",
+   "depth": 2
+  },
+  {
+   "event": "discover",
+   "state": "S0004",
+   "depth": 3
+  },
+  {
+   "event": "descend",
+   "state": "S0004",
+   "depth": 3
+  },
+  {
+   "event": "backtrack",
+   "state": "S0003",
+   "depth": 2,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "backtrack",
+   "state": "S0002",
+   "depth": 1,
+   "restore": {
+    "method": "back",
+    "back_presses": 1,
+    "ok": true
+   }
+  },
+  {
+   "event": "discover",
+   "state": "S0005",
+   "depth": 2
+  },
+  {
+   "event": "descend",
+   "state": "S0005",
+   "depth": 2
+  }
+ ],
+ "backtracks": 2,
+ "restores": 2,
+ "max_depth_seen": 3,
+ "skipped": [],
+ "counts": {
+  "states": 5,
+  "actions_attempted": 5,
+  "outcomes": {
+   "new_state": 4
+  },
+  "backtracks": 2,
+  "restores": 2,
+  "max_depth_seen": 3,
+  "termination": {
+   "reason": "interrupted",
+   "detail": "Cancelled"
+  }
+ },
+ "termination": {
+  "reason": "interrupted",
+  "detail": "Cancelled"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ }
+}

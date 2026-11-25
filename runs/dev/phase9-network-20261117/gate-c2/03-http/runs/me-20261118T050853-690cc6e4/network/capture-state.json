@@ -1,0 +1,64 @@
+{
+ "requested_mode": "proxy",
+ "active_mode": "passive_only",
+ "https_mode": "none",
+ "passive_fallback": "active",
+ "degraded": {
+  "reason": "tls_failures_exceeded_threshold",
+  "at": 1794996583.445
+ },
+ "proxy_start": {
+  "pid": 160572,
+  "ready": true,
+  "https_mode": "intercept",
+  "owned_pids": [
+   160573
+  ]
+ },
+ "route": {
+  "mode": "adb_reverse",
+  "created": [
+   [
+    18080,
+    18080
+   ]
+  ],
+  "resolved": {
+   "18080": 18080
+  },
+  "status": "applied",
+  "device_endpoint": "127.0.0.1:18080"
+ },
+ "proxy_apply": {
+  "status": "applied",
+  "endpoint": "127.0.0.1:18080"
+ },
+ "proxy_applied_at": 1794996562.725,
+ "device_to_proxy": {
+  "state": "verified",
+  "basis": "device-side TCP connect to 127.0.0.1:18080: rc=0"
+ },
+ "passive_start": {
+  "pid": 161316
+ },
+ "begun_at": 1794996564.973,
+ "last_health": {
+  "alive": true,
+  "owned_pids": [
+   160573
+  ],
+  "heartbeat_age_s": 5.8,
+  "flows": 0,
+  "healthy": true,
+  "at": 1794996573.366
+ },
+ "proxy_restore": {
+  "status": "restored",
+  "note": null
+ },
+ "route_restore": {
+  "status": "restored"
+ },
+ "setup_required": [],
+ "notices_once_per_run": []
+}

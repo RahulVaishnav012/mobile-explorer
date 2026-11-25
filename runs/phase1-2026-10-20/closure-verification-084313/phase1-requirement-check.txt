@@ -1,0 +1,83 @@
+Phase 1 scope/acceptance requirement check — 2026-10-20 08:46:14 EDT — read-only
+## SKILL.md frontmatter + size
+---
+name: mobile-explorer
+description: Explore an authorized Android application depth-first through a managed Appium runtime, inspect screen and action evidence, and
+---
+lines: 55
+## skill tree (permanent skill is minimal)
+mobile-explorer/reference/configuration.md
+mobile-explorer/reference/evidence-and-recovery.md
+mobile-explorer/reference/interfaces.md
+mobile-explorer/scripts/engine_appium.py
+mobile-explorer/scripts/me_config.py
+mobile-explorer/scripts/me_engine.py
+mobile-explorer/scripts/me_explorer.py
+mobile-explorer/scripts/me.py
+mobile-explorer/scripts/me_runner.py
+mobile-explorer/scripts/me_run.py
+mobile-explorer/scripts/me_sim.py
+mobile-explorer/scripts/ui_appium.py
+mobile-explorer/SKILL.md
+## core independent of engine-specific code: imports in me_explorer.py / me_engine.py
+mobile-explorer/scripts/me_explorer.py:7:import re, time
+mobile-explorer/scripts/me_explorer.py:8:from me_engine import EngineError, fingerprint, element_key
+mobile-explorer/scripts/me_explorer.py:9:from me_run import iso
+mobile-explorer/scripts/me_engine.py:6:import hashlib, json, re
+mobile-explorer/scripts/me_engine.py:7:import xml.etree.ElementTree as ET
+## engine-specific modules referenced by core? (expect none):
+none
+## Site Explorer independence: imports/references to it in code (expect none):
+none
+## hardcoded device/host values in scripts (expect none):
+none
+## runtime output inside the skill dir (expect none):
+(end)
+## CLI commands
+usage: me.py [-h] [--config CONFIG] [--runs-dir RUNS_DIR]
+             {doctor,devices,select,explore} ...
+
+Mobile Explorer
+
+positional arguments:
+  {doctor,devices,select,explore}
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       JSON configuration file (or ME_CONFIG_FILE)
+  --runs-dir RUNS_DIR   run output root (or ME_RUNS_DIR); must be outside the
+## regression file vs Phase 0 original: differing lines only
+> # REGENERATED FROM phase0-tools/test_runner_ac01.py: only the import/helper PATH lines differ (see tests/phase1/README-regression.txt).
+> # It runs the unchanged Phase 0 runner test suite against mobile-explorer/scripts/ (the promoted copies).
+< sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+> sys.dont_write_bytecode = True
+> _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+> _SCRIPTS = os.path.join(_ROOT, "mobile-explorer", "scripts")      # run the suite against the PROMOTED code
+> sys.path.insert(0, _SCRIPTS)
+< RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "me_runner.py")
+> RUNNER = os.path.join(_SCRIPTS, "me_runner.py")
+<     m = mark(); child = os.path.join(os.path.dirname(RUNNER), "test_helper_orphan.py")
+>     m = mark(); child = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_helper_orphan.py")
+<     adb = f"{SDK}/platform-tools/adb"; child = os.path.join(os.path.dirname(RUNNER), "test_helper_orphan.py")
+>     adb = f"{SDK}/platform-tools/adb"; child = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test_helper_orphan.py")
+## regression-3 console: 19 PASS lines, 0 FAIL lines (tests T1-T16, T18, T9a-c, T11; same names as Phase 0)
+## record identifiers after closure edits
+dup DEC: 
+dup IMP: 
+DEC headings last: ## DEC-051; IMP last: ## IMP-053
+dup EV: 
+EV-058 rows: 1
+ADR rows 017/018: 1/1
+Section M present: 1
+referenced paths exist:
+  ok setup/PHASE2_SCOPE_AND_AUTHORIZATIONS.md
+  ok runs/phase1-2026-10-20/closure-verification-084313/verification.txt
+  ok runs/phase1-2026-10-19/validation-064613-fe341e/online-5/out/results.json
+  ok runs/phase1-2026-10-19/validation-064613-fe341e/regression-3/out/results.json
+  ok runs/phase1-2026-10-19/validation-064613-fe341e/skill-led-3/03-explore-exit-code.txt
+  ok runs/phase1-2026-10-19/validation-064613-fe341e/offline-F-final/results.json
+  ok runs/phase1-2026-10-19/validation-064613-fe341e/t9a-diagnosis-2-after-fix
+  ok runs/phase1-2026-10-19/validation-064613-fe341e/postflight/protected-resources-final.txt
+  ok tests/phase1/baseline/me_runner.promoted-before-reap-fix.py
+code/test files modified after verification.txt: 0
+Phase 0: IDENTICAL

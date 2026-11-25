@@ -1,0 +1,341 @@
+{
+ "schema": "me.api-inventory/1",
+ "endpoints": [
+  {
+   "endpoint": "E001",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "127.0.0.1",
+   "port": 18081,
+   "path_pattern": "/api/items/44",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items/44"
+   ],
+   "query_param_names": [],
+   "request_count": 2,
+   "response_count": 1,
+   "status_codes": {
+    "200": 1,
+    "none": 1
+   },
+   "failures": 1,
+   "timing_ms": {
+    "min": 10,
+    "median": 10,
+    "max": 10
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 2
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0015",
+    "N0025"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E002",
+   "kind": "observed",
+   "method": "POST",
+   "scheme": "http",
+   "host": "netlab.test",
+   "port": 18081,
+   "path_pattern": "/api/items",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items"
+   ],
+   "query_param_names": [],
+   "request_count": 3,
+   "response_count": 3,
+   "status_codes": {
+    "502": 1,
+    "201": 2
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 16,
+    "median": 21,
+    "max": 24
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 3
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0005",
+    "N0006",
+    "N0018"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E003",
+   "kind": "observed",
+   "method": "POST",
+   "scheme": "https",
+   "host": "netlab.test",
+   "port": 18443,
+   "path_pattern": "/api/items",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items"
+   ],
+   "query_param_names": [],
+   "request_count": 2,
+   "response_count": 2,
+   "status_codes": {
+    "201": 2
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 88,
+    "median": 122.0,
+    "max": 156
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 2
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0011",
+    "N0024"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E004",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "netlab.test",
+   "port": 18081,
+   "path_pattern": "/api/items/42",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items/42"
+   ],
+   "query_param_names": [
+    "page",
+    "token"
+   ],
+   "request_count": 5,
+   "response_count": 4,
+   "status_codes": {
+    "200": 4,
+    "none": 1
+   },
+   "failures": 1,
+   "timing_ms": {
+    "min": 20,
+    "median": 31.5,
+    "max": 1132
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 5
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0001",
+    "N0012",
+    "N0014",
+    "N0017",
+    "N0027"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E005",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "https",
+   "host": "netlab.test",
+   "port": 18443,
+   "path_pattern": "/api/items/43",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/items/43"
+   ],
+   "query_param_names": [],
+   "request_count": 7,
+   "response_count": 4,
+   "status_codes": {
+    "none": 3,
+    "200": 4
+   },
+   "failures": 3,
+   "timing_ms": {
+    "min": 66,
+    "median": 129.5,
+    "max": 713
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 7
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0002",
+    "N0003",
+    "N0004",
+    "N0013",
+    "N0016",
+    "N0023",
+    "N0026"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E006",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "netlab.test",
+   "port": 18081,
+   "path_pattern": "/api/large",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/large"
+   ],
+   "query_param_names": [
+    "gzip",
+    "kb"
+   ],
+   "request_count": 4,
+   "response_count": 4,
+   "status_codes": {
+    "200": 4
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 40,
+    "median": 54.0,
+    "max": 75
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 4
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0008",
+    "N0009",
+    "N0020",
+    "N0021"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E007",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "netlab.test",
+   "port": 18081,
+   "path_pattern": "/api/missing",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/missing"
+   ],
+   "query_param_names": [],
+   "request_count": 2,
+   "response_count": 1,
+   "status_codes": {
+    "404": 1,
+    "none": 1
+   },
+   "failures": 1,
+   "timing_ms": {
+    "min": 47,
+    "median": 47,
+    "max": 47
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 2
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0010",
+    "N0022"
+   ],
+   "evidence_flows": []
+  },
+  {
+   "endpoint": "E008",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "netlab.test",
+   "port": 18081,
+   "path_pattern": "/api/sensitive",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/api/sensitive"
+   ],
+   "query_param_names": [],
+   "request_count": 2,
+   "response_count": 2,
+   "status_codes": {
+    "200": 2
+   },
+   "failures": 0,
+   "timing_ms": {
+    "min": 15,
+    "median": 21.0,
+    "max": 27
+   },
+   "content_types": [],
+   "decryption": {
+    "logcat": 2
+   },
+   "attribution": {},
+   "actions": {},
+   "evidence_events": [
+    "N0007",
+    "N0019"
+   ],
+   "evidence_flows": []
+  }
+ ],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

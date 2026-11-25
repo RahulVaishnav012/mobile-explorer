@@ -1,0 +1,90 @@
+11c11
+< DESTRUCTIVE = re.compile(r"\b(delete|remove|erase|wipe|reset|factory|uninstall|clear data|log ?out|sign ?out)\b", re.I)
+---
+> DESTRUCTIVE = re.compile(r"\b(delete|remove|erase|wipe|reset|clear|factory|uninstall|log ?out|sign ?out)\b", re.I)
+13c13
+< DEFAULT_BUDGET = {"max_depth": 6, "max_actions": 60, "max_states": 40, "max_seconds": 300}
+---
+> DEFAULT_BUDGET = {"max_depth": None, "max_actions": None, "max_states": None, "max_seconds": None}
+32a33,34
+>         self._flushed = 0                                        # 1 when an interruption cut an action short
+>         self._inflight = None                                    # the action started but not yet written: {"rec", "stage"}
+73a76,95
+>     def _record_final(self, **kw):
+>         self._inflight = None
+>         return self._record(**kw)
+> 
+>     def _flush_inflight(self, why):
+>         """Interrupted while an action was in progress: write exactly what is known, never a made-up outcome."""
+>         fl, self._inflight = self._inflight, None
+>         if not fl:
+>             return
+>         self._flushed = 1
+>         stage, rec = fl["stage"], fl["rec"]
+>         if stage == "pre_tap":
+>             self._record(**{**rec, "outcome": "interrupted_before_tap", "reason": f"{why} before the tap was sent; nothing was delivered"})
+>         elif stage == "tap_sent":
+>             self._record(**{**rec, "outcome": "interrupted_unknown",
+>                             "reason": f"{why} after the tap was sent and before its outcome was observed; the tap may or may not have been delivered"})
+>         else:                                                    # the outcome was already observed; only the position restore was cut short
+>             _, outcome, extra = stage
+>             self._record(**{**rec, **extra, "outcome": outcome, "restore": None, "reason": f"{why} while restoring the position; the restore did not finish"})
+> 
+86c108
+<         return {k: el.get(k) for k in ("key", "class", "resource_id", "text", "desc", "bounds")}
+---
+>         return {k: el.get(k) for k in ("key", "class", "resource_id", "text", "label", "desc", "bounds")}
+95c117
+<             label = f'{el["text"]} {el["desc"]}'.strip()
+---
+>             label = " ".join(str(el.get(k) or "") for k in ("text", "desc", "label")).strip()
+101a124,125
+>             elif el.get("toggle"):
+>                 self._skip(state, el, "skipped_state_change", "switch/checkbox/toggle (or a row holding one) changes a setting; Phase 1 never changes settings")
+110c134
+<         if self.n_actions >= b["max_actions"]:
+---
+>         if b["max_actions"] is not None and self.n_actions >= b["max_actions"]:
+112c136
+<         if len(self.order) >= b["max_states"]:
+---
+>         if b["max_states"] is not None and len(self.order) >= b["max_states"]:
+114c138
+<         if self._clock() - self._t0 >= b["max_seconds"]:
+---
+>         if b["max_seconds"] is not None and self._clock() - self._t0 >= b["max_seconds"]:
+213c237
+<                 self.termination = {"reason": "completed", "detail": "all reachable actions within depth were tried"}
+---
+>                 self.termination = {"reason": "completed", "detail": "eligible actions exhausted for the observed state graph; unsupported or policy-excluded areas may remain"}
+221a246
+>             self._flush_inflight(f"interrupted ({type(e).__name__})")
+241a267,268
+>         self._inflight = {"rec": rec, "stage": "pre_tap"}
+> 
+244a272
+>             self._inflight = {"rec": rec, "stage": ("outcome", outcome, extra)}
+250c278
+<             self._record(outcome=outcome, **{**rec, **extra, "restore": info})
+---
+>             self._record_final(outcome=outcome, **{**rec, **extra, "restore": info})
+259a288
+>             self._inflight["stage"] = "tap_sent"
+281c310
+<         if new["depth"] >= self.budget["max_depth"]:
+---
+>         if self.budget["max_depth"] is not None and new["depth"] >= self.budget["max_depth"]:
+284c313
+<         self._record(outcome="new_state", **{**rec, "to": new["id"]})
+---
+>         self._record_final(outcome="new_state", **{**rec, "to": new["id"]})
+289c318,320
+<         return {"states": len(self.order), "actions_attempted": self.n_actions, "outcomes": dict(self.outcomes),
+---
+>         in_flight = self._flushed
+>         return {"states": len(self.order), "actions_attempted": self.n_actions, "actions_skipped": len(self.skipped_lines()),
+>                 "actions_in_flight_at_interruption": in_flight, "outcomes": dict(self.outcomes),
+291a323,325
+> 
+>     def skipped_lines(self):
+>         return [k for k in self.skipped if k["reason"] not in ("max_depth",)]

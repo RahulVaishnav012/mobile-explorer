@@ -1,0 +1,68 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "permission-matrix",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "created_at": "2026-11-03T05:14:49-0500",
+ "dry_run": false,
+ "original": {
+  "android.permission.CAMERA": {
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED"
+   ],
+   "appop_mode": null
+  },
+  "android.permission.ACCESS_FINE_LOCATION": {
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED"
+   ],
+   "appop_mode": null
+  }
+ },
+ "confirmations": {
+  "android.permission.CAMERA": {
+   "requested_on_device": true,
+   "dangerous_runtime_permission": true,
+   "declared_in_manifest": true,
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "appop": null,
+   "changeable": true,
+   "refusal_reasons": []
+  },
+  "android.permission.ACCESS_FINE_LOCATION": {
+   "requested_on_device": true,
+   "dangerous_runtime_permission": true,
+   "declared_in_manifest": true,
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "appop": null,
+   "changeable": true,
+   "refusal_reasons": []
+  }
+ },
+ "planned_commands": [
+  "pm revoke com.wdiodemoapp android.permission.CAMERA",
+  "pm grant com.wdiodemoapp android.permission.CAMERA",
+  "pm revoke com.wdiodemoapp android.permission.ACCESS_FINE_LOCATION",
+  "pm grant com.wdiodemoapp android.permission.ACCESS_FINE_LOCATION"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5554 shell pm grant com.wdiodemoapp android.permission.CAMERA",
+  "adb -s emulator-5554 shell pm grant com.wdiodemoapp android.permission.ACCESS_FINE_LOCATION"
+ ],
+ "not_restorable_by_tool": [
+  "permission flags (for example the user-set and user-fixed bits): `pm grant` and `pm revoke` may set them and no shell command here clears them",
+  "app-op modes and access times: not changed by this tool; compared and reported only"
+ ]
+}

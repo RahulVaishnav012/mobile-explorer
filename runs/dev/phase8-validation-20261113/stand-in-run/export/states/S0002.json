@@ -1,0 +1,229 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "a83edc3ca6b3a300",
+ "fingerprint": "a83edc3ca6b3a300",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "a83edc3ca6b3a300"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/email",
+   "text": "<redacted:secret>",
+   "label": "<redacted:secret>",
+   "desc": "Email",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "80b432e1d1"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "id/pw",
+   "text": "",
+   "label": "Password",
+   "desc": "Password",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "bbb7bd83df"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_login",
+   "text": "Login",
+   "label": "Login",
+   "desc": "",
+   "bounds": [
+    100,
+    520,
+    980,
+    640
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "1ada1fb154"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_orders",
+   "text": "My orders",
+   "label": "My orders",
+   "desc": "",
+   "bounds": [
+    100,
+    660,
+    980,
+    780
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "55e33805ca"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_reset",
+   "text": "Forgot password",
+   "label": "Forgot password",
+   "desc": "",
+   "bounds": [
+    100,
+    800,
+    980,
+    920
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "934816253d"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/btn_reg",
+   "text": "Sign up",
+   "label": "Sign up",
+   "desc": "",
+   "bounds": [
+    100,
+    940,
+    980,
+    1060
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "7ced4a7e01"
+  }
+ ],
+ "captures": [
+  "C0002",
+  "C0003"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "480d5f5fb19547a2",
+  "l2": "dac4ebcde3f4435b",
+  "l3": "4a8cf1399bdc5a7a",
+  "content_outside": "22d8ccb019e0577b",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "0d76da0ea5015846",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 2,
+  "observations": 4,
+  "changed_observations": 2,
+  "first": {
+   "t": "2026-11-13T01:13:14-0500",
+   "values": {
+    "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+   }
+  },
+  "last": {
+   "t": "2026-11-13T01:13:14-0500",
+   "values": {
+    "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-11-13T01:13:14-0500",
+    "values": {
+     "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    }
+   },
+   {
+    "t": "2026-11-13T01:13:14-0500",
+    "values": {
+     "EditText#pw": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "arrival": "action",
+ "path": [
+  {
+   "type": "input",
+   "key": "aba618fa5e866268",
+   "ref": null,
+   "to_family": "a83edc3ca6b3a300",
+   "from_state": "S0001",
+   "from_family": "1ed4a9a05043dba0"
+  }
+ ]
+}

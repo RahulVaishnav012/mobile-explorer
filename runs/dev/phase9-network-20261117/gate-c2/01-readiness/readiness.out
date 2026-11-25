@@ -1,0 +1,70 @@
+== time
+2026-11-18T10:14:11Z
+up 3 hours, 49 minutes
+== adb server (execution host)
+Android Debug Bridge version 1.0.41
+   5228    03:32:29 adb -L tcp:5037 fork-server server --reply-fd 4
+emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2
+
+== emulator process / avd
+   5329    03:32:20 /home/kali/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64 -avd ME_Android14_API34 -port 5556 -no-snapshot-load -no-boot-anim
+ME_Android14_API34
+== boot (reboot check)
+ 15:44:11 up  3:32,  0 users,  load average: 0.00, 0.15, 0.23
+1
+== proxy settings
+http_proxy=null
+global_http_proxy_host=
+global_http_proxy_port=0
+global_http_proxy_exclusion_list=
+global_proxy_pac_url=
+== adb reverse mappings (device) and forwards (host)
+
+(end reverse)
+
+(end forward)
+== fixture identity
+package:me.fixture.netlab
+path=/data/app/~~cBH5W7Pv6XNRaROXIYPAGA==/me.fixture.netlab-_LMC6hXZeXj-lNGqf0Ho3g==/base.apk
+252addbfb547fcfdba4bb99539b2b40fd2097c2b9a2dd87e269e4ae763a8fe5d  /data/app/~~cBH5W7Pv6XNRaROXIYPAGA==/me.fixture.netlab-_LMC6hXZeXj-lNGqf0Ho3g==/base.apk
+    versionCode=1 minSdk=24 targetSdk=29
+    versionName=1.0
+    lastUpdateTime=2026-11-18 13:09:36
+    requested permissions:
+      firstInstallTime=2026-11-18 12:55:02
+    requested permissions:
+      android.permission.INTERNET
+      android.permission.POST_NOTIFICATIONS
+    install permissions:
+== host copy of the APK
+252addbfb547fcfdba4bb99539b2b40fd2097c2b9a2dd87e269e4ae763a8fe5d  /home/kali/me-engines/netlab-server/base.apk
+== ME CA (public only)
+subject=CN=mitmproxy, O=mitmproxy
+sha256 Fingerprint=63:06:A0:76:55:8C:25:C7:20:56:2F:DB:89:60:63:44:F7:55:52:AA:F2:E3:10:96:88:52:45:68:73:19:66:5C
+notAfter=Nov 13 12:49:33 2036 GMT
+drwx------ .
+drwxrwxr-x ..
+-rw-r--r-- mitmproxy-ca-cert.cer
+-rw-r--r-- mitmproxy-ca-cert.p12
+-rw-r--r-- mitmproxy-ca-cert.pem
+-rw------- mitmproxy-ca.p12
+-rw------- mitmproxy-ca.pem
+-rw-rw-r-- mitmproxy-dhparam.pem
+== system CA mount state
+zygote=363
+135
+-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-18 12:52 /apex/com.android.conscrypt/cacerts/c8750f0d.0
+before-apex-cacerts.txt before-apex-names.txt before-mounts.txt ca.pem stage.363 == mitmdump install
+Mitmproxy: 12.2.3
+Python:    3.13.12
+== ports and leftovers on the host
+22 3389 5037 5556 5557 6402 11434 40611 41737 43487 45771 
+0
+18080 free
+18081 free
+18443 free
+== server cert (fixture) fingerprint
+subject=CN=127.0.0.1, O=NetLab fixture server
+sha256 Fingerprint=EF:66:B0:50:9D:C5:6D:B2:C2:B4:2A:24:44:8D:0A:E9:DA:1B:4E:E0:7D:AC:A4:CF:E2:BD:5F:4E:E2:DE:57:50
+X509v3 Subject Alternative Name: 
+    IP Address:127.0.0.1

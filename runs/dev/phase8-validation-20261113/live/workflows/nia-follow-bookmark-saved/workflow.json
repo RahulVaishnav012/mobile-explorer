@@ -1,0 +1,200 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-16cf8317",
+ "name": "nia follow bookmark saved",
+ "kind": "business_flow",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "created_at": "2026-11-16T04:46:41-0500",
+ "source": {
+  "run": "me-20261116T022257-94379497",
+  "actions": [
+   "A0001",
+   "A0002",
+   "A0003"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "1dbcaa54503c06737d8140925eeac1c56e8e95647581a330b97053bd252361dd"
+ },
+ "account": null,
+ "preconditions": {
+  "state": "S0001",
+  "observed_capture": "C0002",
+  "family": "65e0780d35473910",
+  "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+  "visible_texts": [
+   "Back",
+   "NOT FOLLOWING",
+   "Compose",
+   "The new Google Pixel Watch is here  \u2014 start building for Wear OS! \u231a",
+   "Bookmark",
+   "For you",
+   "Saved",
+   "Interests"
+  ],
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "declared_by_claude": [
+   "Compose topic page open (reached from the Interests list in run me-20261116T022123-dd953aa0)",
+   "Compose not followed (toggle reads NOT FOLLOWING)",
+   "the topic's one news item not saved (control reads Bookmark)",
+   "pre-existing: topic UI already followed before these sessions (first observed in run me-20261116T021722-162bdd51, view V0002); Headlines and Compose not followed; Saved empty"
+  ],
+  "signals": []
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "type": "tap",
+   "outcome": "no_change",
+   "from_state": "S0001",
+   "to_state": null,
+   "element": {
+    "label": "NOT FOLLOWING",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "e03e21bafe2521bc"
+   },
+   "reason": "local content effect: viewport_items,viewport_order",
+   "t": "2026-11-16T02:23:44-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "65e0780d35473910",
+   "to_family": null
+  },
+  {
+   "n": 2,
+   "action": "A0002",
+   "type": "tap",
+   "outcome": "no_change",
+   "from_state": "S0001",
+   "to_state": null,
+   "element": {
+    "label": "Bookmark",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "ed50e91e9c339232"
+   },
+   "reason": "local content effect: viewport_items,viewport_order",
+   "t": "2026-11-16T02:24:02-0500",
+   "seconds_since_previous_step": 18,
+   "from_family": "65e0780d35473910",
+   "to_family": null
+  },
+  {
+   "n": 3,
+   "action": "A0003",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0001",
+   "to_state": "S0002",
+   "element": {
+    "label": "Saved",
+    "class": "android.view.View",
+    "resource_id": "",
+    "desc": "",
+    "key": "411e354e89b3be48"
+   },
+   "reason": "Verify: open the Saved tab (navigation) to see the bookmarked item",
+   "t": "2026-11-16T02:24:32-0500",
+   "seconds_since_previous_step": 30,
+   "from_family": "65e0780d35473910",
+   "to_family": "a8c19db67c826377"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0001",
+   "from": "S0001",
+   "to": null,
+   "outcome": "no_change"
+  },
+  {
+   "action": "A0002",
+   "from": "S0001",
+   "to": null,
+   "outcome": "no_change"
+  },
+  {
+   "action": "A0003",
+   "from": "S0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0002",
+  "family": "a8c19db67c826377",
+  "expect_texts": [
+   "Saved",
+   "Unbookmark"
+  ],
+  "expect_absent": [
+   "No saved updates"
+  ],
+  "observed_in": "S0002",
+  "observed_capture": "C0005",
+  "auth_state": {
+   "state": "unknown",
+   "evidence_texts": [],
+   "support": "declared by Claude: no (or not all) evidence texts visible; not established"
+  },
+  "signals": [],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [],
+ "source_coverage": {
+  "states_recorded": 2,
+  "candidate_actions": {
+   "explored": 3,
+   "excluded_by_policy_or_safety": 3,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 7,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001",
+   "S0002"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0002.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0002.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": "no account involved. Separate sessions are NOT merged: topic-page navigation is run ...T022123-dd953aa0 (A0001); follow, bookmark and Saved verification is this run (A0001-A0003); the undo is in run ...T022519-cee087bc (records nia-undo-*).",
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": []
+ }
+}

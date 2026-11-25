@@ -1,0 +1,94 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "device-behavior",
+ "scenario": "network",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "dry_run": true,
+ "before": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0,
+   "app_requested_orientation": "SCREEN_ORIENTATION_UNSPECIFIED",
+   "user_rotation_mode": "USER_ROTATION_FREE",
+   "window_user_rotation_degrees": 0,
+   "fixed_to_user_rotation": false
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "is_target_app": true
+  },
+  "process": {
+   "pids": [
+    5835
+   ],
+   "running": true
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "Now in Android",
+   "What are you interested in?",
+   "Updates from topics you follow will appear here. Follow some things to get started.",
+   "Headlines",
+   "UI",
+   "Compose",
+   "Done",
+   "For you",
+   "Saved",
+   "Interests"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ },
+ "plan": {
+  "schema": "me.recovery-plan/1",
+  "operation": "device-behavior",
+  "scenario": "network",
+  "package": "com.google.samples.apps.nowinandroid.demo.debug",
+  "serial": "emulator-5554",
+  "created_at": "2026-11-05T01:35:50-0500",
+  "dry_run": true,
+  "not_touched": [
+   "airplane mode",
+   "host networking",
+   "ssh configuration",
+   "unrelated settings"
+  ],
+  "not_restorable_by_tool": [
+   "app state lost when the process stops"
+  ],
+  "original": {
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "planned_commands": [
+   "svc wifi disable"
+  ],
+  "recovery_commands": [
+   "adb -s emulator-5554 shell svc wifi enable"
+  ],
+  "note": "Wi-Fi only: mobile data and airplane mode are never changed (mobile data is recorded and verified unchanged); a Wi-Fi that was originally off stays off"
+ },
+ "steps": []
+}

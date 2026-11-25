@@ -1,0 +1,22 @@
+/data/app/com.google.samples.apps.nowinandroid.demo.debug-6AMiWZ6HlZG5wNQqYHVS3A==/base.apk: 1 file pulled, 0 skipped. 212.7 MB/s (36032637 bytes in 0.162s)
+== exact CALLERS of ForYouScreenKt.NotificationPermissionEffect:(Composer;I)V
+0b8214:                                        |[0b8214] com.google.samples.apps.nowinandroid.feature.foryou.impl.ForYouScreenKt.ForYouScreen:(ZLcom/google/samples/apps/nowinandroid/feature/foryou/impl/OnboardingUiState;Lcom/google/samples/apps/nowinandroid/core/ui/NewsFeedUiState;Lkotlin/jvm/functi
+0b9118: 7120 5216 5e00                         |077a: invoke-static {v14, v5}, Lcom/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouScreenKt;.NotificationPermissionEffect:(Landroidx/compose/runtime/Composer;I)V // method@1652
+0b681c:                                        |[0b681c] com.google.samples.apps.nowinandroid.feature.foryou.impl.ForYouScreenKt.NotificationPermissionEffect$lambda$0:(ILandroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+0b6844: 7120 5216 1500                         |000c: invoke-static {v5, v1}, Lcom/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouScreenKt;.NotificationPermissionEffect:(Landroidx/compose/runtime/Composer;I)V // method@1652
+0b685c:                                        |[0b685c] com.google.samples.apps.nowinandroid.feature.foryou.impl.ForYouScreenKt.NotificationPermissionEffect$lambda$1:(ILandroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+0b6884: 7120 5216 1500                         |000c: invoke-static {v5, v1}, Lcom/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouScreenKt;.NotificationPermissionEffect:(Landroidx/compose/runtime/Composer;I)V // method@1652
+0b689c:                                        |[0b689c] com.google.samples.apps.nowinandroid.feature.foryou.impl.ForYouScreenKt.NotificationPermissionEffect$lambda$3:(ILandroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+0b68c4: 7120 5216 1500                         |000c: invoke-static {v5, v1}, Lcom/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouScreenKt;.NotificationPermissionEffect:(Landroidx/compose/runtime/Composer;I)V // method@1652
+== invokeSuspend of the effect coroutine
+0000: invoke-static {}, Lcom/google/samples/apps/nowinandroid/feature/foryou/impl/ForYouScreenKt$NotificationPermissionEffect$3$1$$ExternalSynthetic$Condy0;.get:()Ljava/lang/Object; // method@15dc
+0006: invoke-static {}, Lkotlin/coroutines/intrinsics/IntrinsicsKt;.getCOROUTINE_SUSPENDED:()Ljava/lang/Object; // method@1edf
+0013: const-string v3, "call to 'resume' before 'invoke' with coroutine" // string@1eec
+0015: invoke-direct {v2, v3}, Ljava/lang/IllegalStateException;.<init>:(Ljava/lang/String;)V // method@1e65
+001d: invoke-static {v6}, Lkotlin/ResultKt;.throwOnFailure:(Ljava/lang/Object;)V // method@1ec3
+0025: invoke-interface {v2}, Lcom/google/accompanist/permissions/PermissionState;.getStatus:()Lcom/google/accompanist/permissions/PermissionStatus; // method@02ab
+002e: if-nez v3, 0034 // +0006
+0037: invoke-virtual {v3}, Lcom/google/accompanist/permissions/PermissionStatus$Denied;.getShouldShowRationale:()Z // method@02ae
+003b: if-eqz v3, 0041 // +0006
+0046: invoke-interface {v3}, Lcom/google/accompanist/permissions/PermissionState;.launchPermissionRequest:()V // method@02ac
+004c: sget-object v3, Lkotlin/Unit;.INSTANCE:Lkotlin/Unit; // field@1031

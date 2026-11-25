@@ -1,0 +1,53 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "backup-verify",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "outcome": "ok",
+ "steps": [
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.54
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.52
+  }
+ ],
+ "checks": [],
+ "result": {
+  "manifest": "/home/kali/.me-runs/me-20261106T011146-e72f82fb/lifecycle/backup/20261106T011151-backup/backup.json",
+  "tar_sha256": "979e20a4c77a1c84b90db41ae58a069521b8808160d887a13a7f6268ca408e95",
+  "tar_bytes": 485376,
+  "members": 41,
+  "inventory_digest": "21d282a7a4342014037c1b0c4b2d517a6d14f1398a3f9178085cd8a38cc34d0a"
+ },
+ "intended": {
+  "apk_set": null,
+  "mode": null,
+  "backup": "/home/kali/.me-runs/me-20261106T011146-e72f82fb/lifecycle/backup/20261106T011151-backup/backup.json",
+  "from_installed": null,
+  "acknowledged_recovery_limits": null,
+  "permission": null,
+  "action": null,
+  "scenario": null,
+  "permissions": null,
+  "platform": null,
+  "choice": null,
+  "seen": null,
+  "inspection": null
+ }
+}

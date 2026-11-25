@@ -1,0 +1,65 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261116T021722-162bdd51",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "mode": "agent_led",
+ "updated": "2026-11-16T02:19:40-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0003",
+ "version": 5,
+ "decisions": 4,
+ "refusals": [
+  {
+   "rule": "stale_screen",
+   "detail": "the screen changed since the digest; look again",
+   "action": "scroll",
+   "element": null,
+   "at": "2026-11-16T02:18:14-0500",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.view.View|forYou:feed|0": [
+   0,
+   0
+  ],
+  "S0001|android.view.View|forYou:topicSelection|0": [
+   0,
+   0
+  ],
+  "S0002|android.view.View|forYou:feed|0": [
+   0,
+   0
+  ],
+  "S0002|android.view.View|forYou:topicSelection|0": [
+   0,
+   0
+  ],
+  "S0003|android.view.View|interests:topics|0": null
+ },
+ "stop": {
+  "reason": "Observation done: For you scroll gave no motion twice; Interests tab lists topic rows; ending to add a scoped policy for one topic row",
+  "evidence": [
+   "S0002",
+   "S0003"
+  ],
+  "at": "2026-11-16T02:19:40-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Observation done: For you scroll gave no motion twice; Interests tab lists topic rows; ending to add a scoped policy for one topic row",
+  "evidence": [
+   "S0002",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

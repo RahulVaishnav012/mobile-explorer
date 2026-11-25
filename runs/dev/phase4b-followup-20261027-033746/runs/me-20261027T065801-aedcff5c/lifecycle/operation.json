@@ -1,0 +1,159 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "status",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "backup": "/home/kali/.me-runs/me-20261022T061252-5c269545/lifecycle/backup/20261022T061257-backup/backup.json"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.ACCESS_FINE_LOCATION",
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.ACCESS_COARSE_LOCATION",
+   "android.permission.CAMERA",
+   "android.permission.WRITE_EXTERNAL_STORAGE",
+   "android.permission.RECORD_AUDIO",
+   "android.permission.ACCESS_MEDIA_LOCATION"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "result": {
+  "data_inventory_files": 45,
+  "keystore": {
+   "entries_for_uid": 0,
+   "status": "none_observed",
+   "note": "counts legacy keystore file names for the app uid only; a present entry does not prove it is the key that encrypted the data, and an unknown or zero count does not prove that no keys exist"
+  },
+  "backup_comparison": {
+   "backup": "/home/kali/.me-runs/me-20261022T061252-5c269545/lifecycle/backup/20261022T061257-backup/backup.json",
+   "uid_backup": 10150,
+   "uid_now": 10150,
+   "backup_inventory_digest": "b7f3fb596a1a2682dec756ccbc2c5d6a82d85bceb8bcafdff874e654956990b8",
+   "application_state": {
+    "assessed": false,
+    "note": "a file comparison does not test whether the application works with the files"
+   },
+   "file_comparison": {
+    "outcome": "different",
+    "basis": "inventory comparison against the verified backup (paths, types, sizes, modes, mapped owners, mapped contexts, sha256)",
+    "difference_count": 1
+   },
+   "differences": [
+    {
+     "path": "files/profileInstalled",
+     "field": "sha256",
+     "expected": "832c8ea716c6040f8466eb207f9da7be72e11c550ad8153ffe2362f94628be9e",
+     "observed": "31bc780c4425ab37fa4322265868b29ab7ed763a28802711ab29587d5a2b5c3d"
+    }
+   ],
+   "current_inventory_digest": "a76eb4b0a8bc801008bd7cab18c003e22d2cbd7b7f9f90edb1fb03ec3c666d0a",
+   "observations_since_backup": []
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/com.wdiodemoapp-bUEc2m-MLdKHC4yNHPZoPw==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10150,
+  "first_install": "2026-10-22 11:39:07",
+  "last_update": "2026-10-22 11:39:07",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.ACCESS_FINE_LOCATION",
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.ACCESS_COARSE_LOCATION",
+   "android.permission.CAMERA",
+   "android.permission.WRITE_EXTERNAL_STORAGE",
+   "android.permission.RECORD_AUDIO",
+   "android.permission.ACCESS_MEDIA_LOCATION"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 0,
+  "keystore_status": "none_observed"
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.7
+  },
+  {
+   "step": "status_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.25
+  },
+  {
+   "step": "backup_load",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.01
+  },
+  {
+   "step": "backup_reverify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.12
+  },
+  {
+   "step": "backup_load_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.81
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.73
+  },
+  {
+   "step": "status_compare_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 5.31
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 3.89
+  }
+ ],
+ "checks": [],
+ "outcome": "ok"
+}

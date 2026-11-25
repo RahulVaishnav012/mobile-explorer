@@ -1,0 +1,202 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "c000f5099ab9fdb2",
+ "fingerprint": "c000f5099ab9fdb2",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "c000f5099ab9fdb2"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/menu_item",
+   "text": "Settings",
+   "label": "Settings",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "a423a7e60f"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/menu_item",
+   "text": "Contact",
+   "label": "Contact",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "105a8daf1d"
+  }
+ ],
+ "captures": [
+  "C0002",
+  "C0004"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "62d93a4636bd2abb",
+  "l2": "2aab7d6094080cd0",
+  "l3": "940b628be76337a7",
+  "content_outside": "df174ee6993f1978",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "popup_menu",
+   "keyboard": "hidden",
+   "structure": "d3535254f4e4eb6c",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "popup_menu",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "signals": [
+   "partial_window",
+   "list_or_popup_class"
+  ],
+  "bounds": [
+   530,
+   77,
+   981,
+   253
+  ],
+  "basis": "partial-size sole window: partial_window, list_or_popup_class"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 9,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "0d565c61c21608d0",
+   "label": "Settings",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "0d565c61c21608d0",
+    "class": "android.widget.Button",
+    "resource_id": "id/menu_item",
+    "text": "Settings",
+    "label": "Settings",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "477dda0209ac2981",
+   "label": "Contact",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "477dda0209ac2981",
+    "class": "android.widget.Button",
+    "resource_id": "id/menu_item",
+    "text": "Contact",
+    "label": "Contact",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0005",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "36331bbfc53c76ca",
+   "ref": null,
+   "to_family": "c000f5099ab9fdb2"
+  }
+ ]
+}

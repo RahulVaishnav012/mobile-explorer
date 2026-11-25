@@ -1,0 +1,2698 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-11-19T02:43:56-0500",
+ "run_id": "me-20261119T024111-6c147b66",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase9-network-20261117/gate-d/05-nia-b/runs/me-20261119T024111-6c147b66",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "partial",
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.google.samples.apps.nowinandroid.demo.debug",
+  "launch_activity": "com.google.samples.apps.nowinandroid.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk_level": "34",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-11-19T02:41:11-0500",
+  "finished_at": "2026-11-19T02:43:56-0500",
+  "duration_s": 165
+ },
+ "numbers": {
+  "states_discovered": 3,
+  "transitions_attempted": 1,
+  "transitions_completed": 1,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 3
+ },
+ "outcomes": {
+  "new_state": 1
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [
+   {
+    "state": "S0001",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0002",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0003",
+    "stop": "not_scanned"
+   }
+  ],
+  "open_frontier": 13,
+  "open_frontier_by_status": {
+   "pending": 13
+  },
+  "blocked": 0,
+  "containers_scanned": 3,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": false
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Search",
+    "Settings",
+    "Headlines Headlines",
+    "Headlines",
+    "UI UI"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": null,
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "Search",
+    "Settings",
+    "Headlines Headlines",
+    "Headlines",
+    "UI UI"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0001",
+   "activity": "com.google.samples.apps.nowinandroid.MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "Search",
+    "Settings",
+    "Accessibility Follow interest",
+    "Follow interest",
+    "Android Auto Follow interest",
+    "Follow interest"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 21856,
+  "device-logcat.txt": 244957,
+  "events.jsonl": 4624
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "3 scrolling area(s) could not be fully scanned: S0001 (not_scanned), S0002 (not_scanned), S0003 (not_scanned).",
+  "13 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 1,
+  "images_acknowledged": 1,
+  "summary": {
+   "termination": {
+    "reason": "client_end",
+    "detail": "ended by the client"
+   },
+   "result_class": "incomplete_stopped",
+   "exploration_complete": false,
+   "states": 3,
+   "decisions": 1,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 13,
+   "unresolved_coverage": 3,
+   "resumable": true,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "network": {
+  "summary": {
+   "schema": "me.netcapture-summary/2",
+   "run_id": "me-20261119T024111-6c147b66",
+   "device": {
+    "serial": "emulator-5556",
+    "android_release": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "kind": "emulator",
+    "android_user": "0"
+   },
+   "requested_mode": "proxy",
+   "active_mode_at_end": "proxy",
+   "state": {
+    "requested_mode": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "passive_fallback": null,
+    "degraded": null,
+    "system_ca_reprovision": {
+     "label": "automatic reprovisioning of a TEMPORARY system-trust mount (not a persistent certificate)",
+     "before": "not_applied",
+     "after": "applied_verified",
+     "failed": [],
+     "target_restart_needed": "an app already running keeps its old view until it is restarted"
+    },
+    "proxy_start": {
+     "pid": 85865,
+     "ready": true,
+     "https_mode": "intercept",
+     "owned_pids": [
+      85866
+     ]
+    },
+    "route": {
+     "mode": "adb_reverse",
+     "created": [
+      [
+       18090,
+       18090
+      ]
+     ],
+     "resolved": {
+      "18090": 18090
+     },
+     "status": "applied",
+     "device_endpoint": "127.0.0.1:18090"
+    },
+    "proxy_apply": {
+     "status": "applied",
+     "endpoint": "127.0.0.1:18090"
+    },
+    "proxy_applied_at": 1795074118.296,
+    "device_to_proxy": {
+     "state": "verified",
+     "basis": "device-side TCP connect to 127.0.0.1:18090: rc=0"
+    },
+    "passive_start": {
+     "pid": 86724
+    },
+    "begun_at": 1795074120.72,
+    "last_health": {
+     "alive": true,
+     "owned_pids": [
+      85866
+     ],
+     "heartbeat_age_s": 4.7,
+     "flows": 16,
+     "healthy": true,
+     "at": 1795074209.898
+    },
+    "proxy_restore": {
+     "status": "restored",
+     "note": null
+    },
+    "route_restore": {
+     "status": "restored"
+    },
+    "setup_required": [],
+    "notices_once_per_run": []
+   },
+   "plan": {
+    "requested": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "setup_required": [],
+    "reasons": []
+   },
+   "capture_altered_application_behavior": [],
+   "proxy_restore": {
+    "status": "restored",
+    "note": null
+   },
+   "route": {
+    "mode": "adb_reverse",
+    "created": [
+     [
+      18090,
+      18090
+     ]
+    ],
+    "resolved": {
+     "18090": 18090
+    },
+    "status": "applied",
+    "device_endpoint": "127.0.0.1:18090"
+   },
+   "route_restore": {
+    "status": "restored"
+   },
+   "clock": {
+    "offsets_host_minus_me_s": {
+     "host_clock": -0.293,
+     "capture_host_clock": -0.293,
+     "series": [
+      [
+       1795074074.396,
+       -0.236,
+       0.316
+      ],
+      [
+       1795074126.191,
+       -0.313,
+       0.235
+      ],
+      [
+       1795074154.172,
+       -0.416,
+       0.153
+      ],
+      [
+       1795074182.505,
+       -0.344,
+       0.211
+      ],
+      [
+       1795074208.329,
+       -0.339,
+       0.222
+      ],
+      [
+       1795074230.668,
+       -0.35,
+       0.202
+      ]
+     ]
+    },
+    "uncertainty_s": 0.816,
+    "begin": {
+     "offset_s": -0.236,
+     "uncertainty_s": 0.316,
+     "measured_at": 1795074074.396
+    },
+    "end": {
+     "offset_s": -0.35,
+     "uncertainty_s": 0.202,
+     "measured_at": 1795074230.668
+    }
+   },
+   "counts": {
+    "events": 38,
+    "proxy_flows": 16,
+    "decrypted_https": 16,
+    "plain_http": 0,
+    "tls_failures": 0,
+    "metadata_only_connections": 9,
+    "endpoints": 27,
+    "correlation": {
+     "background": 38
+    }
+   },
+   "bodies": {
+    "policy": {
+     "enabled": false,
+     "max_encoded_bytes": 262144,
+     "max_decoded_bytes": 262144,
+     "aggregate_bytes": 16777216,
+     "websocket_samples": 10
+    },
+    "addon": {
+     "captured": 0,
+     "truncated": 0,
+     "omitted": 17,
+     "unavailable": 0,
+     "redaction_failed": 0
+    },
+    "stored_body_bytes": 0,
+    "overflow_behavior": "bodies beyond the aggregate limit are omitted and recorded; capture and exploration continue"
+   },
+   "raw_retention": {
+    "retained": false,
+    "dir": null,
+    "note": "no raw flows were kept"
+   },
+   "protocols": {
+    "http1_plain": {
+     "implemented": true,
+     "validated": false
+    },
+    "https_decrypted_http1": {
+     "implemented": true,
+     "validated": false
+    },
+    "http2": {
+     "implemented": "carried by mitmproxy; recorded as http_version",
+     "validated": false
+    },
+    "websocket": {
+     "implemented": "handshake and message counts; samples when bodies are enabled",
+     "validated": false
+    },
+    "tls_metadata_and_failures": {
+     "implemented": true,
+     "validated": false
+    },
+    "dns": {
+     "implemented": "passive log mentions only",
+     "validated": false
+    },
+    "quic_http3": {
+     "implemented": false,
+     "validated": false,
+     "note": "UDP is not carried by the HTTP proxy: traffic is invisible to it; passive sockets may show UDP endpoints"
+    },
+    "physical_usb_device": {
+     "implemented": "routing design and checks only",
+     "validated": false,
+     "note": "no physical device available at this stage"
+    },
+    "physical_wifi_device": {
+     "implemented": "routing design and checks only",
+     "validated": false,
+     "note": "no physical device available at this stage"
+    }
+   },
+   "completeness": {
+    "ui_exploration": "see the exploration section of this report: coverage, unresolved areas and stop reason are reported there; this capture says nothing about it",
+    "network_capture": "mode at end: proxy; sources: {'sockets': 'collected', 'counters': 'unavailable', 'logcat': 'collected', 'har': 'not_collected: needs an authorized capture (proxy and certificate); see setup/PHASE9_SCOPE.md', 'proxy': 'collected'}; intervals where capture may have altered behavior: 0",
+    "api_discovery": "27 endpoint(s) observed in captured exchanges; this is what was seen, not the application's API surface",
+    "https_inspection": "16 decrypted exchange(s), 0 TLS failure(s), 9 metadata-only connection(s); decrypted traffic is verified as the target's only where evidence ties it to the package"
+   },
+   "limitations": [
+    "Encrypted traffic is not decrypted: no certificate was installed, no proxy or VPN was configured and no TLS protection was bypassed. Methods, paths, status codes and bodies of HTTPS traffic are visible only where the app itself logs them or an authorized capture supplies them.",
+    "A socket table shows addresses and ports, not host names, and only the connections open when it was sampled: a connection shorter than the sampling interval can be missed, and a closing connection loses its owner.",
+    "All processes of an app share one user id, so an observed connection belongs to the app, not to a particular screen, library or request.",
+    "A log is written by the app and is bounded: a request that was not logged is not seen, and a URL mentioned in a log line is not evidence that a request was made.",
+    "No event observed in a window is not evidence that no request was made.",
+    "A link between an action and an event is inferred from timing only. It never states why the request was made and never proves that the action caused it.",
+    "Redaction recognises the given secrets, token shapes and e-mail addresses in the fields kept here; other sensitive text is not detected. Request and response bodies, header values and cookies are never copied into a record.",
+    "per-uid traffic counters were not readable on this device: byte volumes are not available"
+   ],
+   "addon_errors": 0,
+   "manager_errors": 0
+  },
+  "inventory": {
+   "schema": "me.api-inventory/1",
+   "endpoints": [
+    {
+     "endpoint": "E001",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebase-settings.crashlytics.com",
+     "port": 443,
+     "path_pattern": "/spi/v2/platforms/android/gmp/Your%3AApp%3AId/settings",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/spi/v2/platforms/android/gmp/Your%3AApp%3AId/settings"
+     ],
+     "query_param_names": [
+      "build_version",
+      "display_version"
+     ],
+     "request_count": 2,
+     "response_count": 2,
+     "status_codes": {
+      "400": 2
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 133.8,
+      "median": 152.10000000000002,
+      "max": 170.4
+     },
+     "content_types": [
+      "text/html"
+     ],
+     "decryption": {
+      "decrypted": 2
+     },
+     "attribution": {
+      "unknown": 2
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0007",
+      "N0014"
+     ],
+     "evidence_flows": [
+      "F0003",
+      "F0004"
+     ]
+    },
+    {
+     "endpoint": "E002",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebase-settings.crashlytics.com",
+     "port": 443,
+     "path_pattern": "/spi/v2/platforms/android/gmp/Your:App:Id/settings",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/spi/v2/platforms/android/gmp/Your:App:Id/settings"
+     ],
+     "query_param_names": [
+      "build_version",
+      "display_version",
+      "instance",
+      "source"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "400": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 383.0,
+      "median": 383.0,
+      "max": 383.0
+     },
+     "content_types": [
+      "text/html"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "unknown": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0004"
+     ],
+     "evidence_flows": [
+      "F0002"
+     ]
+    },
+    {
+     "endpoint": "E003",
+     "kind": "observed",
+     "method": "POST",
+     "scheme": "https",
+     "host": "firebaseinstallations.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v1/projects/abc/installations",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v1/projects/abc/installations"
+     ],
+     "query_param_names": [],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "400": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 378.0,
+      "median": 378.0,
+      "max": 378.0
+     },
+     "content_types": [
+      "application/json"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "declared_by_request": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0003"
+     ],
+     "evidence_flows": [
+      "F0001"
+     ]
+    },
+    {
+     "endpoint": "E004",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 935.9,
+      "median": 935.9,
+      "max": 935.9
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0027"
+     ],
+     "evidence_flows": [
+      "F0011"
+     ]
+    },
+    {
+     "endpoint": "E005",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 987,
+      "median": 987,
+      "max": 987
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0032"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E006",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2661.4,
+      "median": 2661.4,
+      "max": 2661.4
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0028"
+     ],
+     "evidence_flows": [
+      "F0012"
+     ]
+    },
+    {
+     "endpoint": "E007",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 4617,
+      "median": 4617,
+      "max": 4617
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0033"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E008",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 909.0,
+      "median": 909.0,
+      "max": 909.0
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0025"
+     ],
+     "evidence_flows": [
+      "F0010"
+     ]
+    },
+    {
+     "endpoint": "E009",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Studio.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 932,
+      "median": 932,
+      "max": 932
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0026"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E010",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2351.8,
+      "median": 2351.8,
+      "max": 2351.8
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0029"
+     ],
+     "evidence_flows": [
+      "F0013"
+     ]
+    },
+    {
+     "endpoint": "E011",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2642,
+      "median": 2642,
+      "max": 2642
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0034"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E012",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 6312,
+      "median": 6312,
+      "max": 6312
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0012"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E013",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Architecture.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 3309.6,
+      "median": 3309.6,
+      "max": 3309.6
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0022"
+     ],
+     "evidence_flows": [
+      "F0007"
+     ]
+    },
+    {
+     "endpoint": "E014",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2710.8,
+      "median": 2710.8,
+      "max": 2710.8
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0030"
+     ],
+     "evidence_flows": [
+      "F0014"
+     ]
+    },
+    {
+     "endpoint": "E015",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 4460,
+      "median": 4460,
+      "max": 4460
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0035"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E016",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 6262,
+      "median": 6262,
+      "max": 6262
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0009"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E017",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Compose.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 3273.7,
+      "median": 3273.7,
+      "max": 3273.7
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0021"
+     ],
+     "evidence_flows": [
+      "F0006"
+     ]
+    },
+    {
+     "endpoint": "E018",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2317.2,
+      "median": 2317.2,
+      "max": 2317.2
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0037"
+     ],
+     "evidence_flows": [
+      "F0016"
+     ]
+    },
+    {
+     "endpoint": "E019",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 3639,
+      "median": 3639,
+      "max": 3639
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0038"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E020",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2954.5,
+      "median": 2954.5,
+      "max": 2954.5
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0031"
+     ],
+     "evidence_flows": [
+      "F0015"
+     ]
+    },
+    {
+     "endpoint": "E021",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 4433,
+      "median": 4433,
+      "max": 4433
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {
+      "A0001": [
+       "background"
+      ]
+     },
+     "evidence_events": [
+      "N0036"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E022",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 5964,
+      "median": 5964,
+      "max": 5964
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0011"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E023",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Headlines.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 2958.4,
+      "median": 2958.4,
+      "max": 2958.4
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0024"
+     ],
+     "evidence_flows": [
+      "F0009"
+     ]
+    },
+    {
+     "endpoint": "E024",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 6002,
+      "median": 6002,
+      "max": 6002
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0010"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E025",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Testing.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 3005.7,
+      "median": 3005.7,
+      "max": 3005.7
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0023"
+     ],
+     "evidence_flows": [
+      "F0008"
+     ]
+    },
+    {
+     "endpoint": "E026",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": null,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 5979,
+      "median": 5979,
+      "max": 5979
+     },
+     "content_types": [],
+     "decryption": {
+      "logcat": 1
+     },
+     "attribution": {},
+     "actions": {},
+     "evidence_events": [
+      "N0013"
+     ],
+     "evidence_flows": []
+    },
+    {
+     "endpoint": "E027",
+     "kind": "observed",
+     "method": "GET",
+     "scheme": "https",
+     "host": "firebasestorage.googleapis.com",
+     "port": 443,
+     "path_pattern": "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg",
+     "normalization": {
+      "applied": false,
+      "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+     },
+     "observed_paths": [
+      "/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_UI.svg"
+     ],
+     "query_param_names": [
+      "alt",
+      "token"
+     ],
+     "request_count": 1,
+     "response_count": 1,
+     "status_codes": {
+      "200": 1
+     },
+     "failures": 0,
+     "timing_ms": {
+      "min": 3004.7,
+      "median": 3004.7,
+      "max": 3004.7
+     },
+     "content_types": [
+      "image/svg+xml"
+     ],
+     "decryption": {
+      "decrypted": 1
+     },
+     "attribution": {
+      "inferred": 1
+     },
+     "actions": {},
+     "evidence_events": [
+      "N0020"
+     ],
+     "evidence_flows": [
+      "F0005"
+     ]
+    }
+   ],
+   "inferred_endpoints": [],
+   "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+  },
+  "capability": {
+   "schema": "me.https-capability/1",
+   "stage": "end",
+   "device": {
+    "serial": "emulator-5556",
+    "android_release": "14",
+    "sdk": "34",
+    "model": "sdk_gphone64_x86_64",
+    "kind": "emulator",
+    "android_user": "0"
+   },
+   "proxy_ca": {
+    "subject": "CN=mitmproxy, O=mitmproxy",
+    "sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c",
+    "not_after": "Nov 13 12:49:33 2036 GMT",
+    "state": "available",
+    "public_cert_present": true,
+    "private_key_present": true,
+    "origin": "$HOME/me-engines/mitmproxy-conf/mitmproxy-ca-cert.pem"
+   },
+   "capture_tool": {
+    "state": "available",
+    "path": "/home/kali/me-engines/mitmproxy/bin/mitmdump",
+    "version": "Mitmproxy: 12.2.3 Python:    3.13.12 "
+   },
+   "device_proxy": {
+    "requested_endpoint": "127.0.0.1:18090",
+    "journal": "restored",
+    "device_to_proxy": {
+     "state": "verified",
+     "basis": "device-side TCP connect to 127.0.0.1:18090: rc=0"
+    },
+    "route": {
+     "mode": "adb_reverse",
+     "created": [
+      [
+       18090,
+       18090
+      ]
+     ],
+     "resolved": {
+      "18090": 18090
+     },
+     "status": "applied",
+     "device_endpoint": "127.0.0.1:18090"
+    },
+    "route_journal": "restored"
+   },
+   "device_ca": {
+    "state": "not_installed",
+    "basis": "/data/misc/user/0/cacerts-added/c8750f0d.0 does not exist (user 0)"
+   },
+   "device_system_ca": {
+    "state": "applied_verified",
+    "namespaces": [
+     {
+      "pid": 359,
+      "certificates": 135,
+      "ca_present": true,
+      "me_mounts": 1
+     }
+    ],
+    "originals_missing_in_init": [],
+    "ca_visible_in_init_namespace": false,
+    "permissions": "-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-19 13:11 /apex/com.android.conscrypt/cacerts/c8750f0d.0",
+    "lifetime": "temporary: tmpfs and bind mounts inside the mount namespaces of the zygotes and the named apps; lost when the emulator reboots or the mounts are removed; apps already running when it is applied keep the old view until they restart; reapply after every reboot with `network ca-system apply`",
+    "effective_trust_observed": "not_observed (file and mount evidence only; observe it from an app process)",
+    "raw_excerpt": "@@before\n134\n@@now_init\n134\nca_in_init=0\nns pid=359 name=main certs=135 ca_present=1 me_mounts=1\n@@orig_all_present\n@@perm\n-rw-r--r-- 1 1000 1000 u:object_r:system_security_cacerts_file:s0  1172 2026-11-19 13:11 /apex/com.android.conscrypt/cacerts/c8750f0d.0\n"
+   },
+   "provisioning_method": "system",
+   "trust_evidence_kept_apart": [
+    "certificate file and mount evidence (device_ca / device_system_ca)",
+    "effective trust observed from an app process (a decrypted exchange from that app)",
+    "controlled HTTPS capture success (fixture)",
+    "target application capture success (target_app_https)"
+   ],
+   "controlled_https_test": {
+    "state": "not_run",
+    "note": "a fixture or browser success shows the device and that client trust the CA; it never marks the target app as trusting it"
+   },
+   "target_trust_assessment": {
+    "system_ca_trust": "trusted",
+    "user_ca_trust": "not_trusted",
+    "basis": [
+     "no network security config declared: platform default for target SDK 36 (user CAs are not trusted by default); inferred, code-level trust settings are not visible"
+    ],
+    "config_declared": false,
+    "pinning_declared": null,
+    "evidence_kind": "platform_default"
+   },
+   "plan": {
+    "requested": "proxy",
+    "active_mode": "proxy",
+    "https_mode": "intercept",
+    "setup_required": [],
+    "reasons": []
+   },
+   "provisioning": {
+    "decision": "unknown",
+    "note": "remembered information is a cache; it is re-checked on every run"
+   },
+   "target_app_https": {
+    "state": "decrypted_and_declared_by_request_not_verified",
+    "decrypted_exchanges": 16,
+    "verified_as_target": 0,
+    "declared_by_request": 1,
+    "tls_failures_for_hosts_the_app_logged": 0,
+    "unattributed_tls_failures": {
+     "count": 0,
+     "hosts": [],
+     "meaning": "a device-wide proxy also carries other processes (system services outside the patched namespaces do not trust the CA); nothing ties these failures to the target"
+    }
+   },
+   "possible_pinning_or_custom_trust": [],
+   "possible_proxy_bypass": {
+    "direct_public_connections_seen": [],
+    "basis": "none seen by the passive observer (which cannot see short connections)"
+   }
+  },
+  "correlation": {
+   "schema": "me.network.correlation/2",
+   "record": "NW-48900ea0",
+   "run": "me-20261119T024111-6c147b66",
+   "parameters": {
+    "lookback_s": 10.0,
+    "settle_s": 3.0,
+    "offsets": {
+     "host_clock": -0.293,
+     "capture_host_clock": -0.293,
+     "series": [
+      [
+       1795074074.396,
+       -0.236,
+       0.316
+      ],
+      [
+       1795074126.191,
+       -0.313,
+       0.235
+      ],
+      [
+       1795074154.172,
+       -0.416,
+       0.153
+      ],
+      [
+       1795074182.505,
+       -0.344,
+       0.211
+      ],
+      [
+       1795074208.329,
+       -0.339,
+       0.222
+      ],
+      [
+       1795074230.668,
+       -0.35,
+       0.202
+      ]
+     ]
+    },
+    "uncertainty_s": 0.816
+   },
+   "actions": [
+    {
+     "action": "A0001",
+     "label": "Interests",
+     "type": "tap",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "interval": {
+      "start": 1795074179.589,
+      "end": 1795074182.737,
+      "basis": "gesture_start_end"
+     },
+     "links": [
+      {
+       "event": "N0027",
+       "flow_id": "F0011",
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:443"
+      },
+      {
+       "event": "N0028",
+       "flow_id": "F0012",
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:443"
+      },
+      {
+       "event": "N0029",
+       "flow_id": "F0013",
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:443"
+      },
+      {
+       "event": "N0030",
+       "flow_id": "F0014",
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:443"
+      },
+      {
+       "event": "N0031",
+       "flow_id": "F0015",
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:443"
+      },
+      {
+       "event": "N0032",
+       "flow_id": null,
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:?"
+      },
+      {
+       "event": "N0033",
+       "flow_id": null,
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:?"
+      },
+      {
+       "event": "N0034",
+       "flow_id": null,
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:?"
+      },
+      {
+       "event": "N0035",
+       "flow_id": null,
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:?"
+      },
+      {
+       "event": "N0036",
+       "flow_id": null,
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:?"
+      },
+      {
+       "event": "N0037",
+       "flow_id": "F0016",
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:443"
+      },
+      {
+       "event": "N0038",
+       "flow_id": null,
+       "class": "background",
+       "destination": "firebasestorage.googleapis.com:?"
+      }
+     ],
+     "note": null
+    }
+   ],
+   "chains": [
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0027",
+     "flow_id": "F0011",
+     "endpoint": "GET firebasestorage.googleapis.com:443/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": "inferred"
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0028",
+     "flow_id": "F0012",
+     "endpoint": "GET firebasestorage.googleapis.com:443/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": "inferred"
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0029",
+     "flow_id": "F0013",
+     "endpoint": "GET firebasestorage.googleapis.com:443/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": "inferred"
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0030",
+     "flow_id": "F0014",
+     "endpoint": "GET firebasestorage.googleapis.com:443/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": "inferred"
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0031",
+     "flow_id": "F0015",
+     "endpoint": "GET firebasestorage.googleapis.com:443/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": "inferred"
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0032",
+     "flow_id": null,
+     "endpoint": "GET firebasestorage.googleapis.com:?/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Accessibility.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": null
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0033",
+     "flow_id": null,
+     "endpoint": "GET firebasestorage.googleapis.com:?/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-Auto.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": null
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0034",
+     "flow_id": null,
+     "endpoint": "GET firebasestorage.googleapis.com:?/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Android-TV.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": null
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0035",
+     "flow_id": null,
+     "endpoint": "GET firebasestorage.googleapis.com:?/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Camera-_-Media.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": null
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0036",
+     "flow_id": null,
+     "endpoint": "GET firebasestorage.googleapis.com:?/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Games.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": null
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0037",
+     "flow_id": "F0016",
+     "endpoint": "GET firebasestorage.googleapis.com:443/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": "inferred"
+    },
+    {
+     "action": "A0001",
+     "source_state": "S0002",
+     "destination_state": "S0003",
+     "event": "N0038",
+     "flow_id": null,
+     "endpoint": "GET firebasestorage.googleapis.com:?/v0/b/now-in-android.appspot.com/o/img%2Fic_topic_Data-Storage.svg",
+     "status": 200,
+     "class": "background",
+     "attribution": null
+    }
+   ],
+   "events": [
+    {
+     "event": "N0001",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebaseinstallations.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074128.627,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0002",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebase-settings.crashlytics.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074128.629,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0003",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0001",
+     "destination": "firebaseinstallations.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074129.021,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0004",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0002",
+     "destination": "firebase-settings.crashlytics.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074129.024,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0005",
+     "source": "sockets",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "127.0.0.1:18090",
+     "time_basis": "host_clock",
+     "me_time": 1795074129.038,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0006",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebase-settings.crashlytics.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074129.543,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0007",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0003",
+     "destination": "firebase-settings.crashlytics.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074129.59,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0008",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebase-settings.crashlytics.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074131.438,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0009",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074132.389,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0010",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074132.39,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0011",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074132.391,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0012",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074132.393,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0013",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074132.406,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0014",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0004",
+     "destination": "firebase-settings.crashlytics.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074133.384,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0015",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074133.448,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0016",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074133.456,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0017",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074133.476,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0018",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074133.478,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0019",
+     "source": "proxy",
+     "kind": "connection_seen",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074133.529,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0020",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0005",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074134.793,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0021",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0006",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074134.794,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0022",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0007",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074134.795,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0023",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0008",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074134.795,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0024",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0009",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074134.816,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0025",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0010",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074137.931,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0026",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074138.511,
+     "actions": [],
+     "class": "background",
+     "reasons": [
+      "outside every action interval (before the first action)"
+     ]
+    },
+    {
+     "event": "N0027",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0011",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074180.862,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0028",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0012",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074181.184,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0029",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0013",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074181.185,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0030",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0014",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074181.187,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0031",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0015",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074181.189,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0032",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074181.43,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0033",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074181.444,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0034",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074181.499,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0035",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074181.603,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0036",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074181.637,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0037",
+     "source": "proxy",
+     "kind": "http_exchange",
+     "flow_id": "F0016",
+     "destination": "firebasestorage.googleapis.com:443",
+     "time_basis": "capture_host_clock",
+     "me_time": 1795074181.862,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    },
+    {
+     "event": "N0038",
+     "source": "logcat",
+     "kind": "http_exchange",
+     "flow_id": null,
+     "destination": "firebasestorage.googleapis.com:?",
+     "time_basis": "device_clock_aligned",
+     "me_time": 1795074182.432,
+     "actions": [
+      "A0001"
+     ],
+     "class": "background",
+     "reasons": [
+      "inside an action interval; timing does not show cause",
+      "the destination also appears outside action intervals or repeats regularly"
+     ]
+    }
+   ],
+   "repeated_or_background": [
+    {
+     "destination": "firebaseinstallations.googleapis.com:443",
+     "occurrences": 1,
+     "outside_action_intervals": 2,
+     "median_interval_s": null,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "firebase-settings.crashlytics.com:443",
+     "occurrences": 3,
+     "outside_action_intervals": 6,
+     "median_interval_s": 2.38,
+     "periodic": true,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "127.0.0.1:18090",
+     "occurrences": 1,
+     "outside_action_intervals": 1,
+     "median_interval_s": null,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "firebasestorage.googleapis.com:?",
+     "occurrences": 4,
+     "outside_action_intervals": 6,
+     "median_interval_s": 6.12,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    },
+    {
+     "destination": "firebasestorage.googleapis.com:443",
+     "occurrences": 5,
+     "outside_action_intervals": 11,
+     "median_interval_s": 2.24,
+     "periodic": false,
+     "basis": "observed repetition; periodic is inferred from spacing"
+    }
+   ],
+   "counts": {
+    "background": 38
+   },
+   "meaning": "Events are observations; classes and links are inferred from timing and, where stated, the app's own log. An action marker is a boundary, not a cause."
+  },
+  "guide": false
+ },
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

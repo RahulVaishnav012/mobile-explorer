@@ -1,0 +1,515 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261023T054436-2ce7388f",
+ "package": "com.sim.app",
+ "updated": "2026-10-23T05:44:38-0400",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "stack": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "9d9ad5d4793f0c6c",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "0f393894b81b4285",
+     "label": "Alpha",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "0f393894b81b4285",
+      "class": "android.widget.Button",
+      "resource_id": "id/Alpha",
+      "text": "Alpha",
+      "label": "Alpha",
+      "desc": "",
+      "bounds": [
+       100,
+       200,
+       980,
+       320
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "0db6eaf9a5d87d9b",
+     "label": "Beta",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "0db6eaf9a5d87d9b",
+      "class": "android.widget.Button",
+      "resource_id": "id/Beta",
+      "text": "Beta",
+      "label": "Beta",
+      "desc": "",
+      "bounds": [
+       100,
+       360,
+       980,
+       480
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "451ee020e2902698",
+     "label": "Gamma",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "451ee020e2902698",
+      "class": "android.widget.Button",
+      "resource_id": "id/Gamma",
+      "text": "Gamma",
+      "label": "Gamma",
+      "desc": "",
+      "bounds": [
+       100,
+       520,
+       980,
+       640
+      ]
+     }
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "0a6ae51024f85c1b",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "0f393894b81b4285",
+     "ref": null,
+     "to_family": "0a6ae51024f85c1b",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".Alpha",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "61d940fa7a2b95b0",
+     "label": "Alpha One",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0002",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "61d940fa7a2b95b0",
+      "class": "android.widget.Button",
+      "resource_id": "id/Alpha_One",
+      "text": "Alpha One",
+      "label": "Alpha One",
+      "desc": "",
+      "bounds": [
+       100,
+       200,
+       980,
+       320
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "201b22f8bdd90478",
+     "label": "Alpha Two",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "201b22f8bdd90478",
+      "class": "android.widget.Button",
+      "resource_id": "id/Alpha_Two",
+      "text": "Alpha Two",
+      "label": "Alpha Two",
+      "desc": "",
+      "bounds": [
+       100,
+       360,
+       980,
+       480
+      ]
+     }
+    },
+    {
+     "n": 3,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "a773f980e99d6da1",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "path": [
+    {
+     "type": "tap",
+     "key": "0f393894b81b4285",
+     "ref": null,
+     "to_family": "0a6ae51024f85c1b",
+     "from_state": "S0001"
+    },
+    {
+     "type": "tap",
+     "key": "61d940fa7a2b95b0",
+     "ref": null,
+     "to_family": "a773f980e99d6da1",
+     "from_state": "S0002"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".AlphaOne",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "1f4b59042672fb79",
+     "label": "Deep One",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "1f4b59042672fb79",
+      "class": "android.widget.Button",
+      "resource_id": "id/Deep_One",
+      "text": "Deep One",
+      "label": "Deep One",
+      "desc": "",
+      "bounds": [
+       100,
+       200,
+       980,
+       320
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0004": {
+   "id": "S0004",
+   "family": "cab2d6ad062f725c",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0003",
+   "path": [
+    {
+     "type": "tap",
+     "key": "0f393894b81b4285",
+     "ref": null,
+     "to_family": "0a6ae51024f85c1b",
+     "from_state": "S0001"
+    },
+    {
+     "type": "tap",
+     "key": "61d940fa7a2b95b0",
+     "ref": null,
+     "to_family": "a773f980e99d6da1",
+     "from_state": "S0002"
+    },
+    {
+     "type": "tap",
+     "key": "1f4b59042672fb79",
+     "ref": null,
+     "to_family": "cab2d6ad062f725c",
+     "from_state": "S0003"
+    }
+   ],
+   "status": "dead_end",
+   "hierarchy": "hierarchy/S0004.xml",
+   "screenshot": "screenshots/S0004.png",
+   "activity": ".AlphaLeaf",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "0f393894b81b4285"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "61d940fa7a2b95b0"
+  },
+  {
+   "from": "S0003",
+   "action": "A0003",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "1f4b59042672fb79"
+  },
+  {
+   "from": "S0004",
+   "action": "A0004",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  }
+ ],
+ "outcomes": {
+  "new_state": 3,
+  "known_state": 1
+ },
+ "counters": {
+  "actions_attempted": 4,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "0db6eaf9a5d87d9b",
+   "type": "tap",
+   "label": "Beta",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0001",
+   "action": "451ee020e2902698",
+   "type": "tap",
+   "label": "Gamma",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "201b22f8bdd90478",
+   "type": "tap",
+   "label": "Alpha Two",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": "interrupted",
+  "detail": "Cancelled"
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "resumed_from": null
+}

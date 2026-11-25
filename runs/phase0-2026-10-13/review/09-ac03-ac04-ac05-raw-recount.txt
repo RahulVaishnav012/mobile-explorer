@@ -1,0 +1,45 @@
+### AC-0.3/AC-0.5: decode every PNG under the run dir
+66 PNG files; invalid: 0 [] ; sizes: [(512, 1024), (1080, 2160)]
+
+### AC-0.5: recount pass rates from RAW result files (not from tracker text)
+Appium reps: 3 scenario-runs passed: 24 / 24 {'S1': 3, 'S2': 3, 'S3': 3, 'S4': 3, 'S5': 3, 'S6': 3, 'S7': 3, 'S8': 3}
+Mobile MCP reps: 3 scenario-runs passed: 24 / 24 {'S1': 3, 'S2': 3, 'S3': 3, 'S4': 3, 'S5': 3, 'S6': 3, 'S7': 3, 'S8': 3}
+Maestro attempt1 passed: 15 / 24 {'S1': 3, 'S2': 3, 'S3': 3, 'S4': 0, 'S5': 1, 'S6': 1, 'S7': 1, 'S8': 3}
+Maestro attempt2 passed: 24 / 24 {'S1': 3, 'S2': 3, 'S3': 3, 'S4': 3, 'S5': 3, 'S6': 3, 'S7': 3, 'S8': 3}
+
+### AC-0.4: lifecycle log claims
+install Success lines: 3  ('Success' appears for install, pm clear, install -r)
+1:[06:02:47] === 0 PRE-STATE snapshot (read-only)
+4:target already installed (count): 0
+9:[06:02:58] === 1 INSTALL (adb install, no -r/-g/-d)
+18:[06:03:03] === 2 LAUNCH #1
+20:Status: ok
+21:LaunchState: COLD
+24:[06:03:14] pid: 6880
+27:[06:03:31] === 3 FORCE-STOP #1 (target package only)
+29:[06:03:34] pid after stop: []
+35:[06:03:35] === 4 RELAUNCH #1
+36:Status: ok
+37:LaunchState: COLD
+39:[06:03:46] pid: 7071
+42:[06:04:10] === 5 FORCE-STOP then CLEAR APP DATA (pm clear, target only)
+44:[06:04:13] pid after clear: []
+45:[06:04:13] === 6 RELAUNCH after clear (first-run state)
+46:Status: ok
+47:LaunchState: COLD
+49:[06:04:24] pid: 7472
+52:[06:05:03] === 7 REINSTALL in place (adb install -r, target only)
+60:[06:05:09] === 8 REPEATABILITY: 2 more launch/stop cycles
+61:Status: ok TotalTime: 2232 [06:05:18] cycle2 pid=[7747]
+63:Status: ok TotalTime: 2252 [06:05:30] cycle3 pid=[7886]
+66:[06:05:39] === 9 POST-STATE (everything else must be unchanged)
+70:[06:05:40] diff exit=1 (only the target package line may differ)
+71:[06:05:40] com.example.noor state unchanged
+72:[06:05:41] MobSF/qemu pids CHANGED
+
+### AC-0.4: pm clear proof (InjuredAndroid)
+files before: 22
+Success
+files after: 0
+## diff summary: removed files: 22
+## package still installed: package:/data/app/b3nac.injuredandroid-AQDujytEzNrnECaKZOYiIQ==/base.apk

@@ -1,0 +1,84 @@
+{
+ "schema": "me.platform-correlation/1",
+ "package": "com.wdiodemoapp",
+ "run": "me-20261103T051024-8e273eee",
+ "run_package": "com.wdiodemoapp",
+ "sources": {
+  "declared": "manifest:fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+  "observed": "runs/me-20261103T051024-8e273eee/states/*.json"
+ },
+ "activities": [
+  {
+   "activity": "com.google.android.gms.common.api.GoogleApiActivity",
+   "declared": true,
+   "exported": false,
+   "exported_basis": "explicit",
+   "entry_point": null,
+   "observed": false,
+   "states": [],
+   "sources": [
+    "manifest:fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+    "runs/me-20261103T051024-8e273eee/states/*.json"
+   ]
+  },
+  {
+   "activity": "com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity",
+   "declared": true,
+   "exported": false,
+   "exported_basis": "explicit",
+   "entry_point": null,
+   "observed": false,
+   "states": [],
+   "sources": [
+    "manifest:fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+    "runs/me-20261103T051024-8e273eee/states/*.json"
+   ]
+  },
+  {
+   "activity": "com.wdiodemoapp.MainActivity",
+   "declared": true,
+   "exported": true,
+   "exported_basis": "explicit",
+   "entry_point": "launcher",
+   "observed": true,
+   "states": [
+    "S0001",
+    "S0002"
+   ],
+   "sources": [
+    "manifest:fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+    "runs/me-20261103T051024-8e273eee/states/*.json"
+   ]
+  }
+ ],
+ "discrepancies": [
+  {
+   "kind": "declared_not_observed",
+   "activity": "com.google.android.gms.common.api.GoogleApiActivity",
+   "exported": false,
+   "entry_point": null,
+   "note": "declared in the manifest, no recorded state names it (not evidence that it is unreachable)"
+  },
+  {
+   "kind": "declared_not_observed",
+   "activity": "com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity",
+   "exported": false,
+   "entry_point": null,
+   "note": "declared in the manifest, no recorded state names it (not evidence that it is unreachable)"
+  }
+ ],
+ "launcher_activities": [
+  "com.wdiodemoapp.MainActivity"
+ ],
+ "first_screen_activity": "com.wdiodemoapp.MainActivity",
+ "limitations": [
+  "every recorded screen belongs to one activity (a single-activity app): activities cannot tell its screens apart"
+ ],
+ "meaning": "Declared means the manifest of the installed APK lists the activity. Observed means a recorded state names it. Reachability was not tested: an activity not observed may still be reachable, and one observed was reached only by this run's actions.",
+ "counts": {
+  "declared_activities": 3,
+  "observed_activities": 1,
+  "declared_and_observed": 1,
+  "discrepancies": 2
+ }
+}

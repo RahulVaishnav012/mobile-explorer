@@ -1,0 +1,120 @@
+{
+ "counts_by_state": {
+  "runtime_only": 3,
+  "static_and_runtime": 2,
+  "static_only": 6
+ },
+ "coverage": {
+  "analysed": 1,
+  "note": "the runtime record does not list the installed APK paths",
+  "state": "unknown"
+ },
+ "created": "2026-11-24T03:10:15-0500",
+ "identity": {
+  "basis": "only the package name is recorded on the runtime side; the build is not identified",
+  "relation": "qualified_package_name_only",
+  "runtime_basis": "package name recorded by a runtime record that carries no build identity"
+ },
+ "interpretation": "static_only means the APK contains it and this runtime evidence does not show it; it does not mean unused. runtime_only means this runtime evidence shows it and the supplied APK files do not contain it; it does not mean absent from the app (other APKs, other apps, system components, run-time construction). A qualified comparison is only as good as its stated basis.",
+ "limitations": [
+  "Static presence is not runtime use: an item found in the APK may be unused, conditional or unreachable, and an item not found may be built at run time, hidden by obfuscation, packed or loaded from elsewhere. `static_only` never means unused; `runtime_only` never means absent from the app.",
+  "A URL string found in the APK is an exact observed string, not an API and not a request that was made; an inferred endpoint pattern is a guess from the shape of a string; host-like and IP-like strings are heuristic candidates (a dotted name or four numbers may not be an address).",
+  "A package prefix that matches the external signature file is a candidate; it becomes `corroborated` only with a second kind of evidence (a version file or a native library), and even then it is evidence, not a verified dependency list.",
+  "Obfuscation and shrinking hide names; reflection, dynamic code loading, strings assembled at run time, encrypted or packed assets and native code are not resolved; native libraries and bundles (Hermes, Flutter) are only string-scanned.",
+  "The manifest analysed is the one in the supplied APK files; components registered at run time are not enumerated; resources are what aapt2 exposes (default configuration for values).",
+  "Only the supplied files are analysed: base-APK analysis is not the whole installed application when splits exist, and the comparison states which installed APK paths had no supplied file."
+ ],
+ "overall_state": "qualified",
+ "package": "me.fixture.netlab",
+ "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+ "qualified": true,
+ "schema": "me.static-comparison/1",
+ "sections": {
+  "activities_vs_exploration": {
+   "basis": "exploration run me-20261123T022618-af278573",
+   "items": [
+    {
+     "item": "me.fixture.netlab.MainActivity",
+     "state": "static_and_runtime"
+    }
+   ],
+   "note": "only the activities this exploration reached; not a coverage claim"
+  },
+  "hosts_vs_runtime_network": {
+   "basis": "network record NW-5dc19e0b",
+   "items": [
+    {
+     "item": "127.0.0.1",
+     "runtime_events": null,
+     "state": "static_only",
+     "static_basis": "exact_url_string"
+    },
+    {
+     "item": "clientservices.googleapis.com",
+     "runtime_events": 1,
+     "state": "runtime_only",
+     "static_basis": null
+    },
+    {
+     "item": "netlab.test",
+     "runtime_events": 2,
+     "state": "static_and_runtime",
+     "static_basis": "exact_url_string"
+    }
+   ],
+   "note": "a runtime host may belong to another app, the system or a component outside the supplied files (the capture proxy is device-wide); a static host may be unused, conditional or built from parts; exact URL strings are not APIs"
+  },
+  "paths_vs_runtime_endpoints": {
+   "basis": "network record NW-5dc19e0b (observed endpoints of the API inventory)",
+   "items": [
+    {
+     "item": "/api/items",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "exact_path_string"
+    },
+    {
+     "item": "/api/items/42",
+     "runtime_methods": [
+      "GET"
+     ],
+     "state": "runtime_only",
+     "static_basis": null
+    },
+    {
+     "item": "/api/items/{}",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "exact_path_string"
+    },
+    {
+     "item": "/api/large",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "exact_path_string"
+    },
+    {
+     "item": "/api/missing",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "exact_path_string"
+    },
+    {
+     "item": "/api/sensitive",
+     "runtime_methods": null,
+     "state": "static_only",
+     "static_basis": "exact_path_string"
+    },
+    {
+     "item": "/chrome-variations/seed",
+     "runtime_methods": [
+      "GET"
+     ],
+     "state": "runtime_only",
+     "static_basis": null
+    }
+   ],
+   "note": "path-level correspondence only: a static path string carries no host or method; a match shows that the path text exists in the APK and was requested at runtime, not that this code made the request"
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "schema": "me.state/2",
+ "id": "S0001",
+ "family": "53621eff9f324132",
+ "fingerprint": "53621eff9f324132",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "53621eff9f324132"
+ },
+ "package": "com.example.app",
+ "activity": ".L0",
+ "depth": 0,
+ "parent": null,
+ "via_action": null,
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/Next",
+   "text": "Next",
+   "label": "Next",
+   "desc": "",
+   "bounds": [
+    100,
+    200,
+    980,
+    320
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "a2707426ad"
+  }
+ ],
+ "captures": [
+  "C0001",
+  "C0007"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "f346e8b721542bf9",
+  "l2": "11329f2695b0639f",
+  "l3": "058dac163348d8ee",
+  "content_outside": "1ae5f24722811611",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.example.app",
+   "activity": ".L0",
+   "window": "unknown",
+   "keyboard": "unknown",
+   "structure": "d6d004d4306c50c2",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "unknown",
+  "marking": "unknown",
+  "confidence": "none",
+  "signals": [],
+  "basis": "window bounds or display size missing",
+  "missing": [
+   "display size"
+  ]
+ },
+ "keyboard": {
+  "state": "unknown",
+  "marking": "unknown",
+  "basis": "no keyboard query is supported",
+  "sources": {}
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0001.png",
+ "hierarchy": "hierarchy/S0001.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 5,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "7a3727b5e4aeb3b1",
+   "label": "Next",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": null,
+   "aid": "A0001",
+   "to": "S0002",
+   "effect": "navigation",
+   "el": {
+    "key": "7a3727b5e4aeb3b1",
+    "class": "android.widget.Button",
+    "resource_id": "id/Next",
+    "text": "Next",
+    "label": "Next",
+    "desc": "",
+    "bounds": [
+     100,
+     200,
+     980,
+     320
+    ]
+   }
+  }
+ ],
+ "discovered": true,
+ "path": []
+}

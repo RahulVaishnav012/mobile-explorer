@@ -1,0 +1,139 @@
+{
+ "schema": "me.api-inventory/1",
+ "endpoints": [
+  {
+   "endpoint": "E001",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "connectivitycheck.gstatic.com",
+   "port": 80,
+   "path_pattern": "/generate_204",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/generate_204"
+   ],
+   "query_param_names": [],
+   "request_count": 6,
+   "response_count": 0,
+   "status_codes": {
+    "none": 6
+   },
+   "failures": 6,
+   "timing_ms": null,
+   "content_types": [],
+   "decryption": {
+    "failed": 6
+   },
+   "attribution": {
+    "unknown": 6
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0006",
+    "N0008",
+    "N0010",
+    "N0012",
+    "N0014",
+    "N0016"
+   ],
+   "evidence_flows": [
+    "F0001",
+    "F0003",
+    "F0005",
+    "F0007",
+    "F0009",
+    "F0011"
+   ]
+  },
+  {
+   "endpoint": "E002",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "play.googleapis.com",
+   "port": 80,
+   "path_pattern": "/generate_204",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/generate_204"
+   ],
+   "query_param_names": [],
+   "request_count": 3,
+   "response_count": 0,
+   "status_codes": {
+    "none": 3
+   },
+   "failures": 3,
+   "timing_ms": null,
+   "content_types": [],
+   "decryption": {
+    "failed": 3
+   },
+   "attribution": {
+    "unknown": 3
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0007",
+    "N0009",
+    "N0011"
+   ],
+   "evidence_flows": [
+    "F0002",
+    "F0004",
+    "F0006"
+   ]
+  },
+  {
+   "endpoint": "E003",
+   "kind": "observed",
+   "method": "GET",
+   "scheme": "http",
+   "host": "www.google.com",
+   "port": 80,
+   "path_pattern": "/gen_204",
+   "normalization": {
+    "applied": false,
+    "reason": "fewer than two distinct values observed in an id-like position, or no id-like segment"
+   },
+   "observed_paths": [
+    "/gen_204"
+   ],
+   "query_param_names": [],
+   "request_count": 3,
+   "response_count": 0,
+   "status_codes": {
+    "none": 3
+   },
+   "failures": 3,
+   "timing_ms": null,
+   "content_types": [],
+   "decryption": {
+    "failed": 3
+   },
+   "attribution": {
+    "unknown": 3
+   },
+   "actions": {},
+   "evidence_events": [
+    "N0013",
+    "N0015",
+    "N0017"
+   ],
+   "evidence_flows": [
+    "F0008",
+    "F0010",
+    "F0012"
+   ]
+  }
+ ],
+ "inferred_endpoints": [],
+ "meaning": "Endpoints observed in captured exchanges (and requests the app logged); not a list of the application's APIs. Counts are of what was seen; encrypted or bypassing traffic is absent. Nothing here is inferred except path normalization, which states its evidence."
+}

@@ -1,0 +1,24 @@
+## stat format (type|size|mode|uid|gid|context|name)
+directory|4096|700|10150|10150|?|.
+directory|4096|2771|10150|20150|?|./cache
+directory|4096|771|10150|10150|?|./shared_prefs
+regular file|1282|660|10150|10150|?|./shared_prefs/b3nac.injuredandroid.encrypted.xml
+directory|4096|771|10150|10150|?|./files
+directory|4096|2771|10150|20150|?|./code_cache
+directory|4096|771|10150|10150|?|./app_sslcache
+directory|4096|771|10150|10150|?|./databases
+## file hashes (hash + name only)
+5de5b011c313ea2a  ./shared_prefs/b3nac.injuredandroid.encrypted.xml
+## chcon / ls -Z / tar version
+chcon: /system/bin/chcon
+u:object_r:app_data_file:s0:c150,c256,c512,c768 /data/data/b3nac.injuredandroid
+toybox 0.8.0-android
+tar: Needs -txc (see "tar --help")
+## symlink /data/data -> ?
+drwxrwx--x 187 system system 8192 2026-10-13 16:24 /data/data
+## test: tar stream of data dir to stdout is binary-safe via adb exec-out (size + gz-free header only)
+bash: line 7: xxd: command not found
+## adb version / shell v2
+Android Debug Bridge version 1.0.41
+Version 37.0.0-14910828
+ok

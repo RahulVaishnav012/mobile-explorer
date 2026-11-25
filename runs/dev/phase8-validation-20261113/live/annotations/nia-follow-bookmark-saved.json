@@ -1,0 +1,6 @@
+{"expect_texts": ["Saved", "Unbookmark"],
+ "expect_absent": ["No saved updates"],
+ "auth_state_before": {"state": "unknown", "evidence_texts": []},
+ "auth_state_after": {"state": "unknown", "evidence_texts": []},
+ "preconditions": ["Compose topic page open (reached from the Interests list in run me-20261116T022123-dd953aa0)", "Compose not followed (toggle reads NOT FOLLOWING)", "the topic's one news item not saved (control reads Bookmark)", "pre-existing: topic UI already followed before these sessions (first observed in run me-20261116T021722-162bdd51, view V0002); Headlines and Compose not followed; Saved empty"],
+ "notes": "no account involved. Separate sessions are NOT merged: topic-page navigation is run ...T022123-dd953aa0 (A0001); follow, bookmark and Saved verification is this run (A0001-A0003); the undo is in run ...T022519-cee087bc (records nia-undo-*)."}

@@ -1,0 +1,46 @@
+{
+ "schema": "me.permissions/1",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5554",
+ "collected_at": "2026-11-13T04:53:25-0500",
+ "sources": {
+  "runtime_state": "device:dumpsys package",
+  "protection": "device:pm list permissions -d -g",
+  "appops": "device:cmd appops get",
+  "declared": null,
+  "notifications": "device:dumpsys notification"
+ },
+ "limitations": [
+  "no app-ops were reported (none recorded for the app, or the command failed): last access times are missing",
+  "no platform inventory was given: which permissions the manifest declares is not recorded"
+ ],
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the permission inventory is complete.",
+  "Granted and denied are the device's recorded state at collection time. \"No decision recorded\" is inferred from the flags: it does not prove that a prompt was never shown.",
+  "A permission group, category or appop is the device's own classification or a keyword map; a category says nothing about which screens use the permission.",
+  "App-op output that is empty, or has no record for a permission, is not evidence that the permission was never used: the device lists only the operations it has recorded for the app.",
+  "Nothing here proves how the app behaves with or without a permission; that needs the observed states of an exploration or the behavior snapshots of a matrix run."
+ ],
+ "target_sdk": 29,
+ "android_sdk": 29,
+ "permissions": [],
+ "summary": {
+  "total": 0,
+  "by_state": {},
+  "dangerous": 0,
+  "relevant_access": {
+   "camera": [],
+   "microphone": [],
+   "location": [],
+   "media_storage": [],
+   "notifications": []
+  }
+ },
+ "notifications": {
+  "active_records": 0,
+  "ids": [],
+  "notes": [
+   "notification permission: not applicable on this Android release (it exists from Android 13 / API 33); notifications are enabled unless the user turned them off"
+  ]
+ }
+}

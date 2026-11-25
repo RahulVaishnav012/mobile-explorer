@@ -1,0 +1,6 @@
+BEFORE the probe: files match backup-1: True | differences: 0 | keystore: none_observed 0
+AFTER  the probe: files match backup-1: False | differences: 1 | keystore: present 1
+   difference: shared_prefs/b3nac.injuredandroid.encrypted.xml sha256 expected 5de5b011c313ea2a… observed 87661ed3d1331c56…
+app after stop: pids [] | fg com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+file_restoration (current vs backup-1): {'status': 'failed', 'basis': 'inventory comparison against the verified backup', 'differences': 1}
+application_state_restoration: unverified

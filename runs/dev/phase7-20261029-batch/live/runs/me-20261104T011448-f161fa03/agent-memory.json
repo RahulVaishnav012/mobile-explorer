@@ -1,0 +1,64 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261104T011448-f161fa03",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-11-04T01:18:18-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 5,
+ "decisions": 4,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView||0": [
+   0,
+   0
+  ],
+  "S0002|android.widget.ScrollView||0": null,
+  "S0003|android.widget.ScrollView||0": null
+ },
+ "stop": {
+  "reason": "navigation-only inspection of the Permissions screen done: Home, menu and Permissions read; nothing operated; stopping",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "at": "2026-11-04T01:18:18-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "navigation-only inspection of the Permissions screen done: Home, menu and Permissions read; nothing operated; stopping",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "input_policy": {
+   "enabled": true,
+   "target": "com.wdiodemoapp",
+   "rules": [
+    {
+     "id": "forms-type-something",
+     "resource_id": "RNE__Input__text-input",
+     "label": "type something",
+     "value": "ME-test-1",
+     "note": "Forms screen 'Input field': a local demonstration field whose echo ('You have typed:') is rendered by the app itself; no submit control is involved"
+    }
+   ]
+  }
+ },
+ "policy": {
+  "file": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/policy-permissions-nav.json",
+  "target": "com.wdiodemoapp",
+  "deny_pattern": "button-|side-menu-star|\\bstar\\b|webview|\\bdata\\b|dropdown|select an item|renew|\\bswitch\\b",
+  "dialog_actions": null
+ }
+}

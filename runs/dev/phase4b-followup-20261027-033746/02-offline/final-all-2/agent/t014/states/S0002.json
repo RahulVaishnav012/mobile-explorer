@@ -1,0 +1,215 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "8dfcd727ccd451a4",
+ "fingerprint": "8dfcd727ccd451a4",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "8dfcd727ccd451a4"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/sheet_close",
+   "text": "Close sheet",
+   "label": "Close sheet",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c2e2d88760"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "id/sheet_account",
+   "text": "Close account",
+   "label": "Close account",
+   "desc": "",
+   "bounds": [
+    100,
+    380,
+    980,
+    500
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "4f2f2218c2"
+  }
+ ],
+ "captures": [
+  "C0002"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "bf7c64751f5f71e5",
+  "l2": "ae69dc83f790785e",
+  "l3": "1c7152474175a7d0",
+  "content_outside": "45ad99c788973e2c",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "bottom_sheet",
+   "keyboard": "hidden",
+   "structure": "8f15b9d5a04063dd",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "bottom_sheet",
+  "marking": "inferred",
+  "confidence": "weak",
+  "signals": [
+   "partial_window_anchored_at_bottom",
+   "no explicit sheet id"
+  ],
+  "bounds": [
+   0,
+   1500,
+   1080,
+   2160
+  ],
+  "basis": "partial-size sole window: partial_window_anchored_at_bottom, no explicit sheet id"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 1,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": {
+  "supported": false,
+  "reason": "no clearly understood, non-consequential action is offered",
+  "texts": [
+   "Fixture bottom sheet"
+  ]
+ },
+ "status": "blocked_dialog",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "54c2d1585c46f96c",
+   "label": "Close sheet",
+   "ref": null,
+   "status": "blocked",
+   "attempts": 0,
+   "outcome": "skipped_dialog_unsupported",
+   "reason": "unsupported or ambiguous dialog: no clearly understood, non-consequential action is offered",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "54c2d1585c46f96c",
+    "class": "android.widget.Button",
+    "resource_id": "id/sheet_close",
+    "text": "Close sheet",
+    "label": "Close sheet",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   },
+   "base": "54c2d1585c46f96c",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "df5a3243b4841103",
+   "label": "Close account",
+   "ref": null,
+   "status": "blocked",
+   "attempts": 0,
+   "outcome": "skipped_dialog_unsupported",
+   "reason": "unsupported or ambiguous dialog: no clearly understood, non-consequential action is offered",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "df5a3243b4841103",
+    "class": "android.widget.Button",
+    "resource_id": "id/sheet_account",
+    "text": "Close account",
+    "label": "Close account",
+    "desc": "",
+    "bounds": [
+     100,
+     380,
+     980,
+     500
+    ]
+   },
+   "base": "df5a3243b4841103",
+   "abs": null,
+   "seen": 1
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "ref": null,
+   "to_family": "8dfcd727ccd451a4",
+   "from_state": "S0001",
+   "from_family": "2ce7966ccdcd91c2"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+2026-10-21T08:50:34-04:00 stage A0-compare-baseline: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-21T08:50:38-04:00 stage A0-compare-baseline rc=0
+2026-10-21T08:50:58-04:00 stage A1-scroll-history: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact|clear|dark --step capture --step scroll-down:2 --step capture --step scroll-down:3 --step scroll-up:end --step capture --step scroll-down:end --step scroll-up:end --step capture
+2026-10-21T08:51:56-04:00 stage A1-scroll-history rc=0
+2026-10-21T08:52:10-04:00 stage A1b-scroll-history: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact|clear|dark --step back --step capture --step scroll-down:2 --step capture --step scroll-down:3 --step scroll-up:end --step capture --step scroll-down:end --step scroll-up:end --step capture
+2026-10-21T08:55:00-04:00 stage A1b-scroll-history rc=0
+2026-10-21T08:56:51-04:00 stage A2-keyboard-two-sources: me.py observe --package b3nac.injuredandroid --authorized --allow-focus --deny-pattern contact|clear|dark|submit --step capture --step tap:FLAG ONE - LOGIN --step capture --step focus:Enter flag --step capture --step back --step capture --step back --step capture
+2026-10-21T08:57:59-04:00 stage A2-keyboard-two-sources rc=0
+2026-10-21T08:58:01-04:00 stage A3-menu-overlay: me.py observe --package b3nac.injuredandroid --authorized --deny-pattern contact|clear|dark --step capture --step tap:More options --step capture --step back --step capture
+2026-10-21T08:58:52-04:00 stage A3-menu-overlay rc=0
+2026-10-21T08:59:04-04:00 stage A9-compare-after: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-21T08:59:07-04:00 stage A9-compare-after rc=0
+2026-10-22T01:40:12-04:00 stage Z-compare-final: me.py status --package b3nac.injuredandroid --backup /home/kali/.me-runs/me-20261021T040858-b63019ab/lifecycle/backup/20261021T040902-backup/backup.json
+2026-10-22T01:40:16-04:00 stage Z-compare-final rc=0

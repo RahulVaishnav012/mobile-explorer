@@ -1,0 +1,186 @@
+[
+ {
+  "test": "T1 control: stdout/stderr/exit statuses",
+  "passed": true,
+  "statuses": [
+   "ok",
+   "nonzero_exit",
+   "nonzero_exit",
+   "nonzero_exit"
+  ],
+  "exit_codes": [
+   0,
+   7,
+   127,
+   255
+  ],
+  "elapsed": [
+   0.265,
+   0.227
+  ],
+  "seconds": 1.7
+ },
+ {
+  "test": "T2 timeout kills remote tree (incl. setsid escapee)",
+  "passed": true,
+  "status": "timeout",
+  "elapsed_s": 5.018,
+  "exit_code": 143,
+  "reap": "reap run=me-20261013T082930-f7d8076c found=7 survivors=0",
+  "remaining_markers": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "includes_setsid_escapee": true,
+  "decoy_alive": true,
+  "lock_free": true,
+  "partial_stdout": [
+   "START",
+   "SPAWNED",
+   "START",
+   "SPAWNED"
+  ],
+  "seconds": 10.6
+ },
+ {
+  "test": "T3 control after timeout",
+  "passed": true,
+  "plain": "ok",
+  "with_lock": "ok",
+  "seconds": 2.0
+ },
+ {
+  "test": "T4 cancellation SIGTERM/SIGINT",
+  "passed": true,
+  "sigterm": {
+   "signal": "SIGTERM",
+   "exit": 130,
+   "status": "cancelled",
+   "cancel_to_exit_s": 2.0,
+   "run_id": "me-20261013T082943-5d365fa0"
+  },
+  "sigint": {
+   "signal": "SIGINT",
+   "exit": 130,
+   "status": "cancelled",
+   "cancel_to_exit_s": 1.7,
+   "run_id": "me-20261013T082948-fcbe7927"
+  },
+  "seconds": 9.3
+ },
+ {
+  "test": "T5 SSH disconnect",
+  "passed": true,
+  "status": "ssh_disconnect",
+  "exit": 2,
+  "reap": "reap run=me-20261013T082952-acab26c5 found=4 survivors=0",
+  "elapsed": 1.592,
+  "seconds": 4.0
+ },
+ {
+  "test": "T6 runner SIGKILL: dead-man + lease",
+  "passed": true,
+  "runner_killed_at_s": 1.1,
+  "remote_alive_after_runner_kill": true,
+  "remote_gone_at_s": 12.9,
+  "expected_deadman_s": 11,
+  "lock_busy_while_leased": true,
+  "lock_taken_over_at_s": 16.9,
+  "lease_s": 16,
+  "got": "ACQUIRED_AFTER_STALE",
+  "seconds": 18.0
+ },
+ {
+  "test": "T7 exclusive device lock",
+  "passed": true,
+  "refused": {
+   "maestro": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.0
+   },
+   "mobile_mcp": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 0.9
+   },
+   "appium": {
+    "status": "device_busy",
+    "exit": 75,
+    "seconds": 1.0
+   }
+  },
+  "refused_command_never_ran": true,
+  "acquired_after_release": true,
+  "seconds": 7.4
+ },
+ {
+  "test": "T8 owned daemon/forward/tunnel cleanup only",
+  "passed": true,
+  "own_forward_removed": true,
+  "decoy_forward_remains": true,
+  "daemon_gone": true,
+  "tunnel_closed": true,
+  "events": [
+   "tunnel_closed",
+   "forward_removed",
+   "reap",
+   "lock_release"
+  ],
+  "seconds": 6.8
+ },
+ {
+  "test": "T10 input validation",
+  "passed": true,
+  "rejected": 9,
+  "seconds": 0.2
+ },
+ {
+  "test": "T9a engine failure (Appium bad device)",
+  "passed": true,
+  "engine_error": "appium HTTP 500: {\"value\":{\"error\":\"unknown error\",\"message\":\"Device emulator-9999 was not in the list of connected devices\",\"stacktrace\":\"UnknownError: Device ",
+  "leftovers": {
+   "owned": 0,
+   "listening": "0",
+   "lock": "FREE"
+  },
+  "seconds": 6.0
+ },
+ {
+  "test": "T9b Appium crash mid-session",
+  "passed": true,
+  "engine_error": "appium unreachable: [Errno 104] Connection reset by peer",
+  "leftovers": {
+   "owned": 0,
+   "listening": "0",
+   "lock": "FREE"
+  },
+  "seconds": 9.0
+ },
+ {
+  "test": "T9c Appium reconnect after failures",
+  "passed": true,
+  "page_source_chars": 16713,
+  "png_bytes": 102588,
+  "leftovers": {
+   "owned": 0,
+   "listening": "0",
+   "lock": "FREE"
+  },
+  "run_id": "me-20261013T083044-252d8cef",
+  "seconds": 12.7
+ },
+ {
+  "test": "T11 final control + protected resources unchanged",
+  "passed": false,
+  "failure": "assertion: {'forwards': ('forwards=1', 'forwards=2')}",
+  "seconds": 0.7
+ },
+ {
+  "test": "decoy",
+  "decoy_survived_all_tests": true,
+  "decoy_removed": true
+ }
+]

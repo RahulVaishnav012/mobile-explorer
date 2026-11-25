@@ -1,0 +1,541 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0002",
+ "ts": "2026-11-18T07:46:31-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "com.android.chrome",
+ "activity": "com.google.android.apps.chrome.Main",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "com.android.chrome:id/primary_tasks_surface_view",
+    "bounds": [
+     0,
+     136,
+     1080,
+     2337
+    ]
+   },
+   {
+    "id": 1,
+    "class": "android.widget.HorizontalScrollView",
+    "resource_id": "",
+    "bounds": [
+     0,
+     517,
+     1080,
+     720
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 23,
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "com.android.chrome:id/primary_tasks_surface_view",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    0,
+    136,
+    1080,
+    2337
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "999d67d383"
+  },
+  {
+   "class": "android.widget.RelativeLayout",
+   "resource_id": "com.android.chrome:id/tab_switcher_toolbar",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    0,
+    136,
+    1080,
+    283
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "1116d91588"
+  },
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "com.android.chrome:id/start_tab_switcher_button",
+   "text": "",
+   "desc": "Switch or close tabs",
+   "bounds": [
+    828,
+    136,
+    954,
+    283
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "0e8af9ad7a"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "com.android.chrome:id/menu_button_wrapper",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    954,
+    136,
+    1080,
+    283
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "68d8be27ae"
+  },
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "com.android.chrome:id/menu_button",
+   "text": "",
+   "desc": "More options",
+   "bounds": [
+    954,
+    136,
+    1080,
+    283
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e5e4647f0b"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "com.android.chrome:id/search_box_text",
+   "text": "Search or type web address",
+   "desc": "",
+   "bounds": [
+    74,
+    346,
+    842,
+    472
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable",
+    "editable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "38f38435d0"
+  },
+  {
+   "class": "android.widget.ImageView",
+   "resource_id": "com.android.chrome:id/voice_search_button",
+   "text": "",
+   "desc": "Start voice search",
+   "bounds": [
+    874,
+    382,
+    927,
+    435
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "bd0f3daeab"
+  },
+  {
+   "class": "android.widget.ImageView",
+   "resource_id": "com.android.chrome:id/lens_camera_button",
+   "text": "",
+   "desc": "Search with your camera using Google Lens",
+   "bounds": [
+    969,
+    382,
+    1022,
+    435
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "c8cb49550e"
+  },
+  {
+   "class": "android.widget.HorizontalScrollView",
+   "resource_id": "",
+   "text": "",
+   "desc": "",
+   "bounds": [
+    0,
+    517,
+    1080,
+    720
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "fd1b815503"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "Navigate: Facebook: m.facebook.com",
+   "bounds": [
+    32,
+    517,
+    242,
+    720
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "284a97204a"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "Navigate: YouTube: m.youtube.com",
+   "bounds": [
+    267,
+    517,
+    477,
+    720
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "5e8cfe58bc"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "Navigate: Amazon.com: www.amazon.com",
+   "bounds": [
+    502,
+    517,
+    712,
+    720
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "67e0ad8a3a"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "Navigate: Wikipedia: en.m.wikipedia.org",
+   "bounds": [
+    737,
+    517,
+    947,
+    720
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "b8acf16615"
+  },
+  {
+   "class": "android.widget.FrameLayout",
+   "resource_id": "",
+   "text": "",
+   "desc": "Navigate: ESPN.com: www.espn.com",
+   "bounds": [
+    972,
+    517,
+    1080,
+    720
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "7b90a8fd3b"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.android.chrome:id/tile_view_title",
+   "text": "Facebook",
+   "desc": "",
+   "bounds": [
+    43,
+    677,
+    231,
+    720
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "3bda11bcda"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.android.chrome:id/tile_view_title",
+   "text": "YouTube",
+   "desc": "",
+   "bounds": [
+    278,
+    677,
+    466,
+    720
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "df606228f4"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.android.chrome:id/tile_view_title",
+   "text": "Amazon.com",
+   "desc": "",
+   "bounds": [
+    513,
+    677,
+    701,
+    720
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "dfd1087e6c"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.android.chrome:id/tile_view_title",
+   "text": "Wikipedia",
+   "desc": "",
+   "bounds": [
+    748,
+    677,
+    936,
+    720
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "9910be98a6"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.android.chrome:id/tile_view_title",
+   "text": "ESPN.com",
+   "desc": "",
+   "bounds": [
+    983,
+    677,
+    1080,
+    720
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 1,
+   "key": "53bc2c6aa4"
+  },
+  {
+   "class": "android.widget.ImageButton",
+   "resource_id": "com.android.chrome:id/header_menu",
+   "text": "",
+   "desc": "Options for Discover",
+   "bounds": [
+    985,
+    783,
+    1038,
+    909
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "d61ce2d76e"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "com.android.chrome:id/header_title",
+   "text": "Discover",
+   "desc": "",
+   "bounds": [
+    42,
+    822,
+    194,
+    869
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "55f927bc6e"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Can't refresh Discover",
+   "desc": "",
+   "bounds": [
+    84,
+    951,
+    996,
+    1029
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "d4f6a9593f"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Check back later for new stories",
+   "desc": "",
+   "bounds": [
+    84,
+    1029,
+    996,
+    1080
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "a4fc3c216c"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "db5167f24a0b3e42",
+  "l2": "2810029d79964cd7",
+  "l3": "1eed3068820d9fb9",
+  "content_outside": "53a1c8e9834b5100",
+  "viewport": "7ba7f9d2aabd00cb",
+  "order": "e37826431900f569",
+  "parts": {
+   "package": "com.android.chrome",
+   "activity": "com.google.android.apps.chrome.Main",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "027bfe3289db306f",
+   "containers": 2,
+   "viewport_items": 18
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0002.png",
+   "sha256": "51ae589129efdc0ec4fdfe3bc0db748be22d3fe533a714f01671acd5abc981df",
+   "bytes": 96685
+  },
+  "hierarchy": {
+   "path": "captures/C0002.xml",
+   "sha256": "d40a1c3b566e35e5a157dac929a3989bab8618806a183b6c97e3dcdbf698b886",
+   "bytes": 47834
+  }
+ },
+ "note": "look"
+}

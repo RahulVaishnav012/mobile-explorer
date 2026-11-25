@@ -1,0 +1,42 @@
+{
+ "mode": "proxy",
+ "capture_host": "execution",
+ "proxy": {
+  "confdir": "$HOME/me-engines/mitmproxy-conf",
+  "mitmdump": "$HOME/me-engines/mitmproxy/bin/mitmdump",
+  "device_endpoint": "10.0.2.2:18080",
+  "port": 18080,
+  "ssl_verify_upstream_trusted_ca": "$HOME/me-engines/netlab-server/server-cert.pem",
+  "map_remote": [
+   "|^http://10\\.0\\.2\\.2:18081/|http://127.0.0.1:18081/",
+   "|^https://10\\.0\\.2\\.2:18443/|https://127.0.0.1:18443/"
+  ]
+ },
+ "https": {
+  "provisioning": "system",
+  "mode": "auto"
+ },
+ "bodies": {
+  "enabled": true,
+  "max_encoded_bytes": 262144,
+  "max_decoded_bytes": 262144,
+  "aggregate_bytes": 16777216
+ },
+ "raw": {
+  "retain": false
+ },
+ "drop_hosts": [
+  "(^|\\.)1rivet\\.com$",
+  "(^|\\.)forge-d\\.com$"
+ ],
+ "preauthorized": {
+  "proxy_change": {
+   "serial": "emulator-5556",
+   "endpoint": "10.0.2.2:18080"
+  }
+ },
+ "allowed_upstream": [
+  "^127\\.0\\.0\\.1$"
+ ],
+ "poll_seconds": 5
+}

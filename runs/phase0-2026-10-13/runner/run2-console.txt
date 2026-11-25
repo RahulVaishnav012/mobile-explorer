@@ -1,0 +1,16 @@
+serial: emulator-5554 decoy pid 531109
+PASS T1 control: stdout/stderr/exit statuses 
+PASS T2 timeout kills remote tree (incl. setsid escapee) 
+PASS T3 control after timeout 
+PASS T4 cancellation SIGTERM/SIGINT 
+PASS T5 SSH disconnect 
+PASS T6 runner SIGKILL: dead-man + lease 
+PASS T7 exclusive device lock 
+PASS T8 owned daemon/forward/tunnel cleanup only 
+PASS T10 input validation 
+PASS T9a engine failure (Appium bad device) 
+PASS T9b Appium crash mid-session 
+PASS T9c Appium reconnect after failures 
+PASS T11 final control + protected resources unchanged 
+
+SUMMARY: 13 passed, 0 failed

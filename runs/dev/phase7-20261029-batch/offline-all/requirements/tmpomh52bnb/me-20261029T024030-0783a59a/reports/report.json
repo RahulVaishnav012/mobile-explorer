@@ -1,0 +1,127 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-10-29T02:40:30-0400",
+ "run_id": "me-20261029T024030-0783a59a",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/offline-all/requirements/tmpomh52bnb/me-20261029T024030-0783a59a",
+ "is_exploration": true,
+ "kind": "exploration",
+ "mode": "runtime-led depth-first search",
+ "engine": "simulated",
+ "status": "completed",
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "result_class": "complete_no_unresolved",
+ "completeness": "graph_exhausted",
+ "application": {
+  "package": "com.sim.app",
+  "launch_activity": null,
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": null,
+  "android_release": null,
+  "sdk_level": null,
+  "model": null,
+  "abi": null,
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-10-29T02:40:30-0400",
+  "finished_at": "2026-10-29T02:40:30-0400",
+  "duration_s": 0
+ },
+ "numbers": {
+  "states_discovered": 2,
+  "transitions_attempted": 3,
+  "transitions_completed": 3,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 3,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {
+  "skipped_input": 2,
+  "skipped_risky": 1,
+  "input_done": 1,
+  "new_state": 1,
+  "known_state": 1
+ },
+ "skipped_by_outcome": {
+  "skipped_input": 2,
+  "skipped_risky": 1
+ },
+ "recovery": {
+  "restores": 2,
+  "back_presses": 1,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0,
+  "direct": 1
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "graph_exhausted"
+  },
+  "unresolved": [],
+  "open_frontier": 0,
+  "open_frontier_by_status": {},
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": true
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".Home",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Type something",
+    "Password",
+    "Nickname",
+    "Submit",
+    "About"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0005",
+   "activity": ".About",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": []
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "run.log": 189
+ },
+ "limitations": [
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": null,
+ "unreadable_evidence": [],
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

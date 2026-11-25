@@ -1,0 +1,125 @@
+{
+ "schema": "me.https-capability/1",
+ "stage": "end",
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk": "34",
+  "model": "sdk_gphone64_x86_64",
+  "kind": "emulator",
+  "android_user": "0"
+ },
+ "proxy_ca": {
+  "subject": "CN=mitmproxy, O=mitmproxy",
+  "sha256": "6306a076558c25c720562fdb89606344f75552aaf2e31096885245687319665c",
+  "not_after": "Nov 13 12:49:33 2036 GMT",
+  "state": "available",
+  "public_cert_present": true,
+  "private_key_present": true,
+  "origin": "$HOME/me-engines/mitmproxy-conf/mitmproxy-ca-cert.pem"
+ },
+ "capture_tool": {
+  "state": "available",
+  "path": "/home/kali/me-engines/mitmproxy/bin/mitmdump",
+  "version": "Mitmproxy: 12.2.3 Python:    3.13.12 "
+ },
+ "device_proxy": {
+  "requested_endpoint": "127.0.0.1:18090",
+  "journal": "restored",
+  "device_to_proxy": {
+   "state": "verified",
+   "basis": "device-side TCP connect to 127.0.0.1:18090: rc=0"
+  },
+  "route": {
+   "mode": "adb_reverse",
+   "created": [
+    [
+     18090,
+     18090
+    ]
+   ],
+   "resolved": {
+    "18090": 18090
+   },
+   "status": "applied",
+   "device_endpoint": "127.0.0.1:18090"
+  },
+  "route_journal": "restored"
+ },
+ "device_ca": {
+  "state": "installed_verified",
+  "basis": "a file with this CA's name exists and its SHA-256 fingerprint matches; this shows installation, not that any app trusts it"
+ },
+ "device_system_ca": {
+  "state": "applied_verified",
+  "namespaces": [
+   {
+    "pid": 410,
+    "certificates": 135,
+    "ca_present": true,
+    "me_mounts": 0
+   }
+  ],
+  "originals_missing_in_init": [],
+  "ca_visible_in_init_namespace": true,
+  "permissions": "-rw-r--r-- 1 0 0 u:object_r:system_security_cacerts_file:s0  825 2026-11-23 14:50 /apex/com.android.conscrypt/cacerts/c8750f0d.0",
+  "lifetime": "temporary: tmpfs and bind mounts inside the mount namespaces of the zygotes and the named apps; lost when the emulator reboots or the mounts are removed; apps already running when it is applied keep the old view until they restart; reapply after every reboot with `network ca-system apply`",
+  "effective_trust_observed": "not_observed (file and mount evidence only; observe it from an app process)",
+  "raw_excerpt": "@@before\n134\n@@now_init\n135\nca_in_init=1\nns pid=410 name=main certs=135 ca_present=1 me_mounts=0\n@@orig_all_present\n@@perm\n-rw-r--r-- 1 0 0 u:object_r:system_security_cacerts_file:s0  825 2026-11-23 14:50 /apex/com.android.conscrypt/cacerts/c8750f0d.0\n"
+ },
+ "root": {
+  "state": "ok",
+  "form": "su -c",
+  "uid": 0,
+  "detail": "uid=0 verified through `su -c id`"
+ },
+ "provisioning_method": "system",
+ "trust_evidence_kept_apart": [
+  "certificate file and mount evidence (device_ca / device_system_ca)",
+  "effective trust observed from an app process (a decrypted exchange from that app)",
+  "controlled HTTPS capture success (fixture)",
+  "target application capture success (target_app_https)"
+ ],
+ "controlled_https_test": {
+  "state": "not_run",
+  "note": "a fixture or browser success shows the device and that client trust the CA; it never marks the target app as trusting it"
+ },
+ "target_trust_assessment": {
+  "system_ca_trust": "trusted",
+  "user_ca_trust": "not_trusted",
+  "basis": [
+   "no network security config declared: platform default for target SDK 36 (user CAs are not trusted by default); inferred, code-level trust settings are not visible"
+  ],
+  "config_declared": false,
+  "pinning_declared": null,
+  "evidence_kind": "platform_default"
+ },
+ "plan": {
+  "requested": "proxy",
+  "active_mode": "proxy",
+  "https_mode": "intercept",
+  "setup_required": [],
+  "reasons": []
+ },
+ "provisioning": {
+  "decision": "unknown",
+  "note": "remembered information is a cache; it is re-checked on every run"
+ },
+ "target_app_https": {
+  "state": "no_target_traffic_observed",
+  "decrypted_exchanges": 0,
+  "verified_as_target": 0,
+  "declared_by_request": 0,
+  "tls_failures_for_hosts_the_app_logged": 0,
+  "unattributed_tls_failures": {
+   "count": 0,
+   "hosts": [],
+   "meaning": "a device-wide proxy also carries other processes (system services outside the patched namespaces do not trust the CA); nothing ties these failures to the target"
+  }
+ },
+ "possible_pinning_or_custom_trust": [],
+ "possible_proxy_bypass": {
+  "direct_public_connections_seen": [],
+  "basis": "none seen by the passive observer (which cannot see short connections)"
+ }
+}

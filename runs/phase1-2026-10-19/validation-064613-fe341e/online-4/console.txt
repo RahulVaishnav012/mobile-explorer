@@ -1,0 +1,12 @@
+PASS O0 preflight: device ready, target installed, no locks/forwards/automation, no fixed-name collisions 
+PASS O1 doctor against the real host 
+PASS O2/O3 devices, select (auto, explicit, missing) 
+PASS O4 default (uncapped) exploration of the authorized app with the test-only filter 
+PASS O5 explicit operator cap still works 
+PASS O6 package not installed: refused, nothing left behind 
+PASS O7 device busy: refused without touching the lock holder 
+PASS O8 SIGTERM after real evidence exists: exit 130, partial results, full cleanup 
+PASS O10 configured Appium daemon lifetime reaches the live wrapper; lock/lease unaffected (controlled) 
+FAIL O9 specific before/after state comparison assertion: app preferences changed: {'verdict': 'verified_changed', 'before': 'ok_no_files', 'after': 'ok_hashes', 'detail': 'inspection result differs'}
+
+SUMMARY: 9 passed, 1 failed (evidence: runs/phase1-2026-10-19/validation-064613-fe341e/online-4/out)

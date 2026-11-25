@@ -1,0 +1,44 @@
+{
+ "requested_mode": "proxy",
+ "active_mode": "proxy",
+ "https_mode": "intercept",
+ "passive_fallback": null,
+ "degraded": null,
+ "proxy_start": {
+  "pid": 74991,
+  "ready": true,
+  "https_mode": "intercept",
+  "owned_pids": [
+   74992
+  ]
+ },
+ "route": {
+  "mode": "adb_reverse",
+  "created": [
+   [
+    18090,
+    18090
+   ]
+  ],
+  "resolved": {
+   "18090": 18090
+  },
+  "status": "applied",
+  "device_endpoint": "127.0.0.1:18090"
+ },
+ "proxy_apply": {
+  "status": "applied",
+  "endpoint": "127.0.0.1:18090"
+ },
+ "proxy_applied_at": 1795073927.268,
+ "device_to_proxy": {
+  "state": "verified",
+  "basis": "device-side TCP connect to 127.0.0.1:18090: rc=0"
+ },
+ "passive_start": {
+  "pid": 76002
+ },
+ "begun_at": 1795073932.62,
+ "setup_required": [],
+ "notices_once_per_run": []
+}

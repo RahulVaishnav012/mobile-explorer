@@ -1,0 +1,148 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.android.tools.build",
+    "module": "manifest-merger",
+    "version": "30.0.0-beta02",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "manifest-merger-30.0.0-beta02.jar",
+          "url": "manifest-merger-30.0.0-beta02.jar",
+          "size": 206458,
+          "sha512": "1f7f5d7b020b21a9ed9c73e85e925ccdda520f5aa1bcaf369979a9f0ed230d4de051ef76f09ef5c4f089245a22c49473043519d87dd25d03cb9c78ffff4fea88",
+          "sha256": "2f900f31f032f2753507b1f936d1ad3440321982755598b156ecf4c0b582aa46",
+          "sha1": "051957076759e07fad7012985bc2fbbf53b65d27",
+          "md5": "f33f86472c58723aec0ea13a5e972004"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.localToProject": "public",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "com.android.tools",
+          "module": "common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools",
+          "module": "sdklib",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.android.tools",
+          "module": "sdk-common",
+          "version": {
+            "requires": "30.0.0-beta02"
+          }
+        },
+        {
+          "group": "com.google.code.gson",
+          "module": "gson",
+          "version": {
+            "requires": "2.8.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk8",
+          "version": {
+            "requires": "1.4.32"
+          }
+        },
+        {
+          "group": "net.sf.kxml",
+          "module": "kxml2",
+          "version": {
+            "requires": "2.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "manifest-merger-30.0.0-beta02.jar",
+          "url": "manifest-merger-30.0.0-beta02.jar",
+          "size": 206458,
+          "sha512": "1f7f5d7b020b21a9ed9c73e85e925ccdda520f5aa1bcaf369979a9f0ed230d4de051ef76f09ef5c4f089245a22c49473043519d87dd25d03cb9c78ffff4fea88",
+          "sha256": "2f900f31f032f2753507b1f936d1ad3440321982755598b156ecf4c0b582aa46",
+          "sha1": "051957076759e07fad7012985bc2fbbf53b65d27",
+          "md5": "f33f86472c58723aec0ea13a5e972004"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "manifest-merger-30.0.0-beta02-javadoc.jar",
+          "url": "manifest-merger-30.0.0-beta02-javadoc.jar",
+          "size": 579836,
+          "sha512": "87431ae1a87e6871e4f34bbf21d0ed98dceb48e97f2df26723acdb4c1c0262a932366518c2de22212b7d152bb68c702f69984f45da183565d01fd024f4af9a65",
+          "sha256": "bd9b6f4003edb6de70f699bd7a44bb723ffa5cf2adca572d42f0e71c1abc3e51",
+          "sha1": "54314dfbfd84ef606b9346a75911ae9aa5ffb1da",
+          "md5": "5438b37e2df4edecae7c595c2232b2ac"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "manifest-merger-30.0.0-beta02-sources.jar",
+          "url": "manifest-merger-30.0.0-beta02-sources.jar",
+          "size": 207971,
+          "sha512": "c4b39c991702b6cf4be26979a6bdb3f9172845588c42e7a3db5a5f4df2b2d472408daf3f47380bd9979aca3cac2cf7e232482dd4627ea03779b5333a91699f83",
+          "sha256": "37ac92902eea128f4c4438bd4d690b06c50c499bf3dae330d5186287ad562bf8",
+          "sha1": "3c8dd573912d38780d771546bdad9ab4a32c8fcc",
+          "md5": "de639e6462768f83b47587929d19e1f0"
+        }
+      ]
+    }
+  ]
+}

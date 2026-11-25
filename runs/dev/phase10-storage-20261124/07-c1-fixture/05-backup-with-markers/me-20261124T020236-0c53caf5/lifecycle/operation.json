@@ -1,0 +1,255 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "backup",
+ "package": "me.fixture.statelab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10195,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[4e03bf6c]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "manifest": "/home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup/backup.json",
+  "dir": "/home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup",
+  "tar": "/home/kali/.me-runs/me-20261124T020236-0c53caf5/lifecycle/backup/20261124T020246-backup/me.fixture.statelab.tar",
+  "tar_sha256": "7e9841377547a90d4bc0105614308b1b9cca5033991b519392a48a8c58e5ee15",
+  "tar_bytes": 30208,
+  "members": 8,
+  "regular_files": 3,
+  "inventory_digest": "aada6004cf30fae877d75459c354a52ed3a7a7a2c9da53568be4e34c521c55dd",
+  "entries": [
+   ".",
+   "cache",
+   "cache/oat_primary",
+   "cache/oat_primary/x86_64",
+   "cache/oat_primary/x86_64/base.art",
+   "code_cache",
+   "me-c1-ae7d56b3.db",
+   "me-c1-ae7d56b3.txt"
+  ]
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~y8nlSKkRdsYO1_CWn73TMA==/me.fixture.statelab-ip8IUvNWIIZb1LK7Vj3hAg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10195,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[4e03bf6c]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.61
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.96
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.78
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.71
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.4
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.83
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.85
+  },
+  {
+   "step": "inventory_before_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.11
+  },
+  {
+   "step": "backup_tar",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  },
+  {
+   "step": "backup_tarinfo",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.78
+  },
+  {
+   "step": "inventory_after_backup",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.04
+  },
+  {
+   "step": "backup_read_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.53
+  },
+  {
+   "step": "backup_manifest_0",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.77
+  },
+  {
+   "step": "backup_verify",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.78
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.84
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "tar_command_exit_zero",
+   "expected": "0",
+   "observed": "0",
+   "ok": true
+  },
+  {
+   "check": "tar_readable_without_problems",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "data_unchanged_while_copying(device inventory before == after)",
+   "expected": "aada6004cf30fae877d75459c354a52ed3a7a7a2c9da53568be4e34c521c55dd",
+   "observed": "aada6004cf30fae877d75459c354a52ed3a7a7a2c9da53568be4e34c521c55dd",
+   "ok": true
+  },
+  {
+   "check": "backup_matches_device_data(paths, types, sizes, modes, owners, sha256)",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backup_verified_after_write(readable, sha256, size, inventory re-derived from the tar)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

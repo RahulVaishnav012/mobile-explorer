@@ -1,0 +1,176 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "install",
+ "package": "b3nac.injuredandroid",
+ "serial": "emulator-5554",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-20261021T034650-b2671a39/lifecycle/apk",
+  "mode": "replace"
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-ovjQtMX1eTTZRrZ6XptRaw==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:39:01",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "b3nac.injuredandroid/.MainActivity",
+  "pids": [
+   7699
+  ],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 1
+ },
+ "result": {
+  "mode_requested": "replace",
+  "mode_performed": "replace",
+  "installer_output": "Success",
+  "version": 17,
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/b3nac.injuredandroid-OXuP4IxwlhSF_KLR5JlQPg==/base.apk"
+  ],
+  "version_code": 17,
+  "version_name": "1.0.9",
+  "uid": 10150,
+  "first_install": "2026-03-18 18:05:24",
+  "last_update": "2026-10-21 13:43:43",
+  "signatures": "signatures:[4b5abae7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "keystore_entries_for_uid": 1
+ },
+ "steps": [
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.34
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "install_pre_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "install",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.88
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.77
+  },
+  {
+   "step": "installed_apk_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "install_post_inventory",
+   "mutating": false,
+   "status": "ssh_disconnect",
+   "exit_code": null,
+   "seconds": 26.1
+  },
+  {
+   "step": "install_post_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55,
+   "retry": 1
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.77
+  }
+ ],
+ "checks": [
+  {
+   "check": "install_command_reported_success",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "installed_after",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "version_code_equals_apk",
+   "expected": 17,
+   "observed": 17,
+   "ok": true
+  },
+  {
+   "check": "installed_apk_sha256_equals_apk_set",
+   "expected": {
+    "base.apk": "b6b8d2dbd7a428b7754e6e537ba5790c35a73253533454e0768dbf1520a7ed15"
+   },
+   "observed": {
+    "base.apk": "b6b8d2dbd7a428b7754e6e537ba5790c35a73253533454e0768dbf1520a7ed15"
+   },
+   "ok": true
+  },
+  {
+   "check": "data_preserved_by_replace(inventory digest unchanged)",
+   "expected": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396",
+   "observed": "fee7f427ffd07e5b3c3a03e4a79fdd02db98c69a15b0a3b5dc9574395da18396",
+   "ok": true
+  },
+  {
+   "check": "permission_grants_unchanged",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

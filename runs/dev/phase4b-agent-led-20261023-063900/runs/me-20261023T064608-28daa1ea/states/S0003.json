@@ -1,0 +1,264 @@
+{
+ "schema": "me.state/2",
+ "id": "S0003",
+ "family": "d075e2d748caadbb",
+ "fingerprint": "d075e2d748caadbb",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "d075e2d748caadbb"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": ".MainActivity",
+ "depth": 2,
+ "parent": "S0002",
+ "via_action": "A0002",
+ "elements": [
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "",
+   "text": "",
+   "label": "Forms-screen",
+   "desc": "Forms-screen",
+   "bounds": [
+    0,
+    66,
+    1080,
+    1836
+   ],
+   "clickable": false,
+   "enabled": true,
+   "scrollable": true,
+   "editable": false,
+   "toggle": true,
+   "key": "5d7cc42d3c"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "RNE__Input__text-input",
+   "text": "ME-test-1",
+   "label": "ME-test-1",
+   "desc": "text-input",
+   "bounds": [
+    138,
+    634,
+    943,
+    744
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "a8310759bd"
+  },
+  {
+   "class": "android.widget.Switch",
+   "resource_id": "",
+   "text": "OFF",
+   "label": "OFF",
+   "desc": "switch",
+   "bounds": [
+    137,
+    1167,
+    265,
+    1241
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": true,
+   "key": "eeec0b9da7"
+  }
+ ],
+ "captures": [
+  "C0004"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "d2d2613914358277",
+  "l2": "6ebff48f03b9516b",
+  "l3": "108b1b165a1bb2ac",
+  "content_outside": "c0de9f08743b5ef3",
+  "viewport": "198d1f486fc02ec7",
+  "order": "a60cfecfd7d1be8d",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "ffa368d71d777b13",
+   "containers": 1,
+   "viewport_items": 8
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0003.png",
+ "hierarchy": "hierarchy/S0003.xml",
+ "coverage": [
+  {
+   "state": "S0003",
+   "container": "android.widget.ScrollView||0",
+   "axis": null,
+   "stop": "not_scanned",
+   "resolved": false,
+   "viewports": 1,
+   "gestures": 0,
+   "stall_k": null,
+   "end_reported": {},
+   "identity": {
+    "multi_label_groups": 0,
+    "ambiguous_groups": 2,
+    "merged_same_row": 0
+   },
+   "note": "agent-led: the container is scrolled only when the agent requests a gesture; coordinates are relative to the first observed viewport"
+  }
+ ],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 1,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "23ea202f7e55111b@u0x0",
+   "label": "ME-test-1",
+   "ref": {
+    "c": "android.widget.ScrollView||0",
+    "offset": []
+   },
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_input",
+   "reason": "no input rule identifies this field (impact unclear)",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "23ea202f7e55111b",
+    "class": "android.widget.EditText",
+    "resource_id": "RNE__Input__text-input",
+    "text": "ME-test-1",
+    "label": "ME-test-1",
+    "desc": "text-input",
+    "bounds": [
+     138,
+     634,
+     943,
+     744
+    ]
+   },
+   "base": "23ea202f7e55111b",
+   "abs": null,
+   "seen": 1,
+   "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "d470b3113e59a030@u0x0",
+   "label": "OFF",
+   "ref": {
+    "c": "android.widget.ScrollView||0",
+    "offset": []
+   },
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_destructive",
+   "reason": "label matches the destructive/deny pattern",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "d470b3113e59a030",
+    "class": "android.widget.Switch",
+    "resource_id": "",
+    "text": "OFF",
+    "label": "OFF",
+    "desc": "switch",
+    "bounds": [
+     137,
+     1167,
+     265,
+     1241
+    ]
+   },
+   "base": "d470b3113e59a030",
+   "abs": null,
+   "seen": 1,
+   "identity_note": "scroll offset unknown and rows share a label: identity is uncertain"
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "75993294c521db64",
+   "ref": null,
+   "to_family": "73d8c0b4297b7a99",
+   "from_state": "S0001",
+   "from_family": "59053019112168db"
+  },
+  {
+   "type": "input",
+   "key": "23ea202f7e55111b@u0x0",
+   "ref": {
+    "c": "android.widget.ScrollView||0",
+    "offset": []
+   },
+   "to_family": "d075e2d748caadbb",
+   "from_state": "S0002",
+   "from_family": "73d8c0b4297b7a99"
+  }
+ ]
+}

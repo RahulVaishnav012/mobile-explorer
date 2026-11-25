@@ -1,0 +1,106 @@
+== cmdline
+== props
+ro.boot.dynamic_partitions=true
+ro.boot.hardware=ranchu
+ro.build.system_root_image=
+ro.apex.updatable=true
+ro.product.cpu.abi=x86_64
+persist.sys.apex=
+ro.boot.avb_version=1.2
+ro.boot.vbmeta.device_state=
+init.svc.apexd=stopped
+== mounts
+/dev/block/dm-5 on / type ext4 (ro,seclabel,relatime)
+/dev/block/dm-4 on /vendor type ext4 (ro,seclabel,relatime)
+/dev/block/dm-3 on /product type ext4 (ro,seclabel,relatime)
+/dev/block/dm-2 on /system_ext type ext4 (ro,seclabel,relatime)
+/dev/block/dm-40 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,resgid=1065,errors=panic)
+/dev/block/dm-28 on /apex/com.android.conscrypt@340818082 type ext4 (ro,dirsync,seclabel,nodev,noatime)
+/dev/block/dm-28 on /apex/com.android.conscrypt type ext4 (ro,dirsync,seclabel,nodev,noatime)
+== block/mapper
+by-uuid
+com.android.adbd
+com.android.adservices
+com.android.appsearch
+com.android.art
+com.android.cellbroadcast
+com.android.configinfrastructure
+com.android.conscrypt
+com.android.extservices
+com.android.healthfitness
+com.android.ipsec
+com.android.media
+com.android.media.swcodec
+com.android.mediaprovider
+com.android.neuralnetworks
+com.android.ondevicepersonalization
+com.android.os.statsd
+com.android.permission
+com.android.resolv
+com.android.rkpd
+com.android.scheduling
+com.android.sdkext
+com.android.tethering
+com.android.uwb
+com.android.wifi
+product
+system
+system-verity
+system_dlkm
+system_ext
+userdata
+vendor
+== conscrypt apex
+drwxr-xr-x  8 system system  4096 1970-01-01 05:30 com.android.conscrypt
+drwxr-xr-x  8 system system  4096 1970-01-01 05:30 com.android.conscrypt@340818082
+com.google.android.conscrypt.apex
+/data/apex/active:
+total 16
+drwxr-xr-x 2 root system 4096 2026-11-17 15:35 .
+drwxr-xr-x 8 root system 4096 2026-11-17 15:35 ..
+
+/data/apex/decompressed:
+total 207660
+drwxr-xr-x 2 root system     4096 2026-11-17 15:35 .
+drwxr-xr-x 8 root system     4096 2026-11-17 15:35 ..
+-rw-r--r-- 1 root system  4194304 2026-11-17 15:35 com.android.adbd@340818082.decompressed.apex
+total 16
+drwxrwx--x  2 root system 4096 2026-11-17 15:35 .
+drwx--x--x 36 root root   4096 2026-11-17 15:35 ..
+total 16
+drwxrwx--x  2 system system 4096 2026-11-17 15:35 .
+drwxrwx--t 67 system misc   4096 2026-11-17 15:39 ..
+== system cacerts dir
+134
+drwxr-xr-x 2 root root 4096 2024-07-12 00:01 /system/etc/security/cacerts
+/system/etc/security/cacerts
+== remount capability (read-only probes)
+/system/bin/remount
+
+2
+sha256
+enforcing
+0
+ls: /sys/fs/overlayfs: No such file or directory
+drwxr-xr-x 13 root root 4096 2024-07-12 00:03 /system
+== sepolicy mode
+Enforcing
+== init rc dirs writable?
+drwx------ 2 root  root  4096 2026-11-17 15:35 /data/adb
+drwxrwx--x 4 shell shell 4096 2026-11-19 11:25 /data/local/tmp
+drwxr-xr-x 3 root  root  4096 2024-07-12 00:03 /system/etc/init
+drwxr-xr-x 3 root  shell 4096 2024-07-12 00:01 /vendor/etc/init
+== conscrypt jar store paths
+conscrypt.jar
+#-$$Nest$sfgetdefaultCaCertsAddedDir
+#-$$Nest$sfputdefaultCaCertsAddedDir
+#/apex/com.android.conscrypt/cacerts
+$-$$Nest$sfgetdefaultCaCertsSystemDir
+%-$$Nest$sfgetdefaultCaCertsDeletedDir
+%-$$Nest$sfputdefaultCaCertsDeletedDir
+'/misc/keychain/trusted_ct_logs/current/
+/etc/security/cacerts
+/etc/security/ct_known_logs/
+/misc/keychain
+/misc/keychain/
+cacerts-added

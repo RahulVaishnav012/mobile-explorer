@@ -1,0 +1,37 @@
+PASS frontmatter has name and description
+PASS name: lowercase letters, digits, hyphens, <=64  [mobile-explorer]
+PASS name: no reserved words (anthropic, claude)
+PASS description: non-empty, <=1024 chars, no XML tags  [601 chars]
+PASS description: says WHAT (explores/controls) and WHEN ('Use when')
+PASS description: third person (no I/you/we)
+PASS SKILL.md <= 150 lines (CommunityTools) and <= 120 (ME's own cap)  [86 lines]
+PASS SKILL.md section present: ## When to use
+PASS SKILL.md section present: ## Prerequisites
+PASS SKILL.md section present: ## Routing
+PASS SKILL.md section present: ## Exploration flow
+PASS SKILL.md section present: ## Lifecycle flow
+PASS SKILL.md section present: ## Authorization boundaries
+PASS SKILL.md section present: ## Outputs
+PASS SKILL.md section present: ## References
+PASS SKILL.md section present: ## Anti-Patterns
+PASS INDEX.md <= 200 lines  [28 lines]
+PASS configuration.md <= 200 lines  [19 lines]
+PASS evidence-and-recovery.md <= 200 lines  [41 lines]
+PASS exploration.md <= 200 lines  [71 lines]
+PASS interfaces.md <= 200 lines  [61 lines]
+PASS lifecycle.md <= 200 lines  [54 lines]
+PASS every Markdown link resolves and stays inside the skill  [6 distinct targets]
+PASS reference linked from another file: INDEX.md
+PASS reference linked from another file: configuration.md
+PASS reference linked from another file: evidence-and-recovery.md
+PASS reference linked from another file: exploration.md
+PASS reference linked from another file: interfaces.md
+PASS reference linked from another file: lifecycle.md
+PASS uppercase DO NOT / MUST NOT / NEVER only under Anti-Patterns  [[]]
+PASS every --flag in the docs exists in the real CLI  [27 flags]
+PASS every CLI command is documented and every documented command exists  [[]]
+PASS documented example commands parse with the real parser  [11/11]
+PASS skill directory minimal (SKILL.md, scripts/, reference/)  [['SKILL.md', 'reference', 'scripts']]
+PASS no hardcoded device/host/package values in the docs
+
+35/35 checks pass

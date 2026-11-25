@@ -1,0 +1,248 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "841a1a965129693d",
+ "fingerprint": "841a1a965129693d",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "841a1a965129693d"
+ },
+ "package": "me.fixture.authlab",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "<redacted:secret>",
+   "label": "<redacted:secret>",
+   "desc": "input-email",
+   "bounds": [
+    55,
+    320,
+    1025,
+    444
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "67c12e378a"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "Password",
+   "label": "Password",
+   "desc": "input-password",
+   "bounds": [
+    55,
+    444,
+    1025,
+    568
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "aceadc21ba"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Login",
+   "label": "Login",
+   "desc": "",
+   "bounds": [
+    55,
+    568,
+    1025,
+    700
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "eb07e27462"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Sign up",
+   "label": "Sign up",
+   "desc": "",
+   "bounds": [
+    55,
+    700,
+    1025,
+    832
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "1b78364d7b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Forgot password",
+   "label": "Forgot password",
+   "desc": "",
+   "bounds": [
+    55,
+    832,
+    1025,
+    964
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c3c4981b89"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "My bookings",
+   "label": "My bookings",
+   "desc": "",
+   "bounds": [
+    55,
+    964,
+    1025,
+    1096
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "42b7056373"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Settings",
+   "label": "Settings",
+   "desc": "",
+   "bounds": [
+    55,
+    1096,
+    1025,
+    1228
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "9146261c80"
+  }
+ ],
+ "captures": [
+  "C0003",
+  "C0004"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "90f72de9cc8f554e",
+  "l2": "cbd3220c841bd9b9",
+  "l3": "105ab3963ba0acae",
+  "content_outside": "7526b2c360ffbbfc",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.authlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "shown",
+   "structure": "a81bf21a6e1266e3",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "shown",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": true,
+   "independent_check": true
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 3,
+  "observations": 4,
+  "changed_observations": 2,
+  "first": {
+   "t": "2026-11-13T05:00:56-0500",
+   "values": {
+    "EditText#4": "<redacted:masked_password>"
+   }
+  },
+  "last": {
+   "t": "2026-11-13T05:01:08-0500",
+   "values": {
+    "EditText#4": "<redacted:masked_password>"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-11-13T05:00:56-0500",
+    "values": {
+     "EditText#4": "<redacted:masked_password>"
+    }
+   },
+   {
+    "t": "2026-11-13T05:01:08-0500",
+    "values": {
+     "EditText#4": "<redacted:masked_password>"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "arrival": "action",
+ "path": [
+  {
+   "type": "input",
+   "key": "c5c960c12a5a5354",
+   "ref": null,
+   "to_family": "841a1a965129693d",
+   "from_state": "S0001",
+   "from_family": "a083473e026b8e65"
+  }
+ ]
+}

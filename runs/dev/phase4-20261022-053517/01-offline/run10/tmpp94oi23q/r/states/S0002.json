@@ -1,0 +1,205 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "4f8e4647da599b1b",
+ "fingerprint": "4f8e4647da599b1b",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "4f8e4647da599b1b"
+ },
+ "package": "com.sim.app",
+ "activity": ".Home",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button1",
+   "text": "OK",
+   "label": "OK",
+   "desc": "",
+   "bounds": [
+    100,
+    100,
+    980,
+    220
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "c005ead78b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "android:id/button2",
+   "text": "Cancel",
+   "label": "Cancel",
+   "desc": "",
+   "bounds": [
+    100,
+    240,
+    980,
+    360
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6d2980efd4"
+  }
+ ],
+ "captures": [
+  "C0002"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "5214c103be9aab4e",
+  "l2": "714b003af6aa9853",
+  "l3": "f239021cb21dbbb7",
+  "content_outside": "b03d135aadcdcb5f",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.sim.app",
+   "activity": ".Home",
+   "window": "dialog",
+   "keyboard": "hidden",
+   "structure": "a2ce8f4ee0d27db5",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "dialog",
+  "marking": "inferred",
+  "confidence": "strong",
+  "signals": [
+   "alert_panel_ids:button1,button2",
+   "partial_window"
+  ],
+  "bounds": [
+   100,
+   700,
+   980,
+   1200
+  ],
+  "basis": "partial-size sole window: alert_panel_ids:button1,button2, partial_window"
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 1,
+  "observations": 8,
+  "changed_observations": 0,
+  "first": null,
+  "last": null,
+  "sample": [],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": {
+  "supported": true,
+  "reason": "dialog text and actions are understood and local",
+  "texts": []
+ },
+ "status": "exhausted",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "56ccc0003fe5855d",
+   "label": "OK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0002",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "56ccc0003fe5855d",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button1",
+    "text": "OK",
+    "label": "OK",
+    "desc": "",
+    "bounds": [
+     100,
+     100,
+     980,
+     220
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "c8f75c2fda29bd22",
+   "label": "Cancel",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "c8f75c2fda29bd22",
+    "class": "android.widget.Button",
+    "resource_id": "android:id/button2",
+    "text": "Cancel",
+    "label": "Cancel",
+    "desc": "",
+    "bounds": [
+     100,
+     240,
+     980,
+     360
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0004",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "discovered": true,
+ "path": [
+  {
+   "type": "tap",
+   "key": "c112256fc99f5075",
+   "ref": null,
+   "to_family": "4f8e4647da599b1b"
+  }
+ ]
+}

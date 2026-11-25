@@ -1,0 +1,455 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "6d223b1a0c2e37d6",
+ "fingerprint": "6d223b1a0c2e37d6",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "6d223b1a0c2e37d6"
+ },
+ "package": "me.fixture.authlab",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Timeout 30 seconds",
+   "label": "Timeout 30 seconds",
+   "desc": "",
+   "bounds": [
+    55,
+    320,
+    1025,
+    452
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "4fe2606653"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Timeout 120 seconds",
+   "label": "Timeout 120 seconds",
+   "desc": "",
+   "bounds": [
+    55,
+    452,
+    1025,
+    584
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "6e48e530a8"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Timeout 600 seconds",
+   "label": "Timeout 600 seconds",
+   "desc": "",
+   "bounds": [
+    55,
+    584,
+    1025,
+    716
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "a73f83f81b"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Start over",
+   "label": "Start over",
+   "desc": "",
+   "bounds": [
+    55,
+    716,
+    1025,
+    848
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "160cadb238"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Forget test account",
+   "label": "Forget test account",
+   "desc": "",
+   "bounds": [
+    55,
+    848,
+    1025,
+    980
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "bdb68b9ab9"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Back",
+   "label": "Back",
+   "desc": "",
+   "bounds": [
+    55,
+    980,
+    1025,
+    1112
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "e4c6587737"
+  }
+ ],
+ "captures": [
+  "C0003",
+  "C0004",
+  "C0010",
+  "C0011"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "c64730715fc8083d",
+  "l2": "40c63334b4272411",
+  "l3": "a219f3dc6b1f4b55",
+  "content_outside": "eef3319b847592a1",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.authlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "6bdf3d78e8a86ba7",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2160
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 4,
+  "observations": 7,
+  "changed_observations": 5,
+  "first": {
+   "t": "2026-11-13T05:09:14-0500",
+   "values": {
+    "TextView#1": "Session timeout: 30 seconds",
+    "TextView#2": "Session timeout set to 30 seconds"
+   }
+  },
+  "last": {
+   "t": "2026-11-13T05:12:01-0500",
+   "values": {
+    "TextView#2": "Session timeout set to 600 seconds"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-11-13T05:09:14-0500",
+    "values": {
+     "TextView#1": "Session timeout: 30 seconds",
+     "TextView#2": "Session timeout set to 30 seconds"
+    }
+   },
+   {
+    "t": "2026-11-13T05:09:24-0500",
+    "values": {
+     "TextView#1": "Session timeout: 30 seconds",
+     "TextView#2": "Session timeout set to 30 seconds"
+    }
+   },
+   {
+    "t": "2026-11-13T05:11:48-0500",
+    "values": {
+     "TextView#1": "Session timeout: 30 seconds"
+    }
+   },
+   {
+    "t": "2026-11-13T05:11:58-0500",
+    "values": {
+     "TextView#1": "Session timeout: 30 seconds"
+    }
+   },
+   {
+    "t": "2026-11-13T05:12:01-0500",
+    "values": {
+     "TextView#2": "Session timeout set to 600 seconds"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "label": "Timeout 30 seconds",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "local content effect: outside_content",
+   "aid": "A0002",
+   "to": null,
+   "effect": "local_content",
+   "el": {
+    "key": "a3ef998b1a5d3a88",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Timeout 30 seconds",
+    "label": "Timeout 30 seconds",
+    "desc": "",
+    "bounds": [
+     55,
+     320,
+     1025,
+     452
+    ]
+   },
+   "base": "a3ef998b1a5d3a88",
+   "abs": null,
+   "seen": 4
+  },
+  {
+   "n": 2,
+   "type": "tap",
+   "key": "1fc7744e8d463619",
+   "label": "Timeout 120 seconds",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1fc7744e8d463619",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Timeout 120 seconds",
+    "label": "Timeout 120 seconds",
+    "desc": "",
+    "bounds": [
+     55,
+     452,
+     1025,
+     584
+    ]
+   },
+   "base": "1fc7744e8d463619",
+   "abs": null,
+   "seen": 4
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "2081fcab1527878d",
+   "label": "Timeout 600 seconds",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "no_change",
+   "reason": "local content effect: outside_content",
+   "aid": "A0009",
+   "to": null,
+   "effect": "local_content",
+   "el": {
+    "key": "2081fcab1527878d",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Timeout 600 seconds",
+    "label": "Timeout 600 seconds",
+    "desc": "",
+    "bounds": [
+     55,
+     584,
+     1025,
+     716
+    ]
+   },
+   "base": "2081fcab1527878d",
+   "abs": null,
+   "seen": 4
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "75993294c521db64",
+   "label": "Start over",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "75993294c521db64",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Start over",
+    "label": "Start over",
+    "desc": "",
+    "bounds": [
+     55,
+     716,
+     1025,
+     848
+    ]
+   },
+   "base": "75993294c521db64",
+   "abs": null,
+   "seen": 4
+  },
+  {
+   "n": 5,
+   "type": "tap",
+   "key": "18e10371e09f4b6a",
+   "label": "Forget test account",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "18e10371e09f4b6a",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Forget test account",
+    "label": "Forget test account",
+    "desc": "",
+    "bounds": [
+     55,
+     848,
+     1025,
+     980
+    ]
+   },
+   "base": "18e10371e09f4b6a",
+   "abs": null,
+   "seen": 4
+  },
+  {
+   "n": 6,
+   "type": "tap",
+   "key": "e7a0261d9b1542a9",
+   "label": "Back",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0003",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": {
+    "key": "e7a0261d9b1542a9",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Back",
+    "label": "Back",
+    "desc": "",
+    "bounds": [
+     55,
+     980,
+     1025,
+     1112
+    ]
+   },
+   "base": "e7a0261d9b1542a9",
+   "abs": null,
+   "seen": 4
+  },
+  {
+   "n": 7,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "18e10371e09f4b6a",
+   "ref": null,
+   "to_family": "6d223b1a0c2e37d6",
+   "from_state": "S0001",
+   "from_family": "a083473e026b8e65"
+  }
+ ]
+}

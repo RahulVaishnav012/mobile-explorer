@@ -1,0 +1,61 @@
+{
+ "schema": "me.run/1",
+ "run_id": "intr",
+ "skill_version": "0.1.0",
+ "started_at": "2026-10-28T08:32:14-0400",
+ "finished_at": "2026-10-28T08:32:14-0400",
+ "status": "interrupted",
+ "termination_reason": "interrupted",
+ "errors": [],
+ "engine": "simulated",
+ "target": {
+  "package": "com.sim.app",
+  "activity": ".Home"
+ },
+ "strategy": "family",
+ "counts": {
+  "states": 2,
+  "actions_attempted": 2,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 1,
+  "outcomes": {
+   "new_state": 1,
+   "known_state": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 1,
+  "termination": {
+   "reason": "interrupted",
+   "detail": "KeyboardInterrupt"
+  },
+  "strategy": "family",
+  "families": 2,
+  "scroll_gestures": 11,
+  "containers_scanned": 1,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 2,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 4,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 1,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0,
+   "direct": 1
+  }
+ }
+}

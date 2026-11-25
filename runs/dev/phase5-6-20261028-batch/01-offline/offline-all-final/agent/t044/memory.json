@@ -1,0 +1,606 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "t044",
+ "package": "com.sim.app",
+ "updated": "2026-10-28T08:32:10-0400",
+ "final": false,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "ef9e21cf1f6a94f7",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "open",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".Home",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "9c4a2be9551c6940",
+     "label": "Home",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "9c4a2be9551c6940",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_home",
+      "text": "Home",
+      "label": "Home",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     },
+     "base": "9c4a2be9551c6940",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "42e296905042226a",
+     "label": "Forms",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "42e296905042226a",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_forms",
+      "text": "Forms",
+      "label": "Forms",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "42e296905042226a",
+     "abs": null,
+     "seen": 2
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "64dd7fb102f1ebbf",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0005",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "64dd7fb102f1ebbf",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_swipe",
+      "text": "Swipe",
+      "label": "Swipe",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "base": "64dd7fb102f1ebbf",
+     "abs": null,
+     "seen": 2
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "bd15bf7e932133ed",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "42e296905042226a",
+     "ref": null,
+     "to_family": "bd15bf7e932133ed",
+     "from_state": "S0001",
+     "from_family": "ef9e21cf1f6a94f7"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".Forms",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "9c4a2be9551c6940",
+     "label": "Home",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "9c4a2be9551c6940",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_home",
+      "text": "Home",
+      "label": "Home",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     },
+     "base": "9c4a2be9551c6940",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "42e296905042226a",
+     "label": "Forms",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "42e296905042226a",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_forms",
+      "text": "Forms",
+      "label": "Forms",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "42e296905042226a",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "64dd7fb102f1ebbf",
+     "label": "Swipe",
+     "ref": null,
+     "status": "done",
+     "attempts": 2,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "64dd7fb102f1ebbf",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_swipe",
+      "text": "Swipe",
+      "label": "Swipe",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "base": "64dd7fb102f1ebbf",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 4,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "523138eb7d70cf42",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "path": [
+    {
+     "type": "tap",
+     "key": "42e296905042226a",
+     "ref": null,
+     "to_family": "bd15bf7e932133ed",
+     "from_state": "S0001",
+     "from_family": "ef9e21cf1f6a94f7"
+    },
+    {
+     "type": "tap",
+     "key": "64dd7fb102f1ebbf",
+     "ref": null,
+     "to_family": "523138eb7d70cf42",
+     "from_state": "S0002",
+     "from_family": "bd15bf7e932133ed"
+    }
+   ],
+   "status": "open",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".Swipe",
+   "keyboard": {
+    "state": "hidden",
+    "marking": "observed",
+    "basis": "engine query confirmed by an independent system check",
+    "sources": {
+     "engine_query": false,
+     "independent_check": false
+    }
+   },
+   "window": {
+    "kind": "main",
+    "marking": "inferred",
+    "confidence": "moderate",
+    "basis": "window covers the display",
+    "bounds": [
+     0,
+     0,
+     1080,
+     2160
+    ],
+    "signals": [
+     "full_size_window"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "9c4a2be9551c6940",
+     "label": "Home",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": {
+      "key": "9c4a2be9551c6940",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_home",
+      "text": "Home",
+      "label": "Home",
+      "desc": "",
+      "bounds": [
+       100,
+       100,
+       980,
+       220
+      ]
+     },
+     "base": "9c4a2be9551c6940",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 2,
+     "type": "tap",
+     "key": "42e296905042226a",
+     "label": "Forms",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "42e296905042226a",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_forms",
+      "text": "Forms",
+      "label": "Forms",
+      "desc": "",
+      "bounds": [
+       100,
+       240,
+       980,
+       360
+      ]
+     },
+     "base": "42e296905042226a",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 3,
+     "type": "tap",
+     "key": "64dd7fb102f1ebbf",
+     "label": "Swipe",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": {
+      "key": "64dd7fb102f1ebbf",
+      "class": "android.widget.Button",
+      "resource_id": "id/tab_swipe",
+      "text": "Swipe",
+      "label": "Swipe",
+      "desc": "",
+      "bounds": [
+       100,
+       380,
+       980,
+       500
+      ]
+     },
+     "base": "64dd7fb102f1ebbf",
+     "abs": null,
+     "seen": 3
+    },
+    {
+     "n": 4,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "pending",
+     "attempts": 0,
+     "outcome": null,
+     "reason": null,
+     "aid": null,
+     "to": null,
+     "effect": null,
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "42e296905042226a"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "64dd7fb102f1ebbf"
+  },
+  {
+   "from": "S0002",
+   "action": "A0003",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 2,
+   "kind": "tap",
+   "key": "64dd7fb102f1ebbf"
+  },
+  {
+   "from": "S0003",
+   "action": "A0004",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "9c4a2be9551c6940"
+  },
+  {
+   "from": "S0001",
+   "action": "A0005",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": false,
+   "count": 1,
+   "kind": "tap",
+   "key": "64dd7fb102f1ebbf"
+  }
+ ],
+ "outcomes": {
+  "new_state": 2,
+  "known_state": 3
+ },
+ "counters": {
+  "actions_attempted": 5,
+  "backtracks": 0,
+  "restores": 0,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "9c4a2be9551c6940",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "9c4a2be9551c6940",
+   "type": "tap",
+   "label": "Home",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "42e296905042226a",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0002",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "42e296905042226a",
+   "type": "tap",
+   "label": "Forms",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "64dd7fb102f1ebbf",
+   "type": "tap",
+   "label": "Swipe",
+   "status": "pending",
+   "reason": null
+  },
+  {
+   "state": "S0003",
+   "action": "back",
+   "type": "back",
+   "label": "BACK",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "termination": {
+  "reason": null,
+  "detail": null
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "recovery_log": [],
+ "resumed_from": null
+}

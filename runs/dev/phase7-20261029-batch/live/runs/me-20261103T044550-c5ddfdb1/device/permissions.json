@@ -1,0 +1,362 @@
+{
+ "schema": "me.permissions/1",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5554",
+ "collected_at": "2026-11-03T04:45:54-0500",
+ "sources": {
+  "runtime_state": "device:dumpsys package",
+  "protection": "device:pm list permissions -d -g",
+  "appops": "device:cmd appops get",
+  "declared": "manifest via /home/kali/Desktop/Mobile Exploration/runs/dev/phase7-20261029-batch/live/runs/me-20261103T044308-5dde2b90/device/platform.json",
+  "notifications": "device:dumpsys notification"
+ },
+ "limitations": [],
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the permission inventory is complete.",
+  "Granted and denied are the device's recorded state at collection time. \"No decision recorded\" is inferred from the flags: it does not prove that a prompt was never shown.",
+  "A permission group, category or appop is the device's own classification or a keyword map; a category says nothing about which screens use the permission.",
+  "Nothing here proves how the app behaves with or without a permission; that needs the observed states of an exploration or the behavior snapshots of a matrix run."
+ ],
+ "target_sdk": 36,
+ "android_sdk": 29,
+ "permissions": [
+  {
+   "name": "android.permission.ACCESS_COARSE_LOCATION",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "location",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime",
+   "appop": {
+    "op": "COARSE_LOCATION",
+    "mode": "foreground",
+    "last_access": null,
+    "last_reject": null,
+    "uid_level": true
+   }
+  },
+  {
+   "name": "android.permission.ACCESS_FINE_LOCATION",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "location",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime"
+  },
+  {
+   "name": "android.permission.ACCESS_MEDIA_LOCATION",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "media_storage",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime"
+  },
+  {
+   "name": "android.permission.ACCESS_NETWORK_STATE",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.CAMERA",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "camera",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime"
+  },
+  {
+   "name": "android.permission.INTERNET",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.READ_EXTERNAL_STORAGE",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "media_storage",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED",
+    "RESTRICTION_INSTALLER_EXEMPT"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime"
+  },
+  {
+   "name": "android.permission.READ_MEDIA_AUDIO",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "media_storage",
+   "state": "not_granted_or_unreported",
+   "flags": [],
+   "decision": "not_listed_as_granted",
+   "kind": "other"
+  },
+  {
+   "name": "android.permission.READ_MEDIA_IMAGES",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "media_storage",
+   "state": "not_granted_or_unreported",
+   "flags": [],
+   "decision": "not_listed_as_granted",
+   "kind": "other"
+  },
+  {
+   "name": "android.permission.READ_MEDIA_VIDEO",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "media_storage",
+   "state": "not_granted_or_unreported",
+   "flags": [],
+   "decision": "not_listed_as_granted",
+   "kind": "other"
+  },
+  {
+   "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "media_storage",
+   "state": "not_granted_or_unreported",
+   "flags": [],
+   "decision": "not_listed_as_granted",
+   "kind": "other"
+  },
+  {
+   "name": "android.permission.RECORD_AUDIO",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "microphone",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime"
+  },
+  {
+   "name": "android.permission.SYSTEM_ALERT_WINDOW",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.USE_BIOMETRIC",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "biometrics",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.USE_FINGERPRINT",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "biometrics",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.VIBRATE",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "media_storage",
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED",
+    "RESTRICTION_INSTALLER_EXEMPT"
+   ],
+   "decision": "granted_without_recorded_user_decision",
+   "kind": "runtime"
+  },
+  {
+   "name": "com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+   "declared_in_manifest": true,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  }
+ ],
+ "summary": {
+  "total": 18,
+  "by_state": {
+   "granted": 14,
+   "not_granted_or_unreported": 4
+  },
+  "dangerous": 7,
+  "relevant_access": {
+   "camera": [
+    {
+     "name": "android.permission.CAMERA",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    }
+   ],
+   "microphone": [
+    {
+     "name": "android.permission.RECORD_AUDIO",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    }
+   ],
+   "location": [
+    {
+     "name": "android.permission.ACCESS_COARSE_LOCATION",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.ACCESS_FINE_LOCATION",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    }
+   ],
+   "media_storage": [
+    {
+     "name": "android.permission.ACCESS_MEDIA_LOCATION",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_EXTERNAL_STORAGE",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_AUDIO",
+     "state": "not_granted_or_unreported",
+     "decision": "not_listed_as_granted",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_IMAGES",
+     "state": "not_granted_or_unreported",
+     "decision": "not_listed_as_granted",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_VIDEO",
+     "state": "not_granted_or_unreported",
+     "decision": "not_listed_as_granted",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+     "state": "not_granted_or_unreported",
+     "decision": "not_listed_as_granted",
+     "last_access": null
+    },
+    {
+     "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+     "state": "granted",
+     "decision": "granted_without_recorded_user_decision",
+     "last_access": null
+    }
+   ],
+   "notifications": []
+  }
+ },
+ "notifications": {
+  "active_records": 0,
+  "ids": [],
+  "notes": [
+   "notification permission: not applicable on this Android release (it exists from Android 13 / API 33); notifications are enabled unless the user turned them off"
+  ]
+ }
+}

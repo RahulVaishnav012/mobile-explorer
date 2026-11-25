@@ -1,0 +1,183 @@
+[
+ {
+  "test": "P1 exact operation:package authorization",
+  "passed": true,
+  "operations": [
+   "install",
+   "launch",
+   "stop",
+   "restart",
+   "backup",
+   "restore",
+   "reset",
+   "reinstall"
+  ],
+  "rejected_token_shapes": 10,
+  "seconds": 0.0
+ },
+ {
+  "test": "P2 protected packages refused",
+  "passed": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "P3 CLI refusals happen before any host contact or run directory",
+  "passed": true,
+  "refusals": [
+   "authorization_required",
+   "authorization_required",
+   "usage_error",
+   "usage_error",
+   "protected_package",
+   "protected_package",
+   "usage_error",
+   "usage_error",
+   "usage_error"
+  ],
+  "host_layer_reached": false,
+  "run_dirs_created": 0,
+  "seconds": 0.06
+ },
+ {
+  "test": "P4 parsers on real device output",
+  "passed": true,
+  "entries": 8,
+  "seconds": 0.0
+ },
+ {
+  "test": "P5 inventory comparison and owner/context mapping",
+  "passed": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "P6 restore fix script",
+  "passed": true,
+  "seconds": 0.01
+ },
+ {
+  "test": "P7 scripts pass bash -n; host helper on a real tar",
+  "passed": true,
+  "scripts_checked": [
+   "backup_tar",
+   "device_sha",
+   "extract",
+   "fix",
+   "install",
+   "inventory",
+   "pull",
+   "state"
+  ],
+  "helper_detects_corruption": true,
+  "helper_flags_unsafe_members": true,
+  "seconds": 0.68
+ },
+ {
+  "test": "P8 launch/stop/restart state transitions are verified",
+  "passed": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "P9 install modes, wrong package, downgrade, command failure",
+  "passed": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "P10 backup verification and tamper/stale gates",
+  "passed": true,
+  "seconds": 0.01
+ },
+ {
+  "test": "P11 reset, restore (same and new uid), lossy restore detected",
+  "passed": true,
+  "seconds": 0.02
+ },
+ {
+  "test": "P12 reinstall clean vs replace, requested vs performed, failure after uninstall",
+  "passed": true,
+  "seconds": 0.03
+ },
+ {
+  "test": "P13 dry-run, lock enforcement, read-only without lock, not installed",
+  "passed": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "P14 lifecycle code is separate from exploration",
+  "passed": true,
+  "lifecycle_imports": [
+   "base64",
+   "hashlib",
+   "json",
+   "me_config",
+   "os",
+   "re",
+   "shlex",
+   "time"
+  ],
+  "seconds": 0.1
+ },
+ {
+  "test": "P15 operation record and run directory layout",
+  "passed": true,
+  "seconds": 0.01
+ },
+ {
+  "test": "P16 read-only steps retry on link drops; mutating steps and file appends never retry",
+  "passed": true,
+  "seconds": 0.01
+ },
+ {
+  "test": "P17 interruption: outcome unknown recorded, nothing runs afterwards, exit 130 with operation.json",
+  "passed": true,
+  "exit": 130,
+  "last_step": {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "interrupted",
+   "outcome": "unknown",
+   "note": "interrupted while this step ran; whether it took effect is unknown - read the device state"
+  },
+  "seconds": 0.01
+ },
+ {
+  "test": "P18 reset / clean reinstall refuse before mutation without a matching acknowledgment of the recovery limits",
+  "passed": true,
+  "refused_cases": [
+   "missing acknowledgment",
+   "acknowledgment for the other operation",
+   "acknowledgment for another package",
+   "acknowledgment for an unrelated command",
+   "free-text acknowledgment",
+   "clean reinstall without acknowledgment",
+   "clean reinstall with the reset acknowledgment"
+  ],
+  "run_dirs_created": 0,
+  "host_layer_reached": false,
+  "seconds": 0.05
+ },
+ {
+  "test": "P19 a correct acknowledgment still meets backup, staleness, protected-package and authorization safeguards",
+  "passed": true,
+  "seconds": 0.04
+ },
+ {
+  "test": "P20 restore reports file restoration and application-state restoration separately",
+  "passed": true,
+  "file_restoration": "verified",
+  "application_state_restoration": "unverified",
+  "losses": [
+   "lost"
+  ],
+  "seconds": 0.05
+ },
+ {
+  "test": "P21 an unknown keystore state is reported as unknown, never as no keys",
+  "passed": true,
+  "seconds": 0.0
+ },
+ {
+  "test": "P22 status --backup compares current files with a backup read-only",
+  "passed": true,
+  "seconds": 0.01
+ }
+]

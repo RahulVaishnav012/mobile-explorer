@@ -1,0 +1,27 @@
+sleep gone after 28.1s
+pid=588178 ppid=1 pgid_sid= 588178 588178 state=S(sleeping) cmd=[bash -c 
+RID="$1"; SER="$2"; MAXS="$3"; CMD="$4"
+bash -c "$CMD" &
+child=$!
+start=$(date +%s); reason=""
+while kill -0 "$child" 2>/dev/null; do
+  sleep 2
+  now=$(date +%s)
+  if [ $((now-start)) -ge "$MAXS" ]; then reason=max_lifetime; break; fi
+  if [ "$SER" != "-" ]; then
+    read orid oeng oexp _ < "$HOME/.me-locks/$SER/meta" 2>/dev/null
+    case "$oexp" in ''|*[!0-9]*) reason=lease_unreadable; break;; esac
+    if [ "$orid" != "$RID" ] || [ "$now" -gt "$oexp" ]; then reason=lease_lost; break; fi
+  fi
+done
+if [ -n "$reason" ] && kill -0 "$child" 2>/dev/null; then
+  echo "daemon watcher: $reason, terminating process group" >&2
+  trap "true" TERM
+  kill -TERM -- -$$ 2>/dev/null; sleep 3; kill -KILL -- -$$ 2>/dev/null
+fi
+ _ me-20261014T084348-0b0c50cd emulator-5554 1800 exec sleep 698.957692 ]
+pid=589017 ppid=588178 pgid_sid= 588178 588178 state=S(sleeping) cmd=[sleep 3 ]
+--- 8 s later:
+(none)
+ACQUIRED_AFTER_STALE me-20261014T084348-0b0c50cd runner_test
+owned after takeover: (none)

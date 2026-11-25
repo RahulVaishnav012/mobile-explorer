@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0007",
+ "ts": "2026-10-23T05:27:02-0400",
+ "action": {
+  "action_id": "A0021",
+  "type": "tap",
+  "element": {
+   "key": "2081fcab1527878d",
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "label": "Login",
+   "desc": "Login",
+   "bounds": [
+    309,
+    1869,
+    463,
+    2025
+   ]
+  },
+  "from_state": "S0003",
+  "to_state": "S0002"
+ },
+ "from_capture": "C0007",
+ "to_capture": "C0009",
+ "outcome": "known_state",
+ "kind": [
+  "content-only"
+ ],
+ "comparison": {
+  "class": "content-only",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": true,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "same structure; content outside scroll containers differs"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

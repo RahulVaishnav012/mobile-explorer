@@ -1,0 +1,50 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261028T083159-f5bf9008",
+ "package": "com.sim.app",
+ "mode": "agent_led",
+ "updated": "2026-10-28T08:32:03-0400",
+ "engine": "simulated",
+ "final": true,
+ "current_state": "S0001",
+ "version": 2,
+ "decisions": 2,
+ "refusals": [
+  {
+   "rule": "view_required",
+   "detail": "open evidence.view with the image-reading tool and pass --seen <code>; a path in JSON is not proof of viewing",
+   "action": "tap",
+   "element": "E1",
+   "at": "2026-10-28T08:32:01-0400",
+   "state": "S0001"
+  },
+  {
+   "rule": "view_not_confirmed",
+   "detail": "the code does not match the image of the latest version; open evidence.view and read the banner",
+   "action": "tap",
+   "element": "E1",
+   "at": "2026-10-28T08:32:03-0400",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView|id/list|0": [
+   0,
+   0
+  ]
+ },
+ "stop": null,
+ "termination": {
+  "reason": "client_end",
+  "detail": "test finished"
+ },
+ "settings": {
+  "settle_s": 0.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null,
+  "idle_minutes": null
+ },
+ "policy": null
+}

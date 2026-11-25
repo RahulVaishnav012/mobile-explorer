@@ -1,0 +1,6 @@
+export JAVA_HOME="/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/jdk11"
+export PATH="$JAVA_HOME/bin:$PATH"
+export GRADLE_USER_HOME="/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home"
+export ANDROID_SDK_ROOT="/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/sdk"
+export ANDROID_HOME="/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/sdk"
+export ANDROID_USER_HOME="/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/android-user"

@@ -1,0 +1,44 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0007",
+ "ts": "2026-10-22T06:08:25-0400",
+ "action": {
+  "action_id": "A0007",
+  "type": "tap",
+  "element": {
+   "key": "back",
+   "class": "",
+   "resource_id": "",
+   "text": "BACK",
+   "label": "BACK",
+   "desc": "",
+   "bounds": null
+  },
+  "from_state": "S0003",
+  "to_state": "S0001"
+ },
+ "from_capture": "C0010",
+ "to_capture": "C0011",
+ "outcome": "known_state",
+ "kind": [
+  "activity_changed"
+ ],
+ "comparison": {
+  "class": "structural",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": false,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "observed: element structure differs (fields present on both sides)"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

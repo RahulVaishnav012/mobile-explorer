@@ -1,0 +1,15 @@
+[me 00:49:55] run me-20261124T004955-05db9cd8 -> /home/kali/Desktop/Mobile Exploration/runs/dev/phase10-storage-20261124/02-live-readonly/me-20261124T004955-05db9cd8 (storage-snapshot com.google.samples.apps.nowinandroid.demo.debug)
+Traceback (most recent call last):
+  File "/home/kali/Desktop/Mobile Exploration/mobile-explorer/scripts/me.py", line 2201, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/kali/Desktop/Mobile Exploration/mobile-explorer/scripts/me.py", line 2195, in main
+    return handlers[args.command](args)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/kali/Desktop/Mobile Exploration/mobile-explorer/scripts/me.py", line 1304, in cmd_lifecycle
+    run.write_json(a_["path"], a_["data"])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kali/Desktop/Mobile Exploration/mobile-explorer/scripts/me_run.py", line 29, in write_json
+    with open(tmp, "w") as fh:
+         ~~~~^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/kali/Desktop/Mobile Exploration/runs/dev/phase10-storage-20261124/02-live-readonly/me-20261124T004955-05db9cd8/storage/snapshot-live-run-as.json.tmp'

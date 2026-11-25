@@ -1,0 +1,407 @@
+{
+ "schema": "me.memory/1",
+ "run_id": "me-20261027T082343-a8e706a3",
+ "package": "com.example.app",
+ "updated": "2026-10-27T08:23:43-0400",
+ "final": true,
+ "order": [
+  "S0001",
+  "S0002",
+  "S0003",
+  "S0004"
+ ],
+ "stack": [],
+ "states": {
+  "S0001": {
+   "id": "S0001",
+   "family": "53621eff9f324132",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "path": [],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0001.xml",
+   "screenshot": "screenshots/S0001.png",
+   "activity": ".L0",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "label": "Next",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0001",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": {
+      "key": "7a3727b5e4aeb3b1",
+      "class": "android.widget.Button",
+      "resource_id": "id/Next",
+      "text": "Next",
+      "label": "Next",
+      "desc": "",
+      "bounds": [
+       100,
+       200,
+       980,
+       320
+      ]
+     }
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0002": {
+   "id": "S0002",
+   "family": "51c01c1f4c7a4014",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "path": [
+    {
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "ref": null,
+     "to_family": "51c01c1f4c7a4014",
+     "from_state": "S0001"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0002.xml",
+   "screenshot": "screenshots/S0002.png",
+   "activity": ".L1",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "label": "Next",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0002",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": {
+      "key": "7a3727b5e4aeb3b1",
+      "class": "android.widget.Button",
+      "resource_id": "id/Next",
+      "text": "Next",
+      "label": "Next",
+      "desc": "",
+      "bounds": [
+       100,
+       200,
+       980,
+       320
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0006",
+     "to": "S0001",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0003": {
+   "id": "S0003",
+   "family": "47119a860c1c595a",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "path": [
+    {
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "ref": null,
+     "to_family": "51c01c1f4c7a4014",
+     "from_state": "S0001"
+    },
+    {
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "ref": null,
+     "to_family": "47119a860c1c595a",
+     "from_state": "S0002"
+    }
+   ],
+   "status": "exhausted",
+   "hierarchy": "hierarchy/S0003.xml",
+   "screenshot": "screenshots/S0003.png",
+   "activity": ".L2",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "label": "Next",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "new_state",
+     "reason": null,
+     "aid": "A0003",
+     "to": "S0004",
+     "effect": "navigation",
+     "el": {
+      "key": "7a3727b5e4aeb3b1",
+      "class": "android.widget.Button",
+      "resource_id": "id/Next",
+      "text": "Next",
+      "label": "Next",
+      "desc": "",
+      "bounds": [
+       100,
+       200,
+       980,
+       320
+      ]
+     }
+    },
+    {
+     "n": 2,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0005",
+     "to": "S0002",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  },
+  "S0004": {
+   "id": "S0004",
+   "family": "f4041eae04aea5fc",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0003",
+   "path": [
+    {
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "ref": null,
+     "to_family": "51c01c1f4c7a4014",
+     "from_state": "S0001"
+    },
+    {
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "ref": null,
+     "to_family": "47119a860c1c595a",
+     "from_state": "S0002"
+    },
+    {
+     "type": "tap",
+     "key": "7a3727b5e4aeb3b1",
+     "ref": null,
+     "to_family": "f4041eae04aea5fc",
+     "from_state": "S0003"
+    }
+   ],
+   "status": "dead_end",
+   "hierarchy": "hierarchy/S0004.xml",
+   "screenshot": "screenshots/S0004.png",
+   "activity": ".L3",
+   "keyboard": {
+    "state": "unknown",
+    "marking": "unknown",
+    "basis": "no keyboard query is supported",
+    "sources": {}
+   },
+   "window": {
+    "kind": "unknown",
+    "marking": "unknown",
+    "confidence": "none",
+    "signals": [],
+    "basis": "window bounds or display size missing",
+    "missing": [
+     "display size"
+    ]
+   },
+   "actions": [
+    {
+     "n": 1,
+     "type": "back",
+     "key": "back",
+     "label": "BACK",
+     "ref": null,
+     "status": "done",
+     "attempts": 1,
+     "outcome": "known_state",
+     "reason": null,
+     "aid": "A0004",
+     "to": "S0003",
+     "effect": "navigation",
+     "el": null
+    }
+   ],
+   "coverage": [],
+   "dialog": null,
+   "positional_labels": []
+  }
+ },
+ "edges": [
+  {
+   "from": "S0001",
+   "action": "A0001",
+   "to": "S0002",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "7a3727b5e4aeb3b1"
+  },
+  {
+   "from": "S0002",
+   "action": "A0002",
+   "to": "S0003",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "7a3727b5e4aeb3b1"
+  },
+  {
+   "from": "S0003",
+   "action": "A0003",
+   "to": "S0004",
+   "outcome": "new_state",
+   "decision": "new",
+   "count": 1,
+   "kind": "tap",
+   "key": "7a3727b5e4aeb3b1"
+  },
+  {
+   "from": "S0004",
+   "action": "A0004",
+   "to": "S0003",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0003",
+   "action": "A0005",
+   "to": "S0002",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  },
+  {
+   "from": "S0002",
+   "action": "A0006",
+   "to": "S0001",
+   "outcome": "known_state",
+   "decision": "exact",
+   "loop": true,
+   "count": 1,
+   "kind": "back",
+   "key": "back"
+  }
+ ],
+ "outcomes": {
+  "new_state": 3,
+  "known_state": 3
+ },
+ "counters": {
+  "actions_attempted": 6,
+  "backtracks": 3,
+  "restores": 6,
+  "retries": 0,
+  "scroll_gestures": 0
+ },
+ "frontier": [],
+ "termination": {
+  "reason": "completed",
+  "detail": "eligible actions exhausted for the observed state graph; this is not complete application coverage"
+ },
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "inputs": [],
+ "resumed_from": null
+}

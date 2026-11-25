@@ -1,0 +1,222 @@
+{
+ "curated_pairs": 29,
+ "confusion_matrix(label->got)": {
+  "equivalent": {
+   "equivalent": 10,
+   "structural": 0,
+   "content-only": 0,
+   "viewport-only": 0,
+   "unknown": 0
+  },
+  "structural": {
+   "equivalent": 0,
+   "structural": 11,
+   "content-only": 0,
+   "viewport-only": 0,
+   "unknown": 0
+  },
+  "content-only": {
+   "equivalent": 0,
+   "structural": 0,
+   "content-only": 5,
+   "viewport-only": 0,
+   "unknown": 0
+  },
+  "viewport-only": {
+   "equivalent": 0,
+   "structural": 0,
+   "content-only": 0,
+   "viewport-only": 3,
+   "unknown": 0
+  }
+ },
+ "false_merges": [],
+ "false_splits": [],
+ "other_misclassifications": [],
+ "archived_real_runs": {
+  "states": 168,
+  "same_activity_same_v1_fp_pairs": 588,
+  "false_splits": [],
+  "different_activity_pairs": 5401,
+  "false_merges": [],
+  "same_activity_different_v1_fp_pairs": 11,
+  "v2_equivalent_among_them": 0
+ },
+ "rows": [
+  {
+   "pair": "recapture-jitter-S0001",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0002",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0003",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0004",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0005",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0006",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0007",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-jitter-S0008",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same archived hierarchy, window ids changed (volatile field)"
+  },
+  {
+   "pair": "recapture-with-status-bar",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same screen, a status bar clock window added (other package)"
+  },
+  {
+   "pair": "distinct-S0001-S0002",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.MainActivity vs .MainActivity)"
+  },
+  {
+   "pair": "distinct-S0001-S0003",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.MainActivity vs .SettingsActivity)"
+  },
+  {
+   "pair": "distinct-S0001-S0004",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.MainActivity vs .XSSTextActivity)"
+  },
+  {
+   "pair": "distinct-S0002-S0003",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.MainActivity vs .SettingsActivity)"
+  },
+  {
+   "pair": "distinct-S0003-S0004",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.SettingsActivity vs .XSSTextActivity)"
+  },
+  {
+   "pair": "distinct-S0004-S0005",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.XSSTextActivity vs .FlagOneLoginActivity)"
+  },
+  {
+   "pair": "distinct-S0005-S0006",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.FlagOneLoginActivity vs .FlagTwoActivity)"
+  },
+  {
+   "pair": "distinct-S0006-S0008",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.FlagTwoActivity vs .FlagFourActivity)"
+  },
+  {
+   "pair": "distinct-S0005-S0007",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.FlagOneLoginActivity vs .FlagThreeActivity)"
+  },
+  {
+   "pair": "distinct-S0007-S0008",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "different real screens (.FlagThreeActivity vs .FlagFourActivity)"
+  },
+  {
+   "pair": "structural-synthetic-flag",
+   "label": "structural",
+   "got": "structural",
+   "provenance": "a control's clickable flag removed"
+  },
+  {
+   "pair": "content-S0001",
+   "label": "content-only",
+   "got": "content-only",
+   "provenance": "real hierarchy with text=\"InjuredAndroid\" -> text=\"Other title\""
+  },
+  {
+   "pair": "content-S0004",
+   "label": "content-only",
+   "got": "content-only",
+   "provenance": "real hierarchy with text=\"Enter text\" -> text=\"Enter other text\""
+  },
+  {
+   "pair": "content-S0005",
+   "label": "content-only",
+   "got": "content-only",
+   "provenance": "real hierarchy with text=\"SUBMIT\" -> text=\"SEND\""
+  },
+  {
+   "pair": "content-S0003",
+   "label": "content-only",
+   "got": "content-only",
+   "provenance": "real hierarchy with text=\"CLEAR FLAGS\" -> text=\"OTHER LABEL\""
+  },
+  {
+   "pair": "content-counter",
+   "label": "content-only",
+   "got": "content-only",
+   "provenance": "a visible value changed"
+  },
+  {
+   "pair": "viewport-FLAG ELEVEN\"",
+   "label": "viewport-only",
+   "got": "viewport-only",
+   "provenance": "main list item changed as after a scroll: text=\"FLAG ONE - LOGIN\" -> text=\"FLAG ELEVEN\""
+  },
+  {
+   "pair": "viewport-FLAG TWELVE - ",
+   "label": "viewport-only",
+   "got": "viewport-only",
+   "provenance": "main list item changed as after a scroll: text=\"FLAG TWO - EXPORTED AC -> text=\"FLAG TWELVE - X"
+  },
+  {
+   "pair": "equivalent-gesture-history",
+   "label": "equivalent",
+   "got": "equivalent",
+   "provenance": "same items reached through a different gesture history (follow-up correction)"
+  },
+  {
+   "pair": "viewport-real-scroll-dump",
+   "label": "viewport-only",
+   "got": "viewport-only",
+   "provenance": "real main list after one scroll (different dump format: no display size)"
+  }
+ ],
+ "note": "labels come from construction/provenance, not from the classifier; no claim of collision freedom"
+}

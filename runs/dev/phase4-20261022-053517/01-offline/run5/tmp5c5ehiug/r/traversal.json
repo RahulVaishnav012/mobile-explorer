@@ -1,0 +1,113 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "48a3c1f9ea910bc9"
+  },
+  {
+   "event": "descend",
+   "state": "S0001",
+   "depth": 0
+  }
+ ],
+ "backtracks": 0,
+ "restores": 1,
+ "max_depth_seen": 0,
+ "skipped": [
+  {
+   "state": "S0001",
+   "element": "17135f5de198e490",
+   "reason": "skipped_unrestorable"
+  }
+ ],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 1,
+  "actions_skipped": 1,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "failed": 1,
+   "skipped_unrestorable": 1
+  },
+  "backtracks": 0,
+  "restores": 1,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "recovery_failed",
+   "detail": "could not return before A0001: {'method': 'replay', 'back_presses': 6, 'ok': False}"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 1,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 1
+ },
+ "termination": {
+  "reason": "recovery_failed",
+  "detail": "could not return before A0001: {'method': 'replay', 'back_presses': 6, 'ok': False}"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": 40,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "48a3c1f9ea910bc9": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button|id/inbox|Inbox (#)",
+    "android.widget.Button|id/tick|Tick"
+   ],
+   "variants": {
+    "distinct_content_variants": 1,
+    "observations": 1,
+    "changed_observations": 0,
+    "first": null,
+    "last": null,
+    "sample": [],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [
+  {
+   "state": "S0001",
+   "where": "restore",
+   "window_package": "com.sim.launcher",
+   "permission_dialog": false,
+   "action": null,
+   "t": "2026-10-22T05:49:49-0400"
+  }
+ ],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "settings": {
+  "scroll": true,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null
+ },
+ "completeness": "graph_exhausted",
+ "note": "an exhausted graph is not complete application coverage"
+}
