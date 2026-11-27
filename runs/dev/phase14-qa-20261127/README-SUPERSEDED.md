@@ -1,0 +1,1 @@
+First-round Phase 14 outputs (2026-11-27). Kept as history. Superseded by `runs/dev/phase14-qa-followup-20261127/`: they use the earlier status wording, the structural-outcome wording ("recorded outcome no_change"), editable-field labels and no approval conditions or execution readiness, so the current `qa check` would reject them. Do not use them for review.

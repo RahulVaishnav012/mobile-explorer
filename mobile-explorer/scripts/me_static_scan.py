@@ -8,11 +8,11 @@ manifest, the resource table and binary XML. No custom DEX parser exists; a DEX 
 What it records: identity and hashes, zip inventory by class, manifest and resource text, DEX string references, defined class groups, native strings, text assets, version files. Observations carry a source reference
 ({apk, entry, kind, locator, digest}) that `resolve` can look up again. Values are masked: URLs keep scheme, host, port, a sanitized path and query NAMES (never query values, user information or fragments); configuration keys
 keep their NAME and the SHAPE of the value (never the value); no observation carries a secret in its locator. Strings are classified as exact URLs, inferred endpoint patterns or heuristic candidates; nothing is called an API."""
-import base64, concurrent.futures, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile, zipfile
+import base64, concurrent.futures, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile, zipfile, zlib
 from urllib.parse import urlsplit, parse_qsl
 
 SCHEMA = "me.static-scan/1"
-DEFAULT_LIMITS = {"max_findings_per_kind": 400, "max_asset_bytes": 20_000_000, "max_native_bytes": 60_000_000, "max_res_xml": 20, "max_res_xml_bytes": 200_000, "max_zip_entries": 20000, "max_groups": 5000,
+DEFAULT_LIMITS = {"max_inflate_bytes": 20_000_000, "max_inflate_ratio": 200, "max_gzip_compressed_bytes": 20_000_000, "max_findings_per_kind": 400, "max_asset_bytes": 20_000_000, "max_native_bytes": 60_000_000, "max_res_xml": 20, "max_res_xml_bytes": 200_000, "max_zip_entries": 20000, "max_groups": 5000,
                   "dex_workers": 4, "tool_timeout": 600}
 NETWORK_SCHEMES = ("http", "https", "ws", "wss", "ftp", "sftp", "rtsp", "rtmp", "mqtt", "mqtts")
 WELL_KNOWN_NAMESPACE_HOSTS = ("schemas.android.com", "www.w3.org", "www.apache.org", "xmlpull.org", "ns.adobe.com", "schemas.microsoft.com", "www.opengis.net", "java.sun.com", "xml.org", "apache.org", "www.w3schools.com",
@@ -99,14 +99,34 @@ def shape_of(value):
     return "other_text"
 
 
+LONG_RUN = 4000            # characters; longer printable runs are scanned for URLs only
+LONG_RUN_MAX_URLS = 5000
+LONG_RUN_URL = re.compile(r"(?:https?|wss?)://[^\s\"'<>\\]{2,300}")      # anchored on the scheme: in a packed blob a neighbouring string can sit directly before it
+
+
 def classify_string(s):
     """-> list of findings for one string (masked; no raw value is returned). kinds: url (exact_string or embedded_in_text), endpoint_pattern (inferred_pattern), ip_literal and host_candidate (heuristic_candidate)."""
     out = []
-    if not s or len(s) > 4000:
+    if not s:
+        return out
+    if len(s) > LONG_RUN:
+        # a long printable run (a packed string table such as Hermes' string storage, minified JavaScript on one line): the whole run is not a
+        # string, so only the URLs inside it are taken, each with the digest of the run (the reference is the run). Paths and patterns need
+        # the string boundaries and are not inferred from a long run.
+        for m in list(LONG_RUN_URL.finditer(s))[:LONG_RUN_MAX_URLS]:
+            for f in classify_string(m.group(0)):
+                if f["kind"] == "url":
+                    f["evidence"] = "embedded_in_text"; f["digest"] = digest16(s); out.append(f)
         return out
     found_url = False
     for m in URL_IN_TEXT.finditer(s):
         raw = m.group(0).rstrip(".,;)]}'\"")
+        sch = raw.split("://", 1)[0].lower()
+        if sch not in NETWORK_SCHEMES:
+            # a packed string table can put letters of the previous string directly before the scheme ("...ghttp://host"): take the network scheme at the end
+            for ns in ("https", "http", "wss", "ws"):
+                if sch.endswith(ns):
+                    raw = ns + raw[len(sch):]; break
         try:
             u = urlsplit(raw)
         except ValueError:
@@ -211,6 +231,37 @@ def manifest_index(text):
 CONFIG_RE = re.compile(r"^[A-Za-z0-9_+\-]{1,40}$")
 
 
+QUOTED = re.compile(r'"((?:[^"\\]|\\.)*)"')
+
+
+def extra_resource_values(text):
+    """String literals inside array, plurals and style resources from `aapt2 dump resources` (text output; nothing is decoded beyond what aapt2 prints):
+    yields (locator, raw). Locators: `array/NAME[i]`, `plurals/NAME:quantity`, `style/NAME:0xATTR`, each with `@config` when not the default. References
+    (@string/x), numbers and booleans are not strings and are skipped."""
+    cur, cfg, kind, idx = None, "", None, 0
+    for line in text.splitlines():
+        m = re.match(r"^\s+resource 0x[0-9a-f]+ ([a-z]+)/(\S+)", line)
+        if m:
+            cur, kind = (m.group(1), m.group(2)), None; continue
+        m = re.match(r"^\s+\((.*?)\) \((array|plurals|style)\)", line)
+        if m and cur and (m.group(1) == "" or CONFIG_RE.match(m.group(1))):
+            cfg, kind, idx = m.group(1), m.group(2), 0; continue
+        if not kind or not cur or cur[0] != kind:
+            continue
+        sfx = "" if cfg == "" else "@" + cfg
+        if kind == "array":
+            ml = re.match(r"^\s+\[(.*)\]\s*$", line)
+            if ml:
+                for part in re.findall(r'"(?:[^"\\]|\\.)*"|[^,\s][^,]*', ml.group(1)):
+                    if part.startswith('"'):
+                        raw = part[1:-1]; yield f"array/{cur[1]}[{idx}]{sfx}", (unescape_baksmali('"' + raw + '"') if "\\" in raw else raw)
+                    idx += 1
+        else:
+            ml = re.match(r'^\s+(\w+|0x[0-9a-f]+)="((?:[^"\\]|\\.)*)"\s*$', line)
+            if ml:
+                raw = ml.group(2); yield f"{kind}/{cur[1]}:{ml.group(1)}{sfx}", (unescape_baksmali('"' + raw + '"') if "\\" in raw else raw)
+
+
 def parse_resources(text, limit_findings):
     """Resource-table facts from `aapt2 dump resources`: counts by type; string values in EVERY configuration (default `()` and alternates such as `de`, `night`, `v24`) classified by NAME and SHAPE (the value is never returned); the true file path of every xml and raw resource
     (resource paths may be shortened, so a directory name is not evidence); and which value types are counted but not decoded."""
@@ -244,9 +295,15 @@ def parse_resources(text, limit_findings):
             for f in classify_string(raw):
                 if f["kind"] == "url":
                     f["ref"] = ref; f["config"] = cfg; findings.append(f)
-    not_decoded = {t: n for t, n in counts.items() if t not in ("string", "xml", "raw")}
+    extra = 0
+    for loc, raw in extra_resource_values(text):                                  # array items, plural items and style string items: scanned for URLs, never output
+        extra += 1
+        for f in classify_string(raw):
+            if f["kind"] == "url":
+                f["ref"] = {"kind": "resource", "locator": loc, "digest": digest16(raw)}; f["config"] = loc.split("@", 1)[1] if "@" in loc else "default"; findings.append(f)
+    not_decoded = {t: n for t, n in counts.items() if t not in ("string", "xml", "raw", "array", "plurals", "style")}
     return {"counts_by_type": counts, "string_values_total": sum(by_config.values()), "string_values_default_config": by_config.get("default", 0), "configs_with_string_values": len(by_config),
-            "string_values_by_config_top": sorted(by_config.items(), key=lambda kv: -kv[1])[:8], "config_values_scanned": "all configurations",
+            "string_values_by_config_top": sorted(by_config.items(), key=lambda kv: -kv[1])[:8], "config_values_scanned": "all configurations", "extra_string_items_scanned": extra,
             "config_keys": keyed[:limit_findings], "urls": findings[:limit_findings], "files": files, "ids_xml_raw": ids,
             "value_types_counted_not_decoded": not_decoded}
 
@@ -344,22 +401,27 @@ def cross_check_dexdump(dexdump, path, texts, limits):
 
 
 # ---- native, assets, version files ----------------------------------------------------------------------------------------
-def strings_findings(data, tools, limits, ref_kind, entry):
+def strings_findings(data, tools, limits, ref_kind, entry, pre=""):
     """Printable runs (`strings`) of a binary blob, classified; URLs, exact path strings and inferred patterns that survive the strict rules. -> (runs scanned, findings)"""
     rc, out, err = run([tools["strings"], "-a", "-n", "8", "-t", "x"], limits["tool_timeout"], data)
-    per_kind, scanned, found = {}, 0, []
+    per_kind, scanned, found, seen, dup, trunc = {}, 0, [], set(), 0, set()
     for line in out.decode("utf-8", "replace").splitlines():
         m = re.match(r"^\s*([0-9a-f]+) (.*)$", line)
         if not m:
             continue
         scanned += 1
         for f in classify_string(m.group(2)):
-            if f["kind"] not in ("url", "endpoint_pattern", "path_string") or per_kind.get(f["kind"], 0) >= limits["max_findings_per_kind"]:
+            if f["kind"] not in ("url", "endpoint_pattern", "path_string"):
                 continue
+            if (f["kind"], f["digest"], f.get("host"), f.get("path")) in seen:
+                dup += 1; continue                                                   # the same observation again: counted, not recorded (so repeats cannot use up the cap)
+            if per_kind.get(f["kind"], 0) >= limits["max_findings_per_kind"]:
+                trunc.add(f["kind"]); continue
+            seen.add((f["kind"], f["digest"], f.get("host"), f.get("path")))
             per_kind[f["kind"]] = per_kind.get(f["kind"], 0) + 1
-            f["ref"] = {"kind": ref_kind, "entry": entry, "locator": "offset:0x" + m.group(1), "digest": f["digest"]}
+            f["ref"] = {"kind": ref_kind, "entry": entry, "locator": pre + "offset:0x" + m.group(1), "digest": f["digest"]}
             found.append(f)
-    return scanned, found
+    return scanned, found, {"repeated_observations_not_recorded": dup, "truncated_kinds": sorted(trunc)}
 
 
 def scan_native(z, entry, tools, limits):
@@ -372,8 +434,51 @@ def scan_native(z, entry, tools, limits):
         res.update(status="not_elf", reason="no ELF magic"); return res
     if not tools.get("strings"):
         res.update(status="tool_missing", reason="strings is not installed"); return res
-    res["strings_scanned"], res["findings"] = strings_findings(data, tools, limits, "native_string", entry)
+    res["strings_scanned"], res["findings"], res["stats"] = strings_findings(data, tools, limits, "native_string", entry)
     return res
+
+
+GZIP_MAGIC = b"\x1f\x8b"
+NESTED_MAGIC = ((b"\x1f\x8b", "gzip"), (b"PK\x03\x04", "zip"), (b"BZh", "bzip2"), (b"\xfd7zXZ\x00", "xz"), (b"7z\xbc\xaf\x27\x1c", "7z"))
+
+
+def inflate_bounded(data, limits):
+    """Inflate ONE gzip member held in memory, bounded: compressed size, inflated size and expansion ratio are limited; invalid, truncated and
+    over-limit data are reported, never raised. Nothing is executed and nothing nested is unpacked. -> (bytes or None, provenance dict).
+    status: ok (trailing zero padding is noted) | trailing_data (more bytes after the first member: not read, so the inspection is partial) | truncated (the partial output is returned) | invalid | compressed_too_large | expansion_limit | ratio_limit."""
+    info = {"method": "gzip", "compressed_bytes": len(data), "limits": {"max_inflate_bytes": limits["max_inflate_bytes"], "max_inflate_ratio": limits["max_inflate_ratio"]}}
+    if len(data) > limits["max_gzip_compressed_bytes"]:
+        info["status"] = "compressed_too_large"; return None, info
+    d = zlib.decompressobj(16 + zlib.MAX_WBITS); out = bytearray(); pos, cap = 0, limits["max_inflate_bytes"]
+    try:
+        while pos < len(data) and not d.eof:
+            chunk = data[pos:pos + 65536]; pos += len(chunk)
+            while chunk:
+                out += d.decompress(chunk, cap + 1 - len(out))
+                consumed = pos - len(d.unconsumed_tail)
+                if len(out) > cap:
+                    info["status"] = "expansion_limit"; info["inflated_bytes_at_stop"] = len(out); return None, info
+                if len(out) > (1 << 20) and len(out) > limits["max_inflate_ratio"] * max(consumed, 1):
+                    info["status"] = "ratio_limit"; info["inflated_bytes_at_stop"] = len(out); return None, info
+                chunk = d.unconsumed_tail
+    except zlib.error:
+        info["status"] = "invalid"; return None, info
+    info["inflated_bytes"] = len(out)
+    if not d.eof:
+        info["status"] = "truncated"
+    else:
+        info["status"] = "ok"
+        rest = d.unused_data
+        if rest:
+            info["trailing_bytes_not_read"] = len(rest)
+            if not rest.strip(b"\x00"):
+                info["trailing_kind"] = "zero_padding"                       # harmless padding: reported, the content was fully inspected
+            else:
+                # more data after the first member: a second gzip member or other bytes. NOT read, NOT unpacked, so the asset was inspected only in part.
+                info["trailing_kind"] = "additional_gzip_member" if rest[:2] == GZIP_MAGIC else "other_data"
+                info["status"] = "trailing_data"
+    info["inflated_sha256"] = hashlib.sha256(bytes(out)).hexdigest()
+    return bytes(out), info
 
 
 def scan_asset(z, entry, tools, limits, role="asset"):
@@ -382,6 +487,19 @@ def scan_asset(z, entry, tools, limits, role="asset"):
     if info.file_size > limits["max_native_bytes"]:
         res["status"] = "skipped_large"; return res
     data = z.read(entry)
+    pre = ""                                                                  # locator prefix: "gz:" when the observation is in the INFLATED content of this entry
+    if data[:2] == GZIP_MAGIC:
+        inflated, prov = inflate_bounded(data, limits); res["inflated"] = prov; res["bytes_compressed"] = len(data)
+        if inflated is None or prov["status"] not in ("ok", "truncated", "trailing_data"):
+            res["status"] = "gzip_" + prov["status"]; return res
+        data, pre = inflated, "gz:"
+        if prov["status"] == "truncated":
+            res["status"] = "gzip_truncated_partial_scan"
+        elif prov["status"] == "trailing_data":
+            res["status"] = "gzip_first_member_only"
+        for magic, kind in NESTED_MAGIC:
+            if data.startswith(magic):
+                prov["nested_archive"] = kind; res["status"] = "gzip_nested_archive_not_unpacked"; return res
     text = None
     if b"\x00" not in data[:4096]:
         try:
@@ -393,35 +511,63 @@ def scan_asset(z, entry, tools, limits, role="asset"):
             res["status"] = "media_not_scanned"; return res
         if not tools.get("strings"):
             res["status"] = "tool_missing"; return res
-        res["status"] = "binary_strings_scanned"
-        res["strings_scanned"], res["findings"] = strings_findings(data, tools, limits, "binary_string", entry)
+        res["status"] = res["status"] if res["status"] in ("gzip_truncated_partial_scan", "gzip_first_member_only") else "binary_strings_scanned"
+        res["strings_scanned"], res["findings"], res["stats"] = strings_findings(data, tools, limits, "binary_string", entry, pre)
         res["magic"] = data[:8].hex()
         return res
-    if info.file_size > limits["max_asset_bytes"]:
+    if len(data) > limits["max_asset_bytes"]:
         res["status"] = "skipped_large_text"; return res
     res["text"] = True
-    per_kind = {}
+    per_kind, seen, dup, trunc = {}, set(), 0, set()
     for ln, line in enumerate(text.splitlines(), 1):
-        if len(line) > 4000:
-            continue
-        for f in classify_string(line.strip()) if len(line) < 400 else [x for x in classify_string(line) if x["kind"] == "url"]:
-            if f["kind"] not in ("url", "endpoint_pattern", "path_string") or per_kind.get(f["kind"], 0) >= limits["max_findings_per_kind"]:
+        for f in classify_string(line.strip()) if len(line) < 400 else [x for x in classify_string(line) if x["kind"] == "url"]:      # long lines: URLs only (see classify_string)
+            if f["kind"] not in ("url", "endpoint_pattern", "path_string"):
                 continue
-            per_kind[f["kind"]] = per_kind.get(f["kind"], 0) + 1
-            f["ref"] = {"kind": "asset_text", "entry": entry, "locator": f"line:{ln}", "digest": f["digest"]}
+            key = (f["kind"], f["digest"], f.get("host"), f.get("path"))
+            if key in seen:
+                dup += 1; continue
+            if per_kind.get(f["kind"], 0) >= limits["max_findings_per_kind"]:
+                trunc.add(f["kind"]); continue
+            seen.add(key); per_kind[f["kind"]] = per_kind.get(f["kind"], 0) + 1
+            f["ref"] = {"kind": "asset_text", "entry": entry, "locator": f"{pre}line:{ln}", "digest": f["digest"]}
             res["findings"].append(f)
+    res["stats"] = {"repeated_observations_not_recorded": dup, "truncated_kinds": sorted(trunc)}
     return res
 
 
 # ---- bundle and framework formats (detection by file names and magic bytes; the extraction that is supported is stated per format) -------------------------
 BUNDLE_SUPPORT = {
     "flutter": "JSON, JS, CSS and text files under flutter_assets are scanned for URLs; libapp.so (the Dart AOT snapshot) and libflutter.so are string-scanned only (printable ASCII runs, URLs and strict path or pattern shapes): Dart code, symbols, compressed (NOTICES.Z) and two-byte strings are not decoded; a debug build's kernel_blob.bin is not parsed.",
-    "react_native_hermes": "the bundle is string-scanned only (printable runs); Hermes bytecode is not disassembled or decompiled.",
+    "react_native_hermes": "the bundle is identified by its magic bytes and its header is read (bytecode version, counts); its content is string-scanned only (printable runs); Hermes bytecode is NOT decoded, disassembled or decompiled; the string storage is one packed blob without string boundaries, so a URL, host or path taken from it can run into the neighbouring string and a string is never extracted as a unit, so strings stored in a form the printable scan does not see (for example UTF-16) and all code are not extracted.",
     "react_native_javascript": "the JavaScript bundle is scanned as text for URLs and path shapes within the size limit; it is not parsed or deobfuscated.",
     "cordova_web": "web assets are scanned as text for URLs within the size limit; scripts are not executed or parsed.",
     "unity": "native libraries and data files are string-scanned only; managed code in global-metadata.dat is not parsed.",
     "xamarin_maui": "managed assemblies (.dll) are string-scanned only if they are assets; assembly metadata is not parsed.",
 }
+
+
+HERMES_MAGIC = bytes.fromhex("c61fbc03c103191f")
+
+
+def parse_hermes_header(data):
+    """Identify Hermes bytecode from the file header ONLY (magic, bytecode version, file length and the table counts). Functions, instructions
+    and the string table are NOT decoded. The field layout (magic u64, version u32, source hash 20 bytes, then u32 values: file length, global
+    code index, function count, string kind count, identifier count, string count, overflow string count, string storage size) is the one
+    this code was checked against; a file length that disagrees with the entry size marks the numbers as unreliable."""
+    import struct
+    if data[:8] != HERMES_MAGIC:
+        return {"status": "not_hermes_magic"}
+    if len(data) < 32 + 8 * 4:
+        return {"status": "truncated_header", "bytes": len(data)}
+    version = struct.unpack_from("<I", data, 8)[0]
+    fl, gci, fc, skc, ic, sc, osc, sss = struct.unpack_from("<8I", data, 32)
+    ok = fl == len(data)
+    out = {"status": "ok" if ok else "file_length_mismatch", "bytecode_version": version, "file_length_declared": fl, "entry_size": len(data),
+           "function_count": fc, "identifier_count": ic, "string_count": sc, "overflow_string_count": osc, "string_storage_bytes": sss,
+           "decoded": "header only: no function, instruction or string-table decoding"}
+    if not ok:
+        out["note"] = "declared length differs from the entry size: the counts may be wrong (different layout, truncated or modified file)"
+    return out
 
 
 def detect_bundles(z, entries):
@@ -436,8 +582,9 @@ def detect_bundles(z, entries):
                     "assets_dir": "assets/flutter_assets/" if has(r"^assets/flutter_assets/") else None, "build_mode_hint": "debug (kernel_blob.bin present)" if has(r"kernel_blob\.bin$") else ("release or profile (AOT libapp.so)" if has(r"libapp\.so$") else "unknown")})
     rn = has(r"(^|/)index\.android\.bundle$") + has(r"^lib/[^/]+/(libhermes[^/]*|libreactnative[^/]*|libjsc)\.so$")
     for b in has(r"(^|/)index\.android\.bundle$"):
-        magic = z.read(b)[:8]
-        out.append({"format": "react_native_hermes" if magic == bytes.fromhex("c61fbc03c103191f") else "react_native_javascript", "evidence_entries": [b], "magic_bytes": magic.hex(), "engine_files": sorted(set(has(r"^lib/[^/]+/libhermes[^/]*\.so$")))[:6]})
+        data = z.read(b); magic = data[:8]
+        hdr = parse_hermes_header(data) if magic == HERMES_MAGIC else None
+        out.append({"format": "react_native_hermes" if magic == HERMES_MAGIC else "react_native_javascript", "evidence_entries": [b], "magic_bytes": magic.hex(), **({"hermes_header": hdr} if hdr else {}), "engine_files": sorted(set(has(r"^lib/[^/]+/libhermes[^/]*\.so$")))[:6]})
     if rn and not has(r"index\.android\.bundle$"):
         out.append({"format": "react_native_javascript", "evidence_entries": sorted(set(rn))[:10], "note": "engine libraries without a bundle file found"})
     if has(r"^assets/www/") or has(r"^assets/public/index\.html$"):
@@ -546,6 +693,13 @@ def scan_apk(path, tools, limits, tmpdir, cross_check, sdk):
     out["assets"] = [scan_asset(z, e["n"], tools, limits, "asset") for e in entries if e["cls"] == "asset"]
     raw = [x["path"] for x in ((out.get("resources") or {}).get("files") or {}).get("raw", []) if x["path"] in sizes] or [e["n"] for e in entries if e["n"].startswith("res/raw/")]
     out["assets"] += [scan_asset(z, pth, tools, limits, "raw_resource") for pth in raw[:200]]
+    for a in out["assets"] + out["native"]:
+        if (a.get("stats") or {}).get("truncated_kinds"):
+            out["problems"].append(f"{name}: {a['entry']}: more distinct observations than the limit ({', '.join(a['stats']['truncated_kinds'])}); the rest were not recorded")
+    for a in out["assets"]:
+        st = a.get("inflated", {}).get("status")
+        if st and st != "ok":
+            out["problems"].append(f"{name}: {a['entry']}: gzip content not fully inspected ({st})")
     out["bundles"] = detect_bundles(z, entries)
     return out
 
@@ -626,6 +780,8 @@ def resolve_refs(apk_dir, refs, sdk=None, limits=None):
                             if m and cur:
                                 cfg = m.group(1)
                                 vals.setdefault(cur if cfg == "" else f"{cur}@{cfg}", unescape_baksmali('"' + m.group(2) + '"') if "\\" in m.group(2) else m.group(2))
+                        for loc, raw in extra_resource_values(o.decode("utf-8", "replace")):
+                            vals.setdefault(loc, raw)
                         cache[key] = vals
                     v = cache[key].get(r["locator"])
                     out.append({"resolved": v is not None and digest16(v) == r["digest"], "reason": "resource table entry looked up again and its digest compared"}); continue
@@ -633,15 +789,19 @@ def resolve_refs(apk_dir, refs, sdk=None, limits=None):
                     key = ("man", path)
                     if key not in cache:
                         rc, o, e = run([tools["aapt2"], "dump", "xmltree", "--file", "AndroidManifest.xml", path])
-                        cache[key] = {(x["line"], x["tag"]): x["name"] for x in manifest_index(o.decode("utf-8", "replace"))} if rc == 0 else None
+                        cache[key] = {} if rc == 0 else None
+                        for x in (manifest_index(o.decode("utf-8", "replace")) if rc == 0 else []):
+                            cache[key].setdefault((x["line"], x["tag"]), []).append(x["name"])     # several elements can share a line (aapt2 reports line 0 for build-injected ones): all are candidates
                     m = re.fullmatch(r"line:(\d+):([A-Za-z\-]+)", r["locator"])
-                    nm = (cache[key] or {}).get((int(m.group(1)), m.group(2))) if m else None
-                    out.append({"resolved": m is not None and (cache[key] is not None) and ((int(m.group(1)), m.group(2)) in cache[key]) and digest16(nm or "") == r["digest"], "reason": "manifest element looked up again by line and tag; its name digest compared"}); continue
+                    names = (cache[key] or {}).get((int(m.group(1)), m.group(2)), []) if m else []
+                    out.append({"resolved": m is not None and (cache[key] is not None) and any(digest16(nm or "") == r["digest"] for nm in names), "reason": "manifest element looked up again by line and tag; its name digest compared"}); continue
                 if k in ("native_string", "binary_string"):
-                    key = ("bin", path, r["entry"])
+                    key = ("bin", path, r["entry"], r["locator"].startswith("gz:"))
                     if key not in cache:
                         with zipfile.ZipFile(path) as z:
                             data = z.read(r["entry"])
+                        if r["locator"].startswith("gz:"):
+                            data, _ = inflate_bounded(data, limits); data = data or b""
                         rc, o, e = run([tools["strings"], "-a", "-n", "8", "-t", "x"], limits["tool_timeout"], data)
                         cache[key] = {m.group(1): m.group(2) for m in (re.match(r"^\s*([0-9a-f]+) (.*)$", l) for l in o.decode("utf-8", "replace").splitlines()) if m}
                     want = r["locator"].split(":0x")[1] if ":0x" in r["locator"] else None
@@ -649,8 +809,11 @@ def resolve_refs(apk_dir, refs, sdk=None, limits=None):
                     out.append({"resolved": hit is not None and digest16(hit) == r["digest"], "reason": "string offset looked up again and its digest compared"}); continue
                 if k == "asset_text":
                     with zipfile.ZipFile(path) as z:
-                        text = z.read(r["entry"]).decode("utf-8", "replace")
-                    ln = int(r["locator"].split(":")[1]); lines = text.splitlines()
+                        raw_bytes = z.read(r["entry"])
+                    if r["locator"].startswith("gz:"):
+                        raw_bytes, _ = inflate_bounded(raw_bytes, limits); raw_bytes = raw_bytes or b""
+                    text = raw_bytes.decode("utf-8", "replace")
+                    ln = int(r["locator"].rsplit(":", 1)[1]); lines = text.splitlines()
                     out.append({"resolved": ln <= len(lines) and digest16(lines[ln - 1].strip() if len(lines[ln - 1]) < 400 else lines[ln - 1]) == r["digest"], "reason": "asset line looked up again and its digest compared"}); continue
                 out.append({"resolved": False, "reason": "unknown reference kind"})
             except Exception as e:

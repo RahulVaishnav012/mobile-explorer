@@ -3046,3 +3046,45 @@ New `me_static_scan.py` (standalone scanner that runs locally or, sent as a scri
 
 ## IMP-114 / EV-120 (2026-11-24): Phase 11 expanded run
 Scanner: bundles, all-configuration resources via the resource table, binary asset strings, version files at the archive root, stricter path classification, attribution-aware comparison, refs-check --all. Suite 16/16 passed. Evidence: `runs/dev/phase11-static-20261124/13-real-final2`, `14-fixtures-final`, `15-comparisons-final`.
+
+## IMP-115 / EV-121 (2026-11-26): split-APK validation
+`me_static.py`: split_set roles and consistency, declared_in provenance, all_refs covers declared_in, summary/report/output expose split state. `me_static_scan.py`: manifest resolver accepts shared line numbers. Tests F4b. Evidence: `runs/dev/phase11-static-20261124/20-split-target/` (analysis7 final, derived inputs, independent checks, source-change.patch).
+
+## IMP-116 / EV-122 (2026-11-26): installed split validation
+`me_lifecycle.py`: apk-info separates aapt2 implied permissions. New evidence folder 30-installed-split (real device spec, install record, ME collection, comparison script and result, host-file inventory and cleanup proposal); `tools/task-sdk.sh` wrapper. Phase 11 suite 17 passed, 0 failed.
+
+## IMP-117 / EV-123 (2026-11-26): Phase 11 follow-up
+`me_static_scan.py`: Hermes header parse (`hermes_header`), long printable runs scanned for URLs, glued-scheme repair, array/plurals/style string items; `me_static.py`: report line, validator excludes XML resource names, resource locator forms; `me_lifecycle.py`: `badging_permissions`. Tests F16-F19 added. Evidence: 30-installed-split/05-host-files (cleanup), 40-hermes, 50-derived.
+
+## IMP-118 / EV-124 (2026-11-26): gzip assets
+`me_static_scan.py`: `inflate_bounded`, gzip handling in `scan_asset`, `gz:` locators and resolver support, distinct-finding caps with explicit truncation, long text lines scanned; `me_static.py`: locator forms, validator name exemption narrowed (`IDENT_LIKE`), report line. Tests F20, F21. Evidence: 60-gzip, 40-hermes (re-run, proposal-probe).
+
+## IMP-119 (2026-11-26): closure checks
+`me_static_scan.py`: `inflate_bounded` reports trailing data (`trailing_data`, `trailing_kind`; asset status `gzip_first_member_only`; zero padding noted only). `me.py`: `static validate` output carries a heuristic note. Docs: reference/static-analysis.md "Validation and privacy", MIGRATION_GUIDE section 1. Test F20 extended; F9, F11, F18, F20 pass.
+
+## IMP-120 / EV-126 (2026-11-26): relationship model
+New `me_model.py`; `me.py`: `model` command group; `reference/relationship-model.md`; `SKILL.md` row (still 100 lines); `tests/phase12/test_model_offline.py` registered in `tests/run_offline.py` as `model`; `setup/PHASE12_SCOPE.md`. Evidence: `runs/dev/phase12-model-20261126/` (inputs, builds, checks, comparison, examples, tamper demo; superseded first build and examples kept).
+
+## IMP-121 / EV-127 (2026-11-27): Phase 12 follow-up
+`me_model.py`: correlation import enriched, installation markers, R3 (static references), R4 (build chain), `static-compare` input, provenance for unsealed inputs, `claims_by_seal_basis`, `meaning_of_ok`, R1 package fix; `reference/relationship-model.md`; tests G11-G15. Evidence: `runs/dev/phase12-model-20261126/` (06-model-v3, 07 rebuild, check-06, compare-06, trace-new-06; superseded 05 kept).
+
+## IMP-122 / EV-128 (2026-11-27): reconciliation and rule strength
+`me_model.py`: static-reference summary with reconciled categories and `check` identities; R4 wording, `verification`, relative strength, unobserved gaps; R3 match strength, weak-class qualification, attribution state, build-link strength, incompatible build exclusion; `check` rejects overclaims. Tests G16-G18. Evidence: `runs/dev/phase12-model-20261126/08-model-v4`, `09-`, reconcile-08, trace-new-08, compare-08, check-08. v3 (`06-`, `07-`) kept as superseded.
+
+## IMP-123 (2026-11-27): Phase 12 closure records
+Documentation only: PHASE12_SCOPE.md section 8 (qualifications, backlog), tracker status and completion count (13 of 20; the Phase 11 closure had left it at 11), Decision, changelog, memory. No code change, no test rerun.
+
+## IMP-124 / EV-130 (2026-11-27): attack surface layer
+New `me_surface.py`; `me.py`: `surface` command group; `setup/policies/surface-rules.generic.json`; `reference/attack-surface.md`; `SKILL.md` row (two reference lines merged, still 100 lines); `tests/phase13/test_surface_offline.py` registered as `surface`; `setup/PHASE13_SCOPE.md`. Defects found and fixed while building: a resource-reference `enabled` value was read as true; two same-class facts shared one id and one was dropped; a generic identity qualification was added to every fact (now only for a version-only build); the scope line crashed on reproduced-behaviour records. Evidence: `runs/dev/phase13-surface-20261127/` (10-nia-surface, 11-fixtures-surface, 03-fixtures-model, verify-10, verify-11, check-10, check-11; superseded builds kept).
+
+## IMP-125 / EV-131 (2026-11-27): S4 real evidence, reproduction and wording
+`me_surface.py`: S4 per inventory observation (state, decision, flags, time, scope), `rule_permission_events` for existing permission-set, permission-prompt and permission-prompt-inspect records with next-inventory cross-check, reproduction record hardening and header statement, contextual wording check (`claim_violations`) over all text fields, S4 report ordering; `me.py`: `--permission-event`; tests H4c, H4d, H9b, H9c (suite 16/16). Defect fixed: S4 used only the first observation of a relationship. Evidence: `runs/dev/phase13-surface-20261127/` (14-19, verify-17, check-17..19; superseded builds kept).
+
+## IMP-126 (2026-11-27): Phase 13 closure records
+Documentation only: PHASE13_SCOPE.md section 8 (qualifications, backlog), `reference/attack-surface.md` (permission label note), tracker (status, completion count 14 of 20, Phase 13 section, EV-132), Decision, changelog, memory. No code change, no test rerun.
+
+## IMP-127 / EV-133 (2026-11-27): QA planning layer
+New `me_qa.py`; `me.py`: `qa` command group; `setup/policies/qa-rules.generic.json`; `reference/qa-planning.md`; `SKILL.md` row merged (still 100 lines); INDEX rows; `tests/phase14/test_qa_offline.py` (J1-J10) registered in `tests/run_offline.py`; `setup/PHASE14_SCOPE.md`. Real builds in runs/dev/phase14-qa-20261127 (NIA 96, fixtures 81, permissions 36 cases) with independent verify_qa.py (0 differences). Two defects found and fixed during the work (stale case key collapsing transitions; prompt-absent facts not reported); superseded outputs kept.
+
+## IMP-128 / EV-134 (2026-11-27): Phase 14 follow-up
+`me_qa.py`: `outcome_semantics` and `visible_change` (raw captures read-only, ambiguity guards), reconciliation by fingerprint layers, cleanup QC1/QC3 and bound QC2, `--cleanup-note`, expectation `provenance` verification, status semantics (ready_for_review needs a specification-supplied expectation; approval conditions and `execution_readiness`), Q4 scope fields, `also_covered_by` and separate counts, editable-field text never read; `qa-rules.generic.json` cleanup patterns; tests J11-J14 (14 of 14 pass); evidence `runs/dev/phase14-qa-followup-20261127/` with `derive_fixture_expectations.py` and the independent `verify_followup.py` (0 differences). No earlier phase modified.

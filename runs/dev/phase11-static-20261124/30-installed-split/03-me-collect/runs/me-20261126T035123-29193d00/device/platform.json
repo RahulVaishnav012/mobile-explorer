@@ -1,0 +1,193 @@
+{
+ "schema": "me.platform/1",
+ "package": "com.example.android.dfn.dsl",
+ "serial": "emulator-5556",
+ "collected_at": "2026-11-26T03:51:29-0500",
+ "sources": {
+  "runtime_context": "device:getprop",
+  "installed_package": "device:dumpsys package",
+  "install_location": "device:pm path + dumpsys package codePath",
+  "declared": "manifest:9e61dd4b0a913106e36e77989ee9f4d4e882c930f21ac06f9a44a0bc76df70d7",
+  "foreground": "device:dumpsys activity activities",
+  "process": "device:pidof"
+ },
+ "limitations": [],
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the platform inventory is complete.",
+  "Components are the ones declared in the manifest of the installed base APK; receivers, services and providers registered at runtime, and components of split or dynamic-feature APKs, are not enumerated.",
+  "`exported` follows the manifest and the target-SDK defaults; the effective access also depends on permissions and the platform release, and was not tested.",
+  "Declared is not observed and observed is not reachable: reachability of a component was not tested, and an exported component is not a finding without separate evidence."
+ ],
+ "runtime_context": {
+  "android_release": "14",
+  "sdk_level": 34,
+  "model": "sdk_gphone64_x86_64",
+  "manufacturer": "Google",
+  "abi": "x86_64",
+  "build_fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+  "device_kind": "emulator",
+  "device_kind_basis": [
+   "ro.kernel.qemu=1",
+   "ro.hardware=ranchu",
+   "ro.build.characteristics=emulator",
+   "serial=emulator-5556"
+  ]
+ },
+ "package_info": {
+  "name": "com.example.android.dfn.dsl",
+  "version_name": "1.0",
+  "version_code": 1,
+  "min_sdk": 21,
+  "target_sdk": 30,
+  "compile_sdk": 30,
+  "uid": 10204,
+  "installer": "null",
+  "first_install_time": "2026-11-26 14:17:59",
+  "last_update_time": "2026-11-26 14:17:59",
+  "system_package": false,
+  "flags": [
+   "DEBUGGABLE",
+   "HAS_CODE",
+   "ALLOW_CLEAR_USER_DATA",
+   "ALLOW_BACKUP"
+  ],
+  "install_location": {
+   "apk_paths": [
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/base.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_config.en.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_config.xxhdpi.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_included.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_included.config.xxhdpi.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_ondemand.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_ondemand.config.xxhdpi.apk"
+   ],
+   "code_path": "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==",
+   "data_dir": "/data/user/0/com.example.android.dfn.dsl",
+   "primary_cpu_abi": "null"
+  }
+ },
+ "apk": {
+  "sha256": "9e61dd4b0a913106e36e77989ee9f4d4e882c930f21ac06f9a44a0bc76df70d7",
+  "name": "base.apk",
+  "signer_sha256": [
+   "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+  ]
+ },
+ "permissions": {
+  "declared_by_manifest": [
+   "android.permission.FOREGROUND_SERVICE"
+  ],
+  "requested_on_device": [
+   "android.permission.FOREGROUND_SERVICE",
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "runtime_granted": {
+   "android.permission.FOREGROUND_SERVICE": true,
+   "android.permission.POST_NOTIFICATIONS": false
+  },
+  "declared_permissions": []
+ },
+ "application_flags": {
+  "label": "@0x7f0e001b",
+  "debuggable": true,
+  "allowBackup": true
+ },
+ "components": [
+  {
+   "kind": "activity",
+   "name": "com.example.android.dfn.dsl.MainActivity",
+   "exported": true,
+   "exported_basis": "implied_by_intent_filter",
+   "enabled": true,
+   "permission": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.MAIN"
+     ],
+     "categories": [
+      "android.intent.category.LAUNCHER"
+     ],
+     "data": []
+    }
+   ],
+   "entry_point": "launcher"
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity",
+   "exported": false,
+   "exported_basis": "explicit",
+   "enabled": false,
+   "permission": null,
+   "intent_filters": [],
+   "entry_point": null
+  },
+  {
+   "kind": "activity",
+   "name": "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+   "exported": false,
+   "exported_basis": "explicit",
+   "enabled": false,
+   "permission": null,
+   "intent_filters": [],
+   "entry_point": null
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.play.core.assetpacks.AssetPackExtractionService",
+   "exported": true,
+   "exported_basis": "explicit",
+   "enabled": false,
+   "permission": null,
+   "intent_filters": [],
+   "entry_point": null
+  },
+  {
+   "kind": "service",
+   "name": "com.google.android.play.core.assetpacks.ExtractionForegroundService",
+   "exported": false,
+   "exported_basis": "explicit",
+   "enabled": false,
+   "permission": null,
+   "intent_filters": [],
+   "entry_point": null
+  },
+  {
+   "kind": "activity",
+   "name": "com.example.android.dfn.dsl.ondemand.FeatureActivity",
+   "exported": false,
+   "exported_basis": "default_false_no_intent_filter",
+   "enabled": true,
+   "permission": null,
+   "intent_filters": [],
+   "entry_point": null
+  }
+ ],
+ "resolver_components": {
+  "activity": [
+   "com.example.android.dfn.dsl.MainActivity"
+  ],
+  "receiver": [],
+  "service": []
+ },
+ "runtime": {
+  "foreground": {
+   "package": "com.google.android.apps.nexuslauncher",
+   "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "is_target_app": false
+  },
+  "foreground_activities": [],
+  "pids": [],
+  "process_running": false,
+  "stopped": "true",
+  "user0": {
+   "installed": "true",
+   "hidden": "false",
+   "suspended": "false",
+   "stopped": "true",
+   "notLaunched": "true",
+   "enabled": "0"
+  }
+ }
+}

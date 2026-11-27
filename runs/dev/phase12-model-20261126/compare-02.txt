@@ -1,0 +1,22 @@
+OK   run entities: model=4 source=4
+OK   state entities (one per run-local state): model=15 source=15
+OK   action entities: model=15 source=15
+OK   action_to_state relationships (only actions that record a destination state): model=11 source=11
+OK   action_from_state relationships: model=15 source=15
+OK   distinct activities: model=1 source=1
+OK   endpoint entities (distinct canonical keys): model=2 source=2
+OK   component entities (same build, platform and static union by kind+name): model=32 source=32
+OK   permission entities (distinct names over platform, static, permission inventory): model=8 source=8
+OK   snapshot entities: model=2 source=2
+OK   snapshot_lists_item relationships (one per snapshot entry): model=146 source=146
+OK   storage_item entities (distinct package+area+path over snapshots and diff): model=73 source=73
+OK   diff_reports_change relationships (changed items in files and preferences sections): model=5 source=5
+OK   diff_references_action: model=2 source=2
+OK   workflow_has_action: model=3 source=3
+OK   distinct device serials (devices are serial + known properties; a weaker record is a separate entity): model=2 source=2
+OK   device entities = serial x identity completeness: model=4 source=4
+OK   equivalent_by_fingerprint pairs (equal package+family in different runs): model=7 source=7
+OK   activity_matches_component (exact class name): model=1 source=1
+OK   every evidence file exists: model=36 source=36
+inputs by seal: {'sealed_verified': 10, 'unsealed': 2}
+SUMMARY: differences = 0 []

@@ -1,0 +1,340 @@
+{
+ "gaps": [
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:19542fd634420521",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:dc415a0d43a473fd"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'http://127.0.0.1:18081' of me.fixture.netlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:2394c08c5647b513",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:8812060e85b8a9fb"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '<redacted:email>' of me.fixture.authlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:2f7e9d2f69a0e847",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:dc415a0d43a473fd"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'https://netlab.test:18443' of me.fixture.netlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:315e19dc765b7661",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for me.fixture.netlab: authentication and session cases were not planned"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:4c16bf33fa6f8156",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:cfab67564892b2d9"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "9308bc617bb1c30ede326bd3d53c65445d9fa91460274f157c6c6adde37d3833",
+   "evidence": [],
+   "id": "QG:5c9dfa8e2bdab617",
+   "input": "static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/netlab/comparison.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/netlab/comparison.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:5eda1c89c643bf35",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:85bc52a7ffc4961d"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'Password' of me.fixture.authlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 8
+   },
+   "evidence": [],
+   "id": "QG:7b0beaf5d4a37209",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "8 offered actions of me.fixture.authlab on emulator-5554 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "account field refused: input budget used or secret reference not set in the environment": 3,
+    "label matches the destructive/deny pattern": 2,
+    "the account policy's submit control needs every credential field typed first": 3
+   }
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "534d9d04cf13410e1d2f412331d6499e26968accf6d2b186d1d96b270dfe51b6",
+   "evidence": [],
+   "id": "QG:83cb42d5f60daf7e",
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/session-expiry/workflow.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input workflow:runs/dev/phase8-validation-20261113/live/workflows/session-expiry/workflow.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 8,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "ada724ca2bb1a3f0",
+     "e": "evidence:f5da088b6d5998d6",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:86c0db7a4bfaafcc",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:d0b00c4463246c2c"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261123T022618-af278573: result incomplete_stopped; 0 unresolved scroll regions, 0 blocked frontiers, 8 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "permission-dependent",
+   "evidence": [],
+   "id": "QG:8db2b13f9f98bc10",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "permission inventories with dangerous or sensitive permissions, or permission operation records"
+   ],
+   "statement": "the surface report holds no S4 permission facts: permission-dependent cases were not planned"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "86597c01328e1cbe1c1ae1da1cc60dd06177e9220317738722bbadb258b5ef1d",
+   "evidence": [],
+   "id": "QG:91e271b0ddd5314b",
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/login-failure/workflow.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input workflow:runs/dev/phase8-validation-20261113/live/workflows/login-failure/workflow.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 3
+   },
+   "evidence": [],
+   "id": "QG:93a4f5cba849b8bd",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "3 offered actions of me.fixture.netlab on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "text input is off (no input policy)": 3
+   }
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:9e5ea39af022df43",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for me.fixture.statelab: authentication and session cases were not planned"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:ac2351ed4a2de5de",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:4eb78f202ca7e796"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 17,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "0ac644fa07571748",
+     "e": "evidence:1bc53654184dc8b5",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:c76218567ea7f100",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:4eb78f202ca7e796"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261113T050149-a8fa9d38: result partial_unresolved_or_blocked; 0 unresolved scroll regions, 0 blocked frontiers, 17 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 9,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "fd8ceaf8f017e830",
+     "e": "evidence:0d9f608d11fc69c1",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:c8182b0ddc69d590",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:cfab67564892b2d9"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261113T050006-2290a7e8: result partial_unresolved_or_blocked; 0 unresolved scroll regions, 0 blocked frontiers, 9 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:e37e94f44aca7d01",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:d0b00c4463246c2c"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:f1c7a891136764ce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2a544d24a49717dd"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 16,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "622c8fb472ec8aae",
+     "e": "evidence:007927b8219b960b",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:f58e87d632d85b9c",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2a544d24a49717dd"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261113T050830-378c27be: result partial_unresolved_or_blocked; 0 unresolved scroll regions, 0 blocked frontiers, 16 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:f9381a4febcddde7",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:dc415a0d43a473fd"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'http://netlab.test:18081' of me.fixture.netlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "be4f0ec4960873769d9059ee18253416a31c6f67383cceb4facbb248623bef66",
+   "evidence": [],
+   "id": "QG:fe2d34280c4e73f9",
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/login-success/workflow.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input workflow:runs/dev/phase8-validation-20261113/live/workflows/login-success/workflow.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

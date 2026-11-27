@@ -1,0 +1,986 @@
+{
+ "counts": {
+  "contradictions": 6,
+  "entities": 431,
+  "entities_by_type": {
+   "action": 17,
+   "activity": 2,
+   "app": 3,
+   "app_build": 3,
+   "component": 33,
+   "device": 6,
+   "endpoint": 4,
+   "permission": 24,
+   "run": 6,
+   "state": 19,
+   "static_reference": 237,
+   "storage_diff": 1,
+   "storage_item": 73,
+   "storage_snapshot": 2,
+   "workflow": 1
+  },
+  "evidence_by_seal": {
+   "sealed_verified": 66,
+   "unsealed": 4
+  },
+  "evidence_files": 70,
+  "inferred_by_rule": {
+   "R1": 1,
+   "R2": 14,
+   "R3": 3,
+   "R4": 4
+  },
+  "observations": 830,
+  "observations_by_value_state": {
+   "not_observed": 2,
+   "present": 692,
+   "unknown": 136
+  },
+  "qualified_relationships": 64,
+  "relationships": 606,
+  "relationships_by_state": {
+   "inferred": 22,
+   "observed": 575,
+   "unverified": 9
+  },
+  "relationships_by_type": {
+   "action_from_state": 17,
+   "action_in_run": 17,
+   "action_timing_overlaps_endpoint": 1,
+   "action_to_state": 12,
+   "activity_matches_component": 1,
+   "app_permission_state": 34,
+   "build_declares_permission": 9,
+   "build_of": 3,
+   "build_on_device": 4,
+   "component_of_build": 33,
+   "diff_compares": 2,
+   "diff_references_action": 2,
+   "diff_reports_change": 5,
+   "equivalent_by_fingerprint": 14,
+   "possibly_same_as": 7,
+   "run_observed_endpoint": 6,
+   "run_of_build": 4,
+   "run_on_device": 6,
+   "run_possibly_of_build": 2,
+   "snapshot_lists_item": 146,
+   "state_in_activity": 19,
+   "state_in_run": 19,
+   "static_reference_in_build": 237,
+   "static_reference_matches_endpoint": 3,
+   "workflow_has_action": 3
+  },
+  "unresolved": 3
+ },
+ "identity_keys": {
+  "action": {
+   "key_fields": [
+    "run",
+    "action"
+   ],
+   "meaning": "an action of one run; run-local"
+  },
+  "activity": {
+   "key_fields": [
+    "package",
+    "class"
+   ],
+   "meaning": "a runtime activity class name of a package"
+  },
+  "app": {
+   "key_fields": [
+    "package"
+   ],
+   "meaning": "an application package name"
+  },
+  "app_build": {
+   "key_fields": [
+    "package",
+    "apk_sha256",
+    "version_code",
+    "version_name"
+   ],
+   "meaning": "one build: with an apk hash the hash identifies it; without one, package and version only (a weaker, separate identity)"
+  },
+  "component": {
+   "key_fields": [
+    "build",
+    "kind",
+    "name"
+   ],
+   "meaning": "a component declared in the manifest of one build"
+  },
+  "device": {
+   "key_fields": [
+    "serial",
+    "model",
+    "sdk",
+    "abi"
+   ],
+   "meaning": "a device as identified by serial and the properties recorded; unknown properties are null (a weaker, separate identity)"
+  },
+  "endpoint": {
+   "key_fields": [
+    "scheme",
+    "host",
+    "port",
+    "method",
+    "path_pattern"
+   ],
+   "meaning": "an endpoint exactly as observed (the normalized pattern is part of the key); not the application's API"
+  },
+  "permission": {
+   "key_fields": [
+    "name"
+   ],
+   "meaning": "a permission name"
+  },
+  "qa_test": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 14): a link point only"
+  },
+  "run": {
+   "key_fields": [
+    "run_id"
+   ],
+   "meaning": "one ME run (its own run id)"
+  },
+  "security_observation": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 13): a link point only; nothing is classified here"
+  },
+  "state": {
+   "key_fields": [
+    "run",
+    "state"
+   ],
+   "meaning": "a state of one run; run-local, never merged with another run's state"
+  },
+  "static_reference": {
+   "key_fields": [
+    "build",
+    "ref_kind",
+    "scheme",
+    "host",
+    "port",
+    "path"
+   ],
+   "meaning": "a URL, path string or pattern found in the files of one build (static presence only: not a request, not an API, not proof of use)"
+  },
+  "storage_diff": {
+   "key_fields": [
+    "package",
+    "before",
+    "after"
+   ],
+   "meaning": "a comparison of two snapshots"
+  },
+  "storage_item": {
+   "key_fields": [
+    "package",
+    "area",
+    "path"
+   ],
+   "meaning": "a stored file or directory entry (name and metadata only)"
+  },
+  "storage_snapshot": {
+   "key_fields": [
+    "package",
+    "serial",
+    "series",
+    "label"
+   ],
+   "meaning": "one storage snapshot"
+  },
+  "workflow": {
+   "key_fields": [
+    "workflow"
+   ],
+   "meaning": "a recorded workflow (its id)"
+  }
+ },
+ "inputs": [
+  {
+   "input": "run:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "kind": "run",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+    "state": "sealed_verified"
+   },
+   "sha256": "a6de11b170c8e8e208556f0ed32323d7dc2061b27380bac3e3583f15df713e7c"
+  },
+  {
+   "input": "run:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071039-2f902613",
+   "kind": "run",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071039-2f902613",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071039-2f902613",
+    "state": "sealed_verified"
+   },
+   "sha256": "b92ac08531f563efef98dfcaec266b95a8cca7de69777bafb94b1abd9e4d1fc1"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261116T022257-94379497",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T022257-94379497",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T022257-94379497",
+    "state": "sealed_verified"
+   },
+   "sha256": "de20bc20e004718ce38c4d3e8923433fe14877f42c710bf74df83acd8f56730b"
+  },
+  {
+   "input": "run:runs/dev/phase9-network-20261117/gate-g/runs/me-20261120T053337-b478cdf0",
+   "kind": "run",
+   "path": "runs/dev/phase9-network-20261117/gate-g/runs/me-20261120T053337-b478cdf0",
+   "seal": {
+    "run_dir": "runs/dev/phase9-network-20261117/gate-g/runs/me-20261120T053337-b478cdf0",
+    "state": "sealed_verified"
+   },
+   "sha256": "fc3c2bf1abd9264d8a34e7332825bb135dcaa385af0bad7da169df92d3b9e107"
+  },
+  {
+   "input": "run:runs/dev/phase9-network-20261117/gate-h/runs/me-20261123T022618-af278573",
+   "kind": "run",
+   "path": "runs/dev/phase9-network-20261117/gate-h/runs/me-20261123T022618-af278573",
+   "seal": {
+    "run_dir": "runs/dev/phase9-network-20261117/gate-h/runs/me-20261123T022618-af278573",
+    "state": "sealed_verified"
+   },
+   "sha256": "aac80f06f5b0f6df76c8f3efb0134ea46ba543a4da89fc71bdb998ac0f69b6b5"
+  },
+  {
+   "input": "run:runs/dev/phase9-network-20261117/gate-j/runs/me-20261123T041507-1639c46c",
+   "kind": "run",
+   "path": "runs/dev/phase9-network-20261117/gate-j/runs/me-20261123T041507-1639c46c",
+   "seal": {
+    "run_dir": "runs/dev/phase9-network-20261117/gate-j/runs/me-20261123T041507-1639c46c",
+    "state": "sealed_verified"
+   },
+   "sha256": "b542dde67c37486db2d66d5c6555b0a04009b179a65058d824c9985357188ea3"
+  },
+  {
+   "input": "platform:runs/dev/phase7-nia-20261104/live/runs/me-20261104T070957-e4802f77/device/platform.json",
+   "kind": "platform",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T070957-e4802f77/device/platform.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T070957-e4802f77",
+    "state": "sealed_verified"
+   },
+   "sha256": "2bd1dfca02272fb4f7fb637792d8ff2274d51abb38efa1d2bc5b678bdb13ea56"
+  },
+  {
+   "input": "platform:runs/dev/phase9-20261117/me-runs/me-20261117T065557-9af4803b/device/platform.json",
+   "kind": "platform",
+   "path": "runs/dev/phase9-20261117/me-runs/me-20261117T065557-9af4803b/device/platform.json",
+   "seal": {
+    "run_dir": "runs/dev/phase9-20261117/me-runs/me-20261117T065557-9af4803b",
+    "state": "sealed_verified"
+   },
+   "sha256": "aff8be35af3413e183d3810bd413f0354e5f47484d5f81056d1d3fa5c7dec051"
+  },
+  {
+   "input": "static:runs/dev/phase11-static-20261124/14-fixtures-final/netlab/inventory.json",
+   "kind": "static",
+   "path": "runs/dev/phase11-static-20261124/14-fixtures-final/netlab/inventory.json",
+   "seal": {
+    "record": "me.static-integrity/1",
+    "run_dir": "runs/dev/phase11-static-20261124/14-fixtures-final/netlab",
+    "state": "sealed_verified"
+   },
+   "sha256": "b1a76ad5826be455bf238f9e8e2a30c9a9ec475da1e3deb5d45685e07b477dff"
+  },
+  {
+   "input": "static:runs/dev/phase11-static-20261124/14-fixtures-final/nia/inventory.json",
+   "kind": "static",
+   "path": "runs/dev/phase11-static-20261124/14-fixtures-final/nia/inventory.json",
+   "seal": {
+    "record": "me.static-integrity/1",
+    "run_dir": "runs/dev/phase11-static-20261124/14-fixtures-final/nia",
+    "state": "sealed_verified"
+   },
+   "sha256": "959215932119ad7daba3fba7a7c32cd41c63df3d03172e2904ad872b1243e3cf"
+  },
+  {
+   "input": "lifecycle:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/lifecycle/operation.json",
+   "kind": "lifecycle",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/lifecycle/operation.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde",
+    "state": "sealed_verified"
+   },
+   "sha256": "e78f58a459efe14386d3dc7218bb84411d83d074e66dfef02eb52011cdedb27f"
+  },
+  {
+   "input": "lifecycle:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014659-0bcdb7e6/lifecycle/operation.json",
+   "kind": "lifecycle",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014659-0bcdb7e6/lifecycle/operation.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014659-0bcdb7e6",
+    "state": "sealed_verified"
+   },
+   "sha256": "479468811588478e5ab63c4232e1a83683796e7bbbf47515e0236044db14b3db"
+  },
+  {
+   "input": "lifecycle:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071557-e31d748b/lifecycle/operation.json",
+   "kind": "lifecycle",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071557-e31d748b/lifecycle/operation.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071557-e31d748b",
+    "state": "sealed_verified"
+   },
+   "sha256": "8c06cc11e529d9f5cea8b55d3f055dc2a144dcab192d328017de91cb1501635d"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-20261029-batch/live/runs/me-20261103T044317-cc7bdafc/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-20261029-batch/live/runs/me-20261103T044317-cc7bdafc/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-20261029-batch/live/runs/me-20261103T044317-cc7bdafc",
+    "state": "sealed_verified"
+   },
+   "sha256": "4ffc39aa0afd4dbea99c308edcc3bc23403c6905a4e5ad7ded4d3cb07100de2b"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-20261029-batch/live/runs/me-20261103T044550-c5ddfdb1/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-20261029-batch/live/runs/me-20261103T044550-c5ddfdb1/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-20261029-batch/live/runs/me-20261103T044550-c5ddfdb1",
+    "state": "sealed_verified"
+   },
+   "sha256": "e5bf9b85c81eb1a1d82d6e3a129023027e064bd4583362a4723747034d56b2e2"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-20261029-batch/live/runs/me-20261103T052150-383695a7/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-20261029-batch/live/runs/me-20261103T052150-383695a7/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-20261029-batch/live/runs/me-20261103T052150-383695a7",
+    "state": "sealed_verified"
+   },
+   "sha256": "427645bd751f90aea21dcccdccb4951d8dc8ba551c65be8c938d3895ca4a97ba"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2",
+    "state": "sealed_verified"
+   },
+   "sha256": "8c36b3919657f8a8b3e3afc4970c07906bd58fe0d5edb78a88de90c5a4c074d7"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2",
+    "state": "sealed_verified"
+   },
+   "sha256": "8c36b3919657f8a8b3e3afc4970c07906bd58fe0d5edb78a88de90c5a4c074d7"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071601-8ea18c9e/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071601-8ea18c9e/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071601-8ea18c9e",
+    "state": "sealed_verified"
+   },
+   "sha256": "8cad6b4aa73170d82e92be93fef32f2b800c2961de941f7c9f65adfb2506ef3d"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-nia-20261104/live/runs/me-20261105T013745-223c1043/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261105T013745-223c1043/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261105T013745-223c1043",
+    "state": "sealed_verified"
+   },
+   "sha256": "6c18b16c12c39b32c25a76fdbd3518d9b839933820890ad34375e5e5373c7914"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-notif-20261106/live/runs/me-20261106T010704-c59f677c/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T010704-c59f677c/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T010704-c59f677c",
+    "state": "sealed_verified"
+   },
+   "sha256": "8631edab58fb82dd16231b0795c379bf8a9c3a6e5820699861572dbb09f5010d"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-notif-20261106/live/runs/me-20261106T011137-0e142732/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011137-0e142732/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011137-0e142732",
+    "state": "sealed_verified"
+   },
+   "sha256": "9b49491021bd50fd1e49c4a434a27514dd171c68f2e37752b15504bc048fd01a"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-notif-20261106/live/runs/me-20261106T011230-d9b84090/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011230-d9b84090/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011230-d9b84090",
+    "state": "sealed_verified"
+   },
+   "sha256": "e6c9b8d30788df77df3103ddb1fae80b8e5ac94922c707dbba48f5bda7a66d02"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-notif-20261106/live/runs/me-20261106T011351-a544d090/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011351-a544d090/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011351-a544d090",
+    "state": "sealed_verified"
+   },
+   "sha256": "827bb28c369eb85c66880be27e26a5df3a2c2346222d621697f2fee201924417"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-notif-20261106/live/runs/me-20261106T011420-d0244878/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011420-d0244878/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-notif-20261106/live/runs/me-20261106T011420-d0244878",
+    "state": "sealed_verified"
+   },
+   "sha256": "2617ecaf2fcf4601f689a5e25177b2c214d47c2633969eb6717f5e3dbb3619bb"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T044831-e82d2a1a/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T044831-e82d2a1a/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T044831-e82d2a1a",
+    "state": "sealed_verified"
+   },
+   "sha256": "dabbc2da90796e523779dd6cd32895146501b22918db7a4dd1bec23cc8479b2d"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061612-8d3ab364/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061612-8d3ab364/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061612-8d3ab364",
+    "state": "sealed_verified"
+   },
+   "sha256": "1dffb292e4260a5a5f3ad883d9a013010e9bef8d9b925480d8323d05f6db3839"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061816-ff6fddc2/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061816-ff6fddc2/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T061816-ff6fddc2",
+    "state": "sealed_verified"
+   },
+   "sha256": "8bb5dc0a7877e3aef43a9bd39c538d24dc9a9c328340605870d2151d69ab4e86"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T062119-3d2ce144/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T062119-3d2ce144/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-wdio-switch-20261105/live/runs/me-20261105T062119-3d2ce144",
+    "state": "sealed_verified"
+   },
+   "sha256": "2b96e29b3bea99998dfaade570967fa224af439b95ed10fc9d711aa00ec81f99"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/storage/snapshot-B1-before-following.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/storage/snapshot-B1-before-following.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde",
+    "state": "sealed_verified"
+   },
+   "sha256": "34931f8759a5099a0566564ba117b8f170c64244c8052f132bc3f6ec6b9dd3e8"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014119-610e6c64/storage/snapshot-B2-after-follow-confirmed.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014119-610e6c64/storage/snapshot-B2-after-follow-confirmed.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014119-610e6c64",
+    "state": "sealed_verified"
+   },
+   "sha256": "0ab59209bb4f2461862d58fa19d5a12ec23413f092c57324f85c129cacf7e9c0"
+  },
+  {
+   "input": "storage-diff:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/analysis/diff-follow-window/storage-diff.json",
+   "kind": "storage-diff",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/analysis/diff-follow-window/storage-diff.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "label": "B1-before-following",
+      "series": "nia-p10b-20261124",
+      "snapshot_side": "before"
+     },
+     {
+      "label": "B2-after-follow-confirmed",
+      "series": "nia-p10b-20261124",
+      "snapshot_side": "after"
+     },
+     {
+      "action_reference": "A0002",
+      "source_run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f"
+     },
+     {
+      "action_reference": "A0003",
+      "source_run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "cf27a6b6002fa04ad7785fc367eb487528c9b489ae3e283eba6dac950c726e0e"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/nia-follow-bookmark-saved/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/nia-follow-bookmark-saved/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261116T022257-94379497",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "1dbcaa54503c06737d8140925eeac1c56e8e95647581a330b97053bd252361dd"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "ff915ef1ee37cc69befc5c293b37f4438c1749593efead0fe955651728337e32"
+  },
+  {
+   "input": "static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/netlab/comparison.json",
+   "kind": "static-compare",
+   "path": "runs/dev/phase11-static-20261124/15-comparisons-final/netlab/comparison.json",
+   "provenance": {
+    "stated_sources": []
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "9308bc617bb1c30ede326bd3d53c65445d9fa91460274f157c6c6adde37d3833"
+  },
+  {
+   "input": "static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/nia/comparison.json",
+   "kind": "static-compare",
+   "path": "runs/dev/phase11-static-20261124/15-comparisons-final/nia/comparison.json",
+   "provenance": {
+    "stated_sources": []
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "e00200a327d81ccafe04645a7bd623599fb0bafc82d3cc66c9880821ab4890bb"
+  }
+ ],
+ "label": "combined-nia-permissions",
+ "limitations": [
+  "The model links what the supplied records say; it adds no observation. An association is never causation: timing and declared references stay marked as such.",
+  "Run-local ids are scoped to their run; builds and devices with missing identity are separate entities with qualified links, not merged.",
+  "Metadata can be sensitive (names, hosts, paths, counts, timestamps); the model is not claimed safe to share and needs privacy review.",
+  "Protected network evidence is referenced by flow id only and was not opened; bodies, headers, values and keys are never copied.",
+  "Evidence status 'resolved' means the referenced record still exists and has the recorded digest; it does not mean the claim is true.",
+  "Absent, not observed, unknown and unsupported are different statements; a missing record is never read as 'absent'.",
+  "Zero consistency errors from `check` means the model is internally consistent; it does not mean identity is verified, coverage is exhaustive, or any association is causation.",
+  "Sealing or hashing a derived model does not retrospectively verify its unsealed inputs; their current digests and stated sources are recorded."
+ ],
+ "privacy": "Identifiers, names, counts and references only; no bodies, headers, credentials, tokens, stored values or keys; protected evidence was not opened. Metadata can still be sensitive: review before sharing; the model is not claimed safe to share.",
+ "relationship_types": {
+  "action_from_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "action_in_run": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "action_timing_overlaps_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "action_to_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "activity_matches_component": {
+   "cross_scope": true,
+   "from": [
+    "activity"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "component"
+   ]
+  },
+  "app_permission_state": {
+   "cross_scope": false,
+   "from": [
+    "app"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_declares_permission": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_of": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app"
+   ]
+  },
+  "build_on_device": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "component_of_build": {
+   "cross_scope": false,
+   "from": [
+    "component"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "concerns": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  "diff_compares": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_snapshot"
+   ]
+  },
+  "diff_references_action": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  },
+  "diff_reports_change": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "equivalent_by_fingerprint": {
+   "cross_scope": true,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "possibly_same_as": {
+   "cross_scope": true,
+   "from": [
+    "app_build",
+    "device"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build",
+    "device"
+   ]
+  },
+  "run_observed_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "run_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "run_on_device": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "run_possibly_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "snapshot_lists_item": {
+   "cross_scope": false,
+   "from": [
+    "storage_snapshot"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "state_in_activity": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "activity"
+   ]
+  },
+  "state_in_run": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "static_reference_in_build": {
+   "cross_scope": false,
+   "from": [
+    "static_reference"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "static_reference_matches_endpoint": {
+   "cross_scope": true,
+   "from": [
+    "static_reference"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "supports": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "evidence"
+   ]
+  },
+  "workflow_has_action": {
+   "cross_scope": false,
+   "from": [
+    "workflow"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  }
+ },
+ "rules": {
+  "R0": "identity qualification: two records with the same package (builds) or serial (devices) whose known identity fields do not conflict and where at least one has unknown fields are linked `possibly_same_as` (unverified, qualified); conflicting fields are NOT linked and are recorded as a contradiction",
+  "R1": "a runtime activity and a manifest component are linked when the activity's package equals the component build's package and the class names are exactly equal; inferred, qualified because the run's build is not verified equal to the component's build",
+  "R2": "two states of different runs with the same package and the same me.fp family fingerprint are linked `equivalent_by_fingerprint`; inferred, qualified (different runs, devices and builds are not merged; the entities stay separate)",
+  "R3": "a static reference and an observed endpoint are linked when the application package is the same and the text matches by an explicit class: exact (scheme, host, port and path equal), pattern (host and port equal, literal path segments equal, a static placeholder segment matches one segment), path_only (a static path string without host equal to or matching the endpoint path), host_only (host and port equal, path different or absent); inferred; qualified when the observing run is not chained to the static build or the endpoint's attribution to the application is not established; never a statement that code issued the request, and an unmatched static reference is not claimed unused",
+  "R4": "a run is linked to a build when an identity record with the apk hash exists on the same device at or before the run's start, a later record exists at or after its end, every loaded record of that device between them carries the same installation marker (install path token where recorded, and last-update time), and no record contradicts; inferred, with the stated uncertainty (the marker is an Android installation property, not a recorded guarantee, and only the loaded records are considered)"
+ },
+ "schema": "me.model/1",
+ "summaries": {
+  "static_reference_matching": {
+   "considered": 236,
+   "heuristic_candidates_not_imported": 8,
+   "inventory_rows_imported": 239,
+   "inventory_rows_seen": 239,
+   "match_relationships": 3,
+   "match_relationships_by_class": {
+    "host_only": 2,
+    "path_only": 1
+   },
+   "matched_unique_references": 3,
+   "matched_unique_references_by_strongest_class": {
+    "host_only": 2,
+    "path_only": 1
+   },
+   "not_matchable": {
+    "pattern_with_placeholder_host": 1
+   },
+   "note": "unique references and match relationships are different counts (one reference can match several endpoints, and several rows can name one reference); a reference without a match was not matched by the supplied runtime evidence, which is not a claim that it is unused; heuristic host and IP candidates are not imported by design",
+   "pairs_excluded_incompatible_build_evidence": 0,
+   "unique_static_references": 237,
+   "unmatched_by_reason": {
+    "no_observed_endpoint_of_the_same_application": 0,
+    "observed_endpoints_of_the_application_but_none_matched": 233
+   },
+   "unmatched_unique_references": 233,
+   "well_known_namespace_rows_excluded": 0
+  }
+ }
+}

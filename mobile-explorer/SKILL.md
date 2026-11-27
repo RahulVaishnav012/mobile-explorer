@@ -38,6 +38,8 @@ ME is separate from Site Explorer. It never imports from or modifies Site Explor
 | Network use, capture with a run, HTTPS setup: destinations, failures, bodies, links to UI actions | [reference/network.md](reference/network.md); HTTPS, certificates, trust only: [reference/https-provisioning.md](reference/https-provisioning.md) | `--network-policy` (explore, agent start), `network-watch`, `network setup`, `provision`, `restore`, `build`, `validate`, `summary`, `correlate`, `capture`, `export-metadata` |
 | Storage: files, databases (schema), preferences, snapshots, diffs, persistence | [reference/storage.md](reference/storage.md) | `storage-snapshot`, `storage` |
 | Static APK analysis: manifest, resources, libraries, endpoint references, comparison with runtime evidence | [reference/static-analysis.md](reference/static-analysis.md) | `static-analyze`, `static` |
+| Relationship model linking existing evidence (entities, relationships, observations, evidence references): build, check, trace, query | [reference/relationship-model.md](reference/relationship-model.md) | `model` |
+| Attack surface over a model (labelled hypotheses; no vulnerability classes) or tool-neutral QA plans from evidence (expectation sources apart; nothing executed) | [reference/attack-surface.md](reference/attack-surface.md), [reference/qa-planning.md](reference/qa-planning.md) | `surface`, `qa` |
 | Unsure, or combining tasks | [reference/INDEX.md](reference/INDEX.md) | |
 
 Resolve this directory as `SKILL_DIR` and run every command as `python3 -B "$SKILL_DIR/scripts/me.py" ...` (the flag keeps bytecode out of the skill). Global options (`--runs-dir`, `--config`) go before the command.
@@ -81,11 +83,9 @@ Commands, modes and semantics: [reference/lifecycle.md](reference/lifecycle.md).
 - [reference/workflows.md](reference/workflows.md): workflow records, authentication gates, the scoped account policy, redaction, replay comparison.
 - [reference/exploration.md](reference/exploration.md): exploration instructions, safety policy, failures, reporting.
 - [reference/agent-exploration.md](reference/agent-exploration.md): agent-led procedure; [reference/agent-interfaces.md](reference/agent-interfaces.md): its commands and schemas.
-- [reference/graph-exploration.md](reference/graph-exploration.md): family strategy, scrolling and coverage, identity, variants, `compare-graphs`.
-- [reference/state-discovery.md](reference/state-discovery.md): captures, states, transitions, fingerprint levels, observe and compare commands.
+- [reference/state-discovery.md](reference/state-discovery.md): captures, states, transitions, fingerprint levels, observe and compare commands.; [reference/graph-exploration.md](reference/graph-exploration.md): family strategy, scrolling and coverage, identity, variants, `compare-graphs`.
 - [reference/lifecycle.md](reference/lifecycle.md): lifecycle commands, authorization, backup and restore guarantees, recovery limits.
-- [reference/interfaces.md](reference/interfaces.md): CLI, exit codes, engine and runner contracts.
-- [reference/configuration.md](reference/configuration.md): environment and JSON configuration, output root.
+- [reference/interfaces.md](reference/interfaces.md): CLI, exit codes, engine and runner contracts; [reference/configuration.md](reference/configuration.md): environment and JSON configuration, output root.
 - [reference/evidence-and-recovery.md](reference/evidence-and-recovery.md): evidence schemas, DFS rules, recovery.
 
 ## Anti-Patterns

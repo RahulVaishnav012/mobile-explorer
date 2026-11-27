@@ -1,0 +1,97 @@
+{
+ "nia": {
+  "source_actions": 17,
+  "source_distinct_transitions": 16,
+  "plan_transition_cases": 16,
+  "plan_occurrences": 17,
+  "visible_comparison_not_determinable": 6
+ },
+ "fixtures": {
+  "source_actions": 24,
+  "source_distinct_transitions": 18,
+  "plan_transition_cases": 18,
+  "plan_occurrences": 24,
+  "visible_comparison_not_determinable": 23
+ },
+ "not_following": {
+  "cases": 2,
+  "raw_capture_diff_A0002": [
+   [
+    "NOT FOLLOWING"
+   ],
+   [
+    "FOLLOWING"
+   ]
+  ],
+  "raw_capture_diff_A0003": [
+   [
+    "FOLLOWING"
+   ],
+   [
+    "NOT FOLLOWING"
+   ]
+  ],
+  "inverse_confirmed_in_raw_fingerprints": true
+ },
+ "spec": {
+  "ready_for_review": 5,
+  "approved": 0,
+  "authorized_or_ready_for_execution": 0,
+  "status_changed_vs_baseline": 5
+ },
+ "cleanup_note": {
+  "undo_records": [
+   "nia-undo-bookmark",
+   "nia-undo-unfollow"
+  ],
+  "packages": [
+   "com.google.samples.apps.nowinandroid.demo.debug"
+  ],
+  "case_cleanup_source": "observed",
+  "case_package": "com.google.samples.apps.nowinandroid.demo.debug"
+ },
+ "cleanup_by_source": {
+  "10-nia-qa": {
+   "observed": 3,
+   "unknown": 86
+  },
+  "13-fixtures-qa-spec": {
+   "specification_supplied": 5,
+   "unknown": 68
+  },
+  "22-combined-qa": {
+   "inferred": 6,
+   "observed": 3,
+   "unknown": 116
+  },
+  "23-permissions-qa": {
+   "inferred": 6,
+   "unknown": 30
+  }
+ },
+ "combined": {
+  "nia": 89,
+  "permissions": 36,
+  "combined": 125,
+  "union_equal": true,
+  "overlap_nia_permissions": 0
+ },
+ "trace": {
+  "Q2-555aa46a2e2acd00": {
+   "evidence_resolved": true,
+   "status": "ready_for_review",
+   "cleanup_source": "specification_supplied"
+  },
+  "Q1-0c0936ea3ff3fd80": {
+   "evidence_resolved": true,
+   "status": "planned",
+   "cleanup_source": "observed"
+  },
+  "Q3-62c3be4d34a7f050": {
+   "evidence_resolved": true,
+   "status": "planned",
+   "cleanup_source": "observed"
+  }
+ },
+ "differences": []
+}

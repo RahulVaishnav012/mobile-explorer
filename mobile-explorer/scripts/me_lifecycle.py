@@ -292,6 +292,15 @@ def sha256_file(p):
 def tool(name):
     cands = glob.glob(os.environ["SDK"] + "/build-tools/*/" + name)
     return sorted(cands, key=lambda p: (("rc" not in p.split("/")[-2]), [int(x) if x.isdigit() else 0 for x in re.split(r"[.\-]", p.split("/")[-2])]))[-1]
+
+def badging_permissions(text):
+    """(declared, implied) permission names from `aapt2 dump badging` text. aapt2 adds `uses-implied-permission` lines, and a matching
+    `uses-permission` line, when a manifest has no uses-sdk (configuration and feature splits) or an old targetSdk: those names are not
+    declared in the file, so they are returned apart and never mixed into the declared list."""
+    implied = set(re.findall(r"uses-implied-permission: name='([^']+)'", text))
+    declared = [x for x in re.findall(r"uses-permission: name='([^']+)'", text) if x not in implied]
+    return declared, sorted(implied)
+
 def apkset(d, write):
     out = {"dir": d, "files": [], "problems": []}
     files = sorted(glob.glob(os.path.join(d, "*.apk")))
@@ -313,7 +322,7 @@ def apkset(d, write):
         e.update(package=m.group(1), version_code=int(m.group(2)), version_name=m.group(3))
         sp = re.search(r"split='([^']+)'", r.stdout); e["split"] = sp.group(1) if sp else None
         la = re.search(r"launchable-activity: name='([^']+)'", r.stdout); e["launchable_activity"] = la.group(1) if la else None
-        e["permissions"] = re.findall(r"uses-permission: name='([^']+)'", r.stdout)
+        e["permissions"], e["implied_permissions_not_declared"] = badging_permissions(r.stdout)
         sdk = re.search(r"targetSdkVersion:'(\d+)'", r.stdout); e["target_sdk"] = int(sdk.group(1)) if sdk else None
         s = subprocess.run([signer, "verify", "--print-certs", f], capture_output=True, text=True, env=env)
         e["signature_verified"] = s.returncode == 0

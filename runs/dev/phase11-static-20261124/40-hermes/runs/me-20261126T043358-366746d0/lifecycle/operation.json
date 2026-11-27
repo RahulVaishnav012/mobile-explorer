@@ -1,0 +1,61 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "static-analyze",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-20261126T042551-81e1b67d/lifecycle/apk",
+  "label": "wdio-installed-after-longrun-fix",
+  "signatures": "setup/policies/static-library-signatures.generic.json",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "label": "wdio-installed-after-longrun-fix",
+  "package": "com.wdiodemoapp",
+  "apk_files": 1,
+  "components": 14,
+  "permissions": 18,
+  "exact_urls": 67,
+  "exact_path_strings": 19,
+  "inferred_endpoint_patterns": 5,
+  "host_candidates": 2,
+  "ip_candidates": 4,
+  "declared_hosts": 0,
+  "config_keys": 253,
+  "libraries_identified": 18,
+  "libraries_by_confidence": {
+   "corroborated": 9,
+   "prefix_only": 8,
+   "version_file_only": 1
+  },
+  "dex_files": 3,
+  "dex_analysed": 3,
+  "native_libraries": 104,
+  "assets": 7,
+  "bundles": [
+   "react_native_hermes"
+  ],
+  "complete_scan": true,
+  "scan_problems": 0,
+  "validation_problems": 1,
+  "split_set_state": "consistent",
+  "split_set_issues": [],
+  "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+  "artifact_file": "static-analysis/inventory.json"
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "static_scan",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 34.63
+  }
+ ],
+ "checks": [],
+ "outcome": "ok"
+}

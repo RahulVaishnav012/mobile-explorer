@@ -1,0 +1,286 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "com.example.android.dfn.dsl",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "from_installed": true,
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "installed_state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/base.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_config.en.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_config.xxhdpi.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_included.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_included.config.xxhdpi.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_ondemand.apk",
+    "/data/app/~~EN0RDuXbPYUAwDfwcmjDEQ==/com.example.android.dfn.dsl-Ie1S2_UiAmEHh_kPoJLeVg==/split_ondemand.config.xxhdpi.apk"
+   ],
+   "version_code": 1,
+   "version_name": "1.0",
+   "uid": 10204,
+   "first_install": "2026-11-26 14:17:59",
+   "last_update": "2026-11-26 14:17:59",
+   "signatures": "signatures:[2a908adb]",
+   "system": false,
+   "stopped": true,
+   "granted_permissions": [],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261126T034848-2568debd/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-20261126T034848-2568debd/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 3096202,
+     "sha256": "9e61dd4b0a913106e36e77989ee9f4d4e882c930f21ac06f9a44a0bc76df70d7",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": null,
+     "launchable_activity": "com.example.android.dfn.dsl.MainActivity",
+     "permissions": [
+      "android.permission.FOREGROUND_SERVICE"
+     ],
+     "target_sdk": 30,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    },
+    {
+     "name": "split_config.en.apk",
+     "bytes": 24922,
+     "sha256": "3b80444403526a4fee037026f17de701418842f8617bfd20a0509cdadee2cccd",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "",
+     "split": "config.en",
+     "launchable_activity": null,
+     "permissions": [
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_EXTERNAL_STORAGE"
+     ],
+     "target_sdk": null,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    },
+    {
+     "name": "split_config.xxhdpi.apk",
+     "bytes": 49499,
+     "sha256": "32bf20b5baec5d9de0d369c0467d91e2a105557cce33a30b05033b76380f5973",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "",
+     "split": "config.xxhdpi",
+     "launchable_activity": null,
+     "permissions": [
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_EXTERNAL_STORAGE"
+     ],
+     "target_sdk": null,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    },
+    {
+     "name": "split_included.apk",
+     "bytes": 12912,
+     "sha256": "012791f5f342feb30fca0ecb659e256958016461cb14957965f03dc6f6393458",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": "included",
+     "launchable_activity": null,
+     "permissions": [],
+     "target_sdk": 30,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    },
+    {
+     "name": "split_included.config.xxhdpi.apk",
+     "bytes": 8538,
+     "sha256": "145509752c17ee1344105341964f4f46e617636808c63250a932ff0bfa3083b6",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "",
+     "split": "included.config.xxhdpi",
+     "launchable_activity": null,
+     "permissions": [
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_EXTERNAL_STORAGE"
+     ],
+     "target_sdk": null,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    },
+    {
+     "name": "split_ondemand.apk",
+     "bytes": 12977,
+     "sha256": "ebbac6daf83e41be5bd29202457b0b3b5c974845c68a1fcd581b41d5072bf663",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": "ondemand",
+     "launchable_activity": null,
+     "permissions": [],
+     "target_sdk": 30,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    },
+    {
+     "name": "split_ondemand.config.xxhdpi.apk",
+     "bytes": 8538,
+     "sha256": "19ede6246c4b1a2f7f80a11aee8a7caaab0bc47bb8b7f8992243f5099201be9c",
+     "zip_ok": true,
+     "package": "com.example.android.dfn.dsl",
+     "version_code": 1,
+     "version_name": "",
+     "split": "ondemand.config.xxhdpi",
+     "launchable_activity": null,
+     "permissions": [
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_EXTERNAL_STORAGE"
+     ],
+     "target_sdk": null,
+     "signature_verified": true,
+     "signer_sha256": [
+      "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "com.example.android.dfn.dsl",
+   "version_code": 1,
+   "version_name": "1.0",
+   "launchable_activity": "com.example.android.dfn.dsl.MainActivity",
+   "signer_sha256": [
+    "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.36
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.91
+  }
+ ],
+ "checks": [
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "9e61dd4b0a913106e36e77989ee9f4d4e882c930f21ac06f9a44a0bc76df70d7",
+    "split_config.en.apk": "3b80444403526a4fee037026f17de701418842f8617bfd20a0509cdadee2cccd",
+    "split_config.xxhdpi.apk": "32bf20b5baec5d9de0d369c0467d91e2a105557cce33a30b05033b76380f5973",
+    "split_included.apk": "012791f5f342feb30fca0ecb659e256958016461cb14957965f03dc6f6393458",
+    "split_included.config.xxhdpi.apk": "145509752c17ee1344105341964f4f46e617636808c63250a932ff0bfa3083b6",
+    "split_ondemand.apk": "ebbac6daf83e41be5bd29202457b0b3b5c974845c68a1fcd581b41d5072bf663",
+    "split_ondemand.config.xxhdpi.apk": "19ede6246c4b1a2f7f80a11aee8a7caaab0bc47bb8b7f8992243f5099201be9c"
+   },
+   "observed": {
+    "base.apk": "9e61dd4b0a913106e36e77989ee9f4d4e882c930f21ac06f9a44a0bc76df70d7",
+    "split_config.en.apk": "3b80444403526a4fee037026f17de701418842f8617bfd20a0509cdadee2cccd",
+    "split_config.xxhdpi.apk": "32bf20b5baec5d9de0d369c0467d91e2a105557cce33a30b05033b76380f5973",
+    "split_included.apk": "012791f5f342feb30fca0ecb659e256958016461cb14957965f03dc6f6393458",
+    "split_included.config.xxhdpi.apk": "145509752c17ee1344105341964f4f46e617636808c63250a932ff0bfa3083b6",
+    "split_ondemand.apk": "ebbac6daf83e41be5bd29202457b0b3b5c974845c68a1fcd581b41d5072bf663",
+    "split_ondemand.config.xxhdpi.apk": "19ede6246c4b1a2f7f80a11aee8a7caaab0bc47bb8b7f8992243f5099201be9c"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "com.example.android.dfn.dsl",
+   "observed": "com.example.android.dfn.dsl",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 7,
+   "observed": 7,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

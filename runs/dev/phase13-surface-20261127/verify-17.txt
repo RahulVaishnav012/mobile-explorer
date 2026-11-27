@@ -1,0 +1,49 @@
+OK   inventory facts (one per record and sensitive permission): output=81 independent=81
+OK   no two facts share package, device, time and permission (nothing merged): output=81 independent=81
+OK   every fact corresponds to a source record: output=True independent=True
+OK   state, decision and flags equal the source for every fact: output=True independent=True
+OK   a missing declaration is 'unknown', never true or false: output=True independent=True
+OK   every inventory fact says it is a recorded state and not current: output=True independent=True
+OK   every inventory fact carries the build/installation qualification: output=True independent=True
+OK   event facts (performed operations; dry-run plans excluded): output=13 independent=13
+OK   dry-run plans counted and not reported as changes: output=2 independent=2
+OK   event labels: configuration change, answered dialog and inspected dialog stay different: output=True independent=True
+OK   event states, decisions and choices equal the source: output=True independent=True
+OK   integrity cross-check against the next inventory recomputed: output=True independent=True
+OK   no event fact has a model link (record type not imported by Phase 12) and says so: output=True independent=True
+OK   event identity is version-only and says so: output=True independent=True
+OK   dialog text is not copied: output=True independent=True
+OK   package and device scopes present and separate (scopes with a sensitive permission or an event): output=[('com.google.samples.apps.nowinandroid.demo.debug', 'emulator-5556'), ('com.wdiodemoapp', 'emulator-5554')] independent=[('com.google.samples.apps.nowinandroid.demo.debug', 'emulator-5556'), ('com.wdiodemoapp', 'emulator-5554')]
+   (inventories with no sensitive permission produce no S4 fact, e.g. [('android.demo.debug', 'emulator-5554')] : the notification permission is not dangerous on that Android version)
+OK   installation identity: a digest only where the source records an install token, unknown otherwise: output=True independent=True
+OK   events of the Android 14 installation share one install-token digest and it is recorded: output=True independent=True
+OK   evidence references resolve to sealed source files: output=(94, 0) independent=(94, 0)
+OK   no hypothesis, no reproduced behaviour from permission evidence: output=0 independent=0
+
+TIMELINE (view over separate records) com.wdiodemoapp CAMERA on emulator-5554:
+   11-03T04:43:19 inventory                  granted granted_without_recorded_user_decision
+   11-03T04:45:54 inventory                  granted granted_without_recorded_user_decision
+   11-03T05:21:52 inventory                  granted granted_without_recorded_user_decision
+   11-05T04:48:32 inventory                  granted granted_without_recorded_user_decision
+   11-05T04:48:33 dialog inspected           none 
+   11-05T06:16:13 inventory                  granted granted_without_recorded_user_decision
+   11-05T06:16:44 CONFIG CHANGE (revoke)     granted/granted_without_recorded_user_decision -> denied/not_granted_no_decision_recorded 
+   11-05T06:18:19 inventory                  denied not_granted_no_decision_recorded
+   11-05T06:19:08 dialog inspected           present 
+   11-05T06:19:23 DIALOG ANSWERED (deny)     denied/not_granted_no_decision_recorded -> denied/denied_by_user 
+   11-05T06:20:42 dialog inspected           present 
+   11-05T06:20:55 DIALOG ANSWERED (allow)    denied/denied_by_user -> granted/granted_without_recorded_user_decision 
+   11-05T06:21:21 inventory                  granted granted_without_recorded_user_decision
+TIMELINE Now in Android POST_NOTIFICATIONS on emulator-5556 (Android 14):
+   11-06T01:07:06 inventory                  denied not_granted_no_decision_recorded
+   11-06T01:07:57 dialog inspected           present 
+   11-06T01:08:17 DIALOG ANSWERED (allow)    denied/not_granted_no_decision_recorded -> granted/granted_by_user 
+   11-06T01:08:53 CONFIG CHANGE (revoke)     granted/granted_by_user -> denied/denied_by_user 
+   11-06T01:09:28 dialog inspected           none 
+   11-06T01:09:43 dialog inspected           none 
+   11-06T01:11:38 inventory                  denied denied_by_user
+   11-06T01:12:31 inventory                  denied not_granted_no_decision_recorded
+   11-06T01:13:09 dialog inspected           present 
+   11-06T01:13:25 DIALOG ANSWERED (deny)     denied/not_granted_no_decision_recorded -> denied/denied_by_user 
+   11-06T01:13:53 inventory                  denied denied_by_user
+SUMMARY: differences = 0 []

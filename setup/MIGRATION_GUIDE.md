@@ -4,14 +4,16 @@ How to move ME development to another dev machine, execution host, emulator or p
 
 **Principle:** migration starts with **discovery and validation, not with replaying the old machine's commands.** Paths, serials, AVD names, IPs, usernames and versions recorded in this repo describe the *old* environment. **Status:** this procedure has never been exercised.
 
-## 1. What to copy
+## 1. What to copy (reviewed allowlist only)
+Nothing here is safe to hand over just because it sits in this repository. **The whole `setup/` directory, `runs/` and the tracker must NOT be copied wholesale**: they hold owner-specific hosts, serials and paths, per-application policy files (some for applications that are excluded from ME work), decision history that names private material, and evidence that can contain personal or application data. Future packaging must use a reviewed allowlist, prepared and reviewed by the owner before anything is shared, that excludes private and excluded material.
 
-| Copy | Notes |
+| Candidate (each file reviewed, none assumed safe) | Notes |
 |---|---|
-| `MOBILE_EXPLORER_PROGRESS.md` | Canonical tracker (roadmap, decisions, evidence register, blockers) |
-| `setup/` (all docs and `ENVIRONMENT_CONFIG.yaml`) | Preserves decisions and troubleshooting history |
-| `mobile-explorer/` (once it exists) | Skill, scripts, reference |
-| `runs/` evidence | Optional; copy what the tracker's evidence register references. Review for sensitive data first |
+| `mobile-explorer/` | The skill: `SKILL.md`, `reference/`, `scripts/`. Review before sharing: it holds no application names or host paths by design, but this is checked, not assumed |
+| `tests/` | Offline suites; review fixtures |
+| Selected files of `setup/` | Only individually reviewed documents and generic policy files (names ending `.generic.json`). Exclude application-specific policy files (any `<package>.json`, `<package>.*`), any file about an excluded application, `*.env` device/target files, `start_*.sh`, host-specific inventories and the local override file |
+| Selected parts of `runs/` | Optional; only evidence the owner has reviewed for sensitive data |
+| `MOBILE_EXPLORER_PROGRESS.md`, `Decision.md`, `Implementation_log.md` | Project history: review for private names and paths before sharing; not needed for ME to run |
 
 ## 2. What to recreate on the new side
 

@@ -1,0 +1,141 @@
+{
+ "schema": "me.qa-expectations/1",
+ "note": "PROPOSED expectations derived by ME from the AuthLab fixture's documented contract and inspected source. Not owner-reviewed. Observed outcomes were used only to check that a case corresponds to the contract transition, never as the expectation.",
+ "records": [
+  {
+   "id": "FXSPEC-login_fail",
+   "case_id": "Q3-7a000071bea755ca",
+   "expected": "Contract transition 'login_fail' (type email, type wrong password, tap Login): the application shows Login failed: invalid email or password; Signed out and does not show Welcome back.",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] id 'login_fail'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "cleanup": "nothing persistent changes after a failed login (message only; the session is not started), so no cleanup action is needed beyond returning to the signed-out home screen",
+   "cleanup_reference": "FixtureModel.java login(): failure sets the message and screen only",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), starting from the signed-out home screen with the test account registered",
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude) from the fixture's documented contract; a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/2"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80 (login), 52 (signedIn), 83 (logout)"
+     }
+    ],
+    "mapping_basis": "workflow kind 'auth_failure' and its recorded step labels ['input', 'input', \"tap 'Login'\"] correspond to the contract transition 'login_fail' (event text: type email, type wrong password, tap Login); mapped by me, not by the owner"
+   }
+  },
+  {
+   "id": "FXSPEC-expiry",
+   "case_id": "Q3-8bb4599935def14e",
+   "expected": "Contract transition 'expiry' (tap My bookings): the application shows Session expired. Please log in again.; Signed out and does not show AuthLab my bookings.",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[6] id 'expiry'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "cleanup": "the session has already ended by expiry; if a timeout other than the default 600 s was set in Settings, set it back (Timeout 600 seconds)",
+   "cleanup_reference": "FIXTURE.md Behavior table: Session expiry; Settings",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), starting from the signed-out home screen with the test account registered",
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude) from the fixture's documented contract; a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/6"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80 (login), 52 (signedIn), 83 (logout)"
+     }
+    ],
+    "mapping_basis": "workflow kind 'session_expiry' and its recorded step labels [\"tap 'Login'\", \"tap 'My bookings'\"] correspond to the contract transition 'expiry' (event text: tap My bookings); mapped by me, not by the owner"
+   }
+  },
+  {
+   "id": "FXSPEC-login_ok",
+   "case_id": "Q3-bbbac95cbd7d8d21",
+   "expected": "Contract transition 'login_ok' (type email, type password, tap Login (account exists, values correct)): the application shows Login succeeded; Welcome back; Logout and does not show Signed out.",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[1] id 'login_ok'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "cleanup": "tap Logout: the contract's logout transition ends the session ('You have been logged out'); the test account stays (only 'Forget test account' removes it)",
+   "cleanup_reference": "FIXTURE.md Behavior table: Logout; Start conditions",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), starting from the signed-out home screen with the test account registered",
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude) from the fixture's documented contract; a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/1"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80 (login), 52 (signedIn), 83 (logout)"
+     }
+    ],
+    "mapping_basis": "workflow kind 'login' and its recorded step labels ['input', 'input', \"tap 'Login'\"] correspond to the contract transition 'login_ok' (event text: type email, type password, tap Login (account exists, values correct)); mapped by me, not by the owner"
+   }
+  },
+  {
+   "id": "FXSPEC-login-wrong_format-input-email",
+   "case_id": "Q2-555aa46a2e2acd00",
+   "expected": "With the test account registered, signing in with a value without '@' as the e-mail address (and any password) is refused: the application shows 'Login failed: invalid email or password' and 'Signed out' and does not show 'Welcome back' (FixtureModel.login: the e-mail comparison or the password hash comparison fails, so only the message is set).",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] id 'login_fail'; runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80",
+   "cleanup": "nothing persistent changes after a refused login (message only); return to the signed-out home screen",
+   "cleanup_reference": "FixtureModel.java login(): failure sets message and screen only",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), account registered",
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude) from the fixture's documented contract; a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80 (login), 52 (signedIn), 83 (logout)"
+     }
+    ],
+    "mapping_basis": "the case is a candidate input category (wrong_format) on the editable field input-email of a screen whose recorded interactive texts all belong to the contract's HOME_SIGNED_OUT list and include 'Login' (listed absent when signed in); login() was inspected: norm(email) must equal the stored e-mail and the password hash must equal the stored hash, otherwise only the failure message is set; mapped by me"
+   }
+  },
+  {
+   "id": "FXSPEC-login-empty-input-password",
+   "case_id": "Q2-bb2f9434f67f755c",
+   "expected": "With the test account registered, signing in with an empty password (and the registered e-mail address) is refused: the application shows 'Login failed: invalid email or password' and 'Signed out' and does not show 'Welcome back' (FixtureModel.login: the e-mail comparison or the password hash comparison fails, so only the message is set).",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] id 'login_fail'; runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80",
+   "cleanup": "nothing persistent changes after a refused login (message only); return to the signed-out home screen",
+   "cleanup_reference": "FixtureModel.java login(): failure sets message and screen only",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), account registered",
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude) from the fixture's documented contract; a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "FixtureModel.java lines 74-80 (login), 52 (signedIn), 83 (logout)"
+     }
+    ],
+    "mapping_basis": "the case is a candidate input category (empty) on the editable field input-password of a screen whose recorded interactive texts all belong to the contract's HOME_SIGNED_OUT list and include 'Login' (listed absent when signed in); login() was inspected: norm(email) must equal the stored e-mail and the password hash must equal the stored hash, otherwise only the failure message is set; mapped by me"
+   }
+  }
+ ]
+}

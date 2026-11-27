@@ -41,6 +41,9 @@ SUITES = [
     ("export", 9, "tests/phase9/test_export_offline.py", None, None, "metadata-only shareable export: whitelist, no values, honest completeness, refusals"),
     ("storage", 10, "tests/phase10/test_storage_offline.py", None, None, "storage intelligence: snapshots (run-as and root), schemas, preference structure, keyed digests, diffs, persistence, evidence completeness, sensitivity rules"),
     ("static", 11, "tests/phase11/test_static_offline.py", None, None, "static APK analysis: identity, manifest, DEX strings with an independent check, libraries as evidence, source references, identity-gated comparison, masking, malformed input"),
+    ("model", 12, "tests/phase12/test_model_offline.py", None, None, "relationship model: deterministic output, identity scoping, qualified links, consistency and evidence checks, query and trace, privacy"),
+    ("surface", 13, "tests/phase13/test_surface_offline.py", None, None, "attack surface layer: classes kept apart, preconditions, conditional impact, name indicators only, coverage gaps, unsealed evidence visible, determinism, trace"),
+    ("qa", 14, "tests/phase14/test_qa_offline.py", None, None, "QA planning layer: expectation sources kept apart, statuses and approvals, reconciliation without merging distinct outcomes, privacy, separate priority/confidence/risk, check rejects invalid plans, determinism, trace, query"),
 ]
 
 

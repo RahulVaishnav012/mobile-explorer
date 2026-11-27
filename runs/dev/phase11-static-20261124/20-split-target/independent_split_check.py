@@ -13,7 +13,10 @@ for f in sorted(os.listdir(d)):
         m = re.search(r'A: (?:http://schemas.android.com/apk/res/android:)?%s\(0x[0-9a-f]+\)=("([^"]*)"|\(type[^)]*\)0x[0-9a-f]+|true|false)' % n, t) or re.search(r'A: %s(?:\(0x[0-9a-f]+\))?=("([^"]*)"|\(type[^)]*\)0x[0-9a-f]+)' % n, t)
         return (m.group(2) if m and m.group(2) is not None else (m.group(1) if m else None))
     pkg = re.search(r'A: package="([^"]*)"', t); sp = re.search(r'A: split="([^"]*)"', t); cfs = re.search(r'A: configForSplit="([^"]*)"', t)
-    acts = re.findall(r'E: (activity|service|receiver|provider)[^\n]*\n\s+A: http://schemas.android.com/apk/res/android:name\(0x[0-9a-f]+\)="([^"]*)"', t)
+    acts = []
+    for m in re.finditer(r"E: (activity|service|receiver|provider)[^\n]*\n((?:\s+A: [^\n]*\n)+)", t):
+        nm = re.search(r'android:name\(0x[0-9a-f]+\)="([^"]*)"', m.group(2))
+        if nm: acts.append((m.group(1), nm.group(1)))
     s = run(BT + "/apksigner", "verify", "--verbose", "--print-certs", p)
     certs = sorted(set(re.findall(r"certificate SHA-256 digest: ([0-9a-f]+)", s)))
     schemes = re.findall(r"Verified using (v[0-9.]+) scheme[^:]*: (true|false)", s)

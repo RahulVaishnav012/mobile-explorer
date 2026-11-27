@@ -1,0 +1,132 @@
+{
+ "approvals_file": false,
+ "counts": {
+  "by_evidence_confidence": {
+   "low": 14,
+   "medium": 22
+  },
+  "by_execution_risk": {
+   "medium": 36
+  },
+  "by_expectation_sources": {
+   "observed": 22,
+   "unknown": 14
+  },
+  "by_kind": {
+   "permission_configuration_change": 2,
+   "permission_dependent_behaviour_candidate": 14,
+   "permission_dialog_answered": 4,
+   "permission_dialog_observed": 4,
+   "permission_state_recorded": 12
+  },
+  "by_priority_tier": {
+   "P2": 36
+  },
+  "by_rule": {
+   "Q4": 36
+  },
+  "by_status": {
+   "candidate": 14,
+   "planned": 22
+  },
+  "cases": 36,
+  "cases_with_unsealed_evidence": 0,
+  "cleanup_unknown": 30,
+  "coverage_gaps": 2,
+  "covered_by_execution": 0,
+  "evidence_files": 24,
+  "executed": 0,
+  "expectation_review_required": 36,
+  "occurrences_reconciled": 0,
+  "rule_notes": {}
+ },
+ "expectation_sources": {
+  "inferred": "a documented rule and its premises",
+  "observed": "behaviour recorded in evidence; not automatically correct product behaviour",
+  "specification_supplied": "an explicit owner or specification reference",
+  "unknown": "no supported expectation"
+ },
+ "expectations_file": false,
+ "label": null,
+ "model": {
+  "counts": {
+   "contradictions": 6,
+   "entities": 28,
+   "entities_by_type": {
+    "app": 2,
+    "device": 2,
+    "permission": 24
+   },
+   "evidence_by_seal": {
+    "sealed_verified": 15
+   },
+   "evidence_files": 15,
+   "inferred_by_rule": {},
+   "observations": 380,
+   "observations_by_value_state": {
+    "present": 244,
+    "unknown": 136
+   },
+   "qualified_relationships": 34,
+   "relationships": 34,
+   "relationships_by_state": {
+    "observed": 34
+   },
+   "relationships_by_type": {
+    "app_permission_state": 34
+   },
+   "unresolved": 0
+  },
+  "label": "permissions",
+  "sha256_model_json": "99e394ebeb77b5f1730e54cae3bbbecb1659c2f423e86ec160f8d3ac6b6ad7be"
+ },
+ "rules": {
+  "Q1": "testable screens and transitions (recorded transitions; untested candidate actions)",
+  "Q2": "forms and validation (editable fields; recorded inputs; generic input-category candidates)",
+  "Q3": "authentication and session (recorded workflows)",
+  "Q4": "permission-dependent behaviour (recorded permission states and dialogs; future authorization required)",
+  "Q5": "error, empty and network-failure (wording signals; recorded error responses; network-failure candidates)",
+  "Q6": "priority, evidence confidence and execution risk (applied to every case, with factors)"
+ },
+ "rules_file": "qa-rules.generic.json",
+ "schema": "me.qa/1",
+ "standing_statements": [
+  "these are plans, not results: no case was executed and none is marked passed, failed or covered",
+  "an observed expectation is not specification-backed and not automatically correct product behaviour",
+  "priority, evidence confidence and execution risk are separate assessments",
+  "no device, host or network was touched; no protected evidence was opened; no credential, typed value or token is copied",
+  "Phase 13 reports are qualified review input only, never proof of a vulnerability",
+  "plans and metadata can be sensitive: review before sharing; not claimed safe to share"
+ ],
+ "statuses": {
+  "approved": "only with an explicit approval record",
+  "candidate": "no supported expectation, or an untested idea",
+  "planned": "a supported expectation with open review blockers",
+  "ready_for_review": "a supported expectation and no open blocker"
+ },
+ "surface_report": {
+  "by_classification": {
+   "observed_fact": 94
+  },
+  "by_rule_and_classification": {
+   "S4": {
+    "observed_fact": 94
+   }
+  },
+  "concern_hypotheses": 0,
+  "coverage_gaps": 2,
+  "evidence_files": 24,
+  "inputs_model_inputs": 15,
+  "preconditions_by_status": {},
+  "reproduced_behaviours": 0,
+  "results_with_qualifications": 94,
+  "results_with_unsealed_evidence": 0,
+  "rule_notes": {
+   "S4_event_records_dry_run_not_performed": 2,
+   "S4_permission_records_read": 190,
+   "S4_sensitive_or_dangerous_among_them": 81,
+   "S6_storage_names_masked_at_collection": 0
+  },
+  "surface_items": 94
+ }
+}

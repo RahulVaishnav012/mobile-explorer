@@ -7,6 +7,7 @@ the same package and build, and writes the report, the validation and the struct
 Honesty rules (also printed in every output): static presence is not runtime use, so `static_only` never means unused and `runtime_only` never means absent from the app; a URL string is not an API, an inferred endpoint pattern is not an observed
 request, a package prefix is a candidate and not a verified dependency; base-APK analysis is never presented as the whole installed application when splits exist or may exist; values of configuration keys and query strings are never output
 (names and shapes only); the output can still hold sensitive names, hosts and paths and is not claimed safe to share. Package names and paths of any application arrive as arguments; none is built into this code."""
+from collections import Counter
 import hashlib, json, os, re, time
 import me_platform as P
 import me_redact as R
@@ -339,7 +340,9 @@ def split_set_report(files):
     for f in files:
         cfs, feat = _manifest_flags(f.get("manifest_text"))
         sp = f.get("split")
-        if not sp:
+        if not f.get("package"):
+            role = "unreadable"               # no package could be read (damaged or not an APK): it is neither a base nor a split
+        elif not sp:
             role = "base"
         elif feat:
             role = "feature"
@@ -470,7 +473,8 @@ def build_inventory(scan, meta, signatures=None):
             not_decoded[k] = not_decoded.get(k, 0) + v
         if r:
             per_apk_res[f["name"]] = {"string_values_total": r.get("string_values_total"), "string_values_default_config": r.get("string_values_default_config"), "configs_with_string_values": r.get("configs_with_string_values"),
-                                      "string_values_by_config_top": r.get("string_values_by_config_top"), "config_values_scanned": r.get("config_values_scanned")}
+                                      "string_values_by_config_top": r.get("string_values_by_config_top"), "config_values_scanned": r.get("config_values_scanned"),
+                                      "counts_by_type": r.get("counts_by_type")}
         xml_res += [dict(x, apk=f["name"]) for x in f.get("xml_resources", [])]
     zip_summary = {f["name"]: {"entries_total": f["zip"]["entries_total"], "by_class": f["zip"]["by_class"]} for f in files if f.get("zip")}
     assets = [dict(a, apk=f["name"]) for f in files for a in f.get("assets", [])]
@@ -525,7 +529,7 @@ def build_inventory(scan, meta, signatures=None):
            "split_set": split_set_report(files),
            "manifest": dict(manifest, uses_permissions=perms, components=comps, meta_data=meta_data, split_manifests=split_manifests),
            "network_security_config": nsc, "network_security_reference": nsc_reference, "bundles": bundles,
-           "resources": {"counts_by_type": res_counts, "default_string_values": res_vals, "per_apk": per_apk_res, "value_types_counted_not_decoded": dict(sorted(not_decoded.items())), "xml_resources": xml_res[:300],
+           "resources": {"counts_by_type": res_counts, "counts_note": "counts_by_type is the SUM of each file's own resource table: an entry that exists in several files (for example one per density or language split) is counted once per file; per_apk shows each file's own counts", "default_string_values": res_vals, "per_apk": per_apk_res, "value_types_counted_not_decoded": dict(sorted(not_decoded.items())), "xml_resources": xml_res[:300],
                          "xml_resources_total": len(xml_res)}, "zip": zip_summary,
            "assets": [{k: v for k, v in a.items() if k != "findings"} for a in assets], "native_libraries": [{"apk": f["name"], "entry": n["entry"], "abi": n["abi"], "file": n["file"], "size": n["size"]} for f in files for n in f.get("native_libs", [])],
            "dex": dex, "libraries": libs, "references": refs, "tools": {"available": scan.get("tools"), "versions": scan.get("tool_versions")}, "scan_problems": problems,
@@ -544,6 +548,9 @@ def all_refs(inv):
     for c in m.get("components", []):
         if c.get("ref"):
             out.append(c["ref"])
+        for d in c.get("declared_in") or []:                       # the same component declared in another split's manifest: its own source reference
+            if d.get("ref") and d["ref"] != c.get("ref"):
+                out.append(d["ref"])
     for p in m.get("uses_permissions", []):
         if p.get("ref"):
             out.append(p["ref"])
@@ -573,7 +580,11 @@ def select_refs(refs, sample):
 
 # ---- validation (structure and masking) -----------------------------------------------------------------------------------------------------
 REF_KINDS = ("manifest", "resource", "dex_string", "native_string", "binary_string", "asset_text", "zip_entry", "resource_xml")
-REF_LOC = {"manifest": r"line:\d+:[A-Za-z\-]+", "resource": r"string/[A-Za-z0-9_.]+(@[A-Za-z0-9_+\-]+)?", "dex_string": r"string_ids\[\d+\]", "native_string": r"offset:0x[0-9a-f]+", "binary_string": r"offset:0x[0-9a-f]+", "asset_text": r"line:\d+", "zip_entry": r".+", "resource_xml": r".+"}
+REF_LOC = {"manifest": r"line:\d+:[A-Za-z\-]+", "resource": r"(string/[A-Za-z0-9_.]+|array/[A-Za-z0-9_.]+\[\d+\]|(plurals|style)/[A-Za-z0-9_.]+:[A-Za-z0-9_]+)(@[A-Za-z0-9_+\-]+)?", "dex_string": r"string_ids\[\d+\]", "native_string": r"offset:0x[0-9a-f]+", "binary_string": r"(gz:)?offset:0x[0-9a-f]+", "asset_text": r"(gz:)?line:\d+", "zip_entry": r".+", "resource_xml": r".+"}
+
+
+# VALIDATOR HEURISTIC, not a privacy guarantee: names matching this are left out of the secret-shape scan only. Passing the scan never proves the output is free of sensitive data.
+IDENT_LIKE = re.compile(r"(?=(?:[^_]*_){3})[a-z0-9_.]+")      # lowercase words joined by underscores or dots (at least three underscores): a resource identifier, not a token; mixed-case or other shapes stay in the scan
 
 
 def validate_inventory(inv):
@@ -589,8 +600,13 @@ def validate_inventory(inv):
     for m in inv["manifest"].get("meta_data", []):
         if m.get("value_masked") and "value" in m:
             p.append("a masked meta-data value is present"); break
-    probe = json.dumps({k: v for k, v in inv.items() if k not in SECRET_SCAN_EXCLUDED}, sort_keys=True)
-    probe = re.sub(r'"(sha256|signer_sha256|base_apk_sha256|crc|digest)": ("[0-9a-f:]+"|\[[^\]]*\])', '"\\1": 0', probe)
+    scan_inv = {k: v for k, v in inv.items() if k not in SECRET_SCAN_EXCLUDED}
+    if isinstance(scan_inv.get("resources"), dict) and scan_inv["resources"].get("xml_resources"):
+        # the NAME of an XML resource is a structural identifier (library resources such as Material's have names of 40-60 characters with letters, digits
+        # and underscores that look like tokens); resource VALUES are never output, so the names are not part of the secret-shape scan
+        scan_inv["resources"] = dict(scan_inv["resources"], xml_resources=[dict(x, name="n") if IDENT_LIKE.fullmatch(str(x.get("name", ""))) else x for x in scan_inv["resources"]["xml_resources"]])
+    probe = json.dumps(scan_inv, sort_keys=True)
+    probe = re.sub(r'"(sha256|signer_sha256|base_apk_sha256|inflated_sha256|crc|digest)": ("[0-9a-f:]+"|\[[^\]]*\])', '"\\1": 0', probe)
     for kind, rx in R.TOKEN_PATTERNS:
         if kind != "masked_password" and rx.search(probe):
             p.append(f"the output contains a secret-shaped string ({kind})"); break
@@ -822,6 +838,7 @@ def load_network(path):
 def shareable_summary(inv):
     c = inv["counts"]
     return {"schema": "me.static-summary/1", "label": inv["label"], "counts": {k: v for k, v in c.items()}, "scan_complete": c["complete_scan"], "coverage": {k: inv["coverage"][k] for k in ("base_present",)},
+            "split_set": ({"state": inv["split_set"]["state"], "issues": [x["code"] for x in inv["split_set"]["issues"]]} if inv.get("split_set") else None),
             "libraries_by_confidence": inv["libraries"]["by_confidence"], "note": "Counts only; names are omitted. Not a claim that sharing is safe: review first."}
 
 
@@ -829,13 +846,14 @@ def render_report(inv, comp=None):
     i, c, r = inv["identity"], inv["counts"], inv["references"]
     L = [f"# Static analysis `{inv['label']}` ({i['package']} {i['version_name']} / {i['version_code']})", "", f"**Privacy:** {inv['privacy']}", "",
          "## Identity and coverage", f"- Files: {', '.join(f['name'] + ' (' + f['sha256'][:12] + ')' for f in i['files'])}; signer {', '.join(s[:12] for s in i['signer_sha256']) or 'not checked'} ({', '.join(i['signer_state'])}).",
-         f"- Signing: schemes verified {', '.join(i.get('signing_schemes_verified') or []) or 'not reported'}; signers {i.get('signer_counts')}.", f"- Coverage: {inv['coverage']['note']}.", f"- Scan complete: {c['complete_scan']}; problems: {len(inv['scan_problems'])}." + "".join(f"\n  - {p}" for p in inv["scan_problems"][:12]), "",
-         "## Bundle and framework formats"] + ([f"- **{b['format']}** ({b['detection_basis']}): {b['supported_extraction']}\n  - engine files: {json.dumps(b.get('scan_status_by_file', {}), sort_keys=True)}; assets by scan status: {json.dumps(b.get('assets_by_scan_status', {}), sort_keys=True)}" for b in inv.get("bundles", [])] or ["- none of the known formats (Flutter, React Native, Cordova, Unity, Xamarin) detected by file names or magic bytes (detection of formats not present in an APK is untested for that format)"]) + ["",
+         f"- Signing: schemes verified {', '.join(i.get('signing_schemes_verified') or []) or 'not reported'}; signers {i.get('signer_counts')}.", f"- Coverage: {inv['coverage']['note']}.", *( [f"- Split set: {inv['split_set']['state']}; modules {json.dumps({k: len(v) for k, v in inv['split_set']['modules'].items()}, sort_keys=True)}" + "".join(f"\n  - {x['code']}: {x['detail']}" for x in inv['split_set']['issues'])] if inv.get("split_set") and len(inv["split_set"]["files"]) > 1 else [] ), f"- Scan complete: {c['complete_scan']}; problems: {len(inv['scan_problems'])}." + "".join(f"\n  - {p}" for p in inv["scan_problems"][:12]), "",
+         "## Bundle and framework formats"] + ([f"- **{b['format']}** ({b['detection_basis']}): {b['supported_extraction']}{(chr(10) + '  - Hermes header: ' + json.dumps(b['hermes_header'], sort_keys=True)) if b.get('hermes_header') else ''}\n  - engine files: {json.dumps(b.get('scan_status_by_file', {}), sort_keys=True)}; assets by scan status: {json.dumps(b.get('assets_by_scan_status', {}), sort_keys=True)}" for b in inv.get("bundles", [])] or ["- none of the known formats (Flutter, React Native, Cordova, Unity, Xamarin) detected by file names or magic bytes (detection of formats not present in an APK is untested for that format)"]) + ["",
          "## Manifest", f"- {c['components']} components, {c['permissions']} requested permissions, {len(inv['manifest'].get('meta_data', []))} meta-data entries, target SDK {i['target_sdk']}.",
          f"- Uses-library: {len(inv['manifest'].get('uses_libraries', []))}; uses-feature: {len(inv['manifest'].get('uses_features', []))}; further application flags: {json.dumps(inv['manifest'].get('application_flags_extra', {}), sort_keys=True)}.",
          f"- Network-security reference: {inv.get('network_security_reference', {}).get('state')} (resource {inv.get('network_security_reference', {}).get('resource')}).",
          f"- Network-security configuration: {len(inv['network_security_config'])} file(s)." + "".join(f" Domains declared: {sum(len(dc['domains']) for dc in n['domain_configs'])}; pin sets: {n['pin_sets']}; base cleartext permitted: {n['base_cleartext_permitted']}." for n in inv["network_security_config"]), "",
          "## Resources and assets", f"- Resource entries by type: {json.dumps(inv['resources']['counts_by_type'], sort_keys=True)}; assets: {c['assets']}; native libraries: {c['native_libraries']}.",
+         "- Gzip-compressed assets (single member, bounded; content never executed, nested archives never unpacked): " + (", ".join(f"{k}: {v}" for k, v in sorted(Counter((a['inflated']['status']) for a in inv['assets'] if a.get('inflated')).items())) or "none found") + ". Observations from inflated content carry the locator prefix `gz:`.",
          f"- String values: decoded in EVERY configuration ({json.dumps({k: {x: v.get(x) for x in ('string_values_total', 'configs_with_string_values')} for k, v in inv['resources'].get('per_apk', {}).items()}, sort_keys=True)}); value types counted but not decoded: {json.dumps(inv['resources'].get('value_types_counted_not_decoded', {}), sort_keys=True)}; XML resources listed: {inv['resources'].get('xml_resources_total')}.", "",
          "## Libraries (evidence, not a verified dependency list)", f"- Identified by the signature file: {c['libraries_identified']} {json.dumps(c['libraries_by_confidence'], sort_keys=True)}; version files not matched: {inv['libraries']['unmatched_version_files_total']}."]
     L += [f"  - {l['name']}: {l['confidence']} ({', '.join(e['kind'] for e in l['evidence'])})" for l in inv["libraries"]["identified"][:40]]
@@ -897,4 +915,4 @@ def op_analyze(ops, args):
     extra = []
     if sink is not None:
         extra = write_outputs(None, {k: v for k, v in inv.items()}, None, write_text=lambda n, t: sink.write_bytes("static-analysis/" + n, t.encode()) if n != "inventory.json" else None)
-    return {"summary": {"label": label, "package": inv["identity"]["package"], **inv["counts"], "scan_problems": len(inv["scan_problems"]), "validation_problems": len(probs), "privacy": PRIVACY}, "artifact": {"path": "static-analysis/inventory.json", "data": inv}}
+    return {"summary": {"label": label, "package": inv["identity"]["package"], **inv["counts"], "scan_problems": len(inv["scan_problems"]), "validation_problems": len(probs), "split_set_state": inv["split_set"]["state"], "split_set_issues": [x["code"] for x in inv["split_set"]["issues"]], "privacy": PRIVACY}, "artifact": {"path": "static-analysis/inventory.json", "data": inv}}

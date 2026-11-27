@@ -22,11 +22,17 @@ Loading manifest for this skill: which files to read for which task. `SKILL.md` 
 | HTTPS inspection setup, proxy CA, trust of the target, TLS failures (only for these) | [https-provisioning.md](https-provisioning.md) | 40 |
 | Inspect an app's storage: snapshots (files, database schemas, preference structure), diffs, persistence; access methods and evidence completeness | [storage.md](storage.md) | 55 |
 | Analyse an APK statically (manifest, resources, libraries, references) and compare it with runtime evidence; identity and split coverage | [static-analysis.md](static-analysis.md) | 40 |
+| Link existing runs, platform, permission, storage, workflow, network and static records into one traceable model; check it; trace a claim to its evidence; query it | [relationship-model.md](relationship-model.md) | 45 |
+| Attack surface inventory and labelled concern hypotheses over a model (exported components, deep links, auth boundaries, permissions, API, storage, coverage gaps); nothing classed as a vulnerability | [attack-surface.md](attack-surface.md) | 40 |
+| Tool-neutral QA plans from existing evidence (expectation sources kept apart, statuses, priority/confidence/risk separate, nothing executed) | [qa-planning.md](qa-planning.md) | 35 |
 | Understand output files or recovery rules | [evidence-and-recovery.md](evidence-and-recovery.md) | 45 |
 
 ## One-line summaries
 
 - [static-analysis.md](static-analysis.md): static APK analysis with installed tools, evidence classes (exact URLs versus inferred patterns), libraries as evidence, source references, identity-gated comparison with runtime records.
+- [attack-surface.md](attack-surface.md): the offline attack-surface layer (Phase 13): four classes, rules S1-S7, preconditions, coverage gaps, build/check/trace/query, limits.
+- [qa-planning.md](qa-planning.md): the offline QA planning layer (Phase 14): expectation sources, statuses and approvals, rules Q1-Q6, build/check/trace/query, limits.
+- [relationship-model.md](relationship-model.md): the offline relationship model (Phase 12): identity keys, entity and relationship types, evidence states, inference rules, build/check/trace/query, privacy limits.
 - [storage.md](storage.md): read-only storage snapshots (run-as or root), structure only, keyed digests, diffs, persistence records, references, evidence completeness, sensitivity rules.
 - [exploration.md](exploration.md): how to run, monitor, restrict and report an exploration.
 - [agent-exploration.md](agent-exploration.md): the agent-led loop: look, read the image, one act, reasons, restore, memory reload, stopping, reporting.

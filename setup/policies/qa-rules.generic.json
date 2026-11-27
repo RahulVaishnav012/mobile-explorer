@@ -1,0 +1,84 @@
+{
+  "schema": "me.qa-rules/1",
+  "note": "Generic parameters for the QA planning layer (Phase 14). English wording patterns are SIGNALS, not confirmed errors or failures. Weights, thresholds and tables are configurable and visible in every case. No application, host or package name belongs here.",
+  "signal_patterns": {
+    "error_wording": [
+      "(?i)\\b(error|failed|failure|something went wrong|try again|unable to|could not|can't|cannot|invalid|not allowed|denied)\\b"
+    ],
+    "empty_wording": [
+      "(?i)\\b(no results|nothing here|nothing to show|no items|empty|no data|no .{1,20} yet|not found)\\b"
+    ],
+    "loading_wording": [
+      "(?i)\\b(loading|please wait|refreshing|retrieving|fetching)\\b"
+    ],
+    "offline_wording": [
+      "(?i)\\b(offline|no connection|no internet|connection lost|network unavailable)\\b"
+    ]
+  },
+  "secret_field_patterns": [
+    "(?i)(pass(word|wd|code)?|pwd|secret|token|pin\\b|otp|cvv|card)"
+  ],
+  "input_categories": [
+    {
+      "id": "empty",
+      "label": "empty",
+      "description": "no value"
+    },
+    {
+      "id": "boundary_length",
+      "label": "boundary length",
+      "description": "very short and very long values"
+    },
+    {
+      "id": "special_characters",
+      "label": "special characters",
+      "description": "punctuation, whitespace and non-ASCII characters"
+    },
+    {
+      "id": "wrong_format",
+      "label": "wrong format",
+      "description": "a value not matching the format the field seems to expect"
+    }
+  ],
+  "priority_weights": {
+    "path_performed": 1,
+    "form_input": 2,
+    "auth_or_session": 3,
+    "network_dependent": 1,
+    "storage_change": 2,
+    "permission_dependent": 2,
+    "error_or_empty_signal": 1,
+    "linked_concern_hypothesis": 2,
+    "candidate_untested": 1
+  },
+  "priority_thresholds": {
+    "P1": 6,
+    "P2": 3
+  },
+  "confidence_points": {
+    "expectation_specification_supplied": 3,
+    "expectation_observed": 2,
+    "expectation_inferred": 1,
+    "expectation_unknown": 0,
+    "evidence_sealed": 1,
+    "identity_strong_chain": 1,
+    "path_performed": 1
+  },
+  "confidence_thresholds": {
+    "high": 5,
+    "medium": 3,
+    "low": 1
+  },
+  "execution_risk_by_capability": {
+    "navigation": "low",
+    "type_input": "low",
+    "account_use": "medium",
+    "persistent_change": "high",
+    "permission_change": "medium",
+    "prompt_answer": "medium",
+    "network_manipulation": "medium"
+  },
+  "cleanup_record_name_patterns": [
+    "(?i)(undo|revert|restore|cleanup|clean-up)"
+  ]
+}

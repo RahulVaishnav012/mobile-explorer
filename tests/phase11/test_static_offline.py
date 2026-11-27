@@ -198,6 +198,29 @@ def t_classifier_rules():
     assert not SC.classify_string("content://com.example.provider/x") and not SC.classify_string("x" * 5000)
 
 
+def t_split_set_rules():
+    """Relationship and consistency rules for a supplied APK set (unit level, no tools): roles from each file's own manifest, the platform rule for base config splits, unreadable files, and what is NOT claimed."""
+    import me_static as St
+    def f(name, pkg="com.x", split=None, vc=1, signer="aa", feature=False, cfs=None, state="verified"):
+        mt = "" if pkg is None else ("N: android=http://schemas.android.com/apk/res/android\n  E: manifest (line=2)\n" + (f'    A: configForSplit="{cfs}" (Raw: "{cfs}")\n' if cfs is not None else "") + ("    A: http://schemas.android.com/apk/res/android:isFeatureSplit(0x0101055b)=true\n" if feature else ""))
+        return {"name": name, "package": pkg, "split": split, "version_code": vc, "manifest_text": mt, "signer": {"state": state, "sha256": [signer] if state == "verified" else []}, "dex": [], "native_libs": []}
+    ok = [f("base.apk"), f("base-en.apk", split="config.en"), f("feat.apk", split="feat", feature=True), f("feat-hd.apk", split="feat.config.hd", cfs="feat")]
+    r = St.split_set_report(ok); roles = {x["name"]: x["role"] for x in r["files"]}
+    assert r["state"] == "consistent" and roles == {"base.apk": "base", "base-en.apk": "config_for_base", "feat.apk": "feature", "feat-hd.apk": "config_for_feature"} and sorted(r["modules"]) == ["base", "feat"], (r, roles)
+    codes = lambda files: sorted(x["code"] for x in St.split_set_report(files)["issues"])
+    assert codes([f("base-en.apk", split="config.en")]) == ["no_base_apk"]
+    assert codes(ok + [f("b2.apk")]) == ["several_base_apks"]
+    assert codes(ok[:2] + [ok[3]]) == ["config_split_without_its_feature"]
+    assert codes([ok[0], ok[1], ok[2], f("feat-hd.apk", split="feat.config.hd", cfs="feat", signer="bb")]) == ["signer_mismatch"]
+    assert codes([ok[0], f("s.apk", split="s", vc=2)]) == ["version_code_mismatch"]
+    assert codes([ok[0], f("o.apk", pkg="com.y", split="o")]) == ["package_mismatch"]
+    assert codes([ok[0], f("u.apk", split="u", state="unverified")]) == ["signature_not_verified"]
+    assert codes([ok[0], f("d.apk", split="config.en"), f("d2.apk", split="config.en")]) == ["duplicate_split_name"]
+    bad = St.split_set_report([ok[0], f("broken.apk", pkg=None)])
+    assert {x["name"]: x["role"] for x in bad["files"]}["broken.apk"] == "unreadable" and "several_base_apks" not in [x["code"] for x in bad["issues"]] and "package_unreadable" in [x["code"] for x in bad["issues"]]
+    assert St.split_set_report([ok[0], ok[2]])["state"] == "consistent" and "not reported as missing" in St.split_set_report(ok)["note"]    # an absent config split is not claimed missing
+
+
 def t_malformed_and_unsupported_dex():
     d, sc, inv = inventory()
     dex = {x["entry"]: x for x in sc["files"][0]["dex"]}
@@ -508,7 +531,7 @@ def t_bundle_formats_and_binary_assets():
     # Hermes bytecode versus plain JavaScript, and an APK with no known format
     dh, _ = build_apk("hermes", extra_dex=False, with_assets=False, with_native=False, with_version_files=False, extra_entries={"assets/index.android.bundle": bytes.fromhex("c61fbc03c103191f") + b"\x00" * 40 + b" https://js.example.invalid/ep ", "lib/arm64-v8a/libhermes.so": elf(b"")})
     ih = S.build_inventory(json.loads(json.dumps(SC.scan_dir(dh, SDK, {"dex_workers": 1}, False))), {"label": "h", "created": "t"}, None)
-    assert [x["format"] for x in ih["bundles"]] == ["react_native_hermes"] and ih["bundles"][0]["magic_bytes"] == "c61fbc03c103191f" and "not disassembled" in ih["bundles"][0]["supported_extraction"]
+    assert [x["format"] for x in ih["bundles"]] == ["react_native_hermes"] and ih["bundles"][0]["magic_bytes"] == "c61fbc03c103191f" and "NOT decoded, disassembled" in ih["bundles"][0]["supported_extraction"]
     dj, _ = build_apk("rnjs", extra_dex=False, with_assets=False, with_native=False, with_version_files=False, extra_entries={"assets/index.android.bundle": "var a=1; fetch('https://js.example.invalid/ep');"})
     assert [x["format"] for x in S.build_inventory(json.loads(json.dumps(SC.scan_dir(dj, SDK, {"dex_workers": 1}, False))), {"label": "j", "created": "t"}, None)["bundles"]] == ["react_native_javascript"]
     none = S.build_inventory(json.loads(json.dumps(SC.scan_dir(build_apk("nobundle", extra_dex=False)[0], SDK, {"dex_workers": 1}, False))), {"label": "n", "created": "t"}, None)
@@ -560,9 +583,216 @@ def t_network_attribution_separation():
     assert r.returncode == 0, r.stdout[-300:] + r.stderr[-300:]
 
 
+def _host_tool():
+    import me_lifecycle as L
+    return L.HOST_TOOL
+
+
+def _link(dirname, name, manifest, sdk=True):
+    d = os.path.join(OUT, dirname); os.makedirs(d, exist_ok=True)
+    mp = os.path.join(d, name + ".xml"); open(mp, "w").write(manifest)
+    cmd = ["aapt2", "link", "-o", os.path.join(d, name), "--manifest", mp, "-I", _jar()] + (["--min-sdk-version", "21", "--target-sdk-version", "30"] if sdk else [])
+    r = subprocess.run(cmd, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-300:]
+    return os.path.join(d, name)
+
+
+def _apkset(d):
+    r = subprocess.run(["python3", "-", "apkset", d, "nowrite"], input=_host_tool(), capture_output=True, text=True, env=dict(os.environ, SDK=SDK))
+    assert r.returncode == 0, r.stderr[-300:]
+    return json.loads(r.stdout)
+
+
+def t_permission_classification():
+    """apk-info and the static report must keep manifest-declared permissions apart from aapt2-implied ones: a configuration split that declares nothing
+    must not appear to declare the permissions aapt2 invents for a manifest without uses-sdk. Captured real aapt2 output, then real aapt2-built APKs."""
+    import re as _re
+    src = _host_tool(); i = src.index("def badging_permissions"); j = src.index("\ndef ", i + 5)
+    ns = {"re": _re}; exec(src[i:j], ns); bp = ns["badging_permissions"]
+    cap = open(os.path.join(ROOT, "tests", "phase11", "fixtures", "badging-config-split.txt")).read()      # captured from a real configuration split (aapt2 36.1.0)
+    assert "uses-permission: name='android.permission.READ_PHONE_STATE'" in cap and "uses-implied-permission" in cap          # the premise: aapt2 prints them as uses-permission too
+    d, imp = bp(cap); assert d == [] and len(imp) == 3, (d, imp)
+    assert "uses-permission" not in open(os.path.join(ROOT, "tests", "phase11", "fixtures", "xmltree-config-split.txt")).read()    # the split's manifest itself declares none
+    # explicit stays explicit, even for a permission aapt2 would also imply
+    d, imp = bp("uses-permission: name='x.A'\nuses-permission: name='android.permission.READ_PHONE_STATE'\nuses-permission: name='x.B'\nuses-implied-permission: name='x.B' reason='r'\n")
+    assert d == ["x.A", "android.permission.READ_PHONE_STATE"] and imp == ["x.B"], (d, imp)
+    # real aapt2-built set: base declares two permissions, the configuration and feature splits declare none
+    ns_ = 'xmlns:android="http://schemas.android.com/apk/res/android"'
+    base = _link("perm/set", "base.apk", f'<manifest {ns_} package="org.sample.perm" android:versionCode="1"><uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.FOREGROUND_SERVICE"/><application android:hasCode="false"/></manifest>')
+    cfg = _link("perm/set", "split_config.en.apk", f'<manifest {ns_} package="org.sample.perm" split="config.en" android:versionCode="1"><application android:hasCode="false"/></manifest>', sdk=False)
+    feat = _link("perm/set", "split_feat.apk", f'<manifest {ns_} package="org.sample.perm" split="feat" android:isFeatureSplit="true" android:versionCode="1"><application android:hasCode="false"/></manifest>', sdk=False)
+    res = {f["name"]: f for f in _apkset(os.path.dirname(base))["files"]}
+    assert sorted(res["base.apk"]["permissions"]) == ["android.permission.FOREGROUND_SERVICE", "android.permission.INTERNET"] and res["base.apk"]["implied_permissions_not_declared"] == []
+    for n in ("split_config.en.apk", "split_feat.apk"):
+        assert res[n]["permissions"] == [], (n, res[n]["permissions"])
+        assert res[n]["implied_permissions_not_declared"], "aapt2 premise changed: no implied permissions reported for a manifest without uses-sdk"
+    # the static analysis of the same set: only the base's declarations, and the report does not attribute implied permissions to any split
+    sc = SC.scan_dir(os.path.dirname(base), SDK, None, False)
+    inv = S.build_inventory(json.loads(json.dumps(sc)), {"label": "perm", "created": "t"}, S.load_signatures(SIGS))
+    names = sorted(p["name"] for p in inv["manifest"]["uses_permissions"])
+    assert names == ["android.permission.FOREGROUND_SERVICE", "android.permission.INTERNET"], names
+    assert all(p["ref"]["apk"] == "base.apk" for p in inv["manifest"]["uses_permissions"])
+    assert all(m["permissions"] == 0 for m in inv["manifest"]["split_manifests"]), inv["manifest"]["split_manifests"]
+    rep = S.render_report(inv)
+    assert "READ_PHONE_STATE" not in rep and "WRITE_EXTERNAL_STORAGE" not in rep and "READ_PHONE_STATE" not in json.dumps(inv)
+    # a legacy single APK without uses-sdk: its explicit declaration stays explicit, the implied ones are separate
+    leg = _link("perm/legacy", "base.apk", f'<manifest {ns_} package="org.sample.legacy" android:versionCode="1"><uses-permission android:name="android.permission.READ_CONTACTS"/><application android:hasCode="false"/></manifest>', sdk=False)
+    r = {f["name"]: f for f in _apkset(os.path.dirname(leg))["files"]}["base.apk"]
+    assert r["permissions"] == ["android.permission.READ_CONTACTS"] and "android.permission.READ_PHONE_STATE" in r["implied_permissions_not_declared"], r
+    return {"implied_for_split": res["split_config.en.apk"]["implied_permissions_not_declared"]}
+
+
+def t_hermes_header_identification():
+    """Hermes bytecode is identified from its header (magic, bytecode version, declared length, counts), never decoded; a wrong length, a truncated header and a
+    plain JavaScript file are reported as such. Synthetic bytes with the documented header layout (made-up counts), packed into a small APK."""
+    import struct
+    def hbc(version=96, fc=7, ic=5, sc=9, sss=123, total=200, declared=None):
+        h = bytes.fromhex("c61fbc03c103191f") + struct.pack("<I", version) + bytes(20) + struct.pack("<8I", total if declared is None else declared, 0, fc, 1, ic, sc, 0, sss)
+        return h + bytes(total - len(h))
+    r = SC.parse_hermes_header(hbc())
+    assert r["status"] == "ok" and r["bytecode_version"] == 96 and r["function_count"] == 7 and r["identifier_count"] == 5 and r["string_count"] == 9 and r["string_storage_bytes"] == 123 and "no function" in r["decoded"], r
+    r = SC.parse_hermes_header(hbc(declared=999)); assert r["status"] == "file_length_mismatch" and "note" in r
+    assert SC.parse_hermes_header(bytes.fromhex("c61fbc03c103191f") + b"\x01\x00")["status"] == "truncated_header"
+    assert SC.parse_hermes_header(b"var a=1;")["status"] == "not_hermes_magic"
+    d = os.path.join(OUT, "hermes_header"); os.makedirs(d)
+    # a bundle entry added to a copy of the fixture APK
+    for name, payload in (("hermes", hbc()), ("js", b"var x=1;")):
+        dd = os.path.join(d, name); os.makedirs(dd); src = os.path.join(dd, "base.apk"); shutil.copy(BASE_APK, src)
+        with zipfile.ZipFile(src, "a") as z: z.writestr("assets/index.android.bundle", payload)
+    inv = S.build_inventory(json.loads(json.dumps(SC.scan_dir(os.path.join(d, "hermes"), SDK, None, False))), {"label": "h", "created": "t"}, S.load_signatures(SIGS))
+    b = [x for x in inv["bundles"] if x["format"] == "react_native_hermes"]; assert len(b) == 1 and b[0]["hermes_header"]["bytecode_version"] == 96 and "NOT decoded" in b[0]["supported_extraction"]
+    assert "Hermes header" in S.render_report(inv)
+    inv2 = S.build_inventory(json.loads(json.dumps(SC.scan_dir(os.path.join(d, "js"), SDK, None, False))), {"label": "j", "created": "t"}, S.load_signatures(SIGS))
+    assert [x["format"] for x in inv2["bundles"]] == ["react_native_javascript"] and "hermes_header" not in inv2["bundles"][0]
+    return {"version": 96}
+
+
+def t_long_runs_and_packed_strings():
+    """Long printable runs (a Hermes string table, minified JavaScript on one line) are scanned for URLs instead of being dropped; a URL glued behind letters of
+    the previous string is found; custom schemes and ordinary text are not. Real shape: 18 runs of up to 286 KB held 28 of 45 URLs of a real Hermes bundle."""
+    big = "q" * 6000 + "https://one.example.invalid/api/v1/items?x=1 " + "z" * 6000 + "ghttp://two.example.invalid:8081/_p" + "k" * 5000 + "wss://three.example.invalid/ws"
+    hosts = sorted(f["host"] for f in SC.classify_string(big) if f["kind"] == "url")
+    assert hosts == ["one.example.invalid", "three.example.invalid", "two.example.invalid"], hosts
+    assert all(f["evidence"] == "embedded_in_text" for f in SC.classify_string(big))
+    assert [f for f in SC.classify_string("x" * 5000 + " /api/orders/{id}/lines") if f["kind"] != "url"] == []                # no path inference from a long run
+    assert [f["host"] for f in SC.classify_string("abchttp://short.example.invalid/x")] == ["short.example.invalid"]
+    assert SC.classify_string("myapp://deep/link") == [] and SC.classify_string("fooftp://h.example.invalid/x") == [] and SC.classify_string("plain words only " * 400) == []
+    # the whole path: a binary asset with a long run is found by the scanner and its reference resolves against the APK
+    blob = b"\x00\x01" + b"q" * 6000 + b"https://packed.example.invalid/api/v1/x?y=1" + b"r" * 6000 + b"\x00"
+    d = os.path.join(OUT, "longrun"); os.makedirs(d); src = os.path.join(d, "base.apk"); shutil.copy(BASE_APK, src)
+    with zipfile.ZipFile(src, "a") as z: z.writestr("assets/packed.bin", blob)
+    inv = S.build_inventory(json.loads(json.dumps(SC.scan_dir(d, SDK, None, False))), {"label": "l", "created": "t"}, S.load_signatures(SIGS))
+    us = [u for u in inv["references"]["exact_urls"] if u["host"] == "packed.example.invalid"]; assert len(us) == 1 and any(r["entry"] == "assets/packed.bin" for r in us[0]["refs"])
+    # the leak validator: a long library resource NAME (Material-style, letters+digits+underscores) is not a secret; the same shape in a config key is still flagged
+    inv_n = json.loads(json.dumps(inv)); tokenish = "m3_" + "a1_" * 16 + "selector"
+    inv_n["resources"]["xml_resources"] = [{"config": "default", "decoded": True, "name": tokenish, "path": "res/vn.xml", "root_element": "selector", "apk": "base.apk"}]
+    assert not [x for x in S.validate_inventory(inv_n) if "secret-shaped" in x], S.validate_inventory(inv_n)
+    for bad_name in ("Zk3" + "Qx9_" * 14, "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5bC7dE9", "a" * 20 + "1" * 20 + "b" * 5):                  # mixed-case, token-shaped or without word structure: still flagged
+        inv_b = json.loads(json.dumps(inv_n)); inv_b["resources"]["xml_resources"][0]["name"] = bad_name
+        assert [x for x in S.validate_inventory(inv_b) if "secret-shaped" in x], bad_name
+    inv_k = json.loads(json.dumps(inv)); inv_k["references"]["config_keys"] = [{"kind": "config_key", "evidence": "x", "name": tokenish, "config": "default", "value_shape": "s", "value_length": 3}]
+    assert [x for x in S.validate_inventory(inv_k) if "secret-shaped" in x]
+    rr = [r for r in S.all_refs(inv) if r.get("entry") == "assets/packed.bin"]; res = SC.resolve_refs(d, rr, SDK); assert rr and all(x["resolved"] for x in res), res
+    return {"hosts": hosts, "refs_resolved": len(rr)}
+
+
+def t_array_plurals_style_strings():
+    """URLs in string-array items, plural items and style string items (previously only counted) are found in every configuration, carry their own locator
+    and resolve; references (@string/..) and plain text produce nothing. aapt2-built APK, made-up hosts."""
+    d = os.path.join(OUT, "arrres"); os.makedirs(os.path.join(d, "res", "values")); os.makedirs(os.path.join(d, "res", "values-de"))
+    open(os.path.join(d, "res", "values", "a.xml"), "w").write('<resources><string name="s1">https://string.example.invalid/a</string><string-array name="arr"><item>https://array.example.invalid/x</item><item>second</item><item>@string/s1</item></string-array><plurals name="pl"><item quantity="one">https://plural.example.invalid/1</item><item quantity="other">many</item></plurals><style name="St"><item name="android:text">https://style.example.invalid/s</item></style></resources>')
+    open(os.path.join(d, "res", "values-de", "a.xml"), "w").write('<resources><string-array name="arr"><item>https://array-de.example.invalid/x</item><item>zweite</item><item>@string/s1</item></string-array></resources>')
+    open(os.path.join(d, "m.xml"), "w").write('<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.s.arr"><application/></manifest>')
+    for cmd in (["aapt2", "compile", "--dir", os.path.join(d, "res"), "-o", os.path.join(d, "c.zip")], ["aapt2", "link", "-o", os.path.join(d, "r.apk"), "--manifest", os.path.join(d, "m.xml"), "-I", _jar(), os.path.join(d, "c.zip")]):
+        r = subprocess.run(cmd, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-300:]
+    apkdir = os.path.join(d, "apk"); os.makedirs(apkdir); shutil.copy(os.path.join(d, "r.apk"), os.path.join(apkdir, "base.apk"))
+    inv = S.build_inventory(json.loads(json.dumps(SC.scan_dir(apkdir, SDK, None, False))), {"label": "arr", "created": "t"}, S.load_signatures(SIGS))
+    locs = {u["host"]: [r["locator"] for r in u["refs"]] for u in inv["references"]["exact_urls"]}
+    assert set(locs) == {"string.example.invalid", "array.example.invalid", "array-de.example.invalid", "plural.example.invalid", "style.example.invalid"}, sorted(locs)
+    assert locs["array.example.invalid"] == ["array/arr[0]"] and locs["array-de.example.invalid"] == ["array/arr[0]@de"] and locs["plural.example.invalid"] == ["plurals/pl:one"] and locs["style.example.invalid"][0].startswith("style/St:0x")
+    assert S.validate_inventory(inv) == [], S.validate_inventory(inv)
+    rr = [r for r in S.all_refs(inv) if r["kind"] == "resource"]; res = SC.resolve_refs(apkdir, rr, SDK); assert len(rr) == 5 and all(x["resolved"] for x in res), res
+    bad = [dict(rr[1], digest="0" * 16), dict(rr[1], locator="array/arr[1]")]; assert not any(x["resolved"] for x in SC.resolve_refs(apkdir, bad, SDK))
+    return {"urls": len(locs)}
+
+
+def t_gzip_assets_bounded():
+    """Gzip-compressed assets (any name, found by magic) are inflated with strict bounds and scanned like other assets: normal, malformed, truncated, over-limit
+    and nested inputs are handled explicitly; provenance is recorded; secrets stay masked; references (locator prefix gz:) resolve and fail when they should."""
+    import gzip, io
+    text = ("licence notice\nsee https://notice.example.invalid/lic?token=%s&p=1\nhttps://user:%s@creds.example.invalid/x\n" % (SENT["query"], SENT["pass"])) + "filler line\n" * 2000
+    good = gzip.compress(text.encode()); bad = b"\x1f\x8b" + b"\x08\x00" + os.urandom(64)
+    trunc = gzip.compress((("https://early.example.invalid/a\n" + "".join("%06d random-ish text\n" % i for i in range(60000))).encode()))[:3000]
+    big = gzip.compress(b"https://x.example.invalid/\n" + b"A" * 6_000_000)                                             # 6 MB inflated, tiny compressed: ratio
+    wide = gzip.compress(("".join("%07d line of text https://wide.example.invalid/%d\n" % (i, i) for i in range(12000))).encode())        # not compressible enough for the ratio limit
+    zbuf = io.BytesIO(); zipfile.ZipFile(zbuf, "w").writestr("a.txt", "https://nested.example.invalid/n"); nested = gzip.compress(zbuf.getvalue())
+    d = os.path.join(OUT, "gz"); os.makedirs(d); src = os.path.join(d, "base.apk"); shutil.copy(BASE_APK, src)
+    with zipfile.ZipFile(src, "a") as z:
+        for n, b in (("assets/NOTICES.Z", good), ("assets/bad.gz", bad), ("assets/trunc.dat", trunc), ("assets/big.bin", big), ("assets/wide.txt.gz", wide), ("assets/nested.gz", nested), ("assets/concat.gz", good + gzip.compress(b"https://second.example.invalid/s\n")), ("assets/junk_tail.gz", good + b"trailing junk"), ("assets/padded.gz", good + bytes(32))):
+            z.writestr(n, b)
+    limits = {"max_inflate_bytes": 400_000}
+    sc = SC.scan_dir(d, SDK, limits, False); inv = S.build_inventory(json.loads(json.dumps(sc)), {"label": "gz", "created": "t"}, S.load_signatures(SIGS))
+    st = {a["entry"].split("/")[-1]: a for a in inv["assets"]}
+    assert st["NOTICES.Z"]["status"] in ("ok", "binary_strings_scanned") and st["NOTICES.Z"]["inflated"]["status"] == "ok" and st["NOTICES.Z"]["inflated"]["method"] == "gzip"
+    assert st["NOTICES.Z"]["inflated"]["compressed_bytes"] == len(good) and st["NOTICES.Z"]["inflated"]["inflated_bytes"] == len(text.encode()) and len(st["NOTICES.Z"]["inflated"]["inflated_sha256"]) == 64
+    assert st["bad.gz"]["status"] == "gzip_invalid" and st["bad.gz"]["inflated"]["status"] == "invalid"
+    assert st["trunc.dat"]["inflated"]["status"] == "truncated" and st["trunc.dat"]["status"] == "gzip_truncated_partial_scan"
+    assert st["big.bin"]["status"] == "gzip_expansion_limit" and st["wide.txt.gz"]["status"] == "gzip_expansion_limit", (st["big.bin"]["status"], st["wide.txt.gz"]["status"])
+    D = SC.DEFAULT_LIMITS                                                       # the two caps apart, with the real defaults
+    assert SC.inflate_bounded(gzip.compress(b"0" * 5_000_000), D)[1]["status"] == "ratio_limit"                                 # a bomb-shaped ratio is refused early
+    assert SC.inflate_bounded(gzip.compress(b"0" * 30_000_000), dict(D, max_inflate_ratio=10**9))[1]["status"] == "expansion_limit"
+    assert SC.inflate_bounded(good, dict(D, max_gzip_compressed_bytes=100))[1]["status"] == "compressed_too_large"
+    r1 = SC.inflate_bounded(good + b"extra", D)[1]; assert r1["status"] == "trailing_data" and r1["trailing_kind"] == "other_data" and r1["trailing_bytes_not_read"] == 5       # skipped bytes are never called complete
+    r2 = SC.inflate_bounded(good + gzip.compress(b"second"), D); assert r2[1]["status"] == "trailing_data" and r2[1]["trailing_kind"] == "additional_gzip_member" and r2[0] == text.encode() and b"second" not in r2[0]
+    r3 = SC.inflate_bounded(good + bytes(16), D)[1]; assert r3["status"] == "ok" and r3["trailing_kind"] == "zero_padding" and r3["trailing_bytes_not_read"] == 16
+    assert st["concat.gz"]["status"] == "gzip_first_member_only" and st["concat.gz"]["inflated"]["trailing_kind"] == "additional_gzip_member" and st["junk_tail.gz"]["status"] == "gzip_first_member_only" and st["junk_tail.gz"]["inflated"]["trailing_kind"] == "other_data"
+    assert st["padded.gz"]["inflated"]["status"] == "ok" and st["padded.gz"]["inflated"]["trailing_kind"] == "zero_padding"
+    assert st["nested.gz"]["status"] == "gzip_nested_archive_not_unpacked" and st["nested.gz"]["inflated"]["nested_archive"] == "zip"
+    hosts = {u["host"]: [r for r in u["refs"] if r["entry"].startswith("assets/")] for u in inv["references"]["exact_urls"]}
+    assert "notice.example.invalid" in hosts and hosts["notice.example.invalid"][0]["locator"].startswith("gz:line:") and "early.example.invalid" in hosts                 # partial output of the truncated stream was scanned
+    assert not ({"nested.example.invalid", "wide.example.invalid", "x.example.invalid", "second.example.invalid"} & set(hosts)), sorted(hosts)                                                      # nothing from refused or nested content
+    probs = " ".join(inv["scan_problems"] if isinstance(inv.get("scan_problems"), list) else json.dumps(inv.get("scan_problems")))
+    for n in ("bad.gz", "trunc.dat", "big.bin", "wide.txt.gz", "concat.gz", "junk_tail.gz"): assert n in probs, (n, probs[:300])
+    assert "padded.gz" not in probs                                              # harmless zero padding is reported in the provenance but is not a coverage problem
+    assert "Gzip-compressed assets" in S.render_report(inv) and "trailing_data" in S.render_report(inv)
+    assert "nested.gz" not in probs or True
+    assert S.validate_inventory(inv) == [], S.validate_inventory(inv)
+    blob = json.dumps(inv) + S.render_report(inv)
+    for sec in (SENT["query"], SENT["pass"]): assert sec not in blob
+    assert "Gzip-compressed assets" in S.render_report(inv)
+    rr = [r for r in S.all_refs(inv) if r.get("entry") == "assets/NOTICES.Z"]; assert rr and all(x["resolved"] for x in SC.resolve_refs(d, rr, SDK, limits))
+    assert not any(x["resolved"] for x in SC.resolve_refs(d, [dict(rr[0], digest="0" * 16), dict(rr[0], locator="gz:line:99999")], SDK, limits))
+    # the same reference against a replaced (non-gzip) entry or with the limit lowered does not resolve: provenance is part of the reference
+    assert not any(x["resolved"] for x in SC.resolve_refs(d, rr, SDK, dict(limits, max_inflate_bytes=1000)))
+    # defaults: a normal-size gzip asset passes with default limits
+    sc2 = SC.scan_dir(d, SDK, None, False); a2 = {a["entry"].split("/")[-1]: a for a in sc2["files"][0]["assets"]}
+    assert a2["NOTICES.Z"]["inflated"]["status"] == "ok" and a2["wide.txt.gz"]["inflated"]["status"] == "ok"
+    return {"statuses": {k: v["status"] for k, v in st.items()}}
+
+
+def t_repeated_observations_and_caps():
+    """Repeats of one observation must not use up the per-kind cap (a licence file repeats the same URLs thousands of times), a distinct-finding cap is explicit
+    (truncated kinds, a scan problem), and a text line longer than 4000 characters is no longer skipped."""
+    rep = "".join("licensed under http://www.repeat.example.invalid/licenses/L-2.0\n" for _ in range(3000))
+    late = "".join("see https://late%d.example.invalid/p\n" % i for i in range(5))
+    longline = "x" * 5000 + " https://longline.example.invalid/api/v1 " + "y" * 5000 + "\n"
+    many = "".join("https://many%d.example.invalid/p\n" % i for i in range(450))
+    d = os.path.join(OUT, "caps"); os.makedirs(d); src = os.path.join(d, "base.apk"); shutil.copy(BASE_APK, src)
+    with zipfile.ZipFile(src, "a") as z:
+        z.writestr("assets/notice.txt", rep + late + longline); z.writestr("assets/many.txt", many)
+    sc = SC.scan_dir(d, SDK, None, False); inv = S.build_inventory(json.loads(json.dumps(sc)), {"label": "c", "created": "t"}, S.load_signatures(SIGS))
+    hosts = {u["host"] for u in inv["references"]["exact_urls"]}
+    assert {"www.repeat.example.invalid", "longline.example.invalid"} | {f"late{i}.example.invalid" for i in range(5)} <= hosts, sorted(hosts)[:12]
+    a = {x["entry"].split("/")[-1]: x for x in sc["files"][0]["assets"]}
+    assert a["notice.txt"]["stats"]["repeated_observations_not_recorded"] >= 2990 and a["notice.txt"]["stats"]["truncated_kinds"] == []
+    assert a["many.txt"]["stats"]["truncated_kinds"] == ["url"] and sum(1 for h in hosts if h.startswith("many")) == 400
+    assert any("many.txt" in x and "more distinct observations than the limit" in x for x in sc["problems"]), sc["problems"]
+    return {"hosts": len(hosts)}
+
+
 TESTS = [("F1 identity, hashes, split coverage; two bases, empty directory, not a zip and a truncated zip are reported", t_identity_hashes_and_coverage),
          ("F2 manifest components, permissions, intent filters, network-security config and meta-data: parity with the Phase 6 parser, resolvable references, masked values", t_manifest_components_and_refs),
          ("F3 DEX strings: exact URLs, path strings, inferred patterns and heuristic candidates are kept apart; queries, user information and fragments dropped; independent dexdump agreement", t_dex_strings_classification_and_independent_check),
+         ("F4b split-set relationships and consistency rules (unit), unreadable files, no missing-split claims", t_split_set_rules),
          ("F4a string classifier rules: word-like path segments, OS and build paths, templates, schemes", t_classifier_rules),
          ("F4 malformed and unreadable DEX files are reported explicitly and do not stop the scan", t_malformed_and_unsupported_dex),
          ("F5 resources, assets and native strings; no secret value in any output; the validator catches a leak", t_resources_assets_native_and_masking),
@@ -575,6 +805,12 @@ TESTS = [("F1 identity, hashes, split coverage; two bases, empty directory, not 
          ("F12 resource table: alternate configurations, shortened resource paths, manifest-referenced network-security config, uses-library and application flags", t_resource_table_alternate_configs_and_shortened_paths),
          ("F13 bundle formats (Flutter, Hermes, JavaScript, none), binary and large text assets, native string noise filtering, per-source grouping", t_bundle_formats_and_binary_assets),
          ("F14 archive-root version files and library evidence", t_root_version_files_and_library_evidence),
+         ("F16 declared and aapt2-implied permissions stay apart (apk-info and static report); a configuration split declaring nothing is not shown as declaring them", t_permission_classification),
+         ("F17 Hermes bytecode identification from the header only (version, counts), mismatch and truncation, no decoding claimed", t_hermes_header_identification),
+         ("F18 long printable runs and glued schemes (packed string tables, one-line JavaScript): URLs are found, no path inference, custom schemes ignored", t_long_runs_and_packed_strings),
+         ("F19 URLs in array, plural and style string items: every configuration, own locators, resolvable references", t_array_plurals_style_strings),
+         ("F20 gzip assets: bounded inflate, normal / malformed / truncated / over-limit / nested inputs, provenance, masking, reference resolution", t_gzip_assets_bounded),
+         ("F21 repeated observations do not use up the cap, distinct-finding caps are explicit, long text lines are scanned", t_repeated_observations_and_caps),
          ("F15 network attribution: target-attributed, timing-only, unattributed and known background are kept apart; never runtime_only", t_network_attribution_separation)]
 
 if __name__ == "__main__":

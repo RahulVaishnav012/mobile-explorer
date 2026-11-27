@@ -1,0 +1,142 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/7.0.2/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+Warning: This version only understands SDK XML versions up to 2 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Warning: unexpected element (uri:"", local:"base-extension"). Expected elements are <{}codename>,<{}layoutlib>,<{}api-level>
+> Task :app:generateDebugFeatureTransitiveDeps
+> Task :included:generateDebugFeatureTransitiveDeps
+> Task :ondemand:generateDebugFeatureTransitiveDeps
+> Task :app:checkDebugLibraries
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild
+> Task :app:compileDebugRenderscript NO-SOURCE
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :included:preBuild UP-TO-DATE
+> Task :included:preDebugBuild UP-TO-DATE
+> Task :app:writeDebugModuleMetadata
+> Task :included:createDebugCompatibleScreenManifests
+> Task :included:featureDebugWriter
+> Task :ondemand:preBuild UP-TO-DATE
+> Task :ondemand:preDebugBuild UP-TO-DATE
+> Task :ondemand:featureDebugWriter
+> Task :app:generateDebugFeatureMetadata
+> Task :included:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :included:processDebugMainManifest
+> Task :included:processDebugManifest
+> Task :included:processApplicationManifestDebugForBundle
+> Task :ondemand:createDebugCompatibleScreenManifests
+> Task :ondemand:extractDeepLinksDebug
+> Task :ondemand:processDebugMainManifest
+> Task :ondemand:processDebugManifest
+> Task :ondemand:processApplicationManifestDebugForBundle
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compileDebugAidl NO-SOURCE
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :ondemand:processManifestDebugForFeature
+> Task :app:dataBindingMergeGenClassesDebug
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:generateDebugBuildConfig
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :included:processManifestDebugForFeature
+> Task :app:checkDebugAarMetadata
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:javaPreCompileDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:parseDebugIntegrityConfig UP-TO-DATE
+> Task :app:writeDebugAppMetadata
+> Task :included:compileDebugRenderscript NO-SOURCE
+> Task :included:generateDebugResValues
+> Task :included:generateDebugResources
+> Task :included:mergeDebugResources
+> Task :included:mergeDebugShaders
+> Task :included:compileDebugShaders NO-SOURCE
+> Task :included:generateDebugAssets UP-TO-DATE
+> Task :included:mergeDebugAssets
+> Task :included:compileDebugAidl NO-SOURCE
+> Task :included:generateDebugBuildConfig
+> Task :included:checkDebugAarMetadata
+
+> Task :app:processDebugMainManifest
+/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml Warning:
+	Package name 'com.example.android.dfn.dsl' used in: AndroidManifest.xml, :ondemand, :included.
+
+> Task :app:processDebugManifest
+> Task :app:processApplicationManifestDebugForBundle
+> Task :included:processDebugJavaRes NO-SOURCE
+> Task :included:checkDebugDuplicateClasses
+> Task :included:desugarDebugFileDependencies
+> Task :included:mergeExtDexDebug
+> Task :included:javaPreCompileDebug
+> Task :included:mergeDebugJniLibFolders
+> Task :included:mergeDebugNativeLibs NO-SOURCE
+> Task :included:stripDebugDebugSymbols NO-SOURCE
+> Task :ondemand:compileDebugRenderscript NO-SOURCE
+> Task :ondemand:generateDebugResValues
+> Task :ondemand:generateDebugResources
+> Task :ondemand:mergeDebugResources
+> Task :ondemand:mergeDebugShaders
+> Task :ondemand:compileDebugShaders NO-SOURCE
+> Task :ondemand:generateDebugAssets UP-TO-DATE
+> Task :ondemand:mergeDebugAssets
+> Task :ondemand:compileDebugAidl NO-SOURCE
+> Task :app:processDebugManifestForPackage
+> Task :ondemand:generateDebugBuildConfig
+> Task :ondemand:checkDebugAarMetadata
+> Task :ondemand:processDebugJavaRes NO-SOURCE
+> Task :ondemand:checkDebugDuplicateClasses
+> Task :ondemand:desugarDebugFileDependencies
+> Task :ondemand:processDebugManifestForPackage
+> Task :ondemand:mergeExtDexDebug
+> Task :ondemand:javaPreCompileDebug
+> Task :ondemand:mergeDebugJniLibFolders
+> Task :ondemand:mergeDebugNativeLibs
+> Task :included:processDebugManifestForPackage
+
+> Task :ondemand:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libderived.so.
+
+> Task :app:bundleDebugResources
+> Task :app:processDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugKotlin
+> Task :app:mergeDebugJavaResource
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:bundleDebugClasses
+> Task :app:buildDebugPreBundle
+> Task :included:bundleDebugResources
+> Task :included:processDebugResources
+> Task :ondemand:bundleDebugResources
+> Task :ondemand:processDebugResources
+> Task :included:compileDebugKotlin
+> Task :included:mergeDebugJavaResource
+> Task :included:mergeLibDexDebug
+> Task :included:compileDebugJavaWithJavac
+> Task :included:dexBuilderDebug
+> Task :included:mergeProjectDexDebug
+> Task :ondemand:compileDebugKotlin
+> Task :included:buildDebugPreBundle
+> Task :ondemand:mergeDebugJavaResource
+> Task :ondemand:mergeLibDexDebug
+> Task :ondemand:compileDebugJavaWithJavac
+> Task :ondemand:dexBuilderDebug
+> Task :ondemand:mergeProjectDexDebug
+> Task :ondemand:buildDebugPreBundle
+> Task :app:packageDebugBundle
+> Task :app:signDebugBundle
+> Task :app:produceDebugBundleIdeListingFile
+> Task :app:bundleDebug
+
+BUILD SUCCESSFUL in 3m 18s
+100 actionable tasks: 99 executed, 1 up-to-date

@@ -85,9 +85,8 @@ Runtime output goes to `runs/<run-id>/{device,screenshots,logs,...}` on the dev 
 SSH retries/multiplexing/reconnect, the runner inside the skill (only a Phase 0 prototype exists), engine adapters other than Appium, runner-driven APK lifecycle, physical devices, other ABIs/Android versions, real network drops and long sessions, clean-machine rebuild. Known gaps: no foreign-client preflight (OBS-009); residual cases of OBS-020. (OBS-015 and OBS-016 were fixed on 2026-10-14.)
 
 
-## Future UI direction (recorded 2026-11-16, DEC-088) [PROPOSED]
-- The UI is built after the core ME implementation and testing; none exists now and no new authorization subsystem is added. It will sit on the existing CLI/backend mechanisms and scoped authorization tokens.
-- Optional features report one of four states: technically available and authorized; available, awaiting authorization; technically unavailable; capability or outcome unverified. The backend already returns these (`capability_report`, structured refusal reasons).
-- Before asking for approval the UI will explain each feature's additional coverage, prerequisites, effects and limitations. Consent never creates root access or bypasses device restrictions, and enabling every option never implies complete app coverage.
-- Basic exploration stays usable when an optional capability is unavailable.
+## Consumers and interfaces (reworded 2026-11-26 after owner clarification; supersedes "Future UI direction", DEC-088)
+- ME is a set of application-independent skill/runtime capabilities with documented interfaces (the CLI and its JSON outputs). Any consumer (a CLI session, a service, a later front end) may invoke them. No user interface, upload flow, device selector or screen design is approved or assumed; none is an architecture requirement.
+- Optional features report one of four states: technically available and authorized; available, awaiting authorization; technically unavailable; capability or outcome unverified. The backend already returns these (`capability_report`, structured refusal reasons). Each capability states its additional coverage, prerequisites, effects and limitations in its output so any consumer can show them.
+- Consent never creates root access or bypasses device restrictions, and enabling every option never implies complete app coverage. Basic exploration stays usable when an optional capability is unavailable.
 - Language scope for the current implementation: English only; not expanded; Latin-script text is not assumed to be English.

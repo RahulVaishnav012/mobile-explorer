@@ -1135,6 +1135,111 @@ def cmd_correlate(args):
                  "discrepancies": [{k: d[k] for k in ("kind", "activity")} for d in co["discrepancies"]]}, EXIT_OK)
 
 
+def cmd_qa(args):
+    """Phase 14, offline: tool-neutral QA plans over a Phase 12 model (me_qa.py). Nothing is executed; derived output goes to a NEW directory only."""
+    import me_qa as QA
+    sc = args.qa_command
+    try:
+        if sc == "build":
+            probs = []
+            if not args.model or not os.path.isdir(args.model): probs.append("--model must be an existing model directory")
+            if not args.out or os.path.exists(args.out): probs.append("--out must be a new directory")
+            if probs:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
+            counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note)
+            return emit({"ok": True, "command": "qa build", "out": args.out, "counts": counts, "read_only": True,
+                         "meaning": "plans, not results: no case was executed, none is passed, failed or covered; expectations are kept by source; plans can be sensitive and are not claimed safe to share"}, EXIT_OK)
+        if not args.qa:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
+        if sc == "check":
+            r = QA.check(args.qa, args.root, evidence=not args.no_evidence, model_dir=args.model)
+            return emit(dict(r, command="qa check"), EXIT_OK if r["ok"] else EXIT_FAILURE)
+        if sc == "trace":
+            if not args.id or not args.root:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--id and --root are required"])
+            r = QA.trace(args.qa, args.id, args.root)
+            return emit(dict(r, command="qa trace"), EXIT_OK if r.get("ok") else EXIT_FAILURE)
+        if sc == "query":
+            r = QA.query(args.qa, args.rule, args.status, args.expectation, args.tier, args.kind, True if args.review == "yes" else (False if args.review == "no" else None), args.confidence, args.risk, args.package, args.limit)
+            return emit(dict(r, command="qa query", read_only=True), EXIT_OK)
+    except (OSError, ValueError, KeyError) as e:
+        raise CliError("usage_error", f"qa {sc}: {e}", EXIT_USAGE)
+    raise CliError("usage_error", "unknown qa command", EXIT_USAGE)
+
+
+def cmd_surface(args):
+    """Phase 13, offline and read-only on every input: the attack-surface layer over a Phase 12 model (me_surface.py). Derived output goes to a NEW directory only."""
+    import me_surface as SF
+    sc = args.surface_command
+    try:
+        if sc == "build":
+            probs = []
+            if not args.model or not os.path.isdir(args.model): probs.append("--model must be an existing model directory")
+            if not args.out or os.path.exists(args.out): probs.append("--out must be a new directory")
+            if probs:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
+            counts = SF.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.reproduction, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.permission_event)
+            return emit({"ok": True, "command": "surface build", "out": args.out, "counts": counts, "read_only": True,
+                         "meaning": "an inventory of surface facts and indicators plus labelled concern hypotheses; nothing is classified as a vulnerability; not claimed safe to share"}, EXIT_OK)
+        if not args.surface:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--surface DIR is required"])
+        if sc == "check":
+            r = SF.check(args.surface, args.root, evidence=not args.no_evidence, model_dir=args.model)
+            return emit(dict(r, command="surface check"), EXIT_OK if r["ok"] else EXIT_FAILURE)
+        if sc == "trace":
+            if not args.id or not args.root:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["trace needs --id and --root"])
+            r = SF.trace(args.surface, args.id, args.root)
+            return emit(dict(r, command="surface trace"), EXIT_OK if r.get("ok") else EXIT_FAILURE)
+        if sc == "query":
+            r = SF.query(args.surface, args.rule, args.classification, args.category, True if args.qualified == "yes" else (False if args.qualified == "no" else None), args.seal_basis, args.limit)
+            return emit(dict(r, command="surface query", read_only=True), EXIT_OK)
+    except (OSError, ValueError) as e:
+        raise CliError("usage_error", f"surface {sc}: {e}", EXIT_USAGE)
+    raise CliError("usage_error", "unknown surface command", EXIT_USAGE)
+
+
+def cmd_model(args):
+    """Phase 12, offline and read-only on every input: build, check, trace and query the relationship model (me_model.py). Derived output goes to a NEW directory only."""
+    import me_model as M
+    mc = args.model_command
+    try:
+        if mc == "build":
+            probs = []
+            if not args.out or os.path.exists(args.out):
+                probs.append("--out must be a new directory")
+            if not args.input:
+                probs.append("at least one --input KIND=PATH is needed (kinds: " + ", ".join(M.LOADERS) + ")")
+            ins = []
+            for x in args.input or []:
+                k, _, pth = x.partition("=")
+                if k not in M.LOADERS or not pth:
+                    probs.append(f"invalid --input {x!r}")
+                else:
+                    ins.append((k, pth))
+            if probs:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
+            counts = M.build(args.root or os.getcwd(), ins, args.out, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+            return emit({"ok": True, "command": "model build", "out": args.out, "counts": counts, "next": "run `model check --model OUT --root ROOT`",
+                         "privacy": "identifiers, names, counts and evidence references only; not claimed safe to share; review before sharing"}, EXIT_OK)
+        if not args.model:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--model DIR is required"])
+        if mc == "check":
+            r = M.check(args.model, args.root, evidence=not args.no_evidence)
+            return emit(dict(r, command="model check"), EXIT_OK if r["ok"] else EXIT_FAILURE)
+        if mc == "trace":
+            if not args.id or not args.root:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["trace needs --id and --root"])
+            r = M.trace(args.model, args.id, args.root)
+            return emit(dict(r, command="model trace"), EXIT_OK if r.get("ok") else EXIT_FAILURE)
+        if mc == "query":
+            r = M.query(args.model, args.root, args.entity_type, args.id, args.relationship_type, args.state, args.evidence_state, args.value_state, True if args.qualified == "yes" else (False if args.qualified == "no" else None), args.from_id, args.to_id, args.limit)
+            return emit(dict(r, command="model query", read_only=True), EXIT_OK if r.get("ok") else EXIT_USAGE)
+    except (OSError, ValueError) as e:
+        raise CliError("usage_error", f"model {mc}: {e}", EXIT_USAGE)
+    raise CliError("usage_error", "unknown model command", EXIT_USAGE)
+
+
 def cmd_static(args):
     """Phase 11, offline: static analysis of a local APK directory and comparison with existing runtime records. Read-only on every input; writes only into a NEW --out directory. Never touches a device and never runs the app."""
     import me_static as St, me_static_scan as Sc
@@ -1160,7 +1265,7 @@ def cmd_static(args):
             if probs:
                 inv["validation_problems"] = probs
             files = St.write_outputs(args.out, inv)
-            return emit({"ok": not probs and inv["counts"]["complete_scan"], "command": "static analyze", "out": args.out, "files": files, "counts": inv["counts"], "scan_problems": inv["scan_problems"], "validation_problems": probs},
+            return emit({"ok": not probs and inv["counts"]["complete_scan"], "command": "static analyze", "out": args.out, "files": files, "counts": inv["counts"], "scan_problems": inv["scan_problems"], "validation_problems": probs, "split_set": {"state": inv["split_set"]["state"], "issues": [x["code"] for x in inv["split_set"]["issues"]]}},
                         EXIT_OK if not probs and inv["counts"]["complete_scan"] else EXIT_PARTIAL)
         if sc in ("compare", "report", "validate", "refs-check") and not args.inventory:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=[f"{sc} needs --inventory"])
@@ -1168,7 +1273,7 @@ def cmd_static(args):
         if sc == "validate":
             probs = St.validate_inventory(inv)
             cprobs = St.validate_comparison(load(args.comparison)) if args.comparison else []
-            return emit({"ok": not probs and not cprobs, "command": "static validate", "inventory_problems": probs, "comparison_problems": cprobs}, EXIT_OK if not probs and not cprobs else EXIT_FAILURE)
+            return emit({"ok": not probs and not cprobs, "command": "static validate", "inventory_problems": probs, "comparison_problems": cprobs, "note": "a heuristic structure and secret-shape check: passing it is not proof that the output holds no sensitive information; review before sharing"}, EXIT_OK if not probs and not cprobs else EXIT_FAILURE)
         if sc == "refs-check":
             if not args.apk_dir:
                 raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["refs-check needs --apk-dir"])
@@ -2231,6 +2336,45 @@ def build_parser():
     st_.add_argument("--policy", help="a generic change-class policy file (background_patterns) used to separate background and telemetry storage from app-state candidates")
     for k_ in ("control-from", "control-to", "action-from", "action-to", "reverse-to"):
         st_.add_argument("--" + k_, help="attribute: snapshot JSON (control window: control-from -> control-to with no action; action window: action-from -> action-to; reverse window: action-to -> reverse-to)")
+    qa_ = sub.add_parser("qa", help="offline tool-neutral QA plans over a relationship model (Phase 14): build into a new directory, check, trace to evidence, query; nothing is executed")
+    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query"))
+    qa_.add_argument("--model", help="build: the Phase 12 model directory; check: optional cross-check")
+    qa_.add_argument("--root", help="build, check, trace: the directory the evidence paths are relative to")
+    qa_.add_argument("--out", help="build: a NEW output directory"); qa_.add_argument("--label")
+    qa_.add_argument("--rules", help="build: external parameters (me.qa-rules/1)")
+    qa_.add_argument("--surface", help="build: a Phase 13 surface directory (qualified review input only)")
+    qa_.add_argument("--expectations", help="build: owner/specification expectations (me.qa-expectations/1)")
+    qa_.add_argument("--approvals", help="build: explicit approval records (me.qa-approvals/1)")
+    qa_.add_argument("--cleanup-note", action="append", help="build: an EXISTING workflow relationship note (me.workflow-relationship-note/1) whose recorded undo sequences may serve as bound, observed cleanup (repeatable; read directly)")
+    qa_.add_argument("--qa", help="check, trace, query: a QA output directory"); qa_.add_argument("--no-evidence", action="store_true")
+    qa_.add_argument("--id"); qa_.add_argument("--rule", choices=("Q1", "Q2", "Q3", "Q4", "Q5"))
+    qa_.add_argument("--status", choices=("candidate", "planned", "ready_for_review", "approved")); qa_.add_argument("--expectation", choices=("specification_supplied", "observed", "inferred", "unknown"))
+    qa_.add_argument("--tier", choices=("P1", "P2", "P3")); qa_.add_argument("--kind"); qa_.add_argument("--review", choices=("yes", "no"))
+    qa_.add_argument("--confidence", choices=("high", "medium", "low", "none")); qa_.add_argument("--risk", choices=("low", "medium", "high")); qa_.add_argument("--package")
+    qa_.add_argument("--limit", type=int, default=50)
+    su_ = sub.add_parser("surface", help="offline attack-surface layer over a relationship model (Phase 13): build into a new directory, check, trace to evidence, query; read-only; nothing is classified as a vulnerability")
+    su_.add_argument("surface_command", choices=("build", "check", "trace", "query"))
+    su_.add_argument("--model", help="build: the Phase 12 model directory; check: optional, cross-checks the model references")
+    su_.add_argument("--root", help="build, check, trace: the directory the evidence paths are relative to")
+    su_.add_argument("--out", help="build: a NEW output directory"); su_.add_argument("--label")
+    su_.add_argument("--rules", help="build: a generic external parameter file (me.surface-rules/1): sensitive-name patterns, sensitive permission categories")
+    su_.add_argument("--reproduction", help="build: an existing, authorized reproduction record (me.reproduction/1); none is created by this layer")
+    su_.add_argument("--permission-event", action="append", help="build: an existing operation.json of permission-set, permission-prompt or permission-prompt-inspect (repeatable); read directly, not linked to the model")
+    su_.add_argument("--surface", help="check, trace, query: a surface output directory"); su_.add_argument("--no-evidence", action="store_true")
+    su_.add_argument("--id"); su_.add_argument("--rule", choices=("S1", "S2", "S3", "S4", "S5", "S6")); su_.add_argument("--classification", choices=("observed_fact", "inferred_indicator", "concern_hypothesis", "reproduced_behaviour"))
+    su_.add_argument("--category"); su_.add_argument("--qualified", choices=("yes", "no")); su_.add_argument("--seal-basis", choices=("sealed_only", "includes_unsealed_or_unverified_seal")); su_.add_argument("--limit", type=int, default=50)
+    mo_ = sub.add_parser("model", help="offline relationship model over existing evidence (Phase 12): build into a new directory, check, trace to evidence, query with predefined filters; read-only on every input")
+    mo_.add_argument("model_command", choices=("build", "check", "trace", "query"))
+    mo_.add_argument("--input", action="append", help="build: KIND=PATH (repeatable); kinds run, platform, static, permissions, lifecycle, storage-snapshot, storage-diff, workflow")
+    mo_.add_argument("--root", help="build, check, trace, query: the directory the input paths are relative to (evidence paths are recorded relative to it)")
+    mo_.add_argument("--out", help="build: a NEW output directory"); mo_.add_argument("--label")
+    mo_.add_argument("--model", help="check, trace, query: a model directory")
+    mo_.add_argument("--no-evidence", action="store_true", help="check: skip re-resolving the evidence references")
+    mo_.add_argument("--id", help="trace, query: an entity, relationship or observation id")
+    mo_.add_argument("--entity-type"); mo_.add_argument("--relationship-type"); mo_.add_argument("--state", choices=("observed", "inferred", "unverified"))
+    mo_.add_argument("--evidence-state", choices=("resolved", "unresolved", "no_evidence"), help="query: whether the evidence references still resolve (not whether a claim is true); needs --root")
+    mo_.add_argument("--value-state", choices=("present", "absent", "not_observed", "unknown", "unsupported"))
+    mo_.add_argument("--qualified", choices=("yes", "no")); mo_.add_argument("--from-id"); mo_.add_argument("--to-id"); mo_.add_argument("--limit", type=int, default=50)
     sa_ = sub.add_parser("static", help="offline static APK analysis: analyze a local APK directory with the installed tools, compare an inventory with runtime evidence, report, validate, check source references; never runs the app")
     sa_.add_argument("static_command", choices=("analyze", "compare", "report", "validate", "refs-check"))
     sa_.add_argument("--apk-dir", help="analyze, refs-check: a local directory holding base.apk (and splits); it is only read")
@@ -2314,7 +2458,7 @@ def main(argv=None):
         handlers = {"doctor": cmd_doctor, "devices": cmd_devices, "select": cmd_select, "explore": cmd_explore,
                     "observe": cmd_observe, "compare-states": cmd_compare, "compare-graphs": cmd_compare_graphs, "compare-engines": cmd_compare_engines, "agent": cmd_agent,
                     "report": cmd_report, "verify-run": cmd_verify_run, "correlate": cmd_correlate,
-                    "permissions-diff": cmd_permissions_diff, "permission-prompts": cmd_permission_prompts, "workflow": cmd_workflow, "network": cmd_network, "storage": cmd_storage, "static": cmd_static}
+                    "permissions-diff": cmd_permissions_diff, "permission-prompts": cmd_permission_prompts, "workflow": cmd_workflow, "network": cmd_network, "storage": cmd_storage, "static": cmd_static, "model": cmd_model, "surface": cmd_surface, "qa": cmd_qa}
         handlers.update({op: cmd_lifecycle for op in LIFECYCLE_OPS})
         return handlers[args.command](args)
     except CliError as e:

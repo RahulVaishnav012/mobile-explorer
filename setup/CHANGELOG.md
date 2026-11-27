@@ -351,3 +351,49 @@ DEC-115: static APK analysis (`static-analyze`, `static`), validated on fixtures
 
 ## 2026-11-24 - Phase 11 expanded validation (still IN_PROGRESS)
 DEC-116 / IMP-114 / EV-120: read-only static analysis of two owner-supplied APKs, bundle detection, all-configuration resources, binary asset scanning, attribution-aware comparison, explicit reference checking; ten defects fixed; no real split set available. See `setup/PHASE11_SCOPE.md` section 6. Phase 11 not marked COMPLETE; Phase 12 not started.
+
+## 2026-11-26 - Phase 11 split-APK validation (still IN_PROGRESS)
+DEC-117 / IMP-115 / EV-121: official DynamicFeatureNavigation/DSL built from source into a genuine split set (bundletool 1.18.3, task-local JDK 11, Gradle 7.0.2, SDK licence accepted by the owner for the task SDK); ME `split_set` section, declared_in provenance, reference resolver and output fixes; eight derived-input tests; 58 independent comparisons with 0 differences. See `setup/PHASE11_SCOPE.md` section 7. Nothing installed. Phase 11 not marked COMPLETE; Phase 12 not started.
+
+## 2026-11-26 - Phase 11 installed split validation (still IN_PROGRESS)
+DEC-118 / IMP-116 / EV-122: real device spec (420 dpi), 7-file install with both feature modules, ME collection and static analysis (verified_same_build, 7 of 7 coverage), 85 independent comparisons with 0 differences; apk-info no longer presents aapt2 implied permissions as declared; ~/.android/cli and bin inventoried, cleanup proposed, not executed.
+
+## 2026-11-26 - Phase 11 follow-up (still IN_PROGRESS)
+DEC-119 / IMP-117 / EV-123: permission regression test (F16); cleanup of confirmed task-created files under ~/.android; real Hermes validation on installed com.wdiodemoapp (version 96 header, independent comparison, three defects fixed, F17/F18); array, plural and style string items (F19); version-code mismatch and cross-split content validated on derived builds; ARCHITECTURE.md reworded to drop UI assumptions.
+
+## 2026-11-26 - Phase 11 gzip assets (still IN_PROGRESS)
+DEC-120 / IMP-118 / EV-124: bounded gzip asset inspection with provenance; the findings cap counts distinct observations (a real licence asset exposed the old behaviour); validator name exemption narrowed; Hermes string-table proposal (not implemented); artifact requirements table.
+
+## 2026-11-26 - Phase 11 COMPLETE (DEC-121)
+IMP-119 / EV-125: gzip trailing data reported, validator documented as a heuristic, MIGRATION_GUIDE corrected (reviewed allowlist, no wholesale copy of setup/); Phase 11 closed with seven qualifications.
+
+## 2026-11-26 - Phase 12 relationship model (IN_PROGRESS)
+DEC-122 / IMP-120 / EV-126: me_model.py and `model build|check|trace|query`; deterministic identity-scoped model of existing evidence with qualified identity links, documented inference rules, contradictions, unresolved list, evidence references and seals; suite 10/10; real Now in Android model validated against sources.
+
+## 2026-11-27 - Phase 12 follow-up (IN_PROGRESS)
+DEC-123 / IMP-121 / EV-127: timing import keeps source meaning (netlab fixture, separate scope); static-reference to endpoint relationships (R3); run-to-build chain from installation markers (R4, 4 of 6 runs); unsealed inputs recorded with current digests and stated sources; check meaning clarified; run-manifest installation marker proposed (cross-phase, not made).
+
+## 2026-11-27 - Phase 12 reporting and rule strength (IN_PROGRESS)
+DEC-124 / IMP-122 / EV-128: static-reference counts reconciled (239 rows, 237 unique, 236 considered, 3 matched, 233 unmatched) and checked; R4 stated as continuity inference with strength and gaps; match strength and weak-class qualification; incompatible build evidence excluded; unknown attribution explicit.
+
+## 2026-11-27 - Phase 12 COMPLETE (DEC-125)
+IMP-123 / EV-129: Phase 12 closed within its demonstrated scope with eight qualifications; backlog B1-B6 recorded as proposed; tracker completion count corrected to 13 of 20; documentation only.
+
+## 2026-11-27 - Phase 13 proposal presented (no code)
+setup/PHASE13_PROPOSAL.md: roadmap mapping, reuse, files, observed versus inferred, authorization, validation plan, decisions; awaiting owner approval.
+
+## 2026-11-27 - Phase 13 attack surface layer (IN_PROGRESS)
+DEC-126 / IMP-124 / EV-130: offline read-only surface layer with four separate classes and no vulnerability class; rules S1-S7; coverage gaps; external generic name patterns; suite 13/13; real and fixture surfaces independently verified.
+
+## 2026-11-27 - Phase 13 follow-up (IN_PROGRESS)
+DEC-127 / IMP-125 / EV-131: S4 validated on existing Phase 7 permission records (separate scopes, config change versus answered dialog versus inspected dialog, integrity cross-check); reproduction handling hardened and tested; contextual wording safeguard replaces the blanket check; B7 proposed (Phase 12 permission-event import), not made.
+
+## 2026-11-27 - Phase 13 COMPLETE (DEC-128)
+IMP-126 / EV-132: Phase 13 closed within its demonstrated offline scope with nine qualifications; backlog B1-B7 recorded as proposed, not implemented, not scheduled; tracker completion count 14 of 20; documentation only.
+
+## 2026-11-27 - Phase 14 proposal presented (no code)
+setup/PHASE14_PROPOSAL.md: roadmap mapping, reuse, files and interfaces, authorization, validation plan, decisions; awaiting owner approval.
+
+- Phase 14 implemented (IN_PROGRESS): QA planning layer `me.py qa`, rules Q1-Q6, `qa-rules.generic.json`, `reference/qa-planning.md`, tests J1-J10, `setup/PHASE14_SCOPE.md` (DEC-129, IMP-127).
+
+- Phase 14 follow-up (IN_PROGRESS): outcome semantics layers, bound cleanup (`--cleanup-note`), expectation provenance, status/approval/authorization separation, permission scope fields, separate counts and overlaps, editable-field privacy fix; tests J11-J14 (DEC-130, IMP-128).

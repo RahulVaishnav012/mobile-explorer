@@ -1,0 +1,731 @@
+{
+ "assets": [],
+ "bundles": [],
+ "counts": {
+  "apk_files": 6,
+  "assets": 0,
+  "bundles": [],
+  "complete_scan": false,
+  "components": 1,
+  "config_keys": 0,
+  "declared_hosts": 0,
+  "dex_analysed": 4,
+  "dex_files": 4,
+  "exact_path_strings": 0,
+  "exact_urls": 0,
+  "host_candidates": 0,
+  "inferred_endpoint_patterns": 0,
+  "ip_candidates": 0,
+  "libraries_by_confidence": {},
+  "libraries_identified": 0,
+  "native_libraries": 0,
+  "permissions": 0
+ },
+ "coverage": {
+  "base_present": false,
+  "files_analyzed": [
+   "base-en.apk",
+   "base-xxhdpi.apk",
+   "included-master.apk",
+   "included-xxhdpi.apk",
+   "ondemand-master.apk",
+   "ondemand-xxhdpi.apk"
+  ],
+  "installed_coverage": "unknown until compared with a runtime inventory",
+  "note": "base and splits as supplied; installed splits that were not supplied are not covered",
+  "splits_analyzed": [
+   "base-en.apk",
+   "base-xxhdpi.apk",
+   "included-master.apk",
+   "included-xxhdpi.apk",
+   "ondemand-master.apk",
+   "ondemand-xxhdpi.apk"
+  ]
+ },
+ "created": "2026-11-26T02:02:20-0500",
+ "dex": [
+  {
+   "apk": "included-master.apk",
+   "classes_total": 2,
+   "cross_check": {
+    "count_equal": true,
+    "mismatches": 0,
+    "printable_compared": 31,
+    "status": "ok",
+    "strings_baksmali": 32,
+    "strings_reported": 32,
+    "tool": "dexdump"
+   },
+   "dex_version": "035",
+   "entry": "classes.dex",
+   "reason": null,
+   "status": "ok",
+   "strings_total": 32,
+   "truncated": {}
+  },
+  {
+   "apk": "included-master.apk",
+   "classes_total": 5,
+   "cross_check": {
+    "count_equal": true,
+    "mismatches": 0,
+    "printable_compared": 26,
+    "status": "ok",
+    "strings_baksmali": 26,
+    "strings_reported": 26,
+    "tool": "dexdump"
+   },
+   "dex_version": "035",
+   "entry": "classes2.dex",
+   "reason": null,
+   "status": "ok",
+   "strings_total": 26,
+   "truncated": {}
+  },
+  {
+   "apk": "ondemand-master.apk",
+   "classes_total": 4,
+   "cross_check": {
+    "count_equal": true,
+    "mismatches": 0,
+    "printable_compared": 36,
+    "status": "ok",
+    "strings_baksmali": 37,
+    "strings_reported": 37,
+    "tool": "dexdump"
+   },
+   "dex_version": "035",
+   "entry": "classes.dex",
+   "reason": null,
+   "status": "ok",
+   "strings_total": 37,
+   "truncated": {}
+  },
+  {
+   "apk": "ondemand-master.apk",
+   "classes_total": 4,
+   "cross_check": {
+    "count_equal": true,
+    "mismatches": 0,
+    "printable_compared": 26,
+    "status": "ok",
+    "strings_baksmali": 26,
+    "strings_reported": 26,
+    "tool": "dexdump"
+   },
+   "dex_version": "035",
+   "entry": "classes2.dex",
+   "reason": null,
+   "status": "ok",
+   "strings_total": 26,
+   "truncated": {}
+  }
+ ],
+ "evidence_states": [
+  "static_and_runtime",
+  "static_only",
+  "runtime_only",
+  "not_comparable"
+ ],
+ "identity": {
+  "base_apk_sha256": null,
+  "files": [
+   {
+    "bytes": 24922,
+    "name": "base-en.apk",
+    "package": "com.example.android.dfn.dsl",
+    "sha256": "3b80444403526a4fee037026f17de701418842f8617bfd20a0509cdadee2cccd",
+    "split": "config.en",
+    "version_code": 1,
+    "zip_ok": true
+   },
+   {
+    "bytes": 49499,
+    "name": "base-xxhdpi.apk",
+    "package": "com.example.android.dfn.dsl",
+    "sha256": "32bf20b5baec5d9de0d369c0467d91e2a105557cce33a30b05033b76380f5973",
+    "split": "config.xxhdpi",
+    "version_code": 1,
+    "zip_ok": true
+   },
+   {
+    "bytes": 12912,
+    "name": "included-master.apk",
+    "package": "com.example.android.dfn.dsl",
+    "sha256": "012791f5f342feb30fca0ecb659e256958016461cb14957965f03dc6f6393458",
+    "split": "included",
+    "version_code": 1,
+    "zip_ok": true
+   },
+   {
+    "bytes": 8538,
+    "name": "included-xxhdpi.apk",
+    "package": "com.example.android.dfn.dsl",
+    "sha256": "145509752c17ee1344105341964f4f46e617636808c63250a932ff0bfa3083b6",
+    "split": "included.config.xxhdpi",
+    "version_code": 1,
+    "zip_ok": true
+   },
+   {
+    "bytes": 12977,
+    "name": "ondemand-master.apk",
+    "package": "com.example.android.dfn.dsl",
+    "sha256": "ebbac6daf83e41be5bd29202457b0b3b5c974845c68a1fcd581b41d5072bf663",
+    "split": "ondemand",
+    "version_code": 1,
+    "zip_ok": true
+   },
+   {
+    "bytes": 8538,
+    "name": "ondemand-xxhdpi.apk",
+    "package": "com.example.android.dfn.dsl",
+    "sha256": "19ede6246c4b1a2f7f80a11aee8a7caaab0bc47bb8b7f8992243f5099201be9c",
+    "split": "ondemand.config.xxhdpi",
+    "version_code": 1,
+    "zip_ok": true
+   }
+  ],
+  "launchable_activity": null,
+  "min_sdk": null,
+  "package": null,
+  "signer_counts": [
+   1
+  ],
+  "signer_sha256": [
+   "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+  ],
+  "signer_state": [
+   "verified"
+  ],
+  "signing_schemes_verified": [
+   "v1",
+   "v2",
+   "v3"
+  ],
+  "target_sdk": null,
+  "version_code": null,
+  "version_name": null
+ },
+ "label": "no-base",
+ "libraries": {
+  "by_confidence": {},
+  "identified": [],
+  "obfuscation_hint": {
+   "classes_in_short_name_groups": 0,
+   "defined_classes": 15,
+   "note": "a high share suggests shrinking or renaming; names may then say little"
+  },
+  "signature_source": "static-library-signatures.generic.json",
+  "unmatched_native_libraries": [],
+  "unmatched_package_groups_top": [
+   {
+    "classes": 15,
+    "group": "com/example/android/dfn"
+   }
+  ],
+  "unmatched_version_files": [],
+  "unmatched_version_files_total": 0
+ },
+ "limitations": [
+  "Static presence is not runtime use: an item found in the APK may be unused, conditional or unreachable, and an item not found may be built at run time, hidden by obfuscation, packed or loaded from elsewhere. `static_only` never means unused; `runtime_only` never means absent from the app.",
+  "A URL string found in the APK is an exact observed string, not an API and not a request that was made; an inferred endpoint pattern is a guess from the shape of a string; host-like and IP-like strings are heuristic candidates (a dotted name or four numbers may not be an address).",
+  "A package prefix that matches the external signature file is a candidate; it becomes `corroborated` only with a second kind of evidence (a version file or a native library), and even then it is evidence, not a verified dependency list.",
+  "Obfuscation and shrinking hide names; reflection, dynamic code loading, strings assembled at run time, encrypted or packed assets and native code are not resolved; native libraries and bundles (Hermes, Flutter) are only string-scanned.",
+  "The manifest analysed is the one in the supplied APK files; components registered at run time are not enumerated; resources are what aapt2 exposes (default configuration for values).",
+  "Only the supplied files are analysed: base-APK analysis is not the whole installed application when splits exist, and the comparison states which installed APK paths had no supplied file.",
+  "resource value types counted but not decoded: drawable, id, layout, navigation, style; string values are decoded in every configuration"
+ ],
+ "manifest": {
+  "components": [
+   {
+    "declared_in": [
+     {
+      "apk": "ondemand-master.apk",
+      "ref": {
+       "apk": "ondemand-master.apk",
+       "digest": "4aaa17b6cf517c3a",
+       "entry": "AndroidManifest.xml",
+       "kind": "manifest",
+       "locator": "line:39:activity"
+      }
+     }
+    ],
+    "enabled": true,
+    "entry_point": null,
+    "exported": false,
+    "exported_basis": "default_false_no_intent_filter",
+    "intent_filters": [],
+    "kind": "activity",
+    "name": "com.example.android.dfn.dsl.ondemand.FeatureActivity",
+    "permission": null,
+    "ref": {
+     "apk": "ondemand-master.apk",
+     "digest": "4aaa17b6cf517c3a",
+     "entry": "AndroidManifest.xml",
+     "kind": "manifest",
+     "locator": "line:39:activity"
+    }
+   }
+  ],
+  "meta_data": [],
+  "parsed": false,
+  "split_manifests": [
+   {
+    "apk": "base-en.apk",
+    "components": 0,
+    "components_also_declared_in_base": 0,
+    "components_only_in_this_split": 0,
+    "permissions": 0,
+    "split": "config.en"
+   },
+   {
+    "apk": "base-xxhdpi.apk",
+    "components": 0,
+    "components_also_declared_in_base": 0,
+    "components_only_in_this_split": 0,
+    "permissions": 0,
+    "split": "config.xxhdpi"
+   },
+   {
+    "apk": "included-master.apk",
+    "components": 0,
+    "components_also_declared_in_base": 0,
+    "components_only_in_this_split": 0,
+    "permissions": 0,
+    "split": "included"
+   },
+   {
+    "apk": "included-xxhdpi.apk",
+    "components": 0,
+    "components_also_declared_in_base": 0,
+    "components_only_in_this_split": 0,
+    "permissions": 0,
+    "split": "included.config.xxhdpi"
+   },
+   {
+    "apk": "ondemand-master.apk",
+    "components": 1,
+    "components_also_declared_in_base": 0,
+    "components_only_in_this_split": 1,
+    "permissions": 0,
+    "split": "ondemand"
+   },
+   {
+    "apk": "ondemand-xxhdpi.apk",
+    "components": 0,
+    "components_also_declared_in_base": 0,
+    "components_only_in_this_split": 0,
+    "permissions": 0,
+    "split": "ondemand.config.xxhdpi"
+   }
+  ],
+  "uses_permissions": []
+ },
+ "native_libraries": [],
+ "network_security_config": [],
+ "network_security_reference": {
+  "manifest_value": null,
+  "state": "none_declared"
+ },
+ "privacy": "Names, hosts, paths, resource names and library names in this output can themselves be sensitive. Values of configuration keys, query strings, user information and fragments are never output (names and shapes only); observations carry digests of the observed text, not the text. Nothing here is claimed safe to share: review before sharing outside the owner's team.",
+ "references": {
+  "config_keys": [],
+  "declared_hosts": [],
+  "definitions": {
+   "config_keys": "resource names that look like keys, ids or endpoints; the value is never output, only its shape and length",
+   "exact_path_strings": "path-like strings starting with a slash (exact observed text, masked, OS paths excluded); the host and the role are not known, so they are not endpoints without further evidence",
+   "exact_urls": "complete URL strings found in the APK (exact observed text, masked); not APIs and not requests that were made",
+   "heuristic_host_candidates": "dotted names with a common top-level label; may be class names or text",
+   "heuristic_ip_candidates": "four dotted numbers; may be version strings",
+   "inferred_endpoint_patterns": "strings shaped like path templates (placeholders or a version segment); inferred, low confidence"
+  },
+  "entries_by_source_class": {
+   "exact_path_strings": {},
+   "exact_urls": {},
+   "heuristic_host_candidates": {},
+   "heuristic_ip_candidates": {},
+   "inferred_endpoint_patterns": {}
+  },
+  "exact_path_strings": [],
+  "exact_urls": [],
+  "heuristic_host_candidates": [],
+  "heuristic_ip_candidates": [],
+  "inferred_endpoint_patterns": [],
+  "other_uri_strings_not_network": 0,
+  "well_known_namespace_urls_omitted": 0
+ },
+ "resources": {
+  "counts_by_type": {
+   "drawable": 38,
+   "id": 4,
+   "layout": 4,
+   "navigation": 1,
+   "string": 38,
+   "style": 1
+  },
+  "counts_note": "counts_by_type is the SUM of each file's own resource table: an entry that exists in several files (for example one per density or language split) is counted once per file; per_apk shows each file's own counts",
+  "default_string_values": 3,
+  "per_apk": {
+   "base-en.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 5,
+    "counts_by_type": {
+     "string": 35
+    },
+    "string_values_by_config_top": [
+     [
+      "en-rCA",
+      35
+     ],
+     [
+      "en-rGB",
+      35
+     ],
+     [
+      "en-rXC",
+      35
+     ],
+     [
+      "en-rIN",
+      35
+     ],
+     [
+      "en-rAU",
+      35
+     ]
+    ],
+    "string_values_default_config": 0,
+    "string_values_total": 175
+   },
+   "base-xxhdpi.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 0,
+    "counts_by_type": {
+     "drawable": 38,
+     "style": 1
+    },
+    "string_values_by_config_top": [],
+    "string_values_default_config": 0,
+    "string_values_total": 0
+   },
+   "included-master.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 1,
+    "counts_by_type": {
+     "id": 2,
+     "layout": 1,
+     "navigation": 1,
+     "string": 1
+    },
+    "string_values_by_config_top": [
+     [
+      "default",
+      1
+     ]
+    ],
+    "string_values_default_config": 1,
+    "string_values_total": 1
+   },
+   "included-xxhdpi.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 0,
+    "counts_by_type": {},
+    "string_values_by_config_top": [],
+    "string_values_default_config": 0,
+    "string_values_total": 0
+   },
+   "ondemand-master.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 1,
+    "counts_by_type": {
+     "id": 2,
+     "layout": 3,
+     "string": 2
+    },
+    "string_values_by_config_top": [
+     [
+      "default",
+      2
+     ]
+    ],
+    "string_values_default_config": 2,
+    "string_values_total": 2
+   },
+   "ondemand-xxhdpi.apk": {
+    "config_values_scanned": "all configurations",
+    "configs_with_string_values": 0,
+    "counts_by_type": {},
+    "string_values_by_config_top": [],
+    "string_values_default_config": 0,
+    "string_values_total": 0
+   }
+  },
+  "value_types_counted_not_decoded": {
+   "drawable": 38,
+   "id": 4,
+   "layout": 4,
+   "navigation": 1,
+   "style": 1
+  },
+  "xml_resources": [],
+  "xml_resources_total": 0
+ },
+ "scan_problems": [
+  "expected exactly one base APK, found 0"
+ ],
+ "schema": "me.static-analysis/1",
+ "split_set": {
+  "files": [
+   {
+    "config_for_split": null,
+    "dex_files": 0,
+    "is_feature_split": null,
+    "name": "base-en.apk",
+    "native_libraries": 0,
+    "package": "com.example.android.dfn.dsl",
+    "role": "config_for_base",
+    "signer_sha256": [
+     "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+    ],
+    "signer_state": "verified",
+    "split": "config.en",
+    "version_code": 1
+   },
+   {
+    "config_for_split": null,
+    "dex_files": 0,
+    "is_feature_split": null,
+    "name": "base-xxhdpi.apk",
+    "native_libraries": 0,
+    "package": "com.example.android.dfn.dsl",
+    "role": "config_for_base",
+    "signer_sha256": [
+     "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+    ],
+    "signer_state": "verified",
+    "split": "config.xxhdpi",
+    "version_code": 1
+   },
+   {
+    "config_for_split": null,
+    "dex_files": 2,
+    "is_feature_split": true,
+    "name": "included-master.apk",
+    "native_libraries": 0,
+    "package": "com.example.android.dfn.dsl",
+    "role": "feature",
+    "signer_sha256": [
+     "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+    ],
+    "signer_state": "verified",
+    "split": "included",
+    "version_code": 1
+   },
+   {
+    "config_for_split": "included",
+    "dex_files": 0,
+    "is_feature_split": null,
+    "name": "included-xxhdpi.apk",
+    "native_libraries": 0,
+    "package": "com.example.android.dfn.dsl",
+    "role": "config_for_feature",
+    "signer_sha256": [
+     "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+    ],
+    "signer_state": "verified",
+    "split": "included.config.xxhdpi",
+    "version_code": 1
+   },
+   {
+    "config_for_split": null,
+    "dex_files": 2,
+    "is_feature_split": true,
+    "name": "ondemand-master.apk",
+    "native_libraries": 0,
+    "package": "com.example.android.dfn.dsl",
+    "role": "feature",
+    "signer_sha256": [
+     "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+    ],
+    "signer_state": "verified",
+    "split": "ondemand",
+    "version_code": 1
+   },
+   {
+    "config_for_split": "ondemand",
+    "dex_files": 0,
+    "is_feature_split": null,
+    "name": "ondemand-xxhdpi.apk",
+    "native_libraries": 0,
+    "package": "com.example.android.dfn.dsl",
+    "role": "config_for_feature",
+    "signer_sha256": [
+     "34cb01d6f631442928a72c0e736d8b786caa6d8e4633cd55cc09cedf895f42cc"
+    ],
+    "signer_state": "verified",
+    "split": "ondemand.config.xxhdpi",
+    "version_code": 1
+   }
+  ],
+  "issues": [
+   {
+    "code": "no_base_apk",
+    "detail": "no file without a split name carries a package; the application cannot be described from its base"
+   }
+  ],
+  "modules": {
+   "base": [
+    "base-en.apk",
+    "base-xxhdpi.apk"
+   ],
+   "included": [
+    "included-master.apk",
+    "included-xxhdpi.apk"
+   ],
+   "ondemand": [
+    "ondemand-master.apk",
+    "ondemand-xxhdpi.apk"
+   ]
+  },
+  "note": "Checks only what the supplied files themselves state. Which configuration splits a device needs, and whether an on-demand module is installed on it, cannot be known from these files; a split that was not supplied is not reported as missing unless a supplied file refers to it.",
+  "state": "inconsistent"
+ },
+ "tools": {
+  "available": {
+   "aapt2": true,
+   "apksigner": true,
+   "baksmali": true,
+   "dexdump": true,
+   "strings": true
+  },
+  "versions": {
+   "aapt2": "Android Asset Packaging Tool (aapt) 2.19-debian",
+   "apksigner": "0.9",
+   "baksmali": "baksmali 2.5.2.git2771eae-debian (http://smali.org)"
+  }
+ },
+ "zip": {
+  "base-en.apk": {
+   "by_class": {
+    "manifest": {
+     "count": 1,
+     "size": 708
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 1627
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 17764
+    }
+   },
+   "entries_total": 5
+  },
+  "base-xxhdpi.apk": {
+   "by_class": {
+    "manifest": {
+     "count": 1,
+     "size": 744
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 10403
+    },
+    "resource_file": {
+     "count": 39,
+     "size": 22086
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 8352
+    }
+   },
+   "entries_total": 44
+  },
+  "included-master.apk": {
+   "by_class": {
+    "dex": {
+     "count": 2,
+     "size": 3492
+    },
+    "manifest": {
+     "count": 1,
+     "size": 2304
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 2494
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 1500
+    },
+    "resource_xml": {
+     "count": 2,
+     "size": 1524
+    }
+   },
+   "entries_total": 9
+  },
+  "included-xxhdpi.apk": {
+   "by_class": {
+    "manifest": {
+     "count": 1,
+     "size": 848
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 1627
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 40
+    }
+   },
+   "entries_total": 5
+  },
+  "ondemand-master.apk": {
+   "by_class": {
+    "dex": {
+     "count": 2,
+     "size": 3960
+    },
+    "manifest": {
+     "count": 1,
+     "size": 2572
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 2676
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 1572
+    },
+    "resource_xml": {
+     "count": 3,
+     "size": 2544
+    }
+   },
+   "entries_total": 10
+  },
+  "ondemand-xxhdpi.apk": {
+   "by_class": {
+    "manifest": {
+     "count": 1,
+     "size": 848
+    },
+    "meta_inf": {
+     "count": 3,
+     "size": 1627
+    },
+    "resource_table": {
+     "count": 1,
+     "size": 40
+    }
+   },
+   "entries_total": 5
+  }
+ }
+}

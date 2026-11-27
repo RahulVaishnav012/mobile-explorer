@@ -1,0 +1,125 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<!--
+3  ~ Copyright 2020 The Android Open Source Project
+4  ~
+5  ~ Licensed under the Apache License, Version 2.0 (the "License");
+6  ~ you may not use this file except in compliance with the License.
+7  ~ You may obtain a copy of the License at
+8  ~
+9  ~      http://www.apache.org/licenses/LICENSE-2.0
+10  ~
+11  ~ Unless required by applicable law or agreed to in writing, software
+12  ~ distributed under the License is distributed on an "AS IS" BASIS,
+13  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+14  ~ See the License for the specific language governing permissions and
+15  ~ limitations under the License.
+16-->
+17<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+18    package="com.example.android.dfn.dsl"
+19    android:versionCode="2"
+20    android:versionName="2.0" >
+21
+22    <uses-sdk
+23        android:minSdkVersion="21"
+23-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml
+24        android:targetSdkVersion="30" />
+24-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml
+25
+26    <!-- Permission will be merged into the manifest of the hosting app. -->
+27    <!-- Is required to launch foreground extraction service for targetSdkVersion 28+. -->
+28    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+28-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:8:3-74
+28-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:8:20-72
+29
+30    <application
+30-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:21:5-34:19
+31        android:allowBackup="true"
+31-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:22:9-35
+32        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+32-->[androidx.core:core:1.5.0] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/4217b6a91e8b21dd1db401cd4ffd1cdf/transformed/core-1.5.0/AndroidManifest.xml:24:18-86
+33        android:debuggable="true"
+33-->[:ondemand] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/ondemand/build/intermediates/metadata_feature_manifest/debug/AndroidManifest.xml:36:18-43
+34        android:icon="@mipmap/ic_launcher"
+34-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:23:9-43
+35        android:label="@string/app_name"
+35-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:24:9-41
+36        android:roundIcon="@mipmap/ic_launcher_round"
+36-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:25:9-54
+37        android:supportsRtl="true"
+37-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:26:9-35
+38        android:theme="@style/AppTheme" >
+38-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:27:9-40
+39        <activity android:name="com.example.android.dfn.dsl.MainActivity" >
+39-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:28:9-33:20
+39-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:28:19-47
+40            <intent-filter>
+40-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:29:13-32:29
+41                <action android:name="android.intent.action.MAIN" />
+41-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:30:17-69
+41-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:30:25-66
+42
+43                <category android:name="android.intent.category.LAUNCHER" />
+43-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:31:17-77
+43-->/home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/app/src/main/AndroidManifest.xml:31:27-74
+44            </intent-filter>
+45        </activity>
+46        <!-- The activities will be merged into the manifest of the hosting app. -->
+47        <activity
+47-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:5-271
+48            android:name="com.google.android.play.core.missingsplits.PlayCoreMissingSplitsActivity"
+48-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:15-102
+49            android:enabled="false"
+49-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:103-126
+50            android:exported="false"
+50-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:127-151
+51            android:launchMode="singleInstance"
+51-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:204-239
+52            android:process=":playcore_missing_splits_activity"
+52-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:152-203
+53            android:stateNotNeeded="true" />
+53-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:12:240-269
+54        <activity
+54-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:13:5-226
+55            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+55-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:13:15-95
+56            android:enabled="false"
+56-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:13:96-119
+57            android:exported="false"
+57-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:13:120-144
+58            android:stateNotNeeded="true"
+58-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:13:145-174
+59            android:theme="@style/Theme.PlayCore.Transparent" /> <!-- The services will be merged into the manifest of the hosting app. -->
+59-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:13:175-224
+60        <service
+60-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:16:5-18:15
+61            android:name="com.google.android.play.core.assetpacks.AssetPackExtractionService"
+61-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:16:14-95
+62            android:enabled="false"
+62-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:16:96-119
+63            android:exported="true" >
+63-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:16:120-143
+64            <meta-data
+64-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:17:7-108
+65                android:name="com.google.android.play.core.assetpacks.versionCode"
+65-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:17:18-84
+66                android:value="10901" />
+66-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:17:85-106
+67        </service>
+68        <service
+68-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:19:5-147
+69            android:name="com.google.android.play.core.assetpacks.ExtractionForegroundService"
+69-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:19:14-96
+70            android:enabled="false"
+70-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:19:97-120
+71            android:exported="false" />
+71-->[com.google.android.play:core:1.9.1] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/20-split-target/tools/gradle-home/caches/transforms-3/a0d72a26d486a93e9886454511194a64/transformed/jetified-core-1.9.1/AndroidManifest.xml:19:121-145
+72
+73        <activity
+73-->[:ondemand] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/ondemand/build/intermediates/metadata_feature_manifest/debug/AndroidManifest.xml:37:9-39:44
+74            android:name="com.example.android.dfn.dsl.ondemand.FeatureActivity"
+74-->[:ondemand] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/ondemand/build/intermediates/metadata_feature_manifest/debug/AndroidManifest.xml:38:13-80
+75            android:splitName="ondemand" />
+75-->[:ondemand] /home/kali/Desktop/Mobile Exploration/runs/dev/phase11-static-20261124/50-derived/src-derived/ondemand/build/intermediates/metadata_feature_manifest/debug/AndroidManifest.xml:39:13-41
+76    </application>
+77
+78</manifest>

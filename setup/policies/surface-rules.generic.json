@@ -1,0 +1,13 @@
+{
+  "schema": "me.surface-rules/1",
+  "note": "Generic parameters for the attack-surface layer (Phase 13). Name patterns are INDICATORS from names only: a match says nothing about a value or about whether data is sensitive. No application, host or package name belongs here.",
+  "sensitive_name_patterns": [
+    {"id": "credential_like", "pattern": "(?i)(pass(word|wd|code)?|pwd|credential)"},
+    {"id": "token_like", "pattern": "(?i)(token|jwt|bearer|oauth)"},
+    {"id": "secret_or_key_like", "pattern": "(?i)(secret|api[_-]?key|private[_-]?key|access[_-]?key)"},
+    {"id": "session_like", "pattern": "(?i)(session|cookie)"},
+    {"id": "personal_like", "pattern": "(?i)(ssn|social[_-]?security|credit[_-]?card|card[_-]?number|iban)"},
+    {"id": "pin_like", "pattern": "(?i)(^|[^a-z])pin([^a-z]|$)"}
+  ],
+  "sensitive_permission_categories": ["camera", "microphone", "location", "media_storage", "contacts", "phone", "sms", "calendar", "body_sensors"]
+}

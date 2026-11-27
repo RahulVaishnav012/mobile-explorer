@@ -1,0 +1,91 @@
+{
+ "classes": {
+  "concern_hypothesis": "a potential concern whose preconditions are not all evidenced; impact is conditional; NOT a proven security finding",
+  "inferred_indicator": "an inference or a name-shape indicator; inherited inference stays inference",
+  "observed_fact": "a declaration or measurement in a source record; a declaration is not a verified behaviour",
+  "reproduced_behaviour": "behaviour reproduced in an existing, explicitly authorized reproduction record (none is created by this layer)"
+ },
+ "counts": {
+  "by_classification": {
+   "observed_fact": 61
+  },
+  "by_rule_and_classification": {
+   "S4": {
+    "observed_fact": 61
+   }
+  },
+  "concern_hypotheses": 0,
+  "coverage_gaps": 1,
+  "evidence_files": 21,
+  "inputs_model_inputs": 12,
+  "preconditions_by_status": {},
+  "reproduced_behaviours": 0,
+  "results_with_qualifications": 61,
+  "results_with_unsealed_evidence": 0,
+  "rule_notes": {
+   "S4_event_records_dry_run_not_performed": 2,
+   "S4_permission_records_read": 136,
+   "S4_sensitive_or_dangerous_among_them": 48,
+   "S6_storage_names_masked_at_collection": 0
+  },
+  "surface_items": 61
+ },
+ "label": "permissions",
+ "model": {
+  "counts": {
+   "contradictions": 0,
+   "entities": 28,
+   "entities_by_type": {
+    "app": 2,
+    "device": 2,
+    "permission": 24
+   },
+   "evidence_by_seal": {
+    "sealed_verified": 12
+   },
+   "evidence_files": 12,
+   "inferred_by_rule": {},
+   "observations": 272,
+   "observations_by_value_state": {
+    "present": 136,
+    "unknown": 136
+   },
+   "qualified_relationships": 34,
+   "relationships": 34,
+   "relationships_by_state": {
+    "observed": 34
+   },
+   "relationships_by_type": {
+    "app_permission_state": 34
+   },
+   "unresolved": 0
+  },
+  "label": "permissions",
+  "sha256_model_json": "648f41d222ea8b48ddf536db9b339f30623f182a28c807c412bd81a02950bace"
+ },
+ "reproduction": {
+  "records_used": 0,
+  "statement": "no reproduction evidence supplied: no result is reproduced behaviour",
+  "supplied": false
+ },
+ "reproduction_records_used": 0,
+ "rules": {
+  "S1": "exported components and entry points (manifest declarations, guarding permission, intent filters)",
+  "S2": "deep links and intent filters (declared schemes, hosts, browsable filters; declared is not exercised)",
+  "S3": "authentication boundaries (Phase 8 inferred gates; none recorded is not evidence that none exist)",
+  "S4": "permission behavior (recorded permission states, sensitive categories)",
+  "S5": "API and workflow (observed endpoints, cleartext, attribution, decryption, timing-only associations)",
+  "S6": "storage and sensitive data (areas, modes, backup and debug flags, sensitive-looking NAMES only)",
+  "S7": "unexplored areas and missing evidence (coverage gaps, identity limits, unsealed inputs)"
+ },
+ "rules_file": "surface-rules.generic.json",
+ "schema": "me.surface/1",
+ "standing_statements": [
+  "nothing in this output is classified as a vulnerability",
+  "no reproduction evidence supplied: no result is reproduced behaviour",
+  "the word 'confirmed' is not used as a class: a declaration and a concern are different things",
+  "absence of evidence is never read as safe, unused or not vulnerable",
+  "no component was invoked, no link opened, no stored value read, no backup extracted and no protected evidence opened",
+  "metadata can be sensitive: review before sharing; not claimed safe to share"
+ ]
+}

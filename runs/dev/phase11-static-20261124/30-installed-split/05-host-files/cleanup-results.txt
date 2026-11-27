@@ -1,0 +1,30 @@
+# cleanup run 2026-11-26T09:23:45Z
+precheck: all hashes match
+removed '.android/bin/android-cli'
+removed directory '.android/cli/bundles/e4b2aa79d9db0d5359271640f49dd829b8ace37b/jre'
+removed directory '.android/cli/bundles/e4b2aa79d9db0d5359271640f49dd829b8ace37b'
+removed '.android/cli/bundles/lock'
+removed '.android/cli/analytics/last_upload_time'
+removed '.android/cli/last_update_check'
+removed '.android/cli/tos_displayed'
+rmdir: removing directory, '.android/cli/analytics/metrics/spool'
+rmdir: removing directory, '.android/cli/analytics/metrics'
+rmdir: removing directory, '.android/cli/analytics'
+rmdir: removing directory, '.android/cli/bundles'
+rmdir: removing directory, '.android/cli'
+rmdir: removing directory, '.android/bin'
+== after
+total 24
+drwxrwxr-x  2 kali kali 4096 Nov 26 04:23 .
+drwx------ 55 kali kali 4096 Nov 26 04:03 ..
+-rw-rw-r--  1 kali kali   41 Nov 26 03:43 adb.5037
+-rw-------  1 kali kali 1704 Oct 12 03:04 adbkey
+-rw-rw-r--  1 kali kali  710 Oct 12 03:04 adbkey.pub
+-rw-rw-r--  1 kali kali  161 Mar  5  2026 analytics.settings
+== untouched checks
+drwxrwxr-x  3 kali kali 4096 Nov 24 06:57 .
+drwxr-xr-x 52 kali kali 4096 Nov 25 01:08 ..
+-rw-rw-r--  1 kali kali  127 Nov 24 06:57 analytics.settings
+drwxrwxr-x  2 kali kali 4096 Jul 22 13:55 avd
+shared SDK present
+post-cleanup: task wrapper still works and recreates nothing in ~/.android

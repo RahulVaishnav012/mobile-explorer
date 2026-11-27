@@ -1,0 +1,621 @@
+{
+ "counts": {
+  "contradictions": 2,
+  "entities": 161,
+  "entities_by_type": {
+   "action": 15,
+   "activity": 1,
+   "app": 1,
+   "app_build": 2,
+   "component": 32,
+   "device": 4,
+   "endpoint": 2,
+   "permission": 8,
+   "run": 4,
+   "state": 15,
+   "storage_diff": 1,
+   "storage_item": 73,
+   "storage_snapshot": 2,
+   "workflow": 1
+  },
+  "evidence_by_seal": {
+   "seal_unreadable": 1,
+   "sealed_verified": 33,
+   "unsealed": 2
+  },
+  "evidence_files": 36,
+  "observations": 202,
+  "observations_by_value_state": {
+   "not_observed": 1,
+   "present": 193,
+   "unknown": 8
+  },
+  "qualified_relationships": 24,
+  "relationships": 301,
+  "relationships_by_state": {
+   "inferred": 8,
+   "observed": 286,
+   "unverified": 7
+  },
+  "relationships_by_type": {
+   "action_from_state": 15,
+   "action_in_run": 15,
+   "action_to_state": 11,
+   "activity_matches_component": 1,
+   "app_permission_state": 8,
+   "build_declares_permission": 8,
+   "build_of": 2,
+   "build_on_device": 2,
+   "component_of_build": 32,
+   "diff_compares": 2,
+   "diff_references_action": 2,
+   "diff_reports_change": 4,
+   "equivalent_by_fingerprint": 7,
+   "possibly_same_as": 3,
+   "run_observed_endpoint": 2,
+   "run_on_device": 4,
+   "run_possibly_of_build": 4,
+   "snapshot_lists_item": 146,
+   "state_in_activity": 15,
+   "state_in_run": 15,
+   "workflow_has_action": 3
+  },
+  "unresolved": 0
+ },
+ "identity_keys": {
+  "action": {
+   "key_fields": [
+    "run",
+    "action"
+   ],
+   "meaning": "an action of one run; run-local"
+  },
+  "activity": {
+   "key_fields": [
+    "package",
+    "class"
+   ],
+   "meaning": "a runtime activity class name of a package"
+  },
+  "app": {
+   "key_fields": [
+    "package"
+   ],
+   "meaning": "an application package name"
+  },
+  "app_build": {
+   "key_fields": [
+    "package",
+    "apk_sha256",
+    "version_code",
+    "version_name"
+   ],
+   "meaning": "one build: with an apk hash the hash identifies it; without one, package and version only (a weaker, separate identity)"
+  },
+  "component": {
+   "key_fields": [
+    "build",
+    "kind",
+    "name"
+   ],
+   "meaning": "a component declared in the manifest of one build"
+  },
+  "device": {
+   "key_fields": [
+    "serial",
+    "model",
+    "sdk",
+    "abi"
+   ],
+   "meaning": "a device as identified by serial and the properties recorded; unknown properties are null (a weaker, separate identity)"
+  },
+  "endpoint": {
+   "key_fields": [
+    "scheme",
+    "host",
+    "port",
+    "method",
+    "path_pattern"
+   ],
+   "meaning": "an endpoint exactly as observed (the normalized pattern is part of the key); not the application's API"
+  },
+  "permission": {
+   "key_fields": [
+    "name"
+   ],
+   "meaning": "a permission name"
+  },
+  "qa_test": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 14): a link point only"
+  },
+  "run": {
+   "key_fields": [
+    "run_id"
+   ],
+   "meaning": "one ME run (its own run id)"
+  },
+  "security_observation": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 13): a link point only; nothing is classified here"
+  },
+  "state": {
+   "key_fields": [
+    "run",
+    "state"
+   ],
+   "meaning": "a state of one run; run-local, never merged with another run's state"
+  },
+  "storage_diff": {
+   "key_fields": [
+    "package",
+    "before",
+    "after"
+   ],
+   "meaning": "a comparison of two snapshots"
+  },
+  "storage_item": {
+   "key_fields": [
+    "package",
+    "area",
+    "path"
+   ],
+   "meaning": "a stored file or directory entry (name and metadata only)"
+  },
+  "storage_snapshot": {
+   "key_fields": [
+    "package",
+    "serial",
+    "series",
+    "label"
+   ],
+   "meaning": "one storage snapshot"
+  },
+  "workflow": {
+   "key_fields": [
+    "workflow"
+   ],
+   "meaning": "a recorded workflow (its id)"
+  }
+ },
+ "inputs": [
+  {
+   "input": "run:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "kind": "run",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013704-ab7d7d6f",
+    "state": "sealed_verified"
+   },
+   "sha256": "a6de11b170c8e8e208556f0ed32323d7dc2061b27380bac3e3583f15df713e7c"
+  },
+  {
+   "input": "run:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071039-2f902613",
+   "kind": "run",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071039-2f902613",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071039-2f902613",
+    "state": "sealed_verified"
+   },
+   "sha256": "b92ac08531f563efef98dfcaec266b95a8cca7de69777bafb94b1abd9e4d1fc1"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261116T022257-94379497",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T022257-94379497",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T022257-94379497",
+    "state": "sealed_verified"
+   },
+   "sha256": "de20bc20e004718ce38c4d3e8923433fe14877f42c710bf74df83acd8f56730b"
+  },
+  {
+   "input": "run:runs/dev/phase9-network-20261117/gate-g/runs/me-20261120T053337-b478cdf0",
+   "kind": "run",
+   "path": "runs/dev/phase9-network-20261117/gate-g/runs/me-20261120T053337-b478cdf0",
+   "seal": {
+    "run_dir": "runs/dev/phase9-network-20261117/gate-g/runs/me-20261120T053337-b478cdf0",
+    "state": "sealed_verified"
+   },
+   "sha256": "fc3c2bf1abd9264d8a34e7332825bb135dcaa385af0bad7da169df92d3b9e107"
+  },
+  {
+   "input": "platform:runs/dev/phase7-nia-20261104/live/runs/me-20261104T070957-e4802f77/device/platform.json",
+   "kind": "platform",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T070957-e4802f77/device/platform.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T070957-e4802f77",
+    "state": "sealed_verified"
+   },
+   "sha256": "2bd1dfca02272fb4f7fb637792d8ff2274d51abb38efa1d2bc5b678bdb13ea56"
+  },
+  {
+   "input": "static:runs/dev/phase11-static-20261124/14-fixtures-final/nia/inventory.json",
+   "kind": "static",
+   "path": "runs/dev/phase11-static-20261124/14-fixtures-final/nia/inventory.json",
+   "seal": {
+    "run_dir": "runs/dev/phase11-static-20261124/14-fixtures-final/nia",
+    "state": "seal_unreadable"
+   },
+   "sha256": "959215932119ad7daba3fba7a7c32cd41c63df3d03172e2904ad872b1243e3cf"
+  },
+  {
+   "input": "lifecycle:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/lifecycle/operation.json",
+   "kind": "lifecycle",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/lifecycle/operation.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde",
+    "state": "sealed_verified"
+   },
+   "sha256": "e78f58a459efe14386d3dc7218bb84411d83d074e66dfef02eb52011cdedb27f"
+  },
+  {
+   "input": "permissions:runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase7-nia-20261104/live/runs/me-20261104T071003-dd505ca2",
+    "state": "sealed_verified"
+   },
+   "sha256": "8c36b3919657f8a8b3e3afc4970c07906bd58fe0d5edb78a88de90c5a4c074d7"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/storage/snapshot-B1-before-following.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde/storage/snapshot-B1-before-following.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T013853-15f5abde",
+    "state": "sealed_verified"
+   },
+   "sha256": "34931f8759a5099a0566564ba117b8f170c64244c8052f132bc3f6ec6b9dd3e8"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014119-610e6c64/storage/snapshot-B2-after-follow-confirmed.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014119-610e6c64/storage/snapshot-B2-after-follow-confirmed.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/me-20261124T014119-610e6c64",
+    "state": "sealed_verified"
+   },
+   "sha256": "0ab59209bb4f2461862d58fa19d5a12ec23413f092c57324f85c129cacf7e9c0"
+  },
+  {
+   "input": "storage-diff:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/analysis/diff-follow-window/storage-diff.json",
+   "kind": "storage-diff",
+   "path": "runs/dev/phase10-storage-20261124/05-follow-unfollow-B/analysis/diff-follow-window/storage-diff.json",
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "sha256": "cf27a6b6002fa04ad7785fc367eb487528c9b489ae3e283eba6dac950c726e0e"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/nia-follow-bookmark-saved/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/nia-follow-bookmark-saved/workflow.json",
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "sha256": "ff915ef1ee37cc69befc5c293b37f4438c1749593efead0fe955651728337e32"
+  }
+ ],
+ "label": "nia-phase12",
+ "limitations": [
+  "The model links what the supplied records say; it adds no observation. An association is never causation: timing and declared references stay marked as such.",
+  "Run-local ids are scoped to their run; builds and devices with missing identity are separate entities with qualified links, not merged.",
+  "Metadata can be sensitive (names, hosts, paths, counts, timestamps); the model is not claimed safe to share and needs privacy review.",
+  "Protected network evidence is referenced by flow id only and was not opened; bodies, headers, values and keys are never copied.",
+  "Evidence status 'resolved' means the referenced record still exists and has the recorded digest; it does not mean the claim is true.",
+  "Absent, not observed, unknown and unsupported are different statements; a missing record is never read as 'absent'."
+ ],
+ "privacy": "Identifiers, names, counts and references only; no bodies, headers, credentials, tokens, stored values or keys; protected evidence was not opened. Metadata can still be sensitive: review before sharing; the model is not claimed safe to share.",
+ "relationship_types": {
+  "action_from_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "action_in_run": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "action_timing_overlaps_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "action_to_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "activity_matches_component": {
+   "cross_scope": true,
+   "from": [
+    "activity"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "component"
+   ]
+  },
+  "app_permission_state": {
+   "cross_scope": false,
+   "from": [
+    "app"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_declares_permission": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_of": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app"
+   ]
+  },
+  "build_on_device": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "component_of_build": {
+   "cross_scope": false,
+   "from": [
+    "component"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "concerns": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  "diff_compares": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_snapshot"
+   ]
+  },
+  "diff_references_action": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  },
+  "diff_reports_change": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "equivalent_by_fingerprint": {
+   "cross_scope": true,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "possibly_same_as": {
+   "cross_scope": true,
+   "from": [
+    "app_build",
+    "device"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build",
+    "device"
+   ]
+  },
+  "run_observed_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "run_on_device": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "run_possibly_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "snapshot_lists_item": {
+   "cross_scope": false,
+   "from": [
+    "storage_snapshot"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "state_in_activity": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "activity"
+   ]
+  },
+  "state_in_run": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "supports": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "evidence"
+   ]
+  },
+  "workflow_has_action": {
+   "cross_scope": false,
+   "from": [
+    "workflow"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  }
+ },
+ "rules": {
+  "R0": "identity qualification: two records with the same package (builds) or serial (devices) whose known identity fields do not conflict and where at least one has unknown fields are linked `possibly_same_as` (unverified, qualified); conflicting fields are NOT linked and are recorded as a contradiction",
+  "R1": "a runtime activity and a manifest component are linked when package and class name are exactly equal; inferred, qualified because the run's build is not verified equal to the component's build",
+  "R2": "two states of different runs with the same package and the same me.fp family fingerprint are linked `equivalent_by_fingerprint`; inferred, qualified (different runs, devices and builds are not merged; the entities stay separate)"
+ },
+ "schema": "me.model/1"
+}
