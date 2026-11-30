@@ -1,0 +1,248 @@
+{
+ "gaps": [
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 20,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "4a6fe5d0a3e61dc1",
+     "e": "evidence:83aea4ec76bcd267",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:011ae462dbed7fd2",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:25bbf4015c616c9b"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261028T081844-230fd9ec: result incomplete_stopped; 0 unresolved scroll regions, 0 blocked frontiers, 20 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "permission dialog absent at inspection",
+   "counts": {
+    "inspections": 1
+   },
+   "evidence": [],
+   "id": "QG:1817cead1e7b67b0",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an authorized run that triggers the permission request"
+   ],
+   "statement": "1 inspection(s) of com.wdiodemoapp on emulator-5554 saw no permission dialog: no case was planned from them (a dialog absent at one inspection does not show that none ever appears)"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 50
+   },
+   "evidence": [],
+   "id": "QG:1cc0ee87c2e71899",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "50 offered actions of com.wdiodemoapp on emulator-5554 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "label matches the destructive/deny pattern": 38,
+    "label or id suggests credentials, personal data or a consequential field": 2,
+    "no input rule identifies this field (impact unclear)": 5,
+    "password field: credentials are never entered": 2,
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 3
+   }
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "546889095ddc7f941f272807dd0064fadb12b56923efbf42ce8452889fb10e68",
+   "evidence": [],
+   "id": "QG:24c71e774b91a511",
+   "input": "run:runs/dev/phase4-20261022-053517/02-live/runs/me-20261022T062504-f3473a95",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input run:runs/dev/phase4-20261022-053517/02-live/runs/me-20261022T062504-f3473a95 is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:41ac53c949a117c0",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:5a0674c4dc5c5a73"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "34a7903693753d05ad8e750b8f9ad9511f33a3fecb9d7d628a0699b4b3410763",
+   "evidence": [],
+   "id": "QG:48b256300487effb",
+   "input": "run:runs/dev/phase4b-agent-led-20261023-063900/runs/me-20261023T065013-106a705d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input run:runs/dev/phase4b-agent-led-20261023-063900/runs/me-20261023T065013-106a705d is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:5d26f1d45dcc1185",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:348c177f2bd96cbd"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-email' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:6842e55fd0e9265c",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:5d01fc33b7b9f114"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:70fc07e9a262eaa5",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:348c177f2bd96cbd"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-password' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:864b2b7b85f83be0",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:82bba52dc3801750"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:9b0f087ab49d4266",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:25bbf4015c616c9b"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 19,
+    "unresolved_coverage": 4
+   },
+   "evidence": [
+    {
+     "digest": "022af19d5c22eb5f",
+     "e": "evidence:e34693bffcc96539",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:b72a0206dc9a9580",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:5a0674c4dc5c5a73"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261023T065013-106a705d: result partial_unresolved_or_blocked; 4 unresolved scroll regions, 0 blocked frontiers, 19 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "actions recorded as not performed",
+   "counts": {
+    "skipped_budget": 16,
+    "skipped_destructive": 30,
+    "skipped_input": 7,
+    "skipped_state_change": 3
+   },
+   "evidence": [],
+   "id": "QG:c603c1328c33cfdd",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "action:09d58215db52b3d4",
+    "action:0f5d1d30a72ba2d4",
+    "action:11927adb2e00ac1e",
+    "action:14e77cd15c125976",
+    "action:176f74bb380909f4",
+    "action:181143b4c0cdc532"
+   ],
+   "resolving_evidence": [
+    "a policy or authorization that permits those actions, or an owner decision"
+   ],
+   "statement": "56 action record(s) of com.wdiodemoapp on emulator-5554 say the action was NOT performed (skipped_budget: 16, skipped_destructive: 30, skipped_input: 7, skipped_state_change: 3): they are not transitions, were not planned as cases and are not coverage",
+   "top_reasons": {
+    "budget_actions": 16,
+    "label matches the destructive/deny pattern": 30,
+    "label or id suggests credentials, personal data or a consequential field": 2,
+    "no input rule identifies this field (impact unclear)": 3,
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 3
+   }
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 1,
+    "pending_frontier": 0,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "989560c5efef367c",
+     "e": "evidence:ab6318cca2ace65b",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:daf04440107873d1",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:82bba52dc3801750"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261022T062504-f3473a95: result None; 0 unresolved scroll regions, 1 blocked frontiers, 0 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

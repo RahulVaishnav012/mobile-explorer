@@ -1,0 +1,47 @@
+{
+ "summary": "wdiodemoapp: 98 plan entries; 70 reviewable entries are recorded regression baselines (navigation and permission records), 28 are candidates. There is no workflow, network, contract or build identity input.",
+ "workflow_selection": "No workflow record exists for this application. Ten recorded sequences of 3 to 5 steps (mostly tab navigation) are planned as sequences; they are not business workflows and I did not name any.",
+ "test_design_decisions": [
+  "permission cases come from the historical operation records and carry device, Android version (when recorded) and historical qualifications",
+  "typed values of the old unredacted runs are withheld"
+ ],
+ "risks": [
+  "half of the transitions were never performed",
+  "two of three runs are unsealed and no build identity exists"
+ ],
+ "recommendations": [
+  "owner: supply a specification or source for the application if specification-backed expectations are wanted"
+ ],
+ "responses": [
+  {
+   "target": "FD:4ea933b546052a58",
+   "stance": "adds_context",
+   "text": "Half of the action records say the action was not performed (destructive wording, budget, text input, state change). That is the explorer's policy at recording time; the plan lists them as excluded with their consequence and plans only what was performed.",
+   "proposed_action": "owner: decide whether the excluded controls should be explored under a scoped policy"
+  },
+  {
+   "target": "FD:a1e066eb5cdb055e",
+   "stance": "adds_context",
+   "text": "Half of the action records say the action was not performed (destructive wording, budget, text input, state change). That is the explorer's policy at recording time; the plan lists them as excluded with their consequence and plans only what was performed.",
+   "proposed_action": "owner: decide whether the excluded controls should be explored under a scoped policy"
+  },
+  {
+   "target": "FD:9b0c63327cdbd3cb",
+   "stance": "agrees",
+   "text": "The old state record and action record disagree about one input; old records cannot be repaired, so the control stays excluded."
+  },
+  {
+   "target": "FD:aa31fd42eee91e93",
+   "stance": "agrees",
+   "text": "Stated correctly; no further interpretation."
+  },
+  {
+   "target": "FD:71b15d11d6b547de",
+   "stance": "agrees",
+   "text": "Stated correctly; no further interpretation."
+  }
+ ],
+ "schema": "me.qa-review/1",
+ "author": "agent",
+ "plan_test_cases_sha256": "eafa61f6e46cb8be5cf871dd4a04a74e5c9c545cc7ec82eda302a9682cd8c034"
+}

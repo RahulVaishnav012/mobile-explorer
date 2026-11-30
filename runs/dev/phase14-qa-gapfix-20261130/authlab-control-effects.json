@@ -1,0 +1,447 @@
+{
+ "schema": "me.qa-control-effects/1",
+ "note": "What each AuthLab control writes, from the inspected source (ME's deduction, not an explicit specification row). A control with no writes gets 'no cleanup required' with its conditions; a writer keeps an unknown cleanup with the exact keys named.",
+ "records": [
+  {
+   "package": "me.fixture.authlab",
+   "label": "Sign up",
+   "writes": [],
+   "note": "the control only changes the screen (go): it writes no stored value",
+   "conditions": [
+    "the session has not expired when the control is used: go() first calls signedIn(), and an expired session is cleared (session_start removed) as a side effect",
+    "the gate branch (signed out, target bookings or new booking) writes nothing either"
+   ],
+   "residue": [
+    "the screen position and any text left in a field are UI residue, not stored state",
+    "an expired session, if there was one, is cleared by the call itself"
+   ],
+   "applies_when": "package me.fixture.authlab 1.0 (1), any state",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73 (go): go() assigns the screen and the message and has no put or remove except the expiry clear inside signedIn()"
+   ],
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 58"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Forgot password",
+   "writes": [],
+   "note": "the control only changes the screen (go): it writes no stored value",
+   "conditions": [
+    "the session has not expired when the control is used: go() first calls signedIn(), and an expired session is cleared (session_start removed) as a side effect",
+    "the gate branch (signed out, target bookings or new booking) writes nothing either"
+   ],
+   "residue": [
+    "the screen position and any text left in a field are UI residue, not stored state",
+    "an expired session, if there was one, is cleared by the call itself"
+   ],
+   "applies_when": "package me.fixture.authlab 1.0 (1), any state",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73 (go): go() assigns the screen and the message and has no put or remove except the expiry clear inside signedIn()"
+   ],
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 59"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "My bookings",
+   "writes": [],
+   "note": "the control only changes the screen (go): it writes no stored value",
+   "conditions": [
+    "the session has not expired when the control is used: go() first calls signedIn(), and an expired session is cleared (session_start removed) as a side effect",
+    "the gate branch (signed out, target bookings or new booking) writes nothing either"
+   ],
+   "residue": [
+    "the screen position and any text left in a field are UI residue, not stored state",
+    "an expired session, if there was one, is cleared by the call itself"
+   ],
+   "applies_when": "package me.fixture.authlab 1.0 (1), any state",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73 (go): go() assigns the screen and the message and has no put or remove except the expiry clear inside signedIn()"
+   ],
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 61"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Settings",
+   "writes": [],
+   "note": "the control only changes the screen (go): it writes no stored value",
+   "conditions": [
+    "the session has not expired when the control is used: go() first calls signedIn(), and an expired session is cleared (session_start removed) as a side effect",
+    "the gate branch (signed out, target bookings or new booking) writes nothing either"
+   ],
+   "residue": [
+    "the screen position and any text left in a field are UI residue, not stored state",
+    "an expired session, if there was one, is cleared by the call itself"
+   ],
+   "applies_when": "package me.fixture.authlab 1.0 (1), any state",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73 (go): go() assigns the screen and the message and has no put or remove except the expiry clear inside signedIn()"
+   ],
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 63"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "New booking",
+   "writes": [],
+   "note": "the control only changes the screen (go): it writes no stored value",
+   "conditions": [
+    "the session has not expired when the control is used: go() first calls signedIn(), and an expired session is cleared (session_start removed) as a side effect",
+    "the gate branch (signed out, target bookings or new booking) writes nothing either"
+   ],
+   "residue": [
+    "the screen position and any text left in a field are UI residue, not stored state",
+    "an expired session, if there was one, is cleared by the call itself"
+   ],
+   "applies_when": "package me.fixture.authlab 1.0 (1), any state",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73 (go): go() assigns the screen and the message and has no put or remove except the expiry clear inside signedIn()"
+   ],
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 101"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Back",
+   "writes": [],
+   "note": "the control only changes the screen (go): it writes no stored value",
+   "conditions": [
+    "the session has not expired when the control is used: go() first calls signedIn(), and an expired session is cleared (session_start removed) as a side effect",
+    "the gate branch (signed out, target bookings or new booking) writes nothing either"
+   ],
+   "residue": [
+    "the screen position and any text left in a field are UI residue, not stored state",
+    "an expired session, if there was one, is cleared by the call itself"
+   ],
+   "applies_when": "package me.fixture.authlab 1.0 (1), any state",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73 (go): go() assigns the screen and the message and has no put or remove except the expiry clear inside signedIn()"
+   ],
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 73"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Login",
+   "writes": [
+    "session_start"
+   ],
+   "conditional_on": "only a correct login writes the session start; a refused login writes nothing",
+   "note": "login stores a session start on success",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 74-80 (login)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 57"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Logout",
+   "writes": [
+    "session_start"
+   ],
+   "conditional_on": null,
+   "note": "logout removes the stored session start",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "line 83 (logout)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 62"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Register",
+   "writes": [
+    "acct_email",
+    "acct_salt",
+    "acct_hash"
+   ],
+   "conditional_on": "only when no account exists and the input is valid",
+   "note": "registration stores the account",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 85-89 (register)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 72"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Apply reset",
+   "writes": [
+    "acct_salt",
+    "acct_hash",
+    "session_start"
+   ],
+   "conditional_on": "only with a valid reset code and a new password of at least 8 characters",
+   "note": "a correct reset replaces the credential and ends the session",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 96-101 (applyReset)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 83"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Timeout 30 seconds",
+   "writes": [
+    "timeout_s"
+   ],
+   "conditional_on": null,
+   "note": "stores the session timeout",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 112-115 (setTimeout)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 91"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Timeout 120 seconds",
+   "writes": [
+    "timeout_s"
+   ],
+   "conditional_on": null,
+   "note": "stores the session timeout",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 112-115 (setTimeout)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 91"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Timeout 600 seconds",
+   "writes": [
+    "timeout_s"
+   ],
+   "conditional_on": null,
+   "note": "stores the session timeout",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 112-115 (setTimeout)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 91"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Start over",
+   "writes": [
+    "bookings",
+    "draft"
+   ],
+   "conditional_on": null,
+   "note": "zeroes the global bookings counter and the draft",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "line 117 (startOver)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 92"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Forget test account",
+   "writes": [
+    "acct_email",
+    "acct_salt",
+    "acct_hash",
+    "session_start"
+   ],
+   "conditional_on": null,
+   "note": "removes the account and the session",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "line 116 (forgetAccount)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 93"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Add item: Seat",
+   "writes": [
+    "draft"
+   ],
+   "conditional_on": "only with a signed-in session",
+   "note": "stores a draft item count",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "line 104 (addItem)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 109"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Confirm booking",
+   "writes": [
+    "bookings",
+    "draft"
+   ],
+   "conditional_on": "only with a signed-in session and at least one draft item",
+   "note": "stores the bookings counter and clears the draft",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 106-111 (confirmBooking)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 110"
+    }
+   ]
+  },
+  {
+   "package": "me.fixture.authlab",
+   "label": "Cancel",
+   "writes": [
+    "draft"
+   ],
+   "conditional_on": "only with a signed-in session",
+   "note": "zeroes the draft",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "line 105 (cancelDraft)"
+    },
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/MainActivity.java",
+     "sha256": "2e934a996e0181772afdcbb9d5c0587405522a84c0f08a21cfe106055c4b85aa",
+     "locator": "line 111"
+    }
+   ]
+  }
+ ]
+}

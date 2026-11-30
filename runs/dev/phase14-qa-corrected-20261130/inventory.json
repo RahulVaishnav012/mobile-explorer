@@ -1,0 +1,157 @@
+{
+ "AuthLab (me.fixture.authlab)": {
+  "model": "runs/dev/phase13-surface-20261127/03-fixtures-model",
+  "runs": 3,
+  "run_ids": [
+   "me-20261113T050006-2290a7e8",
+   "me-20261113T050149-a8fa9d38",
+   "me-20261113T050830-378c27be"
+  ],
+  "states": 12,
+  "actions": 23,
+  "performed_outcomes": {
+   "known_state": 6,
+   "new_state": 9,
+   "input_unverified": 3,
+   "no_change": 5
+  },
+  "not_performed_outcomes": {},
+  "editable_elements_in_states": 12,
+  "recorded_typed_inputs": 6,
+  "pending_offered_actions": 42,
+  "skipped_offered_actions": 8,
+  "workflows_in_model": 3,
+  "permission_states": 0,
+  "network_endpoints": 0,
+  "storage_diffs": 0,
+  "devices": [
+   "emulator-5554",
+   "emulator-5556"
+  ],
+  "run_build_chains": 0,
+  "evidence_seals": {
+   "sealed_verified": 33,
+   "unsealed": 4
+  },
+  "capabilities": {
+   "Q1 transitions": true,
+   "Q1 untested candidates": true,
+   "Q2 recorded inputs": true,
+   "Q2 form candidates": true,
+   "Q3 workflows": true,
+   "Q4 permissions (needs a surface report)": false,
+   "Q5 network": false,
+   "storage association": false,
+   "build identity chain": false
+  }
+ },
+ "Now in Android (com.google.samples.apps.nowinandroid.demo.debug)": {
+  "model": "runs/dev/phase12-model-20261126/08-model-v4",
+  "runs": 5,
+  "run_ids": [
+   "me-20261104T071039-2f902613",
+   "me-20261116T022257-94379497",
+   "me-20261120T053337-b478cdf0",
+   "me-20261123T041507-1639c46c",
+   "me-20261124T013704-ab7d7d6f"
+  ],
+  "states": 18,
+  "actions": 16,
+  "performed_outcomes": {
+   "known_state": 2,
+   "new_state": 10,
+   "no_change": 4
+  },
+  "not_performed_outcomes": {},
+  "editable_elements_in_states": 3,
+  "recorded_typed_inputs": 0,
+  "pending_offered_actions": 63,
+  "skipped_offered_actions": 140,
+  "workflows_in_model": 1,
+  "permission_states": 8,
+  "network_endpoints": 2,
+  "storage_diffs": 1,
+  "devices": [
+   "emulator-5554",
+   "emulator-5556"
+  ],
+  "run_build_chains": 4,
+  "evidence_seals": {
+   "sealed_verified": 52,
+   "unsealed": 4
+  },
+  "capabilities": {
+   "Q1 transitions": true,
+   "Q1 untested candidates": true,
+   "Q2 recorded inputs": false,
+   "Q2 form candidates": true,
+   "Q3 workflows": true,
+   "Q4 permissions (needs a surface report)": true,
+   "Q5 network": true,
+   "storage association": true,
+   "build identity chain": true
+  }
+ },
+ "wdiodemoapp (com.wdiodemoapp)": {
+  "model": "runs/dev/phase14-qa-corrected-20261130/30-wdio-model",
+  "runs": 3,
+  "run_ids": [
+   "me-20261022T062504-f3473a95",
+   "me-20261023T065013-106a705d",
+   "me-20261028T081844-230fd9ec"
+  ],
+  "states": 16,
+  "actions": 112,
+  "performed_outcomes": {
+   "known_state": 32,
+   "no_change": 10,
+   "new_state": 11,
+   "input_unverified": 1,
+   "scroll_no_motion": 2
+  },
+  "not_performed_outcomes": {
+   "skipped_budget": 16,
+   "skipped_destructive": 30,
+   "skipped_input": 7,
+   "skipped_state_change": 3
+  },
+  "editable_elements_in_states": 8,
+  "recorded_typed_inputs": 2,
+  "pending_offered_actions": 38,
+  "skipped_offered_actions": 50,
+  "workflows_in_model": 0,
+  "permission_states": 18,
+  "network_endpoints": 0,
+  "storage_diffs": 0,
+  "devices": [
+   "emulator-5554"
+  ],
+  "run_build_chains": 0,
+  "evidence_seals": {
+   "unsealed": 16,
+   "sealed_verified": 11
+  },
+  "capabilities": {
+   "Q1 transitions": true,
+   "Q1 untested candidates": true,
+   "Q2 recorded inputs": true,
+   "Q2 form candidates": true,
+   "Q3 workflows": false,
+   "Q4 permissions (needs a surface report)": true,
+   "Q5 network": false,
+   "storage association": false,
+   "build identity chain": false
+  }
+ },
+ "_workflow_records_on_disk_by_package": {
+  "com.google.samples.apps.nowinandroid.demo.debug": 5,
+  "me.fixture.authlab": 8
+ },
+ "_wdiodemoapp_missing_inputs": [
+  "no workflow records for com.wdiodemoapp (Q3 cannot be planned)",
+  "no network records (Q5 error and failure cases from responses cannot be planned)",
+  "no build identity records for its runs (identity stays unresolved)",
+  "no specification or contract document for the application (no specification-supplied expectation, no source deduction possible)",
+  "no setup/cleanup link records or relationship note (cleanup stays unknown except the permission before-state)"
+ ]
+}

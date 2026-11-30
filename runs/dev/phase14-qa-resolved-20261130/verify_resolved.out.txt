@@ -1,0 +1,215 @@
+{
+ "authlab": {
+  "cases_of_package": 61,
+  "status": {
+   "candidate": 34,
+   "ready_for_review": 27
+  },
+  "state_changing_cases": 2,
+  "ledger_transitions": {
+   "model_actions": 23,
+   "ledger_items": 23,
+   "model_not_performed": 0,
+   "ledger_not_performed": 0
+  },
+  "ledger_unaccounted": 0,
+  "sequences": {
+   "independent_chain_lengths_ge3": [
+    4,
+    9,
+    10
+   ],
+   "plan": [
+    4,
+    9,
+    10
+   ]
+  },
+  "review": {
+   "findings": 5,
+   "all_in_report": true,
+   "agent_responses": 5
+  },
+  "cleanup_classification": {
+   "inferred/no_cleanup_required": 3,
+   "observed/restore": 1,
+   "specification_supplied/restore": 2,
+   "unknown/-": 55
+  },
+  "leaks": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 170,
+    "resolved": 170,
+    "unresolved": 0
+   }
+  }
+ },
+ "nia": {
+  "cases_of_package": 77,
+  "status": {
+   "candidate": 58,
+   "ready_for_review": 19
+  },
+  "state_changing_cases": 5,
+  "ledger_transitions": {
+   "model_actions": 16,
+   "ledger_items": 16,
+   "model_not_performed": 0,
+   "ledger_not_performed": 0
+  },
+  "ledger_unaccounted": 0,
+  "sequences": {
+   "independent_chain_lengths_ge3": [
+    3,
+    5,
+    5
+   ],
+   "plan": [
+    3,
+    5,
+    5
+   ]
+  },
+  "review": {
+   "findings": 5,
+   "all_in_report": true,
+   "agent_responses": 5
+  },
+  "cleanup_classification": {
+   "observed/restore": 3,
+   "unknown/-": 74
+  },
+  "leaks": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 165,
+    "resolved": 165,
+    "unresolved": 0
+   }
+  }
+ },
+ "wdio": {
+  "cases_of_package": 98,
+  "status": {
+   "ready_for_review": 70,
+   "candidate": 28
+  },
+  "state_changing_cases": 0,
+  "ledger_transitions": {
+   "model_actions": 112,
+   "ledger_items": 112,
+   "model_not_performed": 56,
+   "ledger_not_performed": 56
+  },
+  "ledger_unaccounted": 0,
+  "sequences": {
+   "independent_chain_lengths_ge3": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5
+   ],
+   "plan": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5
+   ]
+  },
+  "review": {
+   "findings": 5,
+   "all_in_report": true,
+   "agent_responses": 5
+  },
+  "cleanup_classification": {
+   "inferred/restore": 3,
+   "unknown/-": 95
+  },
+  "leaks": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 387,
+    "resolved": 387,
+    "unresolved": 0
+   }
+  }
+ },
+ "authlab_independent": {
+  "confirm_booking": {
+   "kind": "state_changing_operation",
+   "risk": "high",
+   "capabilities": [
+    "navigation",
+    "persistent_change"
+   ],
+   "authorization": [
+    "the owner's authorization for the application, the device and the run ",
+    "the owner's authorization for a possibly state-changing operation: it "
+   ],
+   "cleanup": [
+    "specification_supplied",
+    "restore"
+   ],
+   "signals": [
+    "label_wording_signal",
+    "specification_declares_state_change"
+   ],
+   "authority": "specification"
+  },
+  "expiry": {
+   "setup_tiers": [
+    "declared_free_text"
+   ],
+   "setup_link_verified": [
+    false,
+    false,
+    false
+   ],
+   "cleanup_tiers": [
+    "declared_free_text"
+   ],
+   "cleanup_link_verified": false,
+   "effect_status": "visible_only",
+   "conditions": [
+    "the effect of the linked cleanup is confirmed by a visible message only (the stored value is not verified)",
+    "the effect of the linked setup is confirmed by a visible message only (the stored value is not verified)",
+    "the cleanup link rests on free-text action reasons: declared, not verified",
+    "the setup link rests on free-text action reasons: declared, not verified"
+   ]
+  },
+  "link_bases_in_input": {
+   "LK-expiry-setup": "recorded_reason",
+   "LK-expiry-cleanup": "recorded_reason",
+   "LK-login-sibling-logout": "same_run_only"
+  },
+  "login_sibling_not_cleanup": true
+ },
+ "determinism_nia": {
+  "test-cases.jsonl": true,
+  "plan.md": true,
+  "qa.json": true,
+  "coverage.json": true,
+  "ledger.jsonl": true,
+  "ledger.json": true,
+  "findings.json": true,
+  "journeys.jsonl": true,
+  "evidence.jsonl": true
+ }
+}
+TOTAL DIFFERENCES: 0

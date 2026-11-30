@@ -1,0 +1,246 @@
+{
+ "schema": "me.qa-spec-only/1",
+ "package": "me.fixture.authlab",
+ "population": {
+  "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+  "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+  "locator": "json:/transitions",
+  "id_field": "id"
+ },
+ "rows": [
+  {
+   "id": "access",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/3"
+   },
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    }
+   ],
+   "from": "HOME_SIGNED_IN",
+   "event": "tap My bookings",
+   "to": "BOOKINGS",
+   "expected": "Contract row 'access' (tap My bookings): the application shows AuthLab my bookings.",
+   "preconditions": [
+    {
+     "text": "the test account is signed in with a session that has not expired",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[3] from"
+    }
+   ],
+   "dependencies": [
+    {
+     "text": "the test account is registered and signed in (separate workflows or sessions; not joined)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the access branch of go() sets the screen only (FixtureModel.java lines 65-73); a signal-free reading is not proof for other builds"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "text": "no cleanup required: opening the bookings screen stores nothing",
+    "basis": "source_deduction",
+    "rule": "R-src2",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73"
+    ],
+    "conditions": [
+     "the user is signed in; the gate branch is not taken",
+     "go() assigns the screen and clears the message only"
+    ],
+    "residue": [
+     "the bookings screen is shown instead of the home screen"
+    ]
+   },
+   "capabilities": [
+    "navigation"
+   ],
+   "mapping_basis": "the contract row is the case; no recorded run exercised it"
+  },
+  {
+   "id": "register_again",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/8"
+   },
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 85-89 (register)"
+    }
+   ],
+   "from": "REGISTER (account exists)",
+   "event": "tap Register",
+   "to": "REGISTER",
+   "expected": "Contract row 'register_again' (tap Register): the application shows Registration refused: an account already exists.",
+   "preconditions": [
+    {
+     "text": "an account already exists",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[8] from 'REGISTER (account exists)'"
+    }
+   ],
+   "dependencies": [
+    {
+     "text": "an account was created in a separate earlier session (registration); the sessions are not joined",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "data_references": [
+    "the registration fields are not named by the row: any e-mail and password references; no value is in the plan"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the refusal branch of register() returns before any write (FixtureModel.java lines 85-86)"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "text": "no cleanup required: a refused registration stores nothing",
+    "basis": "source_deduction",
+    "rule": "R-src2",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 85-86: the first branch sets the message and returns"
+    ],
+    "conditions": [
+     "an account exists, so the first branch of register() is taken"
+    ],
+    "residue": [
+     "typed field text stays on the screen only"
+    ]
+   },
+   "capabilities": [
+    "navigation",
+    "type_input"
+   ],
+   "mapping_basis": "the contract row is the case; no recorded run exercised it"
+  },
+  {
+   "id": "reset_fail",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/10"
+   },
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 96-101 (applyReset)"
+    }
+   ],
+   "from": "RESET",
+   "event": "wrong code or unknown e-mail, tap Apply reset",
+   "to": "RESET",
+   "expected": "Contract row 'reset_fail' (wrong code or unknown e-mail, tap Apply reset): the application shows Reset failed: wrong code or unknown e-mail.",
+   "preconditions": [
+    {
+     "text": "the reset screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[10] from 'RESET'"
+    }
+   ],
+   "data_references": [
+    "a reset code that differs from the one derived by the documented formula, or an unknown e-mail, by category only: no value and no real code is in the plan"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the failure branch of applyReset() returns before any write (FixtureModel.java lines 96-98)"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "text": "no cleanup required: a failed reset stores nothing and does not end the session",
+    "basis": "source_deduction",
+    "rule": "R-src2",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 96-98: !ok sets the message and returns before put/remove"
+    ],
+    "conditions": [
+     "the code or e-mail does not match, so the failure branch is taken"
+    ],
+    "residue": [
+     "typed field text stays on the screen only"
+    ]
+   },
+   "capabilities": [
+    "navigation",
+    "type_input"
+   ],
+   "mapping_basis": "the contract row is the case; no recorded run exercised it"
+  },
+  {
+   "id": "timeout_30",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/11"
+   },
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 112-115 (setTimeout)"
+    }
+   ],
+   "from": "CONFIG",
+   "event": "tap Timeout 30 seconds",
+   "to": "CONFIG",
+   "expected": "Contract row 'timeout_30' (tap Timeout 30 seconds): the application shows Session timeout: 30 seconds; Session timeout set to 30 seconds.",
+   "preconditions": [
+    {
+     "text": "the settings screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[11] from 'CONFIG'"
+    }
+   ],
+   "state_change": {
+    "classification": "state_changing_declared",
+    "note": "setTimeout stores timeout_s (FixtureModel.java lines 112-115)",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 112-115"
+   },
+   "cleanup": {
+    "kind": "restore",
+    "text": "read the current timeout on the settings screen before the test, then choose the matching Timeout control afterwards",
+    "basis": "specification",
+    "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Session expiry row (default 600; Settings)",
+    "applies_when": "the earlier timeout is read from the settings screen before the test",
+    "effects": {
+     "restores": [
+      "the effective session timeout"
+     ],
+     "also_affects": [],
+     "not_affected": [
+      "account",
+      "bookings counter",
+      "draft",
+      "session"
+     ],
+     "differences": [
+      "if the stored timeout key was absent before (the default 600), it is present afterwards with the same effective value"
+     ],
+     "exact_inverse": false,
+     "exact_only_if": "the earlier timeout was explicitly stored and is recorded first",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 112-115"
+    }
+   },
+   "capabilities": [
+    "navigation",
+    "persistent_change"
+   ],
+   "mapping_basis": "the contract row is the case; no recorded run exercised it"
+  }
+ ],
+ "note": "PROPOSALS by ME from the AuthLab contract rows that no recorded run exercised. Explicit contract rows and source deductions are labelled apart; runtime observation is not_observed; no control or locator is named."
+}

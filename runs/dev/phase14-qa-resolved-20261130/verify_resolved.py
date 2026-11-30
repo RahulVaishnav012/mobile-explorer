@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Independent verification of the corrected Phase 14 plans for three applications (own code: does not import me_qa). Compares INVARIANTS per application, not case counts or application behaviour.
+Usage: verify_corrected.py ROOT OUT_JSON"""
+import sys, json, os, re, glob, hashlib, subprocess, collections, datetime
+root, outp = sys.argv[1:3]; F = "runs/dev/phase14-qa-resolved-20261130/"; P = "runs/dev/phase13-surface-20261127/"
+def J(p): return json.load(open(os.path.join(root, p)))
+def sha(p): return hashlib.sha256(open(os.path.join(root, p), "rb").read()).hexdigest()
+def plan(d): return [json.loads(l) for l in open(os.path.join(root, F + d, "test-cases.jsonl"))]
+def evid(d): return {e["id"]: e for e in (json.loads(l) for l in open(os.path.join(root, F + d, "evidence.jsonl")))}
+APPS = {"authlab": ("12-authlab-plan", P + "03-fixtures-model", "me.fixture.authlab"), "nia": ("20-nia-plan", "runs/dev/phase12-model-20261126/08-model-v4", "com.google.samples.apps.nowinandroid.demo.debug"), "wdio": ("32-wdio-plan", F + "30-wdio-model", "com.wdiodemoapp")}
+res = {}; allerr = []
+def ep(t): return datetime.datetime.strptime(t, "%Y-%m-%dT%H:%M:%S%z").timestamp()
+for app, (pd, md, pkg) in APPS.items():
+    cs = [c for c in plan(pd) if c["scope"]["package"] == pkg]; ev = evid(pd); errs = []; r = {"cases_of_package": len(cs)}
+    # I1 preconditions present and supported
+    n_pre = 0
+    for c in cs:
+        if not c["given"]: errs.append(c["id"] + ": no preconditions")
+        for pr in c.get("preconditions") or []:
+            n_pre += 1
+            m = re.match(r"(runs/[^ ;]+)", pr["reference"])
+            if not (pr["text"] and pr["source"] in ("specification_supplied", "inferred") and m and os.path.isfile(os.path.join(root, m.group(1))) and "comparison" in pr): errs.append(c["id"] + ": precondition unsupported")
+        for e in c["expected_results"]:
+            for f in ((e.get("provenance") or {}).get("files") or []):
+                if sha(f["path"]) != f["sha256"]: errs.append(c["id"] + ": provenance file changed")
+    r["imported_preconditions"] = n_pre
+    # I2 steps specific
+    for c in cs:
+        w = " | ".join(c["when"])
+        if not c["when"] or "None" in w or "(rendered" in w: errs.append(c["id"] + ": unspecific steps")
+        if c["kind"] == "form_input_candidate":
+            f = c["form"]
+            if not (f["target_field"] in w and f["category_label"] in w and ("submit" in w.lower() or "tap '" in w) and all(o in w for o in f["other_fields"])): errs.append(c["id"] + ": form steps incomplete")
+        if c["kind"] == "workflow_replay" and not all(x.get("role") and x.get("text") for x in c["step_plan"]): errs.append(c["id"] + ": workflow plan roles")
+        if c["kind"] == "navigation_transition" and not re.search(r"^(tap|back|scroll|input|type|swipe|unknown|long_tap|[a-z_]+) ", c["when"][0]): errs.append(c["id"] + ": transition step form")
+    # I3 expectation source and wording agree
+    for c in cs:
+        srcs = sorted({e["source"] for e in c["expected_results"]})
+        if srcs != c["expectation_sources"]: errs.append(c["id"] + ": sources differ from entries")
+        for e in c["expected_results"]:
+            if e["source"] == "inferred" and "specification-supplied" in e["text"].lower(): errs.append(c["id"] + ": inferred worded as specification")
+            if e["source"] == "specification_supplied" and not e.get("reference"): errs.append(c["id"] + ": spec without reference")
+            if e["source"] == "unknown" and not e.get("what_would_resolve"): errs.append(c["id"] + ": unknown without resolution")
+            if e["source"] == "observed" and c["kind"] == "navigation_transition" and not e["text"].startswith("explorer outcome"): errs.append(c["id"] + ": structural outcome wording")
+        if c["kind"] == "navigation_transition" and any("nothing changed" in t.lower() for t in c["then"] + [x["text"] for x in c["expected_results"]]): errs.append(c["id"] + ": 'nothing changed'")
+        if c["supported_then"] if False else False: pass
+        if any(e["source"] != "unknown" for e in c["expected_results"]) and any("expected result is unknown" in t for t in c["then"]): errs.append(c["id"] + ": stale unknown wording")
+    # I4 setup and cleanup classification
+    kinds = collections.Counter((c["cleanup"]["source"], c["cleanup"].get("kind") or "-") for c in cs); r["cleanup_classification"] = {f"{a}/{b}": n for (a, b), n in sorted(kinds.items())}
+    for c in cs:
+        cl = c["cleanup"]
+        if cl["source"] == "unknown" and not cl.get("what_would_resolve"): errs.append(c["id"] + ": unknown cleanup unexplained")
+        if cl["source"] in ("observed", "inferred") and not (cl["applies_to"]["package"] == pkg and cl["applies_to"]["starting_condition"]): errs.append(c["id"] + ": cleanup not bound")
+        if cl.get("kind") == "no_cleanup_required" and not cl.get("conditions"): errs.append(c["id"] + ": no-cleanup without conditions")
+        if "Logout" in json.dumps(cl) and cl["source"] == "observed" and c["kind"] == "workflow_replay": errs.append(c["id"] + ": a later logout used as observed cleanup")
+    # QC1 (observed inverse action) re-checked from the raw run: same control key, same starting family, never Back or scroll
+    qc1 = [c for c in cs if (c["cleanup"].get("rule") or "").startswith("QC1")]; r["qc1_cases"] = len(qc1)
+    for c in qc1:
+        if re.search(r"\b(back|scroll)\b", c["title"].split(":")[0].lower()): errs.append(c["id"] + ": QC1 on a navigation control")
+        rn = c["cleanup"]["applies_to"]["run"]; rdirs = glob.glob(os.path.join(root, "runs/dev/**/" + rn), recursive=True)
+        if not rdirs: errs.append(c["id"] + ": QC1 run not found"); continue
+        rd = rdirs[0]; sts = {os.path.basename(p_)[:-5]: json.load(open(p_)) for p_ in glob.glob(rd + "/states/S*.json")}
+        ac = [json.loads(l) for l in open(rd + "/actions/actions.jsonl")]
+        mine = [a for a in ac if (a.get("element") or {}).get("label") and (a["element"].get("label") in c["title"]) and a.get("from") in sts]
+        fams = {sts[a["from"]]["family"] for a in mine}
+        if len(mine) < 2 or len(fams) != 1: errs.append(c["id"] + ": QC1 pair not on one starting family in the raw run")
+    # I5 unknowns explicit
+    r["unknown_cleanup"] = sum(1 for c in cs if c["cleanup"]["source"] == "unknown"); r["unknown_expectation_cases"] = sum(1 for c in cs if c["expectation_sources"] == ["unknown"])
+    # I6 evidence references resolve (own hashing) + normal check
+    bad = 0
+    for c in cs:
+        for x in c["evidence"]:
+            e = ev[x["e"]]
+            if not os.path.isfile(os.path.join(root, e["file"])) or sha(e["file"]) != e["sha256"]: bad += 1
+    r["evidence_files_changed_or_missing"] = bad
+    if bad: errs.append("evidence changed or missing")
+    ck = subprocess.run([sys.executable, "-B", os.path.join(root, "mobile-explorer/scripts/me.py"), "qa", "check", "--qa", os.path.join(root, F + pd), "--root", root, "--model", os.path.join(root, md)], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    ckj = json.loads(ck.stdout); r["qa_check"] = {"ok": ckj["ok"], "evidence": ckj["evidence"]}
+    if not ckj["ok"] or ckj["evidence"]["unresolved"]: errs.append("qa check failed or unresolved evidence")
+    # I7 no copied credentials or typed values: every editable element text/label in the package's state documents must be absent from the plan
+    blob = open(os.path.join(root, F + pd, "test-cases.jsonl")).read() + open(os.path.join(root, F + pd, "plan.md")).read()
+    leaks = 0; checked = 0
+    ents = [json.loads(l) for l in open(os.path.join(root, md + "/entities.jsonl"))]
+    evm = {e["id"]: e for e in (json.loads(l) for l in open(os.path.join(root, md + "/evidence.jsonl")))}
+    for e in ents:
+        if e["type"] == "state" and e["attributes"].get("package") == pkg:
+            d = J(evm[e["evidence"][0]["e"]]["file"])
+            for el in d.get("elements") or []:
+                if el.get("editable"):
+                    for k in ("text", "label"):
+                        v = (el.get(k) or "").strip()
+                        if len(v) > 3 and v not in ((el.get("desc") or ""), (el.get("resource_id") or "")) and not v.lower().startswith(("password", "email", "search", "input")):
+                            checked += 1
+                            if v in blob: leaks += 1
+    for pat in (r"Bearer\s+[A-Za-z0-9._-]{12,}", r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}"):
+        if re.search(pat, blob): leaks += 1
+    r["editable_values_checked_against_plan"] = checked; r["leaks"] = leaks
+    if leaks: errs.append("typed value or secret-shaped string in the plan")
+    # I8 status and authorization separate
+    st = collections.Counter(c["status"] for c in cs); r["status"] = dict(st)
+    for c in cs:
+        spec = any(e["source"] == "specification_supplied" for e in c["expected_results"])
+        if c["status"] == "approved" or c["execution_readiness"]["authorized"] or c["execution_readiness"]["ready_for_execution"]: errs.append(c["id"] + ": approved or authorized")
+        srcs_ = {e["source"] for e in c["expected_results"]}
+        want_auth = "specification" if spec else ("source_deduction" if any(e["source"] == "inferred" and e.get("derivation") for e in c["expected_results"]) else ("regression_baseline" if "observed" in srcs_ else "none"))
+        if c["review"]["authority"] != want_auth: errs.append(c["id"] + ": authority differs from the sources")
+        if c["status"] == "ready_for_review" and (want_auth == "none" or c["review_blockers"]): errs.append(c["id"] + ": ready without a supported expectation")
+        if c["status"] == "candidate" and want_auth != "none": errs.append(c["id"] + ": candidate with a supported expectation")
+        if want_auth == "regression_baseline" and not (c["review"]["business_expectation"].startswith("unknown") and c["review"]["assertion_kind"] == "regression_consistency"): errs.append(c["id"] + ": baseline presented as business correctness")
+        if c["status"] == "planned" and not c["review_blockers"]: errs.append(c["id"] + ": planned without blocker")
+        if c["execution"] != "not_executed": errs.append(c["id"] + ": executed")
+    # I9 counts and overlaps
+    sep = collections.Counter(c["kind"] for c in cs); r["kinds"] = dict(sep)
+    ids = {c["id"]: c for c in cs}
+    for c in cs:
+        for o in c.get("also_covered_by") or []:
+            if o["id"] in ids and (c["id"] not in [x["id"] for x in ids[o["id"]]["also_covered_by"]] or ids[o["id"]]["rule"] == c["rule"]): errs.append(c["id"] + ": overlap not symmetric or within one rule")
+    r["entries_with_overlap"] = sum(1 for c in cs if c.get("also_covered_by"))
+    r["sum_of_entries"] = len(cs); r["note"] = "entries are plan entries, not unique application features"
+    r["differences"] = errs; allerr += [app + ": " + e for e in errs]; res[app] = r
+
+# ---- independent re-derivations of the new behaviour ----
+import hashlib as _h
+rules = J("setup/policies/qa-rules.generic.json"); SC = re.compile(rules["state_change_label_patterns"][0])
+NPAT = [re.compile(p_) for p_ in rules["non_performed_outcome_patterns"]]
+for app, (pd, md, pkg) in APPS.items():
+    cs = [c for c in plan(pd) if c["scope"]["package"] == pkg]; r = res[app]; errs = r["differences"]
+    # state-changing classification recomputed from the labels and the rules file
+    for c in cs:
+        if c["kind"] in ("navigation_transition", "state_changing_operation"):
+            lab = c["control"].get("label") or ""
+            wording = bool(c["control"].get("type") not in ("input", "type") and SC.search(lab))
+            structural = any(s_["strength"] == "structural" for s_ in c["state_change"]["signals"])
+            sc_ = c["kind"] == "state_changing_operation"
+            if wording and not sc_: errs.append(c["id"] + ": a wording-signalled control planned as navigation")
+            if sc_ and not (wording or structural): errs.append(c["id"] + ": state-changing without a signal")
+            if sc_ and not ("persistent_change" in c["required_capabilities"] and c["execution_risk"]["level"] == "high"): errs.append(c["id"] + ": state-changing risk or capability")
+            if not sc_ and c["state_change"]["classification"] != "no_signal_found": errs.append(c["id"] + ": classification differs from kind")
+    r["state_changing_cases"] = sum(1 for c in cs if c["kind"] == "state_changing_operation")
+    # ledger recount from the model files
+    ents = [json.loads(l) for l in open(os.path.join(root, md + "/entities.jsonl"))]; obs = [json.loads(l) for l in open(os.path.join(root, md + "/observations.jsonl"))]
+    oc = {o["subject"]: (o["value"] or {}).get("outcome") for o in obs if o["kind"] == "executed"}
+    L = [json.loads(l) for l in open(os.path.join(root, F + pd, "ledger.jsonl"))]
+    # a package-scoped recount: runs of the package, their actions via relationships
+    rels = [json.loads(l) for l in open(os.path.join(root, md + "/relationships.jsonl"))]
+    runs = {e["id"] for e in ents if e["type"] == "run" and e["attributes"].get("package") == pkg}
+    acts = {x["from"] for x in rels if x["type"] == "action_in_run" and x["to"] in runs}
+    np_ = {a for a in acts if any(p_.search(oc.get(a) or "") for p_ in NPAT)}
+    lt = [x for x in L if x["population"] == "transitions" and x["package"] == pkg]
+    lnp = [x for x in lt if x["disposition"] in ("excluded_with_reason", "unsupported", "blocked")]
+    r["ledger_transitions"] = {"model_actions": len(acts), "ledger_items": len(lt), "model_not_performed": len(np_), "ledger_not_performed": len(lnp)}
+    if len(lt) != len(acts) or len(lnp) != len(np_): errs.append("ledger transitions differ from the model")
+    sts = {e["id"] for e in ents if e["type"] == "state" and e["attributes"].get("package") == pkg}
+    if len([x for x in L if x["population"] == "states" and x["package"] == pkg]) != len(sts): errs.append("ledger states differ from the model")
+    r["ledger_unaccounted"] = sum(1 for x in L if x["package"] == pkg and x["disposition"] == "unaccounted")
+    if r["ledger_unaccounted"]: errs.append("unaccounted ledger items")
+    lj = json.load(open(os.path.join(root, F + pd, "ledger.json"))); r["unavailable_populations"] = sorted(lj["unavailable_populations"])
+    # journeys: chains recomputed independently
+    run_of = {x["from"]: x["to"] for x in rels if x["type"] == "action_in_run"}; fr = {x["from"]: x["to"] for x in rels if x["type"] == "action_from_state"}; to = {x["from"]: x["to"] for x in rels if x["type"] == "action_to_state"}
+    ent = {e["id"]: e for e in ents}; byrun = {}
+    for a in acts:
+        if a in fr and a not in np_: byrun.setdefault(run_of[a], []).append(a)
+    lens = []
+    for rid, al in byrun.items():
+        al.sort(key=lambda x: int(re.sub(r"\D", "", ent[x]["key"]["action"]) or 0)); cur = []
+        for a in al:
+            if cur:
+                exp = to.get(cur[-1]) or fr.get(cur[-1])
+                if fr.get(a) == exp: cur.append(a); continue
+                lens.append(len(cur)); cur = []
+            cur = [a]
+        if cur: lens.append(len(cur))
+    seq = sorted(len(c["step_plan"]) for c in cs if c["kind"] == "recorded_sequence"); want = sorted(n for n in lens if n >= 3)
+    r["sequences"] = {"independent_chain_lengths_ge3": want, "plan": seq}
+    if seq != want: errs.append("recorded sequences differ from the independent chain recount")
+    # deterministic findings are unchanged in the attached review
+    rd = {"authlab": "51-authlab-review", "nia": "52-nia-review", "wdio": "53-wdio-review"}[app]
+    f0 = json.load(open(os.path.join(root, F + pd, "findings.json")))["findings"]; f1 = json.load(open(os.path.join(root, F + rd, "findings-with-review.json")))["findings"]
+    if [(f["id"], f["severity"], f["statement"]) for f in f0] != [(f["id"], f["severity"], f["statement"]) for f in f1]: errs.append("an agent review changed a deterministic finding")
+    rep = open(os.path.join(root, F + rd, "review-report.md")).read()
+    if not all(f["id"] in rep for f in f0): errs.append("a deterministic finding is missing from the review report")
+    r["review"] = {"findings": len(f0), "all_in_report": all(f["id"] in rep for f in f0), "agent_responses": sum(len(f["agent_responses"]) for f in f1)}
+    # contracts
+    for c in cs:
+        if not (c["assertions"] and c["steps_detail"] and len(c["phase15_must_verify"]) == 5): errs.append(c["id"] + ": contract incomplete")
+        if re.search(r"(?i)xpath|css selector|resource-id=|By\.", json.dumps(c["steps_detail"])): errs.append(c["id"] + ": an executable locator in the plan")
+    # review dirs also free of typed values
+    blob2 = open(os.path.join(root, F + rd, "review-report.md")).read() + open(os.path.join(root, F + rd, "agent-review.json")).read()
+    for pat in (r"Bearer\s+[A-Za-z0-9._-]{12,}", r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}"):
+        if re.search(pat, blob2): errs.append("secret-shaped string in the review output")
+    allerr += [] 
+# AuthLab specifics
+cs = [c for c in plan("12-authlab-plan") if c["scope"]["package"] == "me.fixture.authlab"]; ar = {}
+cb = [c for c in cs if "tap 'Confirm booking'" in c["title"]][0]
+ar["confirm_booking"] = {"kind": cb["kind"], "risk": cb["execution_risk"]["level"], "capabilities": cb["required_capabilities"], "authorization": [a_[:70] for a_ in cb["future_execution_authorization"]], "cleanup": (cb["cleanup"]["source"], cb["cleanup"].get("kind")), "signals": [s_["kind"] for s_ in cb["state_change"]["signals"]], "authority": cb["review"]["authority"]}
+contract = J("runs/dev/phase8-fixture-20261113/expected-states.json"); bf = [t for t in contract["transitions"] if t["id"] == "booking_flow"][0]
+if not (cb["kind"] == "state_changing_operation" and cb["execution_risk"]["level"] == "high" and "persistent_change" in cb["required_capabilities"] and any("state-changing" in a_ for a_ in cb["future_execution_authorization"]) and cb["cleanup"]["source"] == "specification_supplied" and "Start over" in cb["cleanup"]["text"] and "specification_declares_state_change" in ar["confirm_booking"]["signals"] and all(t in cb["expected_results"][-1]["text"] for t in ("Booking confirmed: 1001", "Bookings placed: 1"))):
+    allerr.append("Confirm booking is not represented as a state-changing business operation with documented cleanup")
+if any(t not in " ".join(bf["postcondition_visible"]) for t in ("Booking confirmed: 1001", "Bookings placed: 1")): allerr.append("contract text changed")
+ex = [c for c in cs if c["kind"] == "workflow_replay" and c.get("category") == "session_expiry"][0]
+setup_items = [x for x in ex["step_plan"] if x["role"] == "setup"]
+ar["expiry"] = {"setup_tiers": sorted({x["link_tier"] for x in setup_items}), "setup_link_verified": [x["link_verified"] for x in setup_items], "cleanup_tiers": ex["cleanup"]["verification"]["link_tiers"], "cleanup_link_verified": ex["cleanup"]["verification"]["link_verified"], "effect_status": ex["cleanup"]["effect_status"], "conditions": [c_ for c_ in ex["approval_conditions"] if "link" in c_]}
+if not (ar["expiry"]["setup_tiers"] == ["declared_free_text"] and not any(ar["expiry"]["setup_link_verified"]) and ar["expiry"]["cleanup_link_verified"] is False and ex["cleanup"]["verification"]["free_text_declared"]): allerr.append("expiry link strength is not kept as free text, unverified")
+links = J(F + "authlab-links.json")["records"]; bases = {l["id"]: l["basis"] for l in links}; ar["link_bases_in_input"] = bases
+if bases.get("LK-expiry-setup") != "recorded_reason" or bases.get("LK-login-sibling-logout") != "same_run_only": allerr.append("link inputs changed")
+lg = [c for c in cs if c["kind"] == "workflow_replay" and c.get("category") == "login"][0]
+ar["login_sibling_not_cleanup"] = lg["cleanup"]["source"] != "observed" and bool(lg.get("related_records"))
+if not ar["login_sibling_not_cleanup"]: allerr.append("sibling logout used as cleanup")
+res["authlab_independent"] = ar
+# determinism: rebuild one plan into scratch and compare bytes
+import tempfile
+tmp = os.path.join(tempfile.mkdtemp(prefix="vr-", dir=os.path.join(root, "runs/dev/phase14-qa-resolved-20261130")), "nia")
+rb = subprocess.run([sys.executable, "-B", os.path.join(root, "mobile-explorer/scripts/me.py"), "qa", "build", "--model", os.path.join(root, "runs/dev/phase12-model-20261126/08-model-v4"), "--root", root, "--out", tmp, "--rules", os.path.join(root, "setup/policies/qa-rules.generic.json"), "--surface", os.path.join(root, "runs/dev/phase13-surface-20261127/18-nia-surface"), "--cleanup-note", os.path.join(root, "runs/dev/phase8-validation-20261113/live/workflows/nia-workflow-relationships.json"), "--label", "resolved-nia"], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+same = {n: open(os.path.join(tmp, n), "rb").read() == open(os.path.join(root, F, "20-nia-plan", n), "rb").read() for n in ("test-cases.jsonl", "plan.md", "qa.json", "coverage.json", "ledger.jsonl", "ledger.json", "findings.json", "journeys.jsonl", "evidence.jsonl")}
+res["determinism_nia"] = same
+if not all(same.values()): allerr.append("rebuild is not deterministic: " + ", ".join(k for k, v in same.items() if not v))
+for app in APPS: allerr += [app + ": " + e for e in res[app]["differences"] if (app + ": " + e) not in allerr]
+json.dump(res, open(os.path.join(root, outp), "w"), indent=1)
+print(json.dumps({k: ({x: v[x] for x in ("cases_of_package", "status", "state_changing_cases", "ledger_transitions", "ledger_unaccounted", "sequences", "review", "cleanup_classification", "leaks", "qa_check")} if k in APPS else v) for k, v in res.items()}, indent=1)); print("TOTAL DIFFERENCES:", len(allerr)); [print(" ", e) for e in allerr[:20]]
+sys.exit(1 if allerr else 0)

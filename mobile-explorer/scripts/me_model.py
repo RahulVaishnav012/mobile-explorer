@@ -16,6 +16,7 @@ merged because names or labels look alike; two records are the same entity only 
 information produces a SEPARATE weaker entity and a qualified `possibly_same_as` link, never a silent merge.
 Privacy: the model holds identifiers, names, counts and evidence references. It never copies request or response bodies, headers, credentials, tokens, stored
 values or keys, and it never opens protected evidence (protected flows are referenced by id only). Metadata can still be sensitive: nothing here is claimed safe to share."""
+import me_privacy as PV
 import datetime, hashlib, json, os, re
 import me_report as RP
 import me_redact as R
@@ -164,6 +165,7 @@ class Builder:
         self.root = os.path.abspath(root)
         self.entities, self.rels, self.obs, self.evidence = {}, {}, {}, {}
         self.contradictions, self.unresolved, self.inputs = [], [], []
+        self.sens_by_input = {}              # input -> number of values the run records as typed (sensitive SOURCE evidence)
         self.comparisons = []                # existing static/runtime comparison records (static-compare inputs)
         self.identities = []                 # identity records: {device, build, kind, input}
         self._seal_cache, self._runs = {}, {}
@@ -333,6 +335,8 @@ def load_run(b, path):
             ts = cap_ts.get(cs[0]) if cs else None
             b.observe(sid, "first_capture", {"capture": cs[0] if cs else None}, "present" if cs else "not_observed", ts=ts, ts_basis="capture record", refs=[sref])
     # actions
+    tvals = PV.typed_values_of_run_dir(path)
+    b.sens_by_input[b.cur] = len(tvals)
     ap = os.path.join(path, "actions", "actions.jsonl")
     action_ids = {}
     if os.path.isfile(ap):
@@ -344,8 +348,12 @@ def load_run(b, path):
                 el = a.get("element") or {}
                 typed = a.get("type") in ("type", "input", "set_text", "send_keys", "clear", "fill")
                 attrs = {"type": a.get("type"), "element_key": el.get("key"), "element_class": el.get("class"), "element_resource_id": el.get("resource_id") or None}
-                if not typed and el.get("label"):
-                    attrs["element_label"] = el["label"]                       # a typed action's label may show account text: not copied
+                lab = el.get("label")
+                withheld = typed or bool(PV.EDITABLE_CLASS.search(el.get("class") or "")) or (bool(lab) and any(v in lab or lab in v for v in tvals if len(v) >= 3))
+                if lab and not withheld:
+                    attrs["element_label"] = lab
+                elif lab or typed:
+                    attrs["element_label_withheld"] = "editable field or a value typed in the run: its label can be what was typed"       # identity stays: class, resource id and key
                 aid = b.entity("action", {"run": rid, "action": a["id"]}, attrs, aref, label=f"action {a['id']} ({a.get('type')}) of run {rid}")
                 action_ids[a["id"]] = aid
                 b.rel_add("action_in_run", aid, run, "observed", {}, [aref], {"run": run}, text=f"action {a['id']} belongs to run {rid}")
@@ -961,6 +969,9 @@ def build(root, inputs, out_dir, label=None, time_stamp=None):
         LOADERS[kind](b, path)
         main_file = os.path.join(path, "manifest.json") if os.path.isdir(path) else path
         ent = {"input": b.cur, "kind": kind, "path": b.rel(path), "seal": b.seal_of(main_file), "sha256": sha256_file(main_file)}
+        if b.sens_by_input.get(b.cur):
+            ent["sensitivity"] = {"state": "source_contains_recorded_typed_values", "typed_value_count": b.sens_by_input[b.cur],
+                                  "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show"}
         if ent["seal"]["state"] not in ("sealed_verified",):
             ent["provenance"] = _provenance(b, kind, path)
             ent["seal_note"] = "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively"
@@ -1008,10 +1019,10 @@ def write_model(b, manifest, out_dir, label, time_stamp):
               "evidence_by_seal": _count([{"s": e["seal"]["state"]} for e in evs], "s"), "contradictions": len(con), "unresolved": len(unr)}
     counts["inferred_by_rule"] = _count([{"r": r.get("rule")} for r in rels if r["state"] == "inferred"], "r")
     header = {"schema": SCHEMA, "label": label, "identity_keys": {k: {"key_fields": list(v[0]), "meaning": v[1]} for k, v in ENTITY_TYPES.items()},
-              "relationship_types": {k: {"from": list(v[0]), "to": list(v[1]), "cross_scope": v[2], "states": list(v[3])} for k, v in REL_TYPES.items()}, "rules": RULES, "inputs": manifest, "counts": counts, "summaries": b.summary,
+              "relationship_types": {k: {"from": list(v[0]), "to": list(v[1]), "cross_scope": v[2], "states": list(v[3])} for k, v in REL_TYPES.items()}, "rules": RULES, "inputs": manifest, "sensitive_sources": [m["input"] for m in manifest if m.get("sensitivity")], "counts": counts, "summaries": b.summary,
               "limitations": list(LIMITATIONS), "privacy": "Identifiers, names, counts and references only; no bodies, headers, credentials, tokens, stored values or keys; protected evidence was not opened. Metadata can still be sensitive: review before sharing; the model is not claimed safe to share."}
+    old = os.umask(0o077)                                                  # owner-only: directory 700, files 600
     os.makedirs(out_dir)
-    old = os.umask(0o077)
     try:
         files = {"model.json": json.dumps(header, indent=1, sort_keys=True) + "\n"}
         for name, rows in (("entities.jsonl", ents), ("relationships.jsonl", rels), ("observations.jsonl", obs), ("evidence.jsonl", evs), ("contradictions.jsonl", con), ("unresolved.jsonl", unr)):
@@ -1210,6 +1221,17 @@ def check(model_dir, root=None, evidence=True):
         ev_stats = verify_evidence(m, root, problems)
     elif evidence:
         notes.append("evidence references were not re-resolved (no --root given)")
+    if root:
+        try:
+            vals = set()
+            for inp in m["header"].get("inputs") or []:
+                if inp.get("kind") == "run":
+                    vals |= PV.typed_values_of_run_dir(os.path.join(os.path.abspath(root), inp["path"]))
+            for fn_, c_ in PV.scan_dir(model_dir, vals).items():
+                problems.append(f"{fn_}: {c_} value(s) that a source run records as typed are present in this model file")
+            notes.append("privacy scan: values the source runs record as typed were searched for in every model file; this cannot find a value the records never show, so a clean scan is not proof that nothing sensitive is present")
+        except (OSError, ValueError):
+            notes.append("privacy scan could not run")
     return {"ok": not problems, "problems": problems[:100], "problem_count": len(problems), "counts": m["header"]["counts"], "evidence": ev_stats, "notes": notes,
             "note": "a heuristic consistency and secret-shape check; passing is not proof that the model holds no sensitive information; resolved evidence does not mean the claim is true",
             "meaning_of_ok": "no consistency error was found: ids match their keys, types and endpoints are valid, inferences carry rule, premises and uncertainty, observed claims have evidence. It does NOT mean identity is verified (see qualified and unverified relationships), that coverage is exhaustive, that unsealed inputs are verified, or that any timing, declared or static-to-runtime association is causation or proof of use."}

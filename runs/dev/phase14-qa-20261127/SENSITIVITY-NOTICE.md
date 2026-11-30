@@ -1,0 +1,1 @@
+Four plans in this directory (01-nia-qa-SUPERSEDED-stale-key, 02-nia-qa, 03-fixtures-qa, 06-nia-qa-rebuild) are marked sensitive: see runs/dev/SENSITIVE_OUTPUTS.md and the SENSITIVE-DO-NOT-SHARE.md file in each. The whole directory is superseded and is not shareable review material.

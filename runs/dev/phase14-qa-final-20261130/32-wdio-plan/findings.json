@@ -1,0 +1,66 @@
+{
+ "findings": [
+  {
+   "id": "FD:4ea933b546052a58",
+   "measured": {
+    "discovered": 112,
+    "excluded": 56,
+    "share": 0.5
+   },
+   "origin": "deterministic",
+   "rule": "LED-HIGH-EXCLUSION",
+   "severity": "warning",
+   "statement": "56 of 112 transitions items of com.wdiodemoapp are excluded, unsupported or blocked: the plan says nothing about their behaviour",
+   "subject": "com.wdiodemoapp/transitions",
+   "threshold": 0.3
+  },
+  {
+   "id": "FD:9b0c63327cdbd3cb",
+   "measured": {
+    "controls": 1
+   },
+   "origin": "deterministic",
+   "rule": "HISTORICAL-INCONSISTENCY",
+   "severity": "warning",
+   "statement": "1 control(s) are recorded as performed in a state record without a matching action record: the old records disagree and the control stays unplanned",
+   "subject": "ledger",
+   "threshold": null
+  },
+  {
+   "id": "FD:a1e066eb5cdb055e",
+   "measured": {
+    "discovered": 70,
+    "excluded": 31,
+    "share": 0.443
+   },
+   "origin": "deterministic",
+   "rule": "LED-HIGH-EXCLUSION",
+   "severity": "warning",
+   "statement": "31 of 70 controls items of com.wdiodemoapp are excluded, unsupported or blocked: the plan says nothing about their behaviour",
+   "subject": "com.wdiodemoapp/controls",
+   "threshold": 0.3
+  },
+  {
+   "id": "FD:71b15d11d6b547de",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "SEQUENCE-FRAGMENTS",
+   "severity": "info",
+   "statement": "21 chain(s) of performed actions are shorter than the minimum sequence length and are planned per transition only",
+   "subject": "journeys",
+   "threshold": null
+  },
+  {
+   "id": "FD:aa31fd42eee91e93",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "NOT-PERFORMED",
+   "severity": "info",
+   "statement": "56 action record(s) say the action was not performed: they are excluded, not covered",
+   "subject": "transitions",
+   "threshold": null
+  }
+ ],
+ "meaning": "deterministic findings: always shown; an agent review can add context but never removes or downgrades one",
+ "schema": "me.qa/1-findings"
+}

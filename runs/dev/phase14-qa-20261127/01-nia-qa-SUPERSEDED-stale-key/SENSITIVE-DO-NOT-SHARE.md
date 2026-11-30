@@ -1,0 +1,3 @@
+SENSITIVE: DO NOT SHARE WITHOUT REVIEW (marked 2026-11-30)
+This superseded Phase 14 plan names an editable field by its pre-filled text (an earlier generator version used the field's label or text). A scan of the evidence found 3 field value(s) of 22 to 25 characters from the local controlled fixture's pre-filled address field in this plan. They are not credentials, but they are values held by an editable field and the plan is therefore treated as sensitive and unsuitable for sharing without review.
+The files in this directory are preserved unchanged as historical evidence. Use runs/dev/phase14-qa-corrected-20261130/ (or its successor) instead. Scan record: runs/dev/phase14-qa-resolved-20261130/scan_typed_values.out.json (values are not repeated there).

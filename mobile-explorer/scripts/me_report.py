@@ -87,6 +87,23 @@ def _evidence_files(run_dir):
 
 
 # ---- integrity ------------------------------------------------------------------------------------------------------
+def seal_files(directory, rels):
+    """Seal ONLY the files this tool has just written (me.static-integrity/1: files_sha256). Other files in the directory stay unlisted, so nothing older is sealed as if its past were verified.
+    An existing integrity record is never overwritten. The seal detects later change; it is not a signature and says nothing about the content's truth."""
+    ip = os.path.join(directory, "integrity.json")
+    if os.path.exists(ip):
+        return {"sealed": False, "why": "an integrity record already exists in this directory and is not overwritten"}
+    man = {}
+    for rel in sorted(set(rels)):
+        full = os.path.join(directory, rel)
+        if rel != "integrity.json" and os.path.isfile(full):
+            man[rel] = _sha256(full)
+    with open(ip, "w") as fh:
+        json.dump({"schema": "me.static-integrity/1", "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "files_sha256": man,
+                   "purpose": "detect later change to the files this tool wrote; files not listed are not covered; not a signature"}, fh, indent=1)
+    return {"sealed": True, "files": len(man)}
+
+
 def build_integrity(run_dir, out_path=None):
     """Hash every evidence file of the run. Written last, so it covers the final manifest and the report."""
     files = []

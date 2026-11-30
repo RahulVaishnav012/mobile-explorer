@@ -1,0 +1,371 @@
+{
+ "gaps": [
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 1,
+    "pending_frontier": 24,
+    "unresolved_coverage": 2
+   },
+   "evidence": [
+    {
+     "digest": "6e1ae7fb38b2e1e1",
+     "e": "evidence:741dd47aa41be4f1",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:003b3ef68c94b62d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:3c06d9243579b77c"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261104T071039-2f902613: result partial_unresolved_or_blocked; 2 unresolved scroll regions, 1 blocked frontiers, 24 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 11,
+    "unresolved_coverage": 3
+   },
+   "evidence": [
+    {
+     "digest": "850a027e095d0c3b",
+     "e": "evidence:5838b0c933b8a246",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:08e0c75ecb330f8c",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:d1b3ffa0f20fb7d9"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261124T013704-ab7d7d6f: result incomplete_stopped; 3 unresolved scroll regions, 0 blocked frontiers, 11 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "permission dialog absent at inspection",
+   "counts": {
+    "inspections": 1
+   },
+   "evidence": [],
+   "id": "QG:1817cead1e7b67b0",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an authorized run that triggers the permission request"
+   ],
+   "statement": "1 inspection(s) of com.wdiodemoapp on emulator-5554 saw no permission dialog: no case was planned from them (a dialog absent at one inspection does not show that none ever appears)"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "e00200a327d81ccafe04645a7bd623599fb0bafc82d3cc66c9880821ab4890bb",
+   "evidence": [],
+   "id": "QG:1934b6c92189e227",
+   "input": "static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/nia/comparison.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/nia/comparison.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:1b05fe9fd4b25aaa",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:1556da9d494e1bdc"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of com.google.samples.apps.nowinandroid.demo.debug was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:1d7483e77c8cd35e",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2f6848b14f6e83b7"
+   ],
+   "resolving_evidence": [
+    "an identity record with the apk hash before the run and a later record of the same installation marker (or the build identity recorded in the run itself)"
+   ],
+   "statement": "a run's build is not established (run_build_chain): no installation-marker chain: no later identity record on this device"
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:315e19dc765b7661",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for me.fixture.netlab: authentication and session cases were not planned"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "9308bc617bb1c30ede326bd3d53c65445d9fa91460274f157c6c6adde37d3833",
+   "evidence": [],
+   "id": "QG:5c9dfa8e2bdab617",
+   "input": "static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/netlab/comparison.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input static-compare:runs/dev/phase11-static-20261124/15-comparisons-final/netlab/comparison.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "permission dialog absent at inspection",
+   "counts": {
+    "inspections": 2
+   },
+   "evidence": [],
+   "id": "QG:83c03a22004cefce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an authorized run that triggers the permission request"
+   ],
+   "statement": "2 inspection(s) of com.google.samples.apps.nowinandroid.demo.debug on emulator-5556 saw no permission dialog: no case was planned from them (a dialog absent at one inspection does not show that none ever appears)"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 8,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "ada724ca2bb1a3f0",
+     "e": "evidence:f5da088b6d5998d6",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:86c0db7a4bfaafcc",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:d0b00c4463246c2c"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261123T022618-af278573: result incomplete_stopped; 0 unresolved scroll regions, 0 blocked frontiers, 8 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 13,
+    "unresolved_coverage": 3
+   },
+   "evidence": [
+    {
+     "digest": "75b9aabe909fd048",
+     "e": "evidence:acd4c0f1ee6113f0",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:8c3c8462de073ba6",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:8505ef39ff6740ee"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261123T041507-1639c46c: result incomplete_stopped; 3 unresolved scroll regions, 0 blocked frontiers, 13 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:8c83b1f4cde988f1",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:5d1df8a824cc2e02"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of com.google.samples.apps.nowinandroid.demo.debug was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 106
+   },
+   "evidence": [],
+   "id": "QG:8d7208600f41df5d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "106 offered actions of com.google.samples.apps.nowinandroid.demo.debug on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 106
+   }
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "ff915ef1ee37cc69befc5c293b37f4438c1749593efead0fe955651728337e32",
+   "evidence": [],
+   "id": "QG:8e1089c5f59c52cc",
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/nia-follow-bookmark-saved/workflow.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input workflow:runs/dev/phase8-validation-20261113/live/workflows/nia-follow-bookmark-saved/workflow.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 3
+   },
+   "evidence": [],
+   "id": "QG:93a4f5cba849b8bd",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "3 offered actions of me.fixture.netlab on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "text input is off (no input policy)": 3
+   }
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 7,
+    "unresolved_coverage": 2
+   },
+   "evidence": [
+    {
+     "digest": "4bdaf0b826d91683",
+     "e": "evidence:774ebd4e146f4c96",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:af3a101abfedc0ec",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2f6848b14f6e83b7"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261116T022257-94379497: result partial_unresolved_or_blocked; 2 unresolved scroll regions, 0 blocked frontiers, 7 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "unsealed input",
+   "digest_sha256": "cf27a6b6002fa04ad7785fc367eb487528c9b489ae3e283eba6dac950c726e0e",
+   "evidence": [],
+   "id": "QG:b145855e6fd2a078",
+   "input": "storage-diff:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/analysis/diff-follow-window/storage-diff.json",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "an integrity record created when the input was written"
+   ],
+   "statement": "input storage-diff:runs/dev/phase10-storage-20261124/05-follow-unfollow-B/analysis/diff-follow-window/storage-diff.json is unsealed: cases resting on it say so; its current digest does not verify it"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:b96c74051763de3a",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:dc415a0d43a473fd"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of me.fixture.netlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 13,
+    "unresolved_coverage": 3
+   },
+   "evidence": [
+    {
+     "digest": "75b9aabe909fd048",
+     "e": "evidence:acd4c0f1ee6113f0",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:c4d99a7a7d667461",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:99276ed6566a420b"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261120T053337-b478cdf0: result incomplete_stopped; 3 unresolved scroll regions, 0 blocked frontiers, 13 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:e37e94f44aca7d01",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:d0b00c4463246c2c"
+   ],
+   "resolving_evidence": [
+    "a build identity record for the run"
+   ],
+   "statement": "a run's build is not established (run_build): no build identity record exists for this run's device and package; the run's build is unresolved"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 34
+   },
+   "evidence": [],
+   "id": "QG:eb9371296cfa9886",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "34 offered actions of com.google.samples.apps.nowinandroid.demo.debug on emulator-5554 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 31,
+    "text input is off (no input policy)": 3
+   }
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:f6ca36705268cbf2",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:dc5049f0904b32fa"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of com.google.samples.apps.nowinandroid.demo.debug was never typed into in the recorded evidence: validation behaviour is unobserved"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

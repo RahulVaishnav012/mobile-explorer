@@ -1,0 +1,57 @@
+{
+ "author": "agent",
+ "plan_test_cases_sha256": "d557c1e30cf08228adb4a39e7fd55221416489eef1dccd4d09490a19fe9d694f",
+ "recommendations": [
+  "owner: supply expected behaviour for the follow and bookmark journeys if business correctness is to be tested",
+  "owner: decide about the excluded controls"
+ ],
+ "responses": [
+  {
+   "proposed_action": "owner: confirm the excluded controls need no planning, or authorize their exploration",
+   "stance": "adds_context",
+   "target": "FD:27ffc60ab53bf425",
+   "text": "The exclusions are explorer decisions recorded in the old runs (blocked external-link screens such as licenses and policy pages, budget skips and policy skips), not a plan choice. They leave those controls unplanned; the owner may decide whether that is acceptable for the application."
+  },
+  {
+   "stance": "agrees",
+   "target": "FD:43a8614b507c2643",
+   "text": "Two toggle cases and the follow-and-bookmark workflow have observed cleanup. The other follow, bookmark and Saved controls were performed in runs without a recorded restore, so their cleanup is genuinely unknown."
+  },
+  {
+   "stance": "adds_context",
+   "target": "FD:6956bb1ef5abf90d",
+   "text": "This finding concerns the netlab fixture that shares the model; it is outside the Now in Android review."
+  },
+  {
+   "stance": "adds_context",
+   "target": "FD:799c77b42fd7fcaa",
+   "text": "This finding concerns the netlab fixture that shares the model; it is outside the Now in Android review."
+  },
+  {
+   "stance": "agrees",
+   "target": "FD:1b3441357a16c0e4",
+   "text": "Short chains are planned per transition."
+  },
+  {
+   "stance": "adds_context",
+   "target": "Q1-1f0693b980db4b62",
+   "text": "The visible label changes while the explorer says no_change; the plan keeps both. The cleanup is the inverse control and restores the visible condition only."
+  }
+ ],
+ "risks": [
+  "most offered controls are excluded or unperformed",
+  "unseal and identity limits stay on every case"
+ ],
+ "schema": "me.qa-review/1",
+ "summary": "Now in Android: 92 plan entries; all 20 reviewable entries are recorded regression baselines and 72 are candidates with unknown expectations. No specification or contract exists for this application in the inputs.",
+ "test_design_decisions": [
+  "follow, bookmark and Saved controls are treated as possibly state-changing from structural or wording signals",
+  "no business expectation was invented: baselines are labelled consistency only"
+ ],
+ "validated": {
+  "no_removal_or_downgrade": true,
+  "plan_digest_matches": true,
+  "targets_exist": true
+ },
+ "workflow_selection": "The follow-bookmark-saved workflow record is planned with its undo records as observed cleanup; three recorded sequences (3 to 5 steps) are planned as sequences, not workflows."
+}

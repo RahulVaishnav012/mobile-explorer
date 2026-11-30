@@ -1,0 +1,52 @@
+{
+ "summary": "Now in Android: 92 plan entries; all 20 reviewable entries are recorded regression baselines and 72 are candidates with unknown expectations. No specification or contract exists for this application in the inputs.",
+ "workflow_selection": "The follow-bookmark-saved workflow record is planned with its undo records as observed cleanup; three recorded sequences (3 to 5 steps) are planned as sequences, not workflows.",
+ "test_design_decisions": [
+  "follow, bookmark and Saved controls are treated as possibly state-changing from structural or wording signals",
+  "no business expectation was invented: baselines are labelled consistency only"
+ ],
+ "risks": [
+  "most offered controls are excluded or unperformed",
+  "unseal and identity limits stay on every case"
+ ],
+ "recommendations": [
+  "owner: supply expected behaviour for the follow and bookmark journeys if business correctness is to be tested",
+  "owner: decide about the excluded controls"
+ ],
+ "responses": [
+  {
+   "target": "FD:27ffc60ab53bf425",
+   "stance": "adds_context",
+   "text": "The exclusions are explorer decisions recorded in the old runs (blocked external-link screens such as licenses and policy pages, budget skips and policy skips), not a plan choice. They leave those controls unplanned; the owner may decide whether that is acceptable for the application.",
+   "proposed_action": "owner: confirm the excluded controls need no planning, or authorize their exploration"
+  },
+  {
+   "target": "FD:e63f668d42472908",
+   "stance": "agrees",
+   "text": "Two toggle cases and the follow-and-bookmark workflow have observed cleanup. The other follow, bookmark and Saved controls were performed in runs without a recorded restore, so their cleanup is genuinely unknown."
+  },
+  {
+   "target": "FD:6956bb1ef5abf90d",
+   "stance": "adds_context",
+   "text": "This finding concerns the netlab fixture that shares the model; it is outside the Now in Android review."
+  },
+  {
+   "target": "FD:799c77b42fd7fcaa",
+   "stance": "adds_context",
+   "text": "This finding concerns the netlab fixture that shares the model; it is outside the Now in Android review."
+  },
+  {
+   "target": "FD:1b3441357a16c0e4",
+   "stance": "agrees",
+   "text": "Short chains are planned per transition."
+  },
+  {
+   "target": "Q1-1f0693b980db4b62",
+   "stance": "adds_context",
+   "text": "The visible label changes while the explorer says no_change; the plan keeps both. The cleanup is the inverse control and restores the visible condition only."
+  }
+ ],
+ "schema": "me.qa-review/1",
+ "author": "agent",
+ "plan_test_cases_sha256": "bbd910ad54af8af35a6e646e34bf8632b29f6e72801789d8b627ff74f03f38fe"
+}

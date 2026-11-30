@@ -922,7 +922,8 @@ def cmd_workflow(args):
                 raise CliError("workflow_invalid", "the built record is inconsistent: " + "; ".join(problems), EXIT_FAILURE)
             os.makedirs(args.out)
             json.dump(rec, open(os.path.join(args.out, "workflow.json"), "w"), indent=1)
-            return emit({"ok": True, "command": "workflow build", "out": args.out, "id": rec["id"], "kind": rec["kind"], "steps": len(rec["steps"]),
+            seal = __import__("me_report").seal_files(args.out, ["workflow.json"])
+            return emit({"ok": True, "command": "workflow build", "out": args.out, "seal": seal, "id": rec["id"], "kind": rec["kind"], "steps": len(rec["steps"]),
                          "auth_state_before": rec["preconditions"]["auth_state"], "auth_state_after": rec["postconditions"]["auth_state"], "gates": len(rec["auth_gates"]),
                          "redaction": rec["redaction"]["replacements"], "limitations": rec["limitations"]}, EXIT_OK)
         rec = json.load(open(args.workflow, encoding="utf-8")) if getattr(args, "workflow", None) else None
@@ -1146,11 +1147,16 @@ def cmd_qa(args):
             if not args.out or os.path.exists(args.out): probs.append("--out must be a new directory")
             if probs:
                 raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
-            counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note)
+            counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note, args.links, args.spec_only, args.control_effects)
             return emit({"ok": True, "command": "qa build", "out": args.out, "counts": counts, "read_only": True,
                          "meaning": "plans, not results: no case was executed, none is passed, failed or covered; expectations are kept by source; plans can be sensitive and are not claimed safe to share"}, EXIT_OK)
         if not args.qa:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
+        if sc == "review":
+            if not args.review_file or not args.out:
+                raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--review-file FILE and --out NEWDIR are required"])
+            r = QA.review(args.qa, args.review_file, args.out, args.root)
+            return emit({"ok": True, "command": "qa review", "out": args.out, "result": r, "meaning": "an agent-authored review attached beside the deterministic findings; no finding was removed or downgraded"}, EXIT_OK)
         if sc == "check":
             r = QA.check(args.qa, args.root, evidence=not args.no_evidence, model_dir=args.model)
             return emit(dict(r, command="qa check"), EXIT_OK if r["ok"] else EXIT_FAILURE)
@@ -1383,13 +1389,13 @@ def cmd_storage(args):
                 raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--before and --after are required"])
             d = Sx.diff_snapshots(load(args.before), load(args.after), refs or None, policy); o = out_dir()
             if o:
-                json.dump(d, open(os.path.join(o, "storage-diff.json"), "w"), indent=1); open(os.path.join(o, "storage-diff.md"), "w").write(Sx.render_diff(d))
+                json.dump(d, open(os.path.join(o, "storage-diff.json"), "w"), indent=1); open(os.path.join(o, "storage-diff.md"), "w").write(Sx.render_diff(d)); __import__("me_report").seal_files(o, ["storage-diff.json", "storage-diff.md"])
             return emit({"ok": True, "command": "storage diff", "out": o, "counts": d["counts"], "counts_by_category": d["counts_by_category"], "evidence_completeness": d["evidence_completeness"]}, EXIT_OK)
         if not args.snapshot or len(args.snapshot) < 2 or len(args.transition or []) != len(args.snapshot) - 1:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["persistence needs two or more --snapshot and exactly one --transition between each pair"])
         p = Sx.persistence_record([load(x) for x in args.snapshot], args.transition, refs or None, policy); o = out_dir()
         if o:
-            json.dump(p, open(os.path.join(o, "storage-persistence.json"), "w"), indent=1); open(os.path.join(o, "storage-persistence.md"), "w").write(Sx.render_persistence(p))
+            json.dump(p, open(os.path.join(o, "storage-persistence.json"), "w"), indent=1); open(os.path.join(o, "storage-persistence.md"), "w").write(Sx.render_persistence(p)); __import__("me_report").seal_files(o, ["storage-persistence.json", "storage-persistence.md"])
         return emit({"ok": True, "command": "storage persistence", "out": o, "summary_by_transition": p["summary_by_transition"], "evidence_completeness": p["evidence_completeness"]}, EXIT_OK)
     except ValueError as e:
         raise CliError("usage_error", str(e), EXIT_USAGE)
@@ -2337,7 +2343,7 @@ def build_parser():
     for k_ in ("control-from", "control-to", "action-from", "action-to", "reverse-to"):
         st_.add_argument("--" + k_, help="attribute: snapshot JSON (control window: control-from -> control-to with no action; action window: action-from -> action-to; reverse window: action-to -> reverse-to)")
     qa_ = sub.add_parser("qa", help="offline tool-neutral QA plans over a relationship model (Phase 14): build into a new directory, check, trace to evidence, query; nothing is executed")
-    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query"))
+    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review"))
     qa_.add_argument("--model", help="build: the Phase 12 model directory; check: optional cross-check")
     qa_.add_argument("--root", help="build, check, trace: the directory the evidence paths are relative to")
     qa_.add_argument("--out", help="build: a NEW output directory"); qa_.add_argument("--label")
@@ -2345,8 +2351,12 @@ def build_parser():
     qa_.add_argument("--surface", help="build: a Phase 13 surface directory (qualified review input only)")
     qa_.add_argument("--expectations", help="build: owner/specification expectations (me.qa-expectations/1)")
     qa_.add_argument("--approvals", help="build: explicit approval records (me.qa-approvals/1)")
+    qa_.add_argument("--control-effects", help="build: a source table of what each control writes (me.qa-control-effects/1); controls that write nothing get 'no cleanup required' with conditions, writers get the exact missing information")
+    qa_.add_argument("--spec-only", help="build: authoritative contract rows that no recorded run exercised, to be planned as specification-only PROPOSALS (me.qa-spec-only/1)")
+    qa_.add_argument("--links", help="build: explicit setup/cleanup/sibling links of recorded actions to a workflow (me.qa-links/1); a position in a run is never a link")
     qa_.add_argument("--cleanup-note", action="append", help="build: an EXISTING workflow relationship note (me.workflow-relationship-note/1) whose recorded undo sequences may serve as bound, observed cleanup (repeatable; read directly)")
-    qa_.add_argument("--qa", help="check, trace, query: a QA output directory"); qa_.add_argument("--no-evidence", action="store_true")
+    qa_.add_argument("--review-file", help="review: an agent-authored me.qa-review/1 file written for this plan")
+    qa_.add_argument("--qa", help="check, trace, query, review: a QA output directory"); qa_.add_argument("--no-evidence", action="store_true")
     qa_.add_argument("--id"); qa_.add_argument("--rule", choices=("Q1", "Q2", "Q3", "Q4", "Q5"))
     qa_.add_argument("--status", choices=("candidate", "planned", "ready_for_review", "approved")); qa_.add_argument("--expectation", choices=("specification_supplied", "observed", "inferred", "unknown"))
     qa_.add_argument("--tier", choices=("P1", "P2", "P3")); qa_.add_argument("--kind"); qa_.add_argument("--review", choices=("yes", "no"))

@@ -1,0 +1,103 @@
+{
+ "findings": [
+  {
+   "agent_responses": [
+    {
+     "proposed_action": "owner: say whether a logout needs any cleanup (my reading: none, the session simply ends)",
+     "stance": "agrees",
+     "target": "FD:600ab54fa0e2ed04",
+     "text": "Logout is the case without cleanup evidence. The contract documents no inverse of a logout beyond signing in again, which needs the registered account, so the plan cannot call it cleaned up. Confirm booking does carry a documented cleanup (Settings, Start over)."
+    }
+   ],
+   "id": "FD:600ab54fa0e2ed04",
+   "measured": {
+    "state_changing": 2,
+    "without_cleanup": 1
+   },
+   "origin": "deterministic",
+   "rule": "STATE-CHANGE-NO-CLEANUP",
+   "severity": "warning",
+   "statement": "1 of 2 possibly state-changing cases have no evidenced cleanup",
+   "subject": "cases",
+   "threshold": null
+  },
+  {
+   "agent_responses": [
+    {
+     "stance": "adds_context",
+     "target": "FD:6956bb1ef5abf90d",
+     "text": "This finding is about the netlab fixture, which shares the model with AuthLab but is a different package with its own scope. It is outside the AuthLab review."
+    }
+   ],
+   "id": "FD:6956bb1ef5abf90d",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "NO-JOURNEY",
+   "severity": "warning",
+   "statement": "no workflow record or recorded sequence of me.fixture.netlab supports an ordered journey: planning is per transition only (no journey was invented)",
+   "subject": "me.fixture.netlab",
+   "threshold": null
+  },
+  {
+   "agent_responses": [
+    {
+     "stance": "adds_context",
+     "target": "FD:799c77b42fd7fcaa",
+     "text": "This finding is about the netlab fixture, which shares the model with AuthLab but is a different package with its own scope. It is outside the AuthLab review."
+    }
+   ],
+   "id": "FD:799c77b42fd7fcaa",
+   "measured": {
+    "candidate": 8,
+    "discovered": 12,
+    "share": 0.667
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "8 of 12 controls items of me.fixture.netlab only have a candidate entry with an unknown expected result",
+   "subject": "me.fixture.netlab/controls",
+   "threshold": 0.5
+  },
+  {
+   "agent_responses": [
+    {
+     "proposed_action": "derive further specification records from the contract rows, with the same provenance rules",
+     "stance": "adds_context",
+     "target": "FD:e385474f8e215e63",
+     "text": "Most offered AuthLab controls were never performed (Settings timeouts, registration, reset, new booking items). The contract has rows for several of them (register_ok, register_again, reset_ok, reset_fail, timeout_30); expectations for them were not derived in this pass because each needs its own mapping check, and none was invented."
+    }
+   ],
+   "id": "FD:e385474f8e215e63",
+   "measured": {
+    "candidate": 22,
+    "discovered": 38,
+    "share": 0.579
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "22 of 38 controls items of me.fixture.authlab only have a candidate entry with an unknown expected result",
+   "subject": "me.fixture.authlab/controls",
+   "threshold": 0.5
+  },
+  {
+   "agent_responses": [
+    {
+     "stance": "agrees",
+     "target": "FD:0795261dbe4da535",
+     "text": "The fragment is a single performed step; planning it per transition is right."
+    }
+   ],
+   "id": "FD:0795261dbe4da535",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "SEQUENCE-FRAGMENTS",
+   "severity": "info",
+   "statement": "1 chain(s) of performed actions are shorter than the minimum sequence length and are planned per transition only",
+   "subject": "journeys",
+   "threshold": null
+  }
+ ],
+ "findings_without_response": []
+}

@@ -546,4 +546,6 @@ def export(rec, run, out, environ=None, secret_refs=()):
             leaked.append(rel)
     if leaked:
         raise WorkflowError("redaction_failed", f"a secret value is still present in: {', '.join(leaked)}")
+    import me_report as _RP
+    rep["seal"] = _RP.seal_files(out, files + ["redaction-report.json"])
     return rep

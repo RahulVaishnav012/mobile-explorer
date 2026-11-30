@@ -1,0 +1,244 @@
+{
+ "approvals_file": false,
+ "cleanup_notes": [
+  {
+   "file": "runs/dev/phase8-validation-20261113/live/workflows/nia-workflow-relationships.json",
+   "sha256": "2a88f3e849c6dc07e9e248830dffbf67f1be7438747627ba6cf567601e0a9d64"
+  }
+ ],
+ "counts": {
+  "approval_conditions_open": {
+   "cleanup is unknown": 86,
+   "evidence is not integrity-verified (unsealed or unverified seal)": 1,
+   "identity or attribution is qualified": 28
+  },
+  "by_evidence_confidence": {
+   "high": 6,
+   "low": 72,
+   "medium": 11
+  },
+  "by_execution_risk": {
+   "high": 3,
+   "low": 79,
+   "medium": 7
+  },
+  "by_expectation_sources": {
+   "observed": 17,
+   "unknown": 72
+  },
+  "by_kind": {
+   "candidate_error_response": 4,
+   "candidate_network_failure": 3,
+   "candidate_untested_action": 49,
+   "form_input_candidate": 16,
+   "navigation_transition": 16,
+   "workflow_replay": 1
+  },
+  "by_priority_tier": {
+   "P1": 3,
+   "P2": 73,
+   "P3": 13
+  },
+  "by_rule": {
+   "Q1": 65,
+   "Q2": 16,
+   "Q3": 1,
+   "Q5": 7
+  },
+  "by_status": {
+   "candidate": 72,
+   "planned": 17
+  },
+  "cases": 89,
+  "cases_overlapping_another_rule_or_case": 6,
+  "cases_with_unsealed_evidence": 1,
+  "cleanup_by_kind": {
+   "restore": 3,
+   "unknown": 86
+  },
+  "cleanup_by_source": {
+   "observed": 3,
+   "unknown": 86
+  },
+  "cleanup_unknown": 86,
+  "counts_statement": "the case total is a count of PLAN ENTRIES, not of unique application features: a typed action is both a Q1 transition and a Q2 recorded input, a workflow step is also a Q1 transition, and a candidate is not coverage; cases_overlapping_another_rule_or_case says how many entries share a performed action with another entry",
+  "coverage_gaps": 21,
+  "covered_by_execution": 0,
+  "evidence_files": 71,
+  "executed": 0,
+  "expectation_review_required": 89,
+  "occurrences_reconciled": 20,
+  "rule_notes": {
+   "pending_but_performed_in_another_run": 3
+  },
+  "separate_counts": {
+   "candidates_by_kind": {
+    "candidate_error_response": 4,
+    "candidate_network_failure": 3,
+    "candidate_untested_action": 49,
+    "form_input_candidate": 16
+   },
+   "coverage_gaps": 21,
+   "permission_cases": 0,
+   "recorded_input_cases": 0,
+   "transition_cases": 16,
+   "workflow_cases": 1
+  }
+ },
+ "execution": "no execution is authorized by anything here: every case says execution_readiness.authorized false",
+ "expectation_sources": {
+  "inferred": "a documented rule and its premises",
+  "observed": "behaviour recorded in evidence; not automatically correct product behaviour",
+  "specification_supplied": "an explicit owner or specification reference",
+  "unknown": "no supported expectation"
+ },
+ "expectations_file": false,
+ "label": "corrected-nia",
+ "links_file": false,
+ "model": {
+  "counts": {
+   "contradictions": 0,
+   "entities": 413,
+   "entities_by_type": {
+    "action": 17,
+    "activity": 2,
+    "app": 2,
+    "app_build": 3,
+    "component": 33,
+    "device": 5,
+    "endpoint": 4,
+    "permission": 8,
+    "run": 6,
+    "state": 19,
+    "static_reference": 237,
+    "storage_diff": 1,
+    "storage_item": 73,
+    "storage_snapshot": 2,
+    "workflow": 1
+   },
+   "evidence_by_seal": {
+    "sealed_verified": 52,
+    "unsealed": 4
+   },
+   "evidence_files": 56,
+   "inferred_by_rule": {
+    "R1": 1,
+    "R2": 14,
+    "R3": 3,
+    "R4": 4
+   },
+   "observations": 466,
+   "observations_by_value_state": {
+    "not_observed": 2,
+    "present": 456,
+    "unknown": 8
+   },
+   "qualified_relationships": 36,
+   "relationships": 578,
+   "relationships_by_state": {
+    "inferred": 22,
+    "observed": 549,
+    "unverified": 7
+   },
+   "relationships_by_type": {
+    "action_from_state": 17,
+    "action_in_run": 17,
+    "action_timing_overlaps_endpoint": 1,
+    "action_to_state": 12,
+    "activity_matches_component": 1,
+    "app_permission_state": 8,
+    "build_declares_permission": 9,
+    "build_of": 3,
+    "build_on_device": 4,
+    "component_of_build": 33,
+    "diff_compares": 2,
+    "diff_references_action": 2,
+    "diff_reports_change": 5,
+    "equivalent_by_fingerprint": 14,
+    "possibly_same_as": 5,
+    "run_observed_endpoint": 6,
+    "run_of_build": 4,
+    "run_on_device": 6,
+    "run_possibly_of_build": 2,
+    "snapshot_lists_item": 146,
+    "state_in_activity": 19,
+    "state_in_run": 19,
+    "static_reference_in_build": 237,
+    "static_reference_matches_endpoint": 3,
+    "workflow_has_action": 3
+   },
+   "unresolved": 3
+  },
+  "label": "phase12-v4",
+  "sha256_model_json": "9f3b532db4d5a4ef8283ec651f37c5a99e854071fcd530f05bb2a349b83ee597"
+ },
+ "rules": {
+  "Q1": "testable screens and transitions (recorded transitions; untested candidate actions)",
+  "Q2": "forms and validation (editable fields; recorded inputs; generic input-category candidates)",
+  "Q3": "authentication and session (recorded workflows)",
+  "Q4": "permission-dependent behaviour (recorded permission states and dialogs; future authorization required)",
+  "Q5": "error, empty and network-failure (wording signals; recorded error responses; network-failure candidates)",
+  "Q6": "priority, evidence confidence and execution risk (applied to every case, with factors)"
+ },
+ "rules_file": "qa-rules.generic.json",
+ "schema": "me.qa/1",
+ "standing_statements": [
+  "these are plans, not results: no case was executed and none is marked passed, failed or covered",
+  "an observed expectation is not specification-backed and not automatically correct product behaviour",
+  "priority, evidence confidence and execution risk are separate assessments",
+  "no device, host or network was touched; no protected evidence was opened; no credential, typed value or token is copied",
+  "Phase 13 reports are qualified review input only, never proof of a vulnerability",
+  "plans and metadata can be sensitive: review before sharing; not claimed safe to share"
+ ],
+ "statuses": {
+  "approved": "only with an explicit approval record; approves the plan and its expectation, never an execution",
+  "candidate": "no supported expectation, or an untested idea",
+  "planned": "an observed or inferred expectation only: it needs a specification-supplied expectation before a human can review it",
+  "ready_for_review": "a specification-supplied expectation (owner, or a proposal derived from documentation and not yet owner-reviewed) is attached; a human can review it; open approval conditions are listed"
+ },
+ "surface_report": {
+  "by_classification": {
+   "concern_hypothesis": 8,
+   "inferred_indicator": 14,
+   "observed_fact": 15
+  },
+  "by_rule_and_classification": {
+   "S1": {
+    "concern_hypothesis": 3,
+    "observed_fact": 8
+   },
+   "S2": {
+    "concern_hypothesis": 1,
+    "observed_fact": 1
+   },
+   "S5": {
+    "concern_hypothesis": 2,
+    "inferred_indicator": 2,
+    "observed_fact": 4
+   },
+   "S6": {
+    "concern_hypothesis": 2,
+    "inferred_indicator": 12,
+    "observed_fact": 2
+   }
+  },
+  "concern_hypotheses": 8,
+  "coverage_gaps": 17,
+  "evidence_files": 18,
+  "inputs_model_inputs": 20,
+  "preconditions_by_status": {
+   "supported": 10,
+   "unknown": 17
+  },
+  "reproduced_behaviours": 0,
+  "results_with_qualifications": 20,
+  "results_with_unsealed_evidence": 0,
+  "rule_notes": {
+   "S4_event_records_dry_run_not_performed": 0,
+   "S4_permission_records_read": 8,
+   "S4_sensitive_or_dangerous_among_them": 0,
+   "S6_storage_names_masked_at_collection": 0
+  },
+  "surface_items": 29
+ }
+}

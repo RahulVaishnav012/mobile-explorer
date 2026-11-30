@@ -4,7 +4,7 @@ Engine-agnostic: depends only on `me_engine.UIEngine`. Tap actions only; the onl
 control is `activate` (bring the target to the foreground). No typing, install, uninstall, force-stop or data clearing.
 Phase 3 state records are written through the optional `recorder` and never influence decisions; Phase 4 (hardened DFS) is NOT implemented here.
 """
-import re, time
+import datetime, re, time
 from me_engine import EngineError, fingerprint, element_key
 from me_run import iso
 
@@ -88,6 +88,31 @@ class Explorer:
                                             "from_state": state["id"], "to_state": to_state}, frm, after_cid, outcome)
             self.trace.append({"event": "transition", "id": tid, "action": rec["id"]})
             return tid
+
+    def _link_captures(self, rec, state, after_cid):
+        """Explicit before_capture_id and after_capture_id on a PERFORMED action, with a check that both captures belong to this run and device and bracket the action by their precise time, or an explicit
+        uncertainty. In-memory records only: no file or APK is read here. The cost of the check is recorded on the action (recording_overhead_ms)."""
+        t0 = time.perf_counter()
+        rc = getattr(self.recorder, "records", {}) if self.recorder else {}
+        before = (state.get("captures") or [None])[-1] if state else None
+        rec["before_capture_id"], rec["after_capture_id"] = before, after_cid
+        b, a = rc.get(before), rc.get(after_cid)
+        chk = {"before_in_run": (b is not None) if before else None, "after_in_run": (a is not None) if after_cid else None}
+        chk["device_match"] = (b.get("device") == a.get("device") and b.get("device") == getattr(self.recorder, "device", b.get("device"))) if (b and a) else None
+        def ep(r):
+            return r.get("ts_epoch") if isinstance(r.get("ts_epoch"), (int, float)) else None
+        if b and a and ep(b) is not None and ep(a) is not None and isinstance(rec.get("t_start"), (int, float)) and isinstance(rec.get("t_end"), (int, float)):
+            ok = ep(b) <= rec["t_start"] and ep(a) >= rec["t_end"]
+            prev = getattr(self, "_prev_t_end", None)
+            stale = prev is not None and ep(b) < prev
+            chk["brackets"] = ("no: a capture time does not bracket the action time" if not ok else
+                               ("uncertain: another action ended after the before-capture was taken (the screen may have changed since: restored or navigated), so the before-capture may not show the state this action started from" if stale else "yes"))
+        else:
+            chk["brackets"] = "uncertain: a capture or an action time is missing"
+        rec["capture_check"] = chk
+        if isinstance(rec.get("t_end"), (int, float)):
+            self._prev_t_end = rec["t_end"]
+        rec["recording_overhead_ms"] = round((time.perf_counter() - t0) * 1000, 3)
 
     def _record(self, **kw):
         kw.setdefault("t", iso())

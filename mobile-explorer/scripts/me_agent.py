@@ -854,6 +854,7 @@ class AgentSession:
                 self.engine.tap(el)
             rec["t_end"] = round(time.time(), 3)
             nobs, nsnap = m._look(capture=True)
+            m._link_captures(rec, state, nobs.get("capture"))
         except EngineError as e:
             m._save_screenshot(f"errors/{aid}-failure.png")
             unsupported = "does not support" in str(e)
@@ -982,6 +983,7 @@ class AgentSession:
             rec["t_end"] = round(time.time(), 3)
             m.recovery["back_presses"] += 0                    # an ordinary BACK chosen by the agent is not recovery
             nobs, nsnap = m._look(capture=True)
+            m._link_captures(rec, state, nobs.get("capture"))
         except EngineError as e:
             entry.update(status="unknown_delivery", outcome="failed", reason=str(e)[:300])
             m._record_final(outcome="failed", **{**rec, "error": str(e)[:300]})

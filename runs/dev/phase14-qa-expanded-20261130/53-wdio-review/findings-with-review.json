@@ -1,0 +1,102 @@
+{
+ "findings": [
+  {
+   "agent_responses": [
+    {
+     "proposed_action": "owner: decide whether the excluded controls should be explored under a scoped policy",
+     "stance": "adds_context",
+     "target": "FD:4ea933b546052a58",
+     "text": "Half of the action records say the action was not performed (destructive wording, budget, text input, state change). That is the explorer's policy at recording time; the plan lists them as excluded with their consequence and plans only what was performed."
+    }
+   ],
+   "id": "FD:4ea933b546052a58",
+   "measured": {
+    "discovered": 112,
+    "excluded": 56,
+    "share": 0.5
+   },
+   "origin": "deterministic",
+   "rule": "LED-HIGH-EXCLUSION",
+   "severity": "warning",
+   "statement": "56 of 112 transitions items of com.wdiodemoapp are excluded, unsupported or blocked: the plan says nothing about their behaviour",
+   "subject": "com.wdiodemoapp/transitions",
+   "threshold": 0.3
+  },
+  {
+   "agent_responses": [
+    {
+     "stance": "agrees",
+     "target": "FD:9b0c63327cdbd3cb",
+     "text": "The old state record and action record disagree about one input; old records cannot be repaired, so the control stays excluded."
+    }
+   ],
+   "id": "FD:9b0c63327cdbd3cb",
+   "measured": {
+    "controls": 1
+   },
+   "origin": "deterministic",
+   "rule": "HISTORICAL-INCONSISTENCY",
+   "severity": "warning",
+   "statement": "1 control(s) are recorded as performed in a state record without a matching action record: the old records disagree and the control stays unplanned",
+   "subject": "ledger",
+   "threshold": null
+  },
+  {
+   "agent_responses": [
+    {
+     "proposed_action": "owner: decide whether the excluded controls should be explored under a scoped policy",
+     "stance": "adds_context",
+     "target": "FD:a1e066eb5cdb055e",
+     "text": "Half of the action records say the action was not performed (destructive wording, budget, text input, state change). That is the explorer's policy at recording time; the plan lists them as excluded with their consequence and plans only what was performed."
+    }
+   ],
+   "id": "FD:a1e066eb5cdb055e",
+   "measured": {
+    "discovered": 70,
+    "excluded": 31,
+    "share": 0.443
+   },
+   "origin": "deterministic",
+   "rule": "LED-HIGH-EXCLUSION",
+   "severity": "warning",
+   "statement": "31 of 70 controls items of com.wdiodemoapp are excluded, unsupported or blocked: the plan says nothing about their behaviour",
+   "subject": "com.wdiodemoapp/controls",
+   "threshold": 0.3
+  },
+  {
+   "agent_responses": [
+    {
+     "stance": "agrees",
+     "target": "FD:71b15d11d6b547de",
+     "text": "Stated correctly; no further interpretation."
+    }
+   ],
+   "id": "FD:71b15d11d6b547de",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "SEQUENCE-FRAGMENTS",
+   "severity": "info",
+   "statement": "21 chain(s) of performed actions are shorter than the minimum sequence length and are planned per transition only",
+   "subject": "journeys",
+   "threshold": null
+  },
+  {
+   "agent_responses": [
+    {
+     "stance": "agrees",
+     "target": "FD:aa31fd42eee91e93",
+     "text": "Stated correctly; no further interpretation."
+    }
+   ],
+   "id": "FD:aa31fd42eee91e93",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "NOT-PERFORMED",
+   "severity": "info",
+   "statement": "56 action record(s) say the action was not performed: they are excluded, not covered",
+   "subject": "transitions",
+   "threshold": null
+  }
+ ],
+ "findings_without_response": []
+}

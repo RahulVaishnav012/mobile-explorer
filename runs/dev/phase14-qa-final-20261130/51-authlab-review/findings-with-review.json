@@ -1,0 +1,68 @@
+{
+ "findings": [
+  {
+   "agent_responses": [
+    {
+     "stance": "adds_context",
+     "target": "FD:83f751e26bab3bdc",
+     "text": "Controls that were offered but never performed (timeout choices, Start over, Forget test account, several screens) have unknown expected results. The contract documents some of them (timeout_30, register_again, reset_fail) but no recorded run performed them, so no case exists to attach those rows to; none was invented."
+    }
+   ],
+   "id": "FD:83f751e26bab3bdc",
+   "measured": {
+    "candidate": 34,
+    "discovered": 62,
+    "share": 0.548
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "34 of 62 controls items of me.fixture.authlab only have a candidate entry with an unknown expected result",
+   "subject": "me.fixture.authlab/controls",
+   "threshold": 0.5
+  },
+  {
+   "agent_responses": [
+    {
+     "proposed_action": "owner: confirm which single steps need their own cleanup",
+     "stance": "agrees",
+     "target": "FD:985067de5878d183",
+     "text": "The cases without cleanup evidence are single steps of the state-changing workflows (for example Add item, Settings controls) and the single Logout step; the workflows that carry a documented or source-derived cleanup list it with its effects. Nothing was invented for the others."
+    }
+   ],
+   "id": "FD:985067de5878d183",
+   "measured": {
+    "state_changing": 10,
+    "without_cleanup": 4
+   },
+   "origin": "deterministic",
+   "rule": "STATE-CHANGE-NO-CLEANUP",
+   "severity": "warning",
+   "statement": "4 of 10 possibly state-changing cases have no evidenced cleanup",
+   "subject": "cases",
+   "threshold": null
+  },
+  {
+   "agent_responses": [
+    {
+     "proposed_action": "keep the qualification; a sealed re-recording would need new evidence",
+     "stance": "adds_context",
+     "target": "FD:a783e2c7e85d7e8e",
+     "text": "The eight workflow records are not covered by an integrity record (their source runs are sealed). Every workflow case says so; the records cannot be sealed retrospectively."
+    }
+   ],
+   "id": "FD:a783e2c7e85d7e8e",
+   "measured": {
+    "inputs": 15,
+    "unsealed": 8
+   },
+   "origin": "deterministic",
+   "rule": "UNSEALED-INPUTS",
+   "severity": "warning",
+   "statement": "8 of 15 inputs are not integrity-verified",
+   "subject": "inputs",
+   "threshold": 0.5
+  }
+ ],
+ "findings_without_response": []
+}

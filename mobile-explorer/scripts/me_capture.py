@@ -1,5 +1,6 @@
 """Writes Phase 3 evidence for a run: one capture (own screenshot + hierarchy + record) per observation and one transition
 record per action. Used by the explorer and the controlled `observe` command; adds nothing to the exploration decisions."""
+import time
 import os
 from me_engine import EngineError
 from me_run import iso
@@ -39,6 +40,7 @@ class Recorder:
         hier = S.evidence(self.run, f"captures/{cid}.xml", xml.encode())
         rec = S.capture_record(cid, snap, iso(), self.source, self.device, shot, hier, gesture, note,
                                self.snaps.get(previous) if previous else None)
+        rec["ts_epoch"] = round(time.time(), 3)                  # precise capture time (the iso ts has second resolution): lets a later reader bracket an action by its captures
         self.run.write_json(f"captures/{cid}.json", rec)
         self.snaps[cid], self.records[cid] = snap, rec
         return cid

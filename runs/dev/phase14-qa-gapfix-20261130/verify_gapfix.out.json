@@ -1,0 +1,541 @@
+{
+ "authlab": {
+  "cases_of_package": 136,
+  "imported_preconditions": 19,
+  "cleanup_classification": {
+   "inferred/no_cleanup_required": 29,
+   "inferred/restore": 1,
+   "observed/restore": 1,
+   "specification_supplied/restore": 5,
+   "unknown/-": 100
+  },
+  "qc1_cases": 0,
+  "unknown_cleanup": 100,
+  "unknown_expectation_cases": 84,
+  "evidence_files_changed_or_missing": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 264,
+    "resolved": 264,
+    "unresolved": 0
+   }
+  },
+  "editable_values_checked_against_plan": 18,
+  "leaks": 0,
+  "status": {
+   "ready_for_review": 52,
+   "candidate": 84
+  },
+  "kinds": {
+   "state_changing_operation": 5,
+   "candidate_untested_action": 30,
+   "navigation_transition": 21,
+   "form_input_candidate": 56,
+   "recorded_input": 7,
+   "workflow_replay": 8,
+   "recorded_sequence": 5,
+   "specification_only_proposal": 4
+  },
+  "entries_with_overlap": 46,
+  "sum_of_entries": 136,
+  "note": "entries are plan entries, not unique application features",
+  "differences": [],
+  "state_changing_cases": 5,
+  "ledger_transitions": {
+   "model_actions": 32,
+   "ledger_items": 32,
+   "model_not_performed": 0,
+   "ledger_not_performed": 0
+  },
+  "ledger_unaccounted": 0,
+  "unavailable_populations": [
+   "network_endpoints",
+   "permission_scenarios"
+  ],
+  "sequences": {
+   "independent_chain_lengths_ge3": [
+    4,
+    4,
+    5,
+    9,
+    10
+   ],
+   "plan": [
+    4,
+    4,
+    5,
+    9,
+    10
+   ]
+  },
+  "review": {
+   "findings": 3,
+   "all_in_report": true,
+   "agent_responses": 3
+  }
+ },
+ "nia": {
+  "cases_of_package": 77,
+  "imported_preconditions": 0,
+  "cleanup_classification": {
+   "observed/restore": 3,
+   "unknown/-": 74
+  },
+  "qc1_cases": 2,
+  "unknown_cleanup": 74,
+  "unknown_expectation_cases": 58,
+  "evidence_files_changed_or_missing": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 165,
+    "resolved": 165,
+    "unresolved": 0
+   }
+  },
+  "editable_values_checked_against_plan": 0,
+  "leaks": 0,
+  "status": {
+   "candidate": 58,
+   "ready_for_review": 19
+  },
+  "kinds": {
+   "candidate_untested_action": 41,
+   "state_changing_operation": 5,
+   "navigation_transition": 10,
+   "form_input_candidate": 12,
+   "recorded_sequence": 3,
+   "workflow_replay": 1,
+   "candidate_error_response": 4,
+   "candidate_network_failure": 1
+  },
+  "entries_with_overlap": 17,
+  "sum_of_entries": 77,
+  "note": "entries are plan entries, not unique application features",
+  "differences": [],
+  "state_changing_cases": 5,
+  "ledger_transitions": {
+   "model_actions": 16,
+   "ledger_items": 16,
+   "model_not_performed": 0,
+   "ledger_not_performed": 0
+  },
+  "ledger_unaccounted": 0,
+  "unavailable_populations": [
+   "permission_scenarios"
+  ],
+  "sequences": {
+   "independent_chain_lengths_ge3": [
+    3,
+    5,
+    5
+   ],
+   "plan": [
+    3,
+    5,
+    5
+   ]
+  },
+  "review": {
+   "findings": 5,
+   "all_in_report": true,
+   "agent_responses": 5
+  }
+ },
+ "wdio": {
+  "cases_of_package": 98,
+  "imported_preconditions": 0,
+  "cleanup_classification": {
+   "inferred/restore": 3,
+   "unknown/-": 95
+  },
+  "qc1_cases": 0,
+  "unknown_cleanup": 95,
+  "unknown_expectation_cases": 28,
+  "evidence_files_changed_or_missing": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 387,
+    "resolved": 387,
+    "unresolved": 0
+   }
+  },
+  "editable_values_checked_against_plan": 2,
+  "leaks": 0,
+  "status": {
+   "ready_for_review": 70,
+   "candidate": 28
+  },
+  "kinds": {
+   "navigation_transition": 42,
+   "form_input_candidate": 16,
+   "recorded_input": 2,
+   "recorded_sequence": 10,
+   "permission_state_recorded": 11,
+   "permission_dependent_behaviour_candidate": 12,
+   "permission_dialog_answered": 2,
+   "permission_dialog_observed": 2,
+   "permission_configuration_change": 1
+  },
+  "entries_with_overlap": 34,
+  "sum_of_entries": 98,
+  "note": "entries are plan entries, not unique application features",
+  "differences": [],
+  "state_changing_cases": 0,
+  "ledger_transitions": {
+   "model_actions": 112,
+   "ledger_items": 112,
+   "model_not_performed": 56,
+   "ledger_not_performed": 56
+  },
+  "ledger_unaccounted": 0,
+  "unavailable_populations": [
+   "network_endpoints",
+   "workflows"
+  ],
+  "sequences": {
+   "independent_chain_lengths_ge3": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5
+   ],
+   "plan": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    5
+   ]
+  },
+  "review": {
+   "findings": 5,
+   "all_in_report": true,
+   "agent_responses": 5
+  }
+ },
+ "authlab_independent": {
+  "source_keys_written_by": {
+   "startOver": [
+    "bookings",
+    "draft"
+   ],
+   "forgetAccount": [
+    "acct_email",
+    "acct_hash",
+    "acct_salt",
+    "session_start"
+   ],
+   "logout": [
+    "session_start"
+   ],
+   "applyReset": [
+    "acct_hash",
+    "acct_salt",
+    "session_start"
+   ]
+  },
+  "workflow_cases": [
+   "auth_failure",
+   "business_flow",
+   "login",
+   "logout",
+   "navigation_gate",
+   "password_reset",
+   "registration",
+   "session_expiry"
+  ],
+  "trace": {
+   "business_flow": {
+    "case": "Q3-050d9bb4a6a0155a",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": true,
+    "cleanup": [
+     "specification_supplied",
+     "restore"
+    ],
+    "dependencies": 1
+   },
+   "registration": {
+    "case": "Q3-0b1c9648b610582e",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": true,
+    "cleanup": [
+     "specification_supplied",
+     "restore"
+    ],
+    "dependencies": 0
+   },
+   "auth_failure": {
+    "case": "Q3-7a000071bea755ca",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": false,
+    "cleanup": [
+     "inferred",
+     "no_cleanup_required"
+    ],
+    "dependencies": 1
+   },
+   "session_expiry": {
+    "case": "Q3-8bb4599935def14e",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": false,
+    "cleanup": [
+     "observed",
+     "restore"
+    ],
+    "dependencies": 1
+   },
+   "logout": {
+    "case": "Q3-ada20c25ef3a2189",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": false,
+    "cleanup": [
+     "inferred",
+     "no_cleanup_required"
+    ],
+    "dependencies": 1
+   },
+   "login": {
+    "case": "Q3-bbbac95cbd7d8d21",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": false,
+    "cleanup": [
+     "specification_supplied",
+     "restore"
+    ],
+    "dependencies": 1
+   },
+   "navigation_gate": {
+    "case": "Q3-e8398a12a0d9022b",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": false,
+    "cleanup": [
+     "inferred",
+     "no_cleanup_required"
+    ],
+    "dependencies": 0
+   },
+   "password_reset": {
+    "case": "Q3-f50d4bffe60383f0",
+    "steps_match_record": true,
+    "authority": "specification",
+    "blocked": true,
+    "cleanup": [
+     "inferred",
+     "restore"
+    ],
+    "dependencies": 1
+   }
+  },
+  "booking_cleanup": {
+   "keys_startOver_writes": [
+    "bookings",
+    "draft"
+   ],
+   "exact_inverse": false,
+   "also_affects": [
+    "every booking counted before this test: the counter is global and is zeroed even if earlier bookings exist",
+    "an unconfirmed draft that existed before"
+   ],
+   "blocked": true
+  },
+  "registration_cleanup": {
+   "keys_forgetAccount_removes": [
+    "acct_email",
+    "acct_hash",
+    "acct_salt",
+    "session_start"
+   ],
+   "exact_inverse": false,
+   "also_affects": [
+    "an account that existed BEFORE this test: forgetting it removes it (the fixture has one account, used by the login, reset, booking, logout and expiry workflows)",
+    "any signed-in session of that account"
+   ],
+   "blocked": true
+  },
+  "confirm_booking_step": {
+   "kind": "state_changing_operation",
+   "blocked": true,
+   "risk": "high"
+  },
+  "env_reference_names_only": [
+   "ME_FIX_EMAIL",
+   "ME_FIX_PW",
+   "ME_FIX_PW2",
+   "ME_FIX_PW_WRONG"
+  ],
+  "login_sibling_not_cleanup": true
+ },
+ "privacy": {
+  "typed_values_searched": 16,
+  "outputs": {
+   "10-authlab-model": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "11-nia-model": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "12-wdio-model": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "13-combined-model": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "20-authlab-surface": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "21-nia-surface": {
+    "hits": {
+     "report.md": 1,
+     "surface-items.jsonl": 1
+    },
+    "modes": [
+     "0o600",
+     "0o700"
+    ],
+    "explained": "the matching values are observed network endpoint addresses of the local controlled fixture (rule S5), also held as a field's pre-filled text"
+   },
+   "22-wdio-surface": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "23-combined-surface": {
+    "hits": {
+     "report.md": 1,
+     "surface-items.jsonl": 1
+    },
+    "modes": [
+     "0o600",
+     "0o700"
+    ],
+    "explained": "the matching values are observed network endpoint addresses of the local controlled fixture (rule S5), also held as a field's pre-filled text"
+   },
+   "30-authlab-baseline": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "31-authlab-plan": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "32-nia-plan": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "33-wdio-plan": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   },
+   "34-combined-plan": {
+    "hits": {},
+    "modes": [
+     "0o600",
+     "0o700"
+    ]
+   }
+  },
+  "wdio_model_sensitive_sources": [
+   "run:runs/dev/phase4-20261022-053517/02-live/runs/me-20261022T062504-f3473a95",
+   "run:runs/dev/phase5-6-20261028-batch/02-live/runs/me-20261028T081844-230fd9ec"
+  ]
+ },
+ "cleanup_class_by_workflow": {
+  "registration": "isolated_state_required",
+  "business_flow": "isolated_state_required",
+  "password_reset": "isolated_state_required",
+  "logout": "no_cleanup_required",
+  "navigation_gate": "no_cleanup_required",
+  "auth_failure": "no_cleanup_required",
+  "login": "supported_inverse_action",
+  "session_expiry": "supported_cleanup_sequence",
+  "logout_residue": [
+   "the session ended: the signed-in starting condition is NOT restored by this cleanup (a new login would start a different session with a new start time)"
+  ]
+ },
+ "spec_only": {
+  "rows": [
+   "access",
+   "register_again",
+   "reset_fail",
+   "timeout_30"
+  ],
+  "cleanup_classes": {
+   "timeout_30": "isolated_state_required",
+   "reset_fail": "no_cleanup_required",
+   "register_again": "no_cleanup_required",
+   "access": "no_cleanup_required"
+  }
+ },
+ "contract_rows": {
+  "in_contract": 13,
+  "in_ledger": 13,
+  "unaccounted": 0
+ },
+ "determinism_authlab": {
+  "test-cases.jsonl": true,
+  "plan.md": true,
+  "qa.json": true,
+  "coverage.json": true,
+  "ledger.jsonl": true,
+  "ledger.json": true,
+  "findings.json": true,
+  "journeys.jsonl": true,
+  "evidence.jsonl": true
+ }
+}

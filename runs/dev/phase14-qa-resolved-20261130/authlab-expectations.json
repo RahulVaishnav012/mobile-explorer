@@ -1,0 +1,366 @@
+{
+ "schema": "me.qa-expectations/1",
+ "note": "PROPOSALS by ME for AuthLab: specification-backed records come from the documented contract; source_deduction records are inferred and never specification-supplied. Not owner-reviewed.",
+ "records": [
+  {
+   "id": "AL-login_fail",
+   "case_id": "Q3-7a000071bea755ca",
+   "basis": "specification",
+   "expected": "Contract transition 'login_fail' (type email, type wrong password, tap Login): the application shows Login failed: invalid email or password; Signed out and does not show Welcome back.",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] id 'login_fail'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "starting_conditions": [
+    {
+     "text": "the application starts on the signed-out home screen (contract state HOME_SIGNED_OUT) with the test account registered",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] from 'HOME_SIGNED_OUT'; runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    },
+    {
+     "text": "an approved test account is used by reference",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md External configuration",
+     "compare_to": {
+      "workflow_field": "account.approved",
+      "equals": true
+     }
+    }
+   ],
+   "step_roles": {
+    "tap 'Login'": "login"
+   },
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/2"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Behavior table"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 74-80 (login)"
+     }
+    ],
+    "mapping_basis": "workflow kind 'auth_failure' and its recorded step labels [\"tap 'Login'\"] correspond to contract transition 'login_fail'; mapped by me"
+   },
+   "cleanup": "no cleanup required: a refused login stores nothing",
+   "cleanup_kind": "no_cleanup_required",
+   "cleanup_basis": "source_deduction",
+   "cleanup_rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+   "cleanup_conditions": [
+    "the start is the signed-out home screen with no session",
+    "the test account is registered",
+    "the failure path of login() sets only the message and the screen (FixtureModel.java lines 74-80)"
+   ],
+   "cleanup_premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80: the failure branch assigns message and screen, no st.put or st.remove"
+   ],
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), account registered, no session"
+  },
+  {
+   "id": "AL-expiry",
+   "case_id": "Q3-8bb4599935def14e",
+   "basis": "specification",
+   "expected": "Contract transition 'expiry' (tap My bookings): the application shows Session expired. Please log in again.; Signed out and does not show AuthLab my bookings.",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[6] id 'expiry'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "starting_conditions": [
+    {
+     "text": "the application starts on the signed-out home screen (contract state HOME_SIGNED_OUT) with the test account registered",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[6] from 'HOME_SIGNED_IN with timeout T seconds, more than T seconds after login'; runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    },
+    {
+     "text": "an approved test account is used by reference",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md External configuration",
+     "compare_to": {
+      "workflow_field": "account.approved",
+      "equals": true
+     }
+    },
+    {
+     "text": "the session timeout T is a short configured value (the recorded scenario used 'Timeout 30 seconds', set in Settings)",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[6] from 'HOME_SIGNED_IN with timeout T seconds'; transitions[11] id 'timeout_30'"
+    }
+   ],
+   "step_roles": {
+    "tap 'Login'": "login",
+    "tap 'My bookings'": "protected_action"
+   },
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/6"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Behavior table"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 74-80 (login)"
+     }
+    ],
+    "mapping_basis": "workflow kind 'session_expiry' and its recorded step labels [\"tap 'Login'\", \"tap 'My bookings'\"] correspond to contract transition 'expiry'; mapped by me"
+   },
+   "inserted_steps": [
+    {
+     "before": "tap 'My bookings'",
+     "role": "elapsed_condition",
+     "text": "wait until more than T seconds have passed since the login (the session is checked on every event; recorded run: login step at 05:10:46, protected action at 05:11:35, 49 s later, with T = 30 s)",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[6]; runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be/actions/actions.jsonl"
+    }
+   ],
+   "cleanup": "set the timeout back to the documented default of 600 seconds in Settings (the session has already ended by expiry)",
+   "cleanup_basis": "specification",
+   "cleanup_reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Session expiry row (default 600; Settings)",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), after a short timeout was configured"
+  },
+  {
+   "id": "AL-login_ok",
+   "case_id": "Q3-bbbac95cbd7d8d21",
+   "basis": "specification",
+   "expected": "Contract transition 'login_ok' (type email, type password, tap Login (account exists, values correct)): the application shows Login succeeded; Welcome back; Logout and does not show Signed out.",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[1] id 'login_ok'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "starting_conditions": [
+    {
+     "text": "the application starts on the signed-out home screen (contract state HOME_SIGNED_OUT) with the test account registered",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[1] from 'HOME_SIGNED_OUT'; runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    },
+    {
+     "text": "an approved test account is used by reference",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md External configuration",
+     "compare_to": {
+      "workflow_field": "account.approved",
+      "equals": true
+     }
+    }
+   ],
+   "step_roles": {
+    "tap 'Login'": "login"
+   },
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/1"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Behavior table"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 74-80 (login)"
+     }
+    ],
+    "mapping_basis": "workflow kind 'login' and its recorded step labels [\"tap 'Login'\"] correspond to contract transition 'login_ok'; mapped by me"
+   },
+   "cleanup": "tap Logout: the contract's logout transition ends the session ('You have been logged out'); the registered test account stays (only 'Forget test account' removes it)",
+   "cleanup_basis": "specification",
+   "cleanup_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[4] id 'logout'; runs/dev/phase8-fixture-20261113/FIXTURE.md Start conditions",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), signed in after the login step"
+  },
+  {
+   "id": "AL-booking_confirm",
+   "case_id": "Q1-c7f3efa91432cda9",
+   "basis": "specification",
+   "expected": "With the signed-in test account on the New booking screen, at least one item added and no booking placed yet, tapping Confirm booking shows 'Booking confirmed: 1001', 'Bookings placed: 1' and the list line 'Booking 1001: confirmed' (the booking number is 1000 plus the number of bookings placed).",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[12] id 'booking_flow' (last step of the documented workflow); runs/dev/phase8-fixture-20261113/FIXTURE.md Workflow row; runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 106-111",
+   "starting_conditions": [
+    {
+     "text": "the test account is signed in and the New booking screen is shown with at least one item added (Confirm booking with an empty draft is refused)",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Workflow row ('needs at least one item')"
+    },
+    {
+     "text": "no booking has been placed since the last 'Start over' (so the booking number is 1001)",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[12] note"
+    }
+   ],
+   "state_change_declared": {
+    "text": "Confirm booking increments the stored bookings counter and clears the draft (FixtureModel.confirmBooking, lines 106-111); the contract names 'Start over' as the way back to 0 placed",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 106-111; runs/dev/phase8-fixture-20261113/expected-states.json transitions[12] note"
+   },
+   "cleanup": "Settings, tap 'Start over': the documented start condition zeroes the bookings ('Bookings start over: 0 placed'); the registered test account stays",
+   "cleanup_basis": "specification",
+   "cleanup_reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Start conditions row; runs/dev/phase8-fixture-20261113/expected-states.json transitions[12] note",
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), after a booking was confirmed",
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/12"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Workflow and Start conditions rows"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 106-111 (confirmBooking)"
+     }
+    ],
+    "mapping_basis": "the case is the last step (Confirm booking) of the documented booking workflow; mapped by me, not by the owner"
+   }
+  },
+  {
+   "id": "AL-login-wrong_format-input-email",
+   "case_id": "Q2-555aa46a2e2acd00",
+   "basis": "source_deduction",
+   "expected": "With the test account registered, signing in with a value without '@' as the e-mail address is refused with the generic failure: the application shows 'Login failed: invalid email or password' and 'Signed out' and does not show 'Welcome back'. No field-specific message is expected.",
+   "rule": "R-src1: an input that cannot equal the registered value is a mismatch, and a mismatch yields the generic failure (deduced from the source, not an explicit specification row)",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/FIXTURE.md Login row (documented): the e-mail and the password must match the stored values; a failure shows 'Login failed: invalid email or password' and 'Signed out'",
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 85-89 (register): a stored e-mail contains '@' and a stored password has at least 8 characters, so a(n) e-mail address without '@' cannot equal the registered value",
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80 (login): a mismatch sets only the generic failure message and the screen; the fixture has no field-specific message",
+    "runs/dev/phase8-fixture-20261113/expected-states.json id 'login_fail' covers a wrong PASSWORD only; this input category is NOT an explicit contract row, and ModelTest and the recorded runs do not exercise it"
+   ],
+   "source_reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80, 85-89; runs/dev/phase8-fixture-20261113/FIXTURE.md Login row",
+   "field_data": {
+    "input-password": "any value"
+   },
+   "submit_control": {
+    "label": "Login",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] event 'type email, type wrong password, tap Login' (tap Login)"
+   },
+   "starting_conditions": [
+    {
+     "text": "the application is on the signed-out home screen with the test account registered (otherwise the message is 'Login failed: no account exists, register first')",
+     "basis": "source_deduction",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-76"
+    }
+   ],
+   "cleanup": "no cleanup required: a refused login stores nothing; the typed text remains on the screen only",
+   "cleanup_kind": "no_cleanup_required",
+   "cleanup_basis": "source_deduction",
+   "cleanup_rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+   "cleanup_conditions": [
+    "signed-out start with no session",
+    "test account registered",
+    "failure path of login() writes no stored value"
+   ],
+   "cleanup_premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80 (login): a mismatch sets only the generic failure message and the screen; the fixture has no field-specific message"
+   ],
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), account registered, no session",
+   "provenance": {
+    "derivation": "source_deduction",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 74-80, 85-89"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Login row"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/2"
+     }
+    ],
+    "mapping_basis": "the case is the input category 'wrong_format' on field input-email of a screen whose recorded interactive texts all belong to the contract's HOME_SIGNED_OUT list and include 'Login'; deduced by me from register() and login()"
+   }
+  },
+  {
+   "id": "AL-login-empty-input-password",
+   "case_id": "Q2-bb2f9434f67f755c",
+   "basis": "source_deduction",
+   "expected": "With the test account registered, signing in with an empty password is refused with the generic failure: the application shows 'Login failed: invalid email or password' and 'Signed out' and does not show 'Welcome back'. No field-specific message is expected.",
+   "rule": "R-src1: an input that cannot equal the registered value is a mismatch, and a mismatch yields the generic failure (deduced from the source, not an explicit specification row)",
+   "premises": [
+    "runs/dev/phase8-fixture-20261113/FIXTURE.md Login row (documented): the e-mail and the password must match the stored values; a failure shows 'Login failed: invalid email or password' and 'Signed out'",
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 85-89 (register): a stored e-mail contains '@' and a stored password has at least 8 characters, so a(n) empty password cannot equal the registered value",
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80 (login): a mismatch sets only the generic failure message and the screen; the fixture has no field-specific message",
+    "runs/dev/phase8-fixture-20261113/expected-states.json id 'login_fail' covers a wrong PASSWORD only; this input category is NOT an explicit contract row, and ModelTest and the recorded runs do not exercise it"
+   ],
+   "source_reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80, 85-89; runs/dev/phase8-fixture-20261113/FIXTURE.md Login row",
+   "field_data": {
+    "input-email": "the registered account's e-mail address, by account reference acct-fixture-1"
+   },
+   "submit_control": {
+    "label": "Login",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[2] event 'type email, type wrong password, tap Login' (tap Login)"
+   },
+   "starting_conditions": [
+    {
+     "text": "the application is on the signed-out home screen with the test account registered (otherwise the message is 'Login failed: no account exists, register first')",
+     "basis": "source_deduction",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-76"
+    }
+   ],
+   "cleanup": "no cleanup required: a refused login stores nothing; the typed text remains on the screen only",
+   "cleanup_kind": "no_cleanup_required",
+   "cleanup_basis": "source_deduction",
+   "cleanup_rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+   "cleanup_conditions": [
+    "signed-out start with no session",
+    "test account registered",
+    "failure path of login() writes no stored value"
+   ],
+   "cleanup_premises": [
+    "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 74-80 (login): a mismatch sets only the generic failure message and the screen; the fixture has no field-specific message"
+   ],
+   "cleanup_applies_when": "package me.fixture.authlab 1.0 (1), account registered, no session",
+   "provenance": {
+    "derivation": "source_deduction",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 74-80, 85-89"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Login row"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/2"
+     }
+    ],
+    "mapping_basis": "the case is the input category 'empty' on field input-password of a screen whose recorded interactive texts all belong to the contract's HOME_SIGNED_OUT list and include 'Login'; deduced by me from register() and login()"
+   }
+  }
+ ]
+}

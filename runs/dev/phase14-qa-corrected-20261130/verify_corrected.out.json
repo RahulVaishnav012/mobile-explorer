@@ -1,0 +1,186 @@
+{
+ "authlab": {
+  "cases_of_package": 58,
+  "imported_preconditions": 9,
+  "cleanup_classification": {
+   "inferred/no_cleanup_required": 3,
+   "observed/restore": 1,
+   "specification_supplied/restore": 1,
+   "unknown/-": 53
+  },
+  "qc1_cases": 0,
+  "unknown_cleanup": 53,
+  "unknown_expectation_cases": 34,
+  "evidence_files_changed_or_missing": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 132,
+    "resolved": 132,
+    "unresolved": 0
+   }
+  },
+  "editable_values_checked_against_plan": 6,
+  "leaks": 0,
+  "status": {
+   "candidate": 36,
+   "planned": 19,
+   "ready_for_review": 3
+  },
+  "kinds": {
+   "candidate_untested_action": 20,
+   "navigation_transition": 17,
+   "form_input_candidate": 16,
+   "recorded_input": 2,
+   "workflow_replay": 3
+  },
+  "entries_with_overlap": 10,
+  "sum_of_entries": 58,
+  "note": "entries are plan entries, not unique application features",
+  "differences": []
+ },
+ "nia": {
+  "cases_of_package": 74,
+  "imported_preconditions": 0,
+  "cleanup_classification": {
+   "observed/restore": 3,
+   "unknown/-": 71
+  },
+  "qc1_cases": 2,
+  "unknown_cleanup": 71,
+  "unknown_expectation_cases": 58,
+  "evidence_files_changed_or_missing": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 145,
+    "resolved": 145,
+    "unresolved": 0
+   }
+  },
+  "editable_values_checked_against_plan": 0,
+  "leaks": 0,
+  "status": {
+   "candidate": 58,
+   "planned": 16
+  },
+  "kinds": {
+   "candidate_untested_action": 41,
+   "navigation_transition": 15,
+   "form_input_candidate": 12,
+   "workflow_replay": 1,
+   "candidate_error_response": 4,
+   "candidate_network_failure": 1
+  },
+  "entries_with_overlap": 4,
+  "sum_of_entries": 74,
+  "note": "entries are plan entries, not unique application features",
+  "differences": []
+ },
+ "wdio": {
+  "cases_of_package": 88,
+  "imported_preconditions": 0,
+  "cleanup_classification": {
+   "inferred/restore": 3,
+   "unknown/-": 85
+  },
+  "qc1_cases": 0,
+  "unknown_cleanup": 85,
+  "unknown_expectation_cases": 28,
+  "evidence_files_changed_or_missing": 0,
+  "qa_check": {
+   "ok": true,
+   "evidence": {
+    "references": 329,
+    "resolved": 329,
+    "unresolved": 0
+   }
+  },
+  "editable_values_checked_against_plan": 8,
+  "leaks": 0,
+  "status": {
+   "planned": 60,
+   "candidate": 28
+  },
+  "kinds": {
+   "navigation_transition": 42,
+   "form_input_candidate": 16,
+   "recorded_input": 2,
+   "permission_state_recorded": 11,
+   "permission_dependent_behaviour_candidate": 12,
+   "permission_dialog_answered": 2,
+   "permission_dialog_observed": 2,
+   "permission_configuration_change": 1
+  },
+  "entries_with_overlap": 2,
+  "sum_of_entries": 88,
+  "note": "entries are plan entries, not unique application features",
+  "differences": []
+ },
+ "authlab_independent": {
+  "setup_actions_independent_ok": true,
+  "cleanup_actions_independent_ok": true,
+  "recorded_wait_seconds_independent": 49,
+  "plan_roles": [
+   "setup",
+   "setup",
+   "setup",
+   "workflow_step",
+   "workflow_step",
+   "login",
+   "elapsed_condition",
+   "protected_action"
+  ],
+  "plan_roles_expected": [
+   "setup",
+   "setup",
+   "setup",
+   "workflow_step",
+   "workflow_step",
+   "login",
+   "elapsed_condition",
+   "protected_action"
+  ],
+  "plan_wait_in_step": true,
+  "cleanup_rule": "QC4: recorded actions explicitly linked to this workflow as cleanup",
+  "cleanup_effect_status": "visible_only",
+  "cleanup_alternatives": [
+   "set the timeout back to the documented default of 600 second"
+  ],
+  "conditions": [
+   "the effect of the linked cleanup is confirmed by a visible message only (the stored value is not verified)",
+   "the effect of the linked setup is confirmed by a visible message only (the stored value is not verified)",
+   "evidence is not integrity-verified (unsealed or unverified seal)",
+   "identity or attribution is qualified",
+   "a specification or source-derived expectation or cleanup is a proposal not yet reviewed by the owner"
+  ],
+  "login_success_cleanup": {
+   "source": "specification_supplied",
+   "uses_sibling_logout_as_cleanup": false,
+   "related_records": [
+    [
+     "LK-login-sibling-logout",
+     "same_run_only"
+    ]
+   ]
+  },
+  "source_deduction_cases": [
+   [
+    "Q2-555aa46a2e2acd00",
+    [
+     "inferred"
+    ],
+    "candidate",
+    "no_cleanup_required"
+   ],
+   [
+    "Q2-bb2f9434f67f755c",
+    [
+     "inferred"
+    ],
+    "candidate",
+    "no_cleanup_required"
+   ]
+  ]
+ }
+}

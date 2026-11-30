@@ -397,3 +397,13 @@ setup/PHASE14_PROPOSAL.md: roadmap mapping, reuse, files and interfaces, authori
 - Phase 14 implemented (IN_PROGRESS): QA planning layer `me.py qa`, rules Q1-Q6, `qa-rules.generic.json`, `reference/qa-planning.md`, tests J1-J10, `setup/PHASE14_SCOPE.md` (DEC-129, IMP-127).
 
 - Phase 14 follow-up (IN_PROGRESS): outcome semantics layers, bound cleanup (`--cleanup-note`), expectation provenance, status/approval/authorization separation, permission scope fields, separate counts and overlaps, editable-field privacy fix; tests J11-J14 (DEC-130, IMP-128).
+
+- Phase 14 review (documentation only): PHASE14_SCOPE section 6, capture-density statement corrected, defects and proposed dependency issue D1 recorded (DEC-131).
+
+- Phase 14 corrections (IN_PROGRESS): defects (a)-(e), links importer, three-application validation, further defects found and fixed; tests J15-J20 (DEC-132, IMP-129).
+
+- Phase 14 resolution round (IN_PROGRESS): Site Explorer comparison, state-changing operations, review authority, journeys, coverage ledger, findings, agent review, assertion contracts, sensitive-output registry (DEC-133, IMP-130).
+
+- Phase 14 expanded AuthLab inputs (IN_PROGRESS): eight workflow plans, dependency/cleanup-effect/execution-blocker support, label withholding fix, sensitive outputs restricted, final gap review (DEC-134, IMP-131).
+                                                                                                                                                                                                                                                                            
+- Phase 14 gap resolution (IN_PROGRESS): privacy at the source, recording links and seals, specification-only proposals, cleanup classes, read-only AuthLab inspection and a compact recording plan awaiting approval (DEC-135, IMP-132).

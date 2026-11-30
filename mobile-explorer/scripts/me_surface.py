@@ -16,6 +16,7 @@ Classification (four separate classes; the word 'confirmed' is not used for any 
   concern_hypothesis   a potential concern whose preconditions are not all evidenced; impact only conditional
   reproduced_behaviour independently reproduced behaviour, only from an existing, explicitly authorized reproduction record
 Metadata can still be sensitive: reports are not claimed safe to share; no credentials, bodies or stored values are read or copied."""
+import me_privacy as PV
 import datetime, hashlib, json, os, re
 import me_model as M
 import me_redact as R
@@ -713,8 +714,8 @@ def write(ctx, out_dir, label, time_stamp, rules_path, nrep, reproduction):
                                           "reproduced_behaviour": "behaviour reproduced in an existing, explicitly authorized reproduction record (none is created by this layer)"}, "counts": counts, "reproduction": {"supplied": bool(reproduction), "records_used": nrep, "statement": ("no reproduction evidence supplied: no result is reproduced behaviour" if not reproduction else f"{nrep} reproduction record(s) used; unusable records are listed as coverage gaps")}, "reproduction_records_used": nrep,
               "standing_statements": ["nothing in this output is classified as a vulnerability", ("no reproduction evidence supplied: no result is reproduced behaviour" if not reproduction else f"reproduction evidence supplied: {nrep} record(s) used"), "the word 'confirmed' is not used as a class: a declaration and a concern are different things", "absence of evidence is never read as safe, unused or not vulnerable",
                                       "no component was invoked, no link opened, no stored value read, no backup extracted and no protected evidence opened", "metadata can be sensitive: review before sharing; not claimed safe to share"]}
+    old = os.umask(0o077)                                                  # owner-only: directory 700, files 600
     os.makedirs(out_dir)
-    old = os.umask(0o077)
     try:
         files = {"surface.json": json.dumps(header, indent=1, sort_keys=True) + "\n"}
         for n, rows in (("surface-items.jsonl", items), ("concern-hypotheses.jsonl", conc), ("evidence.jsonl", evs)):
@@ -918,6 +919,16 @@ def check(surface_dir, root=None, evidence=True, model_dir=None):
                 ev_stats["resolved" if ok else "unresolved"] += 1
         if ev_stats["unresolved"]:
             problems.append(f"{ev_stats['unresolved']} evidence references are unresolved: the results that rely on them are not verified")
+    if root and model_dir:
+        try:
+            mh = M.read_json(os.path.join(model_dir, "model.json")); vals = set()
+            for inp in mh.get("inputs") or []:
+                if inp.get("kind") == "run":
+                    vals |= PV.typed_values_of_run_dir(os.path.join(os.path.abspath(root), inp["path"]))
+            for fn_, c_ in PV.scan_dir(surface_dir, vals).items():
+                problems.append(f"{fn_}: {c_} value(s) that a source run records as typed are present in this surface file")
+        except (OSError, ValueError):
+            pass
     return {"ok": not problems, "problems": problems[:100], "problem_count": len(problems), "counts": c, "evidence": ev_stats,
             "meaning_of_ok": "no consistency error was found: classes are separate, hypotheses carry conditional impact and statused preconditions, uncertainty names what would resolve it, no banned wording, unsealed evidence is visible. It does NOT mean the surface is complete, that any hypothesis is true, that identity is verified, or that anything is safe, unused or not vulnerable."}
 

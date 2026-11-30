@@ -1153,6 +1153,7 @@ class GraphExplorer(Explorer):
             rec["t_end"] = round(time.time(), 3)
             nobs, nsnap = self._look(capture=True)
             after["cid"] = nobs.get("capture")
+            self._link_captures(rec, state, after["cid"])
             typed = None
             if entry["type"] == "input":
                 typed = self._input_result(entry, nobs, nsnap, state)

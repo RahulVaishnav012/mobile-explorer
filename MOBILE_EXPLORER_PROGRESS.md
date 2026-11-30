@@ -14,7 +14,7 @@
 | Canonical project root | `/home/kali/Desktop/Mobile Exploration` (working directory of the initializing session; see Note 1) |
 | Canonical tracker path | `/home/kali/Desktop/Mobile Exploration/MOBILE_EXPLORER_PROGRESS.md` |
 | Current phase | Phase 14. Phases 0-13 are `COMPLETE` (Phase 13 closed 2026-11-27, DEC-128). Phase 14 (QA Test Planning) is `IN_PROGRESS` (DEC-129, follow-up DEC-130; awaiting owner approval to close). Phase 15 not started. |
-| Last updated | 2026-11-27 (DEC-130: Phase 14 follow-up, IN_PROGRESS) |
+| Last updated | 2026-11-27 (DEC-135: Phase 14 gap resolution round, IN_PROGRESS) |
 | Overall completion | Phases COMPLETE: 14 of 20 (Phases 0 to 13). No numeric percentage is reported (no defined, verified formula) |
 | Current blockers | None open |
 | Immediate next action | Owner review of Phase 14 (setup/PHASE14_SCOPE.md); no COMPLETE and no Phase 15 without approval. Backlog B1-B7 (`setup/PHASE12_SCOPE.md` section 8.2, `setup/PHASE13_SCOPE.md` section 8.2) is proposed, not implemented and not scheduled. |
@@ -1034,3 +1034,15 @@ Retained qualifications: (1) data-clear and file-restore validation fixture-only
 - EV-133 (2026-11-27): DEC-129: Phase 14 implemented within the approved scope and left IN_PROGRESS. Tests J1-J10 passed (Phase 12 and 13 regression passed); real plans: NIA 96 cases, fixtures 81, permissions 36, all `not_executed`, check ok, independent count comparison 0 differences. Gaps in setup/PHASE14_SCOPE.md section 4. Awaiting owner approval before COMPLETE; Phase 15 not started.
 
 - EV-134 (2026-11-27): DEC-130: Phase 14 follow-up, still IN_PROGRESS. Corrected outcome semantics (NOT FOLLOWING A0002/A0003 kept as two cases with visible label change and conflicting explorer note), bound cleanup (NIA: 3 observed), 5 proposed fixture-derived expectations ready for owner review (0 approved, 0 authorized), combined permission plan (125 = 89 + 36), independent verification 0 differences, tests J1-J14 pass. Awaiting owner approval; Phase 15 not started.
+
+- EV-135 (2026-11-30): DEC-131: Phase 14 proposal review (documentation only). Five cases presented; generic login failure explicit in the fixture contract/source, wrong-format e-mail and empty password are source deductions; same-run observed cleanup exists for login success and session expiry but is not imported; defects (a)-(e) and dependency issue D1 recorded; nothing approved, authorized or executed. Still IN_PROGRESS.
+
+- EV-136 (2026-11-30): DEC-132: Phase 14 defects (a)-(e) fixed, links importer added, validated on AuthLab, Now in Android and wdiodemoapp with independent verification (0 differences); five further defects found by the validation fixed; tests J1-J20 pass. Still IN_PROGRESS; awaiting owner review; Phase 15 not started.
+
+- EV-137 (2026-11-30): DEC-133: Phase 14 resolution round. Site Explorer compared read-only; Confirm booking now a state-changing operation; link tiers; review authority separated from approval and execution; ledger (0 unaccounted), journeys, contracts, findings and agent review added; tests J1-J27 pass; independent verification 0 differences on AuthLab, Now in Android and wdiodemoapp; gap table in PHASE14_SCOPE section 9 (one item awaits owner decision). Still IN_PROGRESS; Phase 15 not started.
+
+- EV-138 (2026-11-30): DEC-134: AuthLab expanded to all eight recorded workflow records; Start over and Forget test account analysed as broad, non-exact cleanups (registration and booking execution-blocked); ledger label leak fixed and superseded outputs marked and restricted; independent verification 0 differences; gap table with exact decisions in PHASE14_SCOPE section 12. Still IN_PROGRESS; Phase 15 not started.
+
+- EV-139 (2026-11-30): DEC-135: gap round: Phase 12 narrow privacy correction, recording fixes (capture ids, times, bracket check, seals), Q7 specification-only proposals, cleanup classes and control-effects table, read-only measurement of AuthLab (APK hash equals documented; no stored state), recording plan awaiting authorization; independent verification 0 differences; no generator requirement blocked. Still IN_PROGRESS; Phase 15 not started.
+
+- EV-139 (2026-11-30): DEC-135: privacy fixed at the source, recording fixes, 13 of 13 contract rows planned, cleanup classified, existing AuthLab install inspected read-only (no stored state, APK hash equals the documented build), compact recording plan awaiting owner approval; verification 0 differences. Still IN_PROGRESS; Phase 15 not started.

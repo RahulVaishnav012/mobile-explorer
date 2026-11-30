@@ -49,7 +49,8 @@
     "permission_dependent": 2,
     "error_or_empty_signal": 1,
     "linked_concern_hypothesis": 2,
-    "candidate_untested": 1
+    "candidate_untested": 1,
+    "state_changing": 2
   },
   "priority_thresholds": {
     "P1": 6,
@@ -80,5 +81,28 @@
   },
   "cleanup_record_name_patterns": [
     "(?i)(undo|revert|restore|cleanup|clean-up)"
-  ]
+  ],
+  "submit_control_patterns": [
+    "(?i)^(log ?in|sign ?in|submit|register|apply|save|send|continue|ok|done|search|go|next)$"
+  ],
+  "setup_reason_patterns": [
+    "(?i)\\b(scenario|set ?up|configure|prepare)\\b"
+  ],
+  "non_performed_outcome_patterns": [
+    "^skipped",
+    "^denied",
+    "^blocked",
+    "^unsupported",
+    "^not_performed"
+  ],
+  "state_change_label_patterns": [
+    "(?i)\\b(confirm|submit|order|buy|pay|purchase|delete|remove|send|checkout|follow|following|unfollow|bookmark|register|subscribe|apply|reset|save|add|logout|log out|sign out)\\b"
+  ],
+  "warning_thresholds": {
+    "excluded_share": 0.3,
+    "candidate_share": 0.5,
+    "unsealed_share": 0.5,
+    "workflow_without_case": 1
+  },
+  "sequence_min_length": 3
 }

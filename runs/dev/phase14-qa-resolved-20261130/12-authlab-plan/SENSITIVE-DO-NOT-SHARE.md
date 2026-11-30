@@ -1,0 +1,3 @@
+SENSITIVE: DO NOT SHARE WITHOUT REVIEW (marked 2026-11-30)
+This superseded Phase 14 output was built before the generator withheld the labels of controls whose label is an editable field's content. Its ledger.jsonl names offered controls by such labels: values held by editable fields (the pre-filled address of the local netlab fixture, 22 to 25 characters, and in the wdiodemoapp plan one synthetic typed marker from an unredacted old run). None is a credential, but they are field contents, so the output is treated as sensitive.
+Contents are preserved unchanged. Use runs/dev/phase14-qa-expanded-20261130/ instead. Access to this directory was restricted to the owner (mode 700, files 600).
