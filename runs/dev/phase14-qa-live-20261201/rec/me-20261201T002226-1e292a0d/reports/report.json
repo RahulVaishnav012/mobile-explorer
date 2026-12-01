@@ -1,0 +1,200 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-12-01T00:26:56-0500",
+ "run_id": "me-20261201T002226-1e292a0d",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "completed",
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Authorized recording plan complete: registered once and forgot the account created in this session",
+  "evidence": [
+   "S0004",
+   "C0009"
+  ]
+ },
+ "result_class": "partial_unresolved_or_blocked",
+ "completeness": "partial",
+ "application": {
+  "package": "me.fixture.authlab",
+  "launch_activity": "me.fixture.authlab.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk_level": "34",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-12-01T00:22:27-0500",
+  "finished_at": "2026-12-01T00:26:56-0500",
+  "duration_s": 269
+ },
+ "numbers": {
+  "states_discovered": 4,
+  "transitions_attempted": 7,
+  "transitions_completed": 6,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 0
+ },
+ "outcomes": {
+  "new_state": 3,
+  "input_unverified": 1,
+  "known_state": 2,
+  "no_change": 1
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [],
+  "open_frontier": 13,
+  "open_frontier_by_status": {
+   "pending": 13
+  },
+  "blocked": 0,
+  "containers_scanned": 0,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": true
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Email",
+    "Password",
+    "Login",
+    "Sign up",
+    "Forgot password",
+    "My bookings"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "<value of the field 'input-reg-email' not shown: an account value was typed>",
+    "<value of the field 'input-reg-password' not shown: an account value was typed>",
+    "Register",
+    "Back"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "<value of the field 'input-reg-email' not shown: an account value was typed>",
+    "<value of the field 'input-reg-password' not shown: an account value was typed>",
+    "Register",
+    "Back"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0006",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0004.png",
+   "state_file": "states/S0004.json",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": [
+    "Timeout 30 seconds",
+    "Timeout 120 seconds",
+    "Timeout 600 seconds",
+    "Start over",
+    "Forget test account",
+    "Back"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 8374,
+  "device-logcat.txt": 49017,
+  "events.jsonl": 4050
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "13 candidate action(s) were left open: pending.",
+  "Account values were typed by reference during this run (accounts: acct-fixture-1). The screens showed them where the app does not mask them, so the raw screenshots, hierarchy and state files of this run are sensitive: share a redacted `workflow export`, not this run.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 8,
+  "images_acknowledged": 7,
+  "summary": {
+   "termination": {
+    "reason": "agent_stop",
+    "detail": "Authorized recording plan complete: registered once and forgot the account created in this session",
+    "evidence": [
+     "S0004",
+     "C0009"
+    ]
+   },
+   "result_class": "partial_unresolved_or_blocked",
+   "exploration_complete": false,
+   "states": 4,
+   "decisions": 8,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 13,
+   "unresolved_coverage": 0,
+   "resumable": false,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "network": null,
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

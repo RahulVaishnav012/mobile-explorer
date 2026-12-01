@@ -1,0 +1,60 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "<plan case id>",
+   "case_sha256": "<revision hash from `me.py qa case-hash`>",
+   "mode": "verdict | observation_only",
+   "approved_by": "<the owner's name or role>",
+   "approved_at": "<date>",
+   "note": "EXAMPLE-ONLY: this approves nothing",
+   "step_parameters": {
+    "<step number of a recorded scroll>": {
+     "direction": "down",
+     "percent": 0.6,
+     "until": {
+      "text": "<explicit target text>",
+      "max_attempts": 6,
+      "stop_on": [
+       "target_found",
+       "boundary",
+       "no_motion",
+       "repeated_viewport"
+      ]
+     }
+    }
+   },
+   "extra_steps": [
+    {
+     "position": "before | after | cleanup",
+     "action": "scroll | swipe | long_press | permission_inspect | permission_set | permission_prompt | network_scenario",
+     "purpose": "<why this step exists>",
+     "params": {
+      "direction": "left",
+      "percent": 0.7
+     },
+     "control": {
+      "class": "<class>",
+      "label": "<label or resource_id>"
+     },
+     "observed_in": {
+      "path": "<capture json that shows the control>",
+      "sha256": "<its sha256>"
+     }
+    }
+   ],
+   "cleanup_approved_by": "<needed when an extra step has position cleanup>",
+   "runtime_preconditions": [
+    {
+     "id": "R1",
+     "type": "storage_file_has_no_keys",
+     "file": "<preferences file path>",
+     "verifies_declared": [
+      "D1"
+     ],
+     "text": "<what is verified at run time from a storage snapshot before the case>"
+    }
+   ]
+  }
+ ]
+}

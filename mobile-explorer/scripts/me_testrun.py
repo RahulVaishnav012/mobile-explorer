@@ -1,0 +1,972 @@
+"""Phase 15: the interpreter for declarative executable specifications (me.qa-exec/1), and the result, cleanup and repeatability records.
+
+The interpreter reuses the existing engine layer, recorder and screen-family mechanics (AgentMechanics as a library). It never chooses an action: every step comes from an approved, authorized spec.
+Before acting it verifies the starting conditions, observes, resolves exactly one control by its recorded identity and checks that the control agrees with the intended action. Anything uncertain is
+classified (blocked or inconclusive) and never improvised: no first-match fallback, no locator healing, no replay of a delivered or unknown-delivery action, no destructive fallback.
+Values of private data are resolved from the environment inside the engine call only and are never written to a result, log, report or error.
+"""
+import collections, json, os, time
+import me_testgen as G
+import me_privacy as PV
+from me_engine import EngineError
+
+AUTH_SCHEMA = "me.qa-run-authorization/1"
+OUTCOMES = ("pass", "fail", "blocked", "inconclusive")
+CAUSES = ("application", "infrastructure", "test_defect", "unclassified")
+RAW_DIRS = ("captures", "hierarchy", "screenshots", "views", "states", "transitions", "storage", "device", "logs", "errors")
+
+
+# ---- authorization ------------------------------------------------------------------------------------------------------------------
+def load_auth(path):
+    a = json.load(open(path))
+    if a.get("schema") != AUTH_SCHEMA:
+        raise ValueError(f"the authorization must have schema {AUTH_SCHEMA}")
+    return a
+
+
+def authorize(spec, auth, selected_serial, identity, environ, now=None):
+    """-> list of reasons the spec may NOT run under this authorization (empty: authorized). Nothing here reads a secret: only the presence of a named variable is checked.
+    An authorization grants PERMISSION; it never proves an application state."""
+    why = []
+    if not str(auth.get("authorized_by") or "").strip():
+        why.append("the authorization names no authorizer")
+    exp = auth.get("expires_at_epoch")
+    if exp is not None and (now if now is not None else time.time()) > float(exp):
+        why.append("the authorization has expired")
+    ent = [c for c in auth.get("cases") or [] if c.get("case_id") == spec["plan"]["case_id"]]
+    if not ent:
+        why.append("the authorization does not name this case")
+    elif not any(c.get("spec_sha256") == spec["spec_sha256"] for c in ent):
+        why.append("the authorization is bound to a different spec revision (stale): it does not cover this spec hash")
+    if (auth.get("package") or "") != spec["scope"]["package"]:
+        why.append("the authorization is for a different package")
+    if (auth.get("device") or {}).get("serial") != selected_serial:
+        why.append("the authorization is for a different device serial")
+    b = auth.get("build") or {}
+    if not (b.get("apk_sha256") or (b.get("version_name") and b.get("version_code") is not None)):
+        why.append("the authorization names no build (apk hash, or version name and code)")
+    eff = auth.get("permitted_effects") or {}
+    need = spec["authorization_needs"]
+    if need.get("persistent_change") and not eff.get("persistent_state_change"):
+        why.append("the case may change persistent state and the authorization does not permit persistent state changes")
+    if need.get("cleanup") and not eff.get("cleanup"):
+        why.append("the case has cleanup steps and the authorization does not permit cleanup")
+    if need.get("permission_operations") and not eff.get("permission_operations"):
+        why.append("the case changes permissions and the authorization does not permit permission operations")
+    if need.get("network_changes") and not eff.get("network_changes"):
+        why.append("the case changes connectivity and the authorization does not permit network changes")
+    g = need.get("gestures") or {}
+    if g.get("swipe") and not eff.get("swipe_gestures"):
+        why.append("the case swipes (a swipe may dismiss, delete or refresh) and the authorization does not permit swipe gestures")
+    if g.get("long_press") and not eff.get("long_press_gestures"):
+        why.append("the case long-presses and the authorization does not permit long-press gestures")
+    toks = set(auth.get("operation_tokens") or [])
+    for tk in need.get("operation_tokens") or []:
+        if tk not in toks:
+            why.append(f"the guarded operation token {tk!r} is not in the authorization's operation_tokens (a test-run authorization never replaces an operation's own token)")
+    for pat in need.get("operation_token_patterns") or []:
+        want = pat.replace("<serial>", str(selected_serial))
+        if want not in toks:
+            why.append(f"the guarded operation token {want!r} is not in the authorization's operation_tokens")
+    binds = auth.get("data_bindings") or {}
+    for ref in need.get("data_references") or []:
+        spec_ref = binds.get(ref)
+        if not (isinstance(spec_ref, str) and spec_ref.startswith("env:") and spec_ref[4:] in environ):
+            why.append(f"data reference {ref!r} has no usable environment binding (name only is checked; the value is never read here)")
+    if spec.get("execution_blockers") and spec["plan"]["case_id"] not in (auth.get("acknowledged_dependencies") or []):
+        why.append("the plan records execution blockers or dependencies that the authorization does not acknowledge")
+    return why
+
+
+def identity_problems(auth, identity):
+    why = []
+    if identity.get("serial") != (auth.get("device") or {}).get("serial"):
+        why.append(f"the selected device {identity.get('serial')!r} is not the authorized one")
+    if identity.get("package") != auth.get("package") or not identity.get("installed"):
+        why.append("the authorized package is not installed on the device")
+    b = auth.get("build") or {}
+    if b.get("apk_sha256") and identity.get("apk_sha256") != b["apk_sha256"]:
+        why.append("the installed build's apk hash differs from the authorized build")
+    elif not b.get("apk_sha256") and (b.get("version_name") != identity.get("version_name") or b.get("version_code") != identity.get("version_code")):
+        why.append("the installed version differs from the authorized build")
+    return why
+
+
+# ---- observation helpers ------------------------------------------------------------------------------------------------------------
+def visible_texts(snap):
+    out = set()
+    for e in snap["elements"]:
+        if "editable" in e["flags"]:
+            continue
+        t = (e["text"] or e["desc"] or "").strip()
+        if t:
+            out.add(t)
+    return out
+
+
+def observation_from_capture(doc):
+    """A comparable observation from a RECORDED capture file (used by offline evaluator controls). Editable text is never read."""
+    texts = {(e.get("text") or e.get("desc") or "").strip() for e in doc.get("elements") or [] if not e.get("editable")}
+    return {"texts": {t for t in texts if t}, "family": None}
+
+
+def evaluate(assertions, obs, delay_s, max_delay_s):
+    """-> list of assertion records. obs = {"texts": set, "family": str|None}. The observed value kept is limited to the expected texts' presence and the family identifier."""
+    out = []
+    for a in assertions:
+        r = {"id": a["id"], "kind": a["kind"], "source": a["source"], "authority": a["authority"], "scope": a["scope"], "expected": a["expected"], "limits": a["limits"], "after_capture_delay_s": delay_s}
+        if a["kind"] == "texts_present":
+            found = [t for t in a["expected"]["texts"] if t in obs["texts"]]
+            r["observed"] = {"expected_texts_found": found, "expected_texts_missing": [t for t in a["expected"]["texts"] if t not in found]}
+            r["result"] = "held" if len(found) == len(a["expected"]["texts"]) else "not_held"
+        elif a["kind"] == "texts_absent":
+            seen = [t for t in a["expected"]["texts"] if t in obs["texts"]]
+            r["observed"] = {"expected_absent_texts_seen": seen}
+            r["result"] = "held" if not seen else "not_held"
+        elif a["kind"] == "family_equals":
+            if obs.get("family") is None:
+                r["observed"] = {"family": None}; r["result"] = "not_evaluable"; r["why"] = "the observation carries no screen family"
+            else:
+                r["observed"] = {"family": obs["family"]}
+                r["result"] = "held" if obs["family"] == a["expected"]["family"] or (len(a["expected"]["family"]) in (8, 16) and obs["family"].startswith(a["expected"]["family"])) else "not_held"
+        else:
+            r["observed"] = None; r["result"] = "not_evaluable"; r["why"] = f"unsupported assertion kind {a['kind']!r}"
+        if delay_s is not None and delay_s > max_delay_s and r["result"] != "not_evaluable":
+            r["result"] = "not_evaluable"; r["why"] = f"the observation was taken {delay_s} s after the action (limit {max_delay_s} s): it is a later state, not the immediate result"
+        r["note"] = "the observation is the state at capture time, not necessarily the immediate result of the action; family equality is structural, not a value-by-value comparison"
+        out.append(r)
+    return out
+
+
+
+def summarize_storage(data):
+    """A comparable, value-free summary of one storage snapshot: preference key identities (file, keyed digest, type; the name only as the collector exposes it), entry identities, completeness."""
+    keys = [[f.get("path"), k.get("mac"), k.get("type"), k.get("name")] for f in data.get("preferences") or [] for k in f.get("keys") or []]
+    entries = [[e.get("path"), e.get("type"), e.get("class")] for e in data.get("entries") or []]
+    return {"completeness": (data.get("evidence_completeness") or {}).get("state"), "access": (data.get("access") or {}).get("internal_and_device_protected"), "keys": keys, "entries": entries,
+            "counts": {k: (data.get("counts") or {}).get(k) for k in ("entries", "databases", "preference_files", "preference_keys")}}
+
+
+def snapshot_probe(collector, label):
+    """-> a storage summary, or an explicit failure record. `collector(label)` returns the snapshot data (live: me_storage.op_snapshot through the session's scope). A failure is never read as an empty state."""
+    try:
+        data = collector(label)
+    except Exception as e:                                                  # link loss, no access, collector refusal
+        return {"error": f"{e.__class__.__name__}: {str(e)[:120]}", "completeness": "unavailable", "keys": [], "entries": [], "counts": {}}
+    if not isinstance(data, dict) or "preferences" not in data:
+        return {"error": "the collector returned no snapshot", "completeness": "unavailable", "keys": [], "entries": [], "counts": {}}
+    return summarize_storage(data)
+
+
+def _key_matches(k, spec):
+    return k[0] == spec["file"] and ((spec.get("name") is not None and k[3] == spec["name"]) or (spec.get("mac") is not None and k[1] == spec["mac"])) and (not spec.get("type") or k[2] == spec["type"])
+
+
+def verify_storage(base, mid, post, vf):
+    """Verify the APPROVED cleanup postcondition from three storage summaries (before the case, after the case, after the cleanup). Account, file and system levels stay apart; counts only corroborate."""
+    out = {"account": {"state": "not_measured"}, "file": {"state": "not_measured"}, "system": {"state": "not_measured", "why": "no system-level measurement is supported by this runner"}, "predicates": [], "residual": None, "corroboration": None, "unavailable": []}
+    for name, s in (("before_the_case", base), ("after_the_case", mid), ("after_cleanup", post)):
+        if s is None or s.get("error") or s.get("completeness") != "complete":
+            out["unavailable"].append({"snapshot": name, "why": (s or {}).get("error") or (f"evidence {(s or {}).get('completeness')}" if s else "not taken")})
+    if base is None or post is None or any(u["snapshot"] in ("before_the_case", "after_cleanup") for u in out["unavailable"]):
+        out["account"]["why"] = out["file"]["why"] = "a required snapshot is missing, failed or incomplete: nothing is concluded"
+        return out
+    ident = lambda k: (k[0], k[1], k[2])
+    B, P = {ident(k) for k in base["keys"]}, {ident(k) for k in post["keys"]}
+    M = {ident(k) for k in mid["keys"]} if mid is not None and not any(u["snapshot"] == "after_the_case" for u in out["unavailable"]) else None
+    for kk in vf.get("keys_absent_after") or []:
+        named = [k for k in post["keys"] if k[0] == kk["file"]]
+        masked = kk.get("name") is not None and any(str(k[3] or "").startswith("{name:") for k in named)
+        present = any(_key_matches(k, kk) for k in post["keys"])
+        res = "not_held" if present else ("not_measured_names_masked" if masked and kk.get("mac") is None else "held")
+        out["predicates"].append({"predicate": "key_absent_after_cleanup", "file": kk["file"], "key": kk.get("name") or kk.get("mac"), "result": res})
+    if vf.get("created_state_removed"):
+        if M is None:
+            out["predicates"].append({"predicate": "keys_created_by_the_case_are_gone", "result": "not_measured", "why": "the state after the case was not measured"})
+        else:
+            created = M - B; remaining = created & P
+            out["predicates"].append({"predicate": "keys_created_by_the_case_are_gone", "created_identities": len(created), "remaining_identities": len(remaining),
+                                      "result": "not_applicable_no_keys_created_observed" if not created else ("held" if not remaining else "not_held")})
+    if vf.get("baseline_state_preserved"):
+        lost = B - P
+        out["predicates"].append({"predicate": "baseline_keys_preserved_with_their_types", "lost_identities": len(lost), "result": "held" if not lost else "not_held"})
+    rs = [p["result"] for p in out["predicates"]]
+    out["account"]["state"] = ("not_measured" if not rs else "predicates_not_held" if "not_held" in rs else "partially_measured" if any(r != "held" for r in rs) else "predicates_held")
+    if not rs:
+        out["account"]["why"] = "no account or state predicate was approved: counts alone are not accepted"
+    Eb, Ep = {tuple(e) for e in base["entries"]}, {tuple(e) for e in post["entries"]}
+    added, removed = sorted(Ep - Eb), sorted(Eb - Ep)
+    out["residual"] = {"entries_added": [list(e) for e in added[:25]], "entries_removed": [list(e) for e in removed[:25]], "added_count": len(added), "removed_count": len(removed)}
+    declared = {tuple(x) if isinstance(x, list) else x for x in vf.get("declared_residue") or []}
+    out["residual"]["declared_residue_matches"] = (all(e[0] in declared or tuple(e) in declared for e in added + removed) if (added or removed) and declared else None)
+    out["file"]["state"] = "no_residual_differences_measured" if not (added or removed) else "residual_differences_measured"
+    out["corroboration"] = {"counts_equal": {k: (base["counts"].get(k) == post["counts"].get(k)) for k in ("entries", "preference_files", "preference_keys", "databases")},
+                            "meaning": "counts only corroborate; they cannot establish that account or file state is equivalent"}
+    return out
+
+
+def chain_report(specs):
+    """Adjacent specs in RUN ORDER: the expected final family of one (family_equals assertion) against the next one's required start family. verified | contradicted | unknown."""
+    out = []
+    for a, b in zip(specs, specs[1:]):
+        end = next((x["expected"]["family"] for x in a["assertions"] if x["kind"] == "family_equals"), None)
+        start = next((p["family"] for p in b["preconditions"] if p["type"] == "screen_family"), None)
+        st = "unknown" if not (end and start) else ("verified" if (end.startswith(start) or start.startswith(end)) else "contradicted")
+        out.append({"from": a["id"], "to": b["id"], "end_family_expected": end, "start_family_required": start, "status": st})
+    return out
+
+
+def order_specs(specs, auth):
+    """Run order = the order of the authorization's cases list (explicit). Specs the authorization does not list are not run."""
+    pos = {}
+    for i, c in enumerate(auth.get("cases") or []):
+        pos.setdefault((c.get("case_id"), c.get("spec_sha256")), i)
+    listed = [s for s in specs if (s["plan"]["case_id"], s["spec_sha256"]) in pos]
+    return sorted(listed, key=lambda s: pos[(s["plan"]["case_id"], s["spec_sha256"])])
+
+
+# ---- the runner -----------------------------------------------------------------------------------------------------------------------
+GESTURES = ("scroll", "swipe", "long_press")
+GUARDED = ("permission_inspect", "permission_set", "permission_prompt", "network_scenario")
+
+
+class _AfterObservationFailed(Exception):
+    def __init__(self, rec, err):
+        super().__init__(str(err)); self.rec, self.err = rec, err
+
+
+def file_ack_provider(run, timeout_s=300, poll_s=2.0, sleep=time.sleep, clock=time.time):
+    """Acknowledgement of a permission-prompt image: the runner writes exec/pending-ack-N.json (where the image is) and waits for exec/ack-N.json {"seen": CODE} written by whoever READ the image. No file in time = no answer."""
+    n = [0]
+
+    def provide(info):
+        n[0] += 1
+        run.write_json(f"exec/pending-ack-{n[0]}.json", {"inspection": info, "needs": "open the view image of this inspection and write exec/ack-%d.json as {\"seen\": \"<code in the banner>\"}" % n[0]})
+        t0 = clock()
+        while clock() - t0 < timeout_s:
+            p = run.p(f"exec/ack-{n[0]}.json")
+            if os.path.exists(p):
+                try:
+                    return str(json.load(open(p)).get("seen") or "").strip() or None
+                except (OSError, ValueError):
+                    return None
+            sleep(poll_s)
+        return None
+    return provide
+
+
+class ExecRunner:
+    def __init__(self, engine, run, package, specs, auth, identity, environ, rules=None, settle_s=1.0, storage_probe=None, clock=time.time, sleep=time.sleep, guarded_exec=None, ack_provider=None):
+        import me_agent, me_capture
+        self.engine, self.run, self.package, self.specs, self.auth, self.identity, self.environ = engine, run, package, specs, auth, identity, environ
+        self.rules = rules or G.DEFAULT_RULES
+        self.storage_probe, self.clock, self.guarded_exec, self.ack_provider = storage_probe, clock, guarded_exec, ack_provider
+        self.recorder = me_capture.Recorder(run, engine, package, "simulated" if getattr(engine, "name", "") == "simulated" or engine.__class__.__name__ == "GraphSimEngine" else "device")
+        self.m = me_agent.AgentMechanics(engine, run, package, None, False, None, settle_s, log=lambda *_: None, recorder=self.recorder, scroll=False, sleep=sleep)
+        self.results, self.n_actions, self.uncertain, self.used_secrets, self.interrupted = [], 0, None, set(), False
+        self.sensitive_inputs, self.chain = False, []
+        for d in ("actions", "exec"):
+            os.makedirs(run.p(d), exist_ok=True)
+
+    def _safe(self, text):
+        """Withhold every resolved private value from any text that may reach a result, note or message."""
+        text = str(text)
+        for v in self.used_secrets:
+            if v:
+                text = text.replace(v, "<withheld>")
+        return text
+
+    # -- binding --
+    def _bind(self, step, rows):
+        c, act = step["control"], step["action"]
+        if act == "back":
+            return None, {"status": "bound", "basis": "system_back"}
+        basis = step["binding"]["basis"]
+        lab = lambda r: (r.get("text") or r.get("desc") or "").strip()
+        if basis == "recorded_key":
+            same = [r for r in rows if r["key"] == c["element_key"]]
+            if len(same) > 1:
+                return None, {"status": "ambiguous", "basis": basis, "reason": f"{len(same)} controls carry the recorded key", "cause_hint": "unclassified"}
+            if not same:
+                alt = [r for r in rows if c.get("label") and lab(r) == c["label"] and (not c.get("class") or r["class"] == c["class"])]
+                return None, {"status": "not_found", "basis": basis, "reason": "no control carries the recorded key", "same_label_candidates": len(alt),
+                              "note": "a control with the same label is NOT accepted in place of the recorded one (a different control, for example a tab, may share a label)", "cause_hint": "unclassified"}
+            row = same[0]
+        else:
+            if act == "input":
+                cand = [r for r in rows if r["editable"] and c.get("field") in (r.get("desc"), (r.get("resource_id") or "").split("/")[-1]) and (not c.get("class") or r["class"] == c["class"])]
+            else:
+                cand = [r for r in rows if not r["editable"] and lab(r) == c.get("label") and (not c.get("class") or r["class"] == c["class"])]
+            if len(cand) != 1:
+                return None, {"status": "ambiguous" if cand else "not_found", "basis": basis, "reason": f"{len(cand)} controls match the observed identity", "cause_hint": "unclassified"}
+            row = cand[0]
+        want_edit = act == "input"
+        checks = {"class": (not c.get("class")) or row["class"] == c["class"], "action_kind": row["editable"] == want_edit, "enabled": bool(row.get("enabled", True))}
+        if act != "input" and c.get("label"):
+            checks["label"] = lab(row) == c["label"]
+        if act == "input" and c.get("field"):
+            checks["field"] = c["field"] in (row.get("desc"), (row.get("resource_id") or "").split("/")[-1])
+        if not all(checks.values()):
+            return None, {"status": "disagrees", "basis": basis, "checks": checks, "reason": "the control found does not agree with the intended action", "cause_hint": "test_defect"}
+        if step.get("fields_before") and basis == "observed_identity":
+            have = {r.get("desc") for r in rows if r["editable"]} | {(r.get("resource_id") or "").split("/")[-1] for r in rows if r["editable"]}
+            missing = [f for f in step["fields_before"] if f not in have]
+            if missing:
+                return None, {"status": "disagrees", "basis": basis, "reason": "the submit control is not on the screen that holds the declared fields", "missing_fields": missing, "cause_hint": "unclassified"}
+        return row, {"status": "bound", "basis": basis, "checks": checks, "candidates_considered": len(rows)}
+
+    def _bind_surface(self, step, rows, snap):
+        """A gesture surface: a container (scroll) or an element or container (swipe, long-press) with exactly one match; its CURRENT bounds must be positive. Geometry never comes from fixed device coordinates."""
+        c, act = step["control"], step["action"]
+        crefs = self.m._cref(snap)
+        conts = [dict(x, cref=crefs[i], key=crefs[i]) for i, x in enumerate(snap["containers"])]
+        tail = lambda r: (r or "").split("/")[-1]
+        lab = lambda r: (r.get("text") or r.get("desc") or "").strip()
+        ok = lambda x: ((not c.get("class") or x["class"] == c["class"]) and (not c.get("label") or lab(x) == c["label"]) and (not c.get("resource_id") or tail(x.get("resource_id")) == tail(c["resource_id"]))
+                        and (not c.get("element_key") or x.get("key") == c["element_key"]))
+        pool = conts if act == "scroll" else ([r for r in rows if not r["editable"]] + ([] if act == "long_press" else conts))
+        cand = [x for x in pool if ok(x)]
+        if len(cand) != 1:
+            alt = [x for x in pool if c.get("label") and lab(x) == c["label"]]
+            return None, {"status": "ambiguous" if cand else "not_found", "basis": step["binding"]["basis"], "reason": f"{len(cand)} surfaces match the intended identity", "same_label_candidates": len(alt),
+                          "note": "a surface with the same label but another recorded key is NOT accepted in place of the recorded one", "cause_hint": "unclassified"}
+        t = cand[0]; l, tp, r, b = t["bounds"]
+        if r <= l or b <= tp:
+            return None, {"status": "disagrees", "basis": step["binding"]["basis"], "reason": "the surface's current bounds are empty", "cause_hint": "unclassified"}
+        return t, {"status": "bound", "basis": step["binding"]["basis"], "current_bounds": [l, tp, r, b], "candidates_considered": len(pool)}
+
+    def _look(self, note):
+        return self.m._look(capture=True, note=note)
+
+    def _gesture(self, step, target, value):
+        m = self.m
+        self.n_actions += 1
+        aid = f"A{self.n_actions:04d}"
+        act, prm = step["action"], step.get("params") or {}
+        rec = {"id": aid, "type": "tap" if act == "tap" else act, "element": {"key": (target or {}).get("key"), "class": (target or {}).get("class"), "label": None if act == "input" else step["control"].get("label")},
+               "from": None, "to": None, "spec_step": step["n"]}
+        if act in GESTURES:
+            rec["params"] = {k: v for k, v in prm.items() if k != "until"}
+            rec["geometry"] = {"bounds": (target or {}).get("bounds")}
+        m._fresh_pre = {"t_epoch": round(self.clock(), 3), "fingerprints": {k: self._last_snap["fingerprints"].get(k) for k in ("l1", "l2", "l3")}, "fingerprint_scheme": self._last_snap["fingerprints"].get("scheme"), "family_equals_digest": True}
+        rec["t_start"] = round(self.clock(), 3)
+        ret = None
+        try:
+            if act == "tap":
+                self.engine.tap(target)
+            elif act == "back":
+                self.engine.back()
+            elif act == "input":
+                self.engine.input_text(target, value)
+            elif act == "long_press":
+                ret = self.engine.long_press(target, prm["duration_ms"])
+            elif act == "swipe":
+                ret = self.engine.swipe(target, prm["direction"], prm["percent"])
+            elif act == "scroll":
+                ret = self.engine.scroll(target, prm["direction"], prm["percent"])
+            rec["t_end"] = round(self.clock(), 3)
+            return rec, None, ret
+        except EngineError as e:
+            rec["t_end"] = round(self.clock(), 3)
+            return rec, e, ret
+
+    def _gesture_and_observe(self, step, target, value, obs):
+        """One delivered gesture with its before capture (the screen just observed) and an after capture; raises _AfterObservationFailed when delivery happened but the screen cannot be observed."""
+        rec, err, ret = self._gesture(step, target, value)
+        if err is not None:
+            rec["delivery"] = "unknown_delivery"; self.run.append_jsonl("actions/actions.jsonl", rec)
+            return rec, err, ret, None, None
+        try:
+            nobs, nsnap = self._look(f"after step {step['n']}")
+        except EngineError as e:
+            rec["delivery"] = "delivered"; self.run.append_jsonl("actions/actions.jsonl", rec)
+            raise _AfterObservationFailed(rec, e)
+        self._last_snap = nsnap; self._state_known = True
+        self.m._link_captures(rec, {"captures": [obs.get("capture")]}, nobs.get("capture"))
+        rec["delivery"] = "delivered"; self.run.append_jsonl("actions/actions.jsonl", rec)
+        return rec, None, ret, nobs, nsnap
+
+    def _acked(self, spec):
+        """Declared preconditions that the authorization ATTESTS were verified by other means: an owner attestation with its evidence text. It grants nothing and proves nothing about the application state."""
+        out = {}
+        for x in self.auth.get("attested_preconditions") or []:
+            if x.get("case_id") == spec["plan"]["case_id"] and str(x.get("evidence") or "").strip():
+                for i in x.get("precondition_ids") or []:
+                    out[i] = {"evidence": str(x["evidence"])[:200], "attested_by": str(x.get("attested_by") or self.auth.get("authorized_by") or "")[:80]}
+        return out
+
+    def _result(self, spec):
+        att = self._acked(spec); classes = {}
+        for p in spec["preconditions"]:
+            if p["machine"]:
+                continue
+            classes[p["id"]] = "owner_attested" if p["id"] in att else ("inferred" if p.get("source") == "inferred" else "unknown")
+        return {"spec_id": spec["id"], "case_id": spec["plan"]["case_id"], "case_sha256": spec["plan"]["case_sha256"], "spec_sha256": spec["spec_sha256"], "mode": spec["mode"], "negative_control": spec.get("negative_control"),
+                "outcome": None, "cause": None, "cause_evidence": [], "block_reason": None,
+                "preconditions": {"verified": [], "failed": [], "classes": classes, "declared_unverified": sorted(classes), "owner_attested": [{"id": i, **att[i]} for i in sorted(att) if i in classes],
+                                  "meaning": "runtime_verified = checked by this run; owner_attested = the authorization states it (permission, not proof); inferred = a deduction; unknown = declared and unverified"},
+                "steps": [{"n": s["n"], "action": s["action"], "phase": s.get("phase", "plan"), "status": "not_attempted", "delivery": "not_attempted"} for s in spec["steps"]], "steps_attempted": 0, "steps_completed": 0, "last_completed_step": None,
+                "assertions": [], "persistent_changes_may_remain": "no_action_delivered", "cleanup": None, "final_state": {"verified": False, "family": None, "capture": None, "note": "no observation after the last step"}, "retry": None,
+                "repeatability": "not_assessed: a single run says nothing about flakiness", "observation_only": spec["mode"] == "observation_only", "qualifications": list(spec["qualifications"]), "notes": [], "after_uncertain_state": self.uncertain}
+
+    def _finish(self, res, outcome, cause=None, reason=None, evidence=None):
+        res["outcome"], res["cause"], res["block_reason"] = outcome, cause, reason
+        if evidence:
+            res["cause_evidence"] = evidence
+        return res
+
+    def _persist_flag(self, spec, res):
+        delivered = [s for s in res["steps"] if s["delivery"] in ("delivered", "unknown_delivery")]
+        if not delivered:
+            return "no_action_delivered"
+        eff = {st["n"]: st["effects"]["persistent_change"] for st in spec["steps"]}
+        if any(s["delivery"] == "unknown_delivery" for s in delivered):
+            return "unknown_delivery"
+        return "possible" if any(eff.get(s["n"]) == "possible" for s in delivered) else "unknown_no_signal"
+
+    def _viewport(self, snap):
+        f = snap["fingerprints"]
+        return (f.get("viewport"), f.get("order"), tuple(sorted(visible_texts(snap))))
+
+    # -- guarded operations (existing, separately guarded mechanisms; this runner never loosens their rules) --
+    def _guard(self, step):
+        import me_lifecycle as L
+        act, prm, pkg = step["action"], step.get("params") or {}, self.package
+        ser = self.identity.get("serial")
+        if act == "permission_set":
+            op, exact = "permission-set", G.expected_token("permission_set", pkg, prm)
+        elif act == "network_scenario":
+            op, exact = "device-behavior", G.expected_token("network_scenario", pkg, prm)
+        elif act == "permission_prompt":
+            op, exact = "permission-prompt", G.expected_token("permission_prompt", pkg, prm, ser)
+        else:
+            return None
+        given = exact if exact in set(self.auth.get("operation_tokens") or []) else None
+        L.check_authorization(op, pkg, given, exact)               # the operation's own guard: exact token or refusal
+        L.check_package_allowed(pkg)                                # protected packages stay protected
+        return op
+
+    def _permission_state(self, name):
+        rec = self.guarded_exec("permissions", {"platform": None})
+        row = next((r for r in ((rec.get("data") or {}).get("permissions") or []) if r.get("name") == name), None)
+        return (row or {}).get("state") if rec["outcome"] == "ok" else None
+
+    def _guarded_step(self, step):
+        """-> (status, info). status: refused (guard refused before any change), failed (operation reported failure), ok. Never raises for an operation outcome."""
+        act, prm = step["action"], step.get("params") or {}
+        info = {"operation": None, "requested": {k: v for k, v in prm.items()}}
+        if self.guarded_exec is None:
+            return "unavailable", dict(info, reason="guarded operations are not available in this run")
+        try:
+            op = self._guard(step)
+        except Exception as e:
+            return "refused", dict(info, reason=self._safe(e)[:200], code=getattr(e, "code", None))
+        try:
+            if act == "permission_inspect":
+                rec = self.guarded_exec("permissions", {"platform": None}); info["operation"] = "permissions"
+                if prm.get("permission"):
+                    row = next((r for r in ((rec.get("data") or {}).get("permissions") or []) if r.get("name") == prm["permission"]), None)
+                    info["permission_state"] = (row or {}).get("state", "not_reported")
+            elif act == "permission_set":
+                info["operation"] = op
+                before = self._permission_state(prm["permission"])
+                rec = self.guarded_exec(op, {"permission": prm["permission"], "action": prm["action"], "platform": None})
+                after = self._permission_state(prm["permission"]) if rec["outcome"] == "ok" else None
+                want = "granted" if prm["action"] == "grant" else "denied"
+                info.update({"permission_state_before": before, "permission_state_after": after, "matches_requested": (after == want) if after is not None else None,
+                             "meaning": "a changed permission state is not proof that the app's feature works; flags set by the change cannot be cleared by this tool"})
+            elif act == "permission_prompt":
+                info["operation"] = op
+                ins = self.guarded_exec("permission-prompt-inspect", {})
+                if ins["outcome"] != "ok":
+                    return "failed", dict(info, reason="the prompt could not be inspected", inspect_outcome=ins["outcome"], error=ins.get("error"))
+                code = self.ack_provider(ins.get("summary")) if self.ack_provider else None
+                if not code:
+                    return "refused", dict(info, reason="acknowledgement_not_received: the inspection image was not confirmed, so no answer was given", code="acknowledgement_not_received")
+                before = self._permission_state(prm["permission"])
+                rec = self.guarded_exec(op, {"permission": prm["permission"], "choice": prm["choice"], "seen": code, "inspection": (ins.get("summary") or {}).get("inspection")})
+                after = self._permission_state(prm["permission"]) if rec["outcome"] == "ok" else None
+                info.update({"permission_state_before": before, "permission_state_after": after, "choice": prm["choice"],
+                             "meaning": "the state after the answer is recorded; it is not proof that the app's feature works"})
+            else:                                                    # network_scenario
+                info["operation"] = op
+                rec = self.guarded_exec(op, {"scenario": prm["scenario"]})
+                rs = (rec.get("data") or {}).get("restoration") or (rec.get("summary") or {}).get("restoration") or {}
+                info.update({"restoration_complete": bool(rs.get("complete")), "restoration": {k: rs.get(k) for k in ("original", "now", "complete", "error")},
+                             "meaning": "connectivity settings are not proof of effective internet reachability; Wi-Fi only, mobile data and airplane mode are never changed"})
+                steps = (rec.get("data") or {}).get("steps") or []
+                off = next((s for s in steps if s.get("step") == "offline"), None)
+                info["offline_snapshot_texts"] = sorted((off or {}).get("snapshot", {}).get("visible_texts") or []) if off else None
+        except Exception as e:
+            return "failed", dict(info, reason=self._safe(f"{e.__class__.__name__}: {e}")[:200])
+        info.update({"outcome": rec["outcome"], "checks_failed": rec.get("checks_failed") or [], "error": rec.get("error"), "artifact": rec.get("artifact")})
+        if rec["outcome"] == "refused":
+            return "refused", dict(info, reason=(rec.get("error") or {}).get("message", "the operation refused before any change"), code=(rec.get("error") or {}).get("code"))
+        if rec["outcome"] not in ("ok",):
+            return "failed", info
+        return "ok", info
+
+    # -- scroll, optionally until a target --
+    def _scroll_step(self, step, container, obs, snap, i, res):
+        prm = step["params"]; u = prm.get("until"); maxa = u["max_attempts"] if u else 1
+        stop_on = set((u or {}).get("stop_on") or [])
+        st = res["steps"][i]; st["scroll"] = {"attempts": [], "outcome": None, "target": (u or {}).get("text"), "bounded_to": maxa}
+        if u and u["text"] in visible_texts(snap):
+            st["scroll"]["outcome"] = "target_already_visible"; return "found", obs, snap, None
+        seen, last = {self._viewport(snap)}, self._viewport(snap)
+        for a in range(maxa):
+            self._state_known = False
+            try:
+                rec, err, ret, nobs, nsnap = self._gesture_and_observe(step, container, None, obs)
+            except _AfterObservationFailed as e:
+                st["scroll"]["outcome"] = "unknown"; return "after_failed", obs, snap, e
+            res["steps_attempted"] += 1 if a == 0 else 0
+            if err is not None:
+                st["scroll"]["attempts"].append({"n": a + 1, "delivery": "unknown_delivery"}); st["scroll"]["outcome"] = "unknown"; return "unknown_delivery", obs, snap, err
+            dig = self._viewport(nsnap); moved = dig != last; repeated = dig in seen
+            more = (ret or {}).get("can_scroll_more")
+            cc = rec.get("capture_check") or {}
+            st["scroll"]["attempts"].append({"n": a + 1, "delivery": "delivered", "before_capture": obs.get("capture"), "after_capture": nobs.get("capture"), "viewport_changed": moved, "viewport_repeated": repeated, "can_scroll_more": more,
+                                              "boundary_reported": more is False, "brackets": cc.get("brackets"), "params": {k: v for k, v in prm.items() if k != "until"}})
+            seen.add(dig); last = dig; obs, snap = nobs, nsnap
+            if not u:
+                st["scroll"]["outcome"] = "single_gesture_performed"; return "done", obs, snap, None
+            if u["text"] in visible_texts(snap):
+                st["scroll"]["outcome"] = "target_found"; return "found", obs, snap, None
+            if more is False and ("boundary" in stop_on or "target_found" in stop_on):
+                st["scroll"]["outcome"] = "not_found_at_boundary"; return "not_found", obs, snap, None
+            if not moved and "no_motion" in stop_on:
+                st["scroll"]["outcome"] = "stalled_no_motion" if more is not False else "not_found_at_boundary"
+                return ("stalled" if more is not False else "not_found"), obs, snap, None
+            if moved and repeated and "repeated_viewport" in stop_on:
+                st["scroll"]["outcome"] = "stalled_repeated_viewport"; return "stalled", obs, snap, None
+        st["scroll"]["outcome"] = "attempts_exhausted_outcome_unknown"
+        return "unknown", obs, snap, None
+
+    def _dependent_check(self, spec, res):
+        """After an uncertain earlier state: this case runs only if its own required starting conditions are RUNTIME-verified (a screen or stored-state condition checked by this run) and no declared precondition is left unverified."""
+        if not self.uncertain:
+            return None
+        starts = [p for p in spec["preconditions"] if p["type"] in ("screen_family", "screen_texts", "storage_keys_absent", "storage_file_has_no_keys")]
+        unresolved = res["preconditions"]["declared_unverified"]
+        if self.auth.get("strict_dependents"):
+            return "strict_dependents policy: an earlier case left the application state uncertain"
+        if not starts:
+            return "this case states no machine-verifiable starting condition, so its independence from the uncertain state is not established"
+        if unresolved:
+            return f"declared preconditions {unresolved} are not runtime-verified and may depend on the uncertain state"
+        return None
+
+    def _attempt(self, spec, res):
+        m, steps = self.m, spec["steps"]
+        self._state_known = False
+        main = [s for s in steps]
+        try:
+            obs, snap = self._look("precondition observation")
+        except EngineError as e:
+            return self._finish(res, "blocked", "infrastructure", "observation_failed_before_any_action", [self._safe(e)[:160]])
+        self._last_snap = snap; self._state_known = True
+        fam = m._family(snap)[0]; texts = visible_texts(snap)
+        res["final_state"] = {"verified": True, "family": fam, "capture": obs.get("capture"), "note": "the starting observation"}
+        base = getattr(self, "_baseline", None)
+        for p in spec["preconditions"]:
+            if p["type"] in ("package_installed", "build_identity"):
+                res["preconditions"]["verified"].append(p["id"]); continue
+            if not p["machine"]:
+                continue
+            if p["type"] == "screen_family":
+                ok = fam.startswith(p["family"]) or p["family"].startswith(fam[:8])
+            elif p["type"] == "screen_texts":
+                ok = all(t in texts for t in p["texts"])
+            elif p["type"] in ("storage_keys_absent", "storage_file_has_no_keys"):
+                if base is None or base.get("error") or base.get("completeness") != "complete":
+                    res["preconditions"]["failed"].append(p["id"]); res["notes"].append(f"runtime precondition {p['id']} could not be verified (storage not measured)")
+                    return self._finish(res, "blocked", "infrastructure" if (base or {}).get("error") else "unclassified", "start_state_not_verifiable", [f"runtime precondition {p['id']} needs a complete storage snapshot before the case: {(base or {}).get('error') or 'not available'}"])
+                ok = (not any(_key_matches(k, kk) for k in base["keys"] for kk in p["keys"])) if p["type"] == "storage_keys_absent" else not any(k[0] == p["file"] for k in base["keys"])
+            else:
+                continue
+            (res["preconditions"]["verified"] if ok else res["preconditions"]["failed"]).append(p["id"])
+            if ok and p.get("verifies_declared"):
+                for d in p["verifies_declared"]:
+                    if d in res["preconditions"]["classes"]:
+                        res["preconditions"]["classes"][d] = "runtime_verified"
+                        if d in res["preconditions"]["declared_unverified"]:
+                            res["preconditions"]["declared_unverified"].remove(d)
+        if res["preconditions"]["failed"]:
+            return self._finish(res, "blocked", "unclassified", "start_state_not_reached", [f"precondition {x} not met" for x in res["preconditions"]["failed"]])
+        dep = self._dependent_check(spec, res)
+        if dep:
+            return self._finish(res, "blocked", None, "dependent_prerequisites_not_verified", [dep, f"earlier state uncertainty: {self.uncertain}"])
+        last_rec, last_obs, nxt_fresh = None, (obs, snap), True
+        for i, step in enumerate(main):
+            act = step["action"]
+            st = res["steps"][i]
+            if act in GUARDED:
+                self._state_known = False
+                status, info = self._guarded_step(step)
+                res["steps_attempted"] += 1
+                st["delegated"] = info
+                if status in ("refused", "unavailable"):
+                    st["status"] = "blocked"
+                    return self._finish(res, "blocked", None, f"guarded_operation_{status}", [info.get("reason", "")])
+                st.update({"status": "completed" if status == "ok" else "failed", "delivery": "delivered" if info.get("operation") not in (None, "permissions") else "not_attempted"})
+                if info.get("operation") not in (None, "permissions"):
+                    st["delivery"] = "delivered" if status == "ok" else "unknown_delivery"
+                res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                if act == "network_scenario" and not info.get("restoration_complete"):
+                    self.uncertain = f"{spec['id']}: connectivity restoration not verified"
+                    res["notes"].append("connectivity restoration was not verified: dependent cases are blocked until the state is verified")
+                if status == "failed":
+                    return self._finish(res, "inconclusive", "unclassified", "guarded_operation_failed", [str(info.get("reason") or info.get("checks_failed") or info.get("outcome"))[:200]])
+                res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
+                try:
+                    nobs, nsnap = self._look(f"after step {step['n']}"); self._last_snap = nsnap; self._state_known = True; last_obs = (nobs, nsnap); obs, snap = nobs, nsnap
+                except EngineError as e:
+                    return self._finish(res, "inconclusive", "infrastructure", "observation_failed_after_delivery", ["the guarded operation completed; the screen could not be observed", self._safe(e)[:160]])
+                if act == "network_scenario":
+                    res["network"] = {"offline_snapshot_texts": info.get("offline_snapshot_texts"), "restoration_complete": info.get("restoration_complete")}
+                continue
+            if act in GESTURES and not self.engine.supports(act):
+                st["status"] = "blocked"
+                return self._finish(res, "blocked", None, f"capability_unavailable:{act}", [f"the {getattr(self.engine, 'name', 'engine')} engine does not implement {act}: no fallback gesture is substituted"])
+            if i > 0 and not nxt_fresh:
+                pass
+            if i > 0:
+                try:
+                    obs, snap = self._look(f"before step {step['n']}")
+                except EngineError as e:
+                    st["status"] = "blocked"
+                    return self._finish(res, "blocked", "infrastructure", f"observation_failed_before_step_{step['n']}", [self._safe(e)[:160]])
+                self._last_snap = snap; self._state_known = True
+            rows = m._keys(snap, obs, 0, frozenset())
+            if act in GESTURES:
+                target, bind = self._bind_surface(step, rows, snap)
+            else:
+                target, bind = self._bind(step, rows)
+            st["binding"] = bind
+            if target is None and act != "back":
+                st["status"] = "blocked"
+                return self._finish(res, "blocked", bind.get("cause_hint", "unclassified"), f"control_binding_{bind['status']}", [bind.get("reason", "")])
+            value = None
+            if act == "input":
+                ref = (self.auth.get("data_bindings") or {}).get(step["data_ref"])
+                value = self.environ.get(ref[4:]) if isinstance(ref, str) and ref.startswith("env:") else None
+                if value is None:
+                    st["status"] = "blocked"
+                    return self._finish(res, "blocked", "unclassified", "data_reference_unavailable", [f"data reference {step['data_ref']!r} could not be resolved at run time"])
+                self.used_secrets.add(value); self.sensitive_inputs = True
+            st.update({"before_capture": obs.get("capture"), "status": "in_flight", "delivery": "unknown_delivery"})
+            self._state_known = False
+            res["steps_attempted"] += 1 if act != "scroll" else 0
+            if act == "scroll":
+                res["steps_attempted"] += 1
+                outc, obs2, snap2, extra = self._scroll_step(step, target, obs, snap, i, res)
+                if outc == "after_failed":
+                    st.update({"status": "completed_unobserved", "delivery": "delivered"}); res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
+                    res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                    return self._finish(res, "inconclusive", "infrastructure", "observation_failed_after_delivery", ["a scroll was delivered; the screen after it could not be observed", self._safe(extra.err)[:160]])
+                if outc == "unknown_delivery":
+                    st.update({"status": "unknown_delivery", "delivery": "unknown_delivery", "error_class": "link" if "unreachable" in str(extra) else "engine"})
+                    res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                    return self._finish(res, "inconclusive", "infrastructure" if "unreachable" in str(extra) else "unclassified", "unknown_delivery", ["the scroll may or may not have been delivered; it is not repeated", self._safe(extra)[:160]])
+                delivered = bool(st["scroll"]["attempts"])
+                st.update({"status": "completed" if outc in ("found", "done") else "completed_target_not_reached", "delivery": "delivered" if delivered else "not_attempted"})
+                if outc in ("found", "done"):
+                    res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
+                obs, snap = obs2, snap2
+                self._state_known = True; last_obs = (obs2, snap2)
+                res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                if outc == "not_found":
+                    return self._finish(res, "fail", "unclassified", "scroll_target_not_found", ["the target was not seen before the scrollable boundary; the cause is not established (the target may not exist, or the viewport may not show it)"])
+                if outc == "stalled":
+                    return self._finish(res, "inconclusive", "unclassified", "scroll_stalled", [f"the scroll made no progress ({st['scroll']['outcome']}): the target was not reached and the boundary was not reported"])
+                if outc == "unknown":
+                    return self._finish(res, "inconclusive", "unclassified", "scroll_outcome_unknown", ["the attempts were exhausted while the view kept moving and no boundary was reported"])
+                continue
+            try:
+                rec, err, ret, nobs, nsnap = self._gesture_and_observe(step, target, value, obs)
+            except _AfterObservationFailed as e:
+                st.update({"status": "completed_unobserved", "delivery": "delivered"}); res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
+                res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                return self._finish(res, "inconclusive", "infrastructure", "observation_failed_after_delivery", ["the action was delivered; the screen after it could not be observed", self._safe(e.err)[:160]])
+            if err is not None:
+                st.update({"status": "unknown_delivery", "delivery": "unknown_delivery", "error_class": "link" if "unreachable" in str(err) else "engine"})
+                res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                return self._finish(res, "inconclusive", "infrastructure" if "unreachable" in str(err) else "unclassified", "unknown_delivery",
+                                    ["the action may or may not have been delivered; it is not repeated", self._safe(err)[:160]])
+            cc = rec.get("capture_check") or {}
+            st.update({"status": "completed", "delivery": "delivered", "after_capture": nobs.get("capture"), "timing": {"t_start": rec["t_start"], "t_end": rec["t_end"], "before_capture_age_s": cc.get("before_capture_age_s")},
+                       "capture_check": {k: cc.get(k) for k in ("brackets", "device_match", "before_capture_age_s")}, "pre_action_observation": cc.get("pre_action_observation")})
+            if act in ("swipe", "long_press"):
+                before_texts = visible_texts(snap); after_texts = visible_texts(nsnap)
+                st["response"] = {"geometry": (ret or {}).get("geometry"), "family_changed": m._family(nsnap)[0] != m._family(snap)[0], "new_visible_texts": len(after_texts - before_texts), "removed_visible_texts": len(before_texts - after_texts),
+                                  "observed_response": "none_observed" if after_texts == before_texts and m._family(nsnap)[0] == m._family(snap)[0] else "screen_changed",
+                                  "note": "no resulting menu item, dialog button or selection is chosen by this step; lack of a response is recorded as such"}
+            res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
+            last_obs = (nobs, nsnap); last_rec = rec; obs, snap = nobs, nsnap
+        res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+        nobs, nsnap = last_obs
+        nfam = m._family(nsnap)[0]
+        res["final_state"] = {"verified": True, "family": nfam, "capture": nobs.get("capture"), "note": "the last observation after the last step; a later state than the immediate result"}
+        ep = self.recorder.records[nobs["capture"]].get("ts_epoch") if nobs.get("capture") in self.recorder.records else None
+        delay = round(ep - last_rec["t_end"], 2) if (isinstance(ep, (int, float)) and last_rec) else None
+        res["notes"].append(f"the final observation was taken {delay} s after the last action ended")
+        if spec["mode"] == "observation_only":
+            res["observation"] = {"after_capture_delay_s": delay, "family": nfam}
+            return self._finish(res, "inconclusive", None, "observation_only: no expectation, so no pass or fail", None)
+        net = res.get("network") or {}
+        res["assertions"] = []
+        for a in spec["assertions"]:
+            if a.get("observed_during") == "network_offline_snapshot":
+                ot = net.get("offline_snapshot_texts")
+                obs_ = {"texts": set(ot or []), "family": None}
+                r = evaluate([a], obs_, None, self.rules["max_observation_delay_s"])[0] if ot is not None else {"id": a["id"], "kind": a["kind"], "source": a["source"], "authority": a["authority"], "scope": a["scope"], "expected": a["expected"], "limits": a["limits"], "after_capture_delay_s": None, "observed": None, "result": "not_evaluable", "why": "the operation record carries no offline snapshot texts", "note": ""}
+                res["assertions"].append(r)
+            else:
+                res["assertions"] += evaluate([a], {"texts": visible_texts(nsnap), "family": nfam}, delay, self.rules["max_observation_delay_s"])
+        rs = [a["result"] for a in res["assertions"]]
+        if "not_evaluable" in rs:
+            return self._finish(res, "inconclusive", "unclassified", "assertion_not_evaluable", [a.get("why", "") for a in res["assertions"] if a["result"] == "not_evaluable"])
+        if "not_held" in rs:
+            ev = [f"assertion {a['id']} ({a['authority']}) did not hold" for a in res["assertions"] if a["result"] == "not_held"]
+            auths = {a["authority"] for a in res["assertions"] if a["result"] == "not_held"}
+            unresolved = res["preconditions"]["declared_unverified"]
+            bound = all(s.get("binding", {}).get("status") == "bound" or s["action"] in GUARDED or s.get("delegated") for s in res["steps"] if s["delivery"] != "not_attempted")
+            if auths == {"specification"} and bound and not res["preconditions"]["failed"] and not unresolved:
+                return self._finish(res, "fail", "application", "assertion_not_held", ev + ["authority is an explicit specification; the start state, binding and delivery were verified at run time and no declared precondition is left unverified"])
+            if unresolved:
+                att = [p["id"] for p in res["preconditions"]["owner_attested"]]
+                ev = ev + [f"declared preconditions {unresolved} were not verified at run time" + (f" (owner-attested: {att}; an attestation grants permission, it does not prove the state)" if att else "") + ", so the failure may come from the starting data or state and is not attributed to the application"]
+            return self._finish(res, "fail", "unclassified", "assertion_not_held", ev + ["the cause is not established: a regression baseline or deduction differing from the observation can come from the app, the data, the environment or the baseline itself"])
+        return self._finish(res, "pass", None, None, None)
+
+    def _cleanup_step(self, st):
+        """One approved cleanup step through the same binding and guards as the case steps. -> (ok, record)."""
+        act = st["action"]
+        if act in GUARDED:
+            status, info = self._guarded_step(st)
+            return status == "ok", {"n": st["n"], "action": act, "status": "delivered" if status == "ok" else status, "delegated": info}
+        if act in GESTURES and not self.engine.supports(act):
+            return False, {"n": st["n"], "action": act, "status": "blocked", "reason": f"capability_unavailable:{act}"}
+        obs, snap = self._look(f"before cleanup step {st['n']}"); self._last_snap = snap
+        rows = self.m._keys(snap, obs, 0, frozenset())
+        row, bind = self._bind_surface(st, rows, snap) if act in GESTURES else self._bind(st, rows)
+        if row is None and act != "back":
+            return False, {"n": st["n"], "action": act, "status": "blocked", "binding": bind}
+        rec, err, ret = self._gesture(st, row, None)
+        return err is None, {"n": st["n"], "action": act, "status": "delivered" if err is None else "unknown_delivery"}
+
+    def _cleanup(self, spec, res, auth):
+        cl = spec["cleanup"]; rep = {"class": cl["class"], "executable_steps": len(cl["steps"]), "performed": [], "visible": "not_checked", "restoration_levels": {"visible": "not_checked", "account": "not_measured", "file": "not_measured", "system": "not_measured"},
+                                     "restoration_scope": "not_established", "blocks_dependents": False, "note": "back navigation, a matching screen or matching values do not establish full restoration; counts only corroborate"}
+        may = res["persistent_changes_may_remain"]
+        if res["steps"] and not any(s["delivery"] in ("delivered", "unknown_delivery") for s in res["steps"]):
+            rep["outcome"] = "not_needed_no_action_delivered"
+        elif not cl["steps"]:
+            if cl["class"] == "no_cleanup_required":
+                rep["outcome"] = "not_needed_by_plan"; rep["note"] += "; the plan states conditions for 'no cleanup required': they are not measured by this run"
+            else:
+                rep["outcome"] = "not_performed_no_executable_cleanup"
+                rep["note"] += "; the plan's cleanup is not executable here, so the final stored state is uncertain"
+                rep["state_uncertain"] = may != "no_action_delivered"
+        elif not (auth.get("permitted_effects") or {}).get("cleanup"):
+            rep["outcome"] = "not_authorized"; rep["state_uncertain"] = True
+        elif not self._state_known:
+            rep["outcome"] = "skipped_unknown_state"; rep["state_uncertain"] = True
+            rep["note"] += "; the application state after the last action is unknown, so an inverse action is not safe"
+        else:
+            vf = (cl.get("verify") or {}); want_storage = bool(vf.get("storage")) and self.storage_probe is not None
+            mid = self.storage_probe("after-case") if want_storage else None
+            ok_all = True
+            for st in cl["steps"]:
+                try:
+                    ok, r = self._cleanup_step(st)
+                except EngineError:
+                    ok, r = False, {"n": st["n"], "status": "observation_failed"}
+                rep["performed"].append(r)
+                if not ok:
+                    ok_all = False; break
+            if ok_all and vf.get("texts_present"):
+                try:
+                    obs, snap = self._look("cleanup verification"); rep["visible"] = "held" if all(t in visible_texts(snap) for t in vf["texts_present"]) else "not_held"
+                except EngineError:
+                    rep["visible"] = "not_checked"
+            rep["restoration_levels"]["visible"] = rep["visible"]
+            storage_ok = True
+            if want_storage and ok_all:
+                post = self.storage_probe("after-cleanup")
+                v = verify_storage(getattr(self, "_baseline", None), mid, post, vf["storage"])
+                rep["storage"] = v
+                rep["restoration_levels"]["account"] = v["account"]["state"]; rep["restoration_levels"]["file"] = v["file"]["state"]; rep["restoration_levels"]["system"] = v["system"]["state"]
+                storage_ok = v["account"]["state"] == "predicates_held" and v["file"]["state"] == "no_residual_differences_measured" and not v["unavailable"]
+            elif vf.get("storage"):
+                storage_ok = False; rep["storage"] = {"account": {"state": "not_measured"}, "file": {"state": "not_measured"}, "system": {"state": "not_measured"}, "unavailable": [{"snapshot": "all", "why": "no storage probe or the steps did not complete"}]}
+            ok = ok_all and rep["visible"] != "not_held" and storage_ok
+            has_storage = bool(vf.get("storage"))
+            verified = ok and has_storage and (rep["visible"] == "held" or not vf.get("texts_present"))
+            rep["outcome"] = ("performed_verified_within_measured_levels" if verified else
+                              "performed_visible_only_stored_state_not_verified" if (ok_all and not has_storage and rep["visible"] == "held") else
+                              "performed_uncertain" if ok_all else "failed_or_incomplete")
+            rep["state_uncertain"] = rep["outcome"] != "performed_verified_within_measured_levels"
+            rep["restoration_scope"] = "levels with every approved predicate held: " + (", ".join(k for k, val in rep["restoration_levels"].items() if val in ("held", "predicates_held", "no_residual_differences_measured")) or "none") + "; full restoration is not established"
+        if (res.get("network") or {}).get("restoration_complete") is False:
+            rep["state_uncertain"] = True; rep["restoration_levels"]["system"] = "connectivity_restoration_not_verified"
+            rep["note"] += "; the connectivity restoration was not verified"
+        if may == "unknown_delivery" and rep.get("outcome") in ("not_needed_by_plan", "not_performed_no_executable_cleanup"):
+            rep["state_uncertain"] = True; rep["note"] += "; an action's delivery is unknown, so the stored and device state cannot be verified even where the plan needs no cleanup"
+        rep["blocks_dependents"] = bool(rep.get("state_uncertain"))              # an uncertain state is recorded; whether a later case runs depends on ITS verified starting conditions (see _dependent_check)
+        return rep
+
+    def run_case(self, spec):
+        res = self._result(spec)
+        why = authorize(spec, self.auth, self.identity.get("serial"), self.identity, self.environ)
+        if why:
+            self._finish(res, "blocked", None, "not_authorized_or_prerequisite_missing", why)
+            res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False}
+            return res
+        need_base = bool(self.storage_probe) and bool((spec["cleanup"].get("verify") or {}).get("storage") or any(p["type"] in ("storage_keys_absent", "storage_file_has_no_keys") for p in spec["preconditions"]))
+        self._baseline = self._probe("before-case") if need_base else None          # the stored-state baseline BEFORE the first action
+        try:
+            self._attempt(spec, res)
+            retry = (self.auth.get("retry") or {})
+            if (res["outcome"] == "blocked" and res["cause"] == "infrastructure" and res["persistent_changes_may_remain"] == "no_action_delivered" and int(retry.get("infrastructure_retry") or 0) >= 1
+                    and any(x.get("case_id") == spec["plan"]["case_id"] and str(x.get("evidence") or "").strip() for x in retry.get("safe_reentry") or [])):
+                first = {"reason": res["block_reason"], "evidence": [e for e in res["cause_evidence"]][:1]}
+                ev = [x for x in retry["safe_reentry"] if x.get("case_id") == spec["plan"]["case_id"]][0]["evidence"]
+                res = self._result(spec)
+                res["retry"] = {"attempt": 2, "of": 2, "first_failure": first, "authorization_evidence_for_safe_reentry": ev, "meaning": "one bounded infrastructure retry where the authorization states evidence that re-entry is safe; the starting state is verified again before any action; no delivered or unknown-delivery action is replayed"}
+                self._attempt(spec, res)
+        except (KeyboardInterrupt, Exception) as e:                          # cancellation or an unexpected error: preserve what happened, never replay
+            if not isinstance(e, KeyboardInterrupt) and e.__class__.__name__ != "Cancelled":
+                res["notes"].append(f"unexpected {e.__class__.__name__}: {self._safe(e)[:120]}")
+            res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+            self._finish(res, "inconclusive", "infrastructure" if (isinstance(e, KeyboardInterrupt) or e.__class__.__name__ == "Cancelled") else "unclassified", "execution_incomplete", ["the run was interrupted or failed unexpectedly; partial evidence is preserved"])
+            res["interrupted"] = True; self.interrupted = isinstance(e, KeyboardInterrupt) or e.__class__.__name__ == "Cancelled"
+        res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+        res["cleanup"] = self._cleanup(spec, res, self.auth)
+        if res["cleanup"]["blocks_dependents"]:
+            self.uncertain = f"{spec['id']}: {res['cleanup']['outcome']}"
+        return res
+
+    def _probe(self, label):
+        try:
+            data = self.storage_probe(label)
+        except Exception as e:
+            return {"error": f"{e.__class__.__name__}: {str(e)[:120]}", "completeness": "unavailable", "keys": [], "entries": [], "counts": {}}
+        return data if isinstance(data, dict) and ("keys" in data or "error" in data) else {"error": "the probe returned no summary", "completeness": "unavailable", "keys": [], "entries": [], "counts": {}}
+
+    def run_all(self):
+        bad = identity_problems(self.auth, self.identity)
+        self.chain = chain_report(self.specs)
+        for idx, spec in enumerate(self.specs):
+            if bad:
+                res = self._result(spec); self._finish(res, "blocked", None, "identity_mismatch", bad); res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False}
+            elif self.interrupted:
+                res = self._result(spec); self._finish(res, "blocked", None, "suite_interrupted_before_start", ["an earlier case was interrupted"]); res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False}
+            elif idx > 0 and self.chain[idx - 1]["status"] == "contradicted":
+                res = self._result(spec); self._finish(res, "blocked", None, "execution_order_contradicted", [f"the previous case is expected to end on screen family {self.chain[idx - 1]['end_family_expected']} but this case requires {self.chain[idx - 1]['start_family_required']}; no step is inserted or altered"])
+                res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False}
+            else:
+                res = self.run_case(spec)
+            self.results.append(res)
+            self.run.append_jsonl("exec/results.jsonl", res)
+        return self.results
+
+
+# ---- summary, report, privacy, repeatability ------------------------------------------------------------------------------------------
+def summarize(results):
+    suite = [r for r in results if not r.get("negative_control")]
+    nc = [r for r in results if r.get("negative_control")]
+    s = {"suite": {"cases": len(suite), "by_outcome": dict(collections.Counter(r["outcome"] for r in suite)), "by_cause_of_non_pass": dict(collections.Counter(r["cause"] or "none" for r in suite if r["outcome"] != "pass")),
+                   "observation_only": sum(1 for r in suite if r["observation_only"])},
+         "negative_controls": {"count": len(nc), "results": [{"spec_id": r["spec_id"], "of": r["negative_control"]["of"], "perturbation": r["negative_control"]["perturbation"], "expected": r["negative_control"]["expected_result"], "outcome": r["outcome"]} for r in nc],
+                               "note": "deliberate failures of faulty twins; they are not application failures and are not part of the suite pass rate"}}
+    base = {r["spec_id"]: r for r in suite}
+    for x in s["negative_controls"]["results"]:
+        b = base.get(x["of"])
+        x["base_outcome"] = b["outcome"] if b else "not_in_this_run"
+        x["sensitivity"] = "demonstrated" if (b and b["outcome"] == "pass" and x["outcome"] == x["expected"]) else "not_demonstrated"
+    return s
+
+
+def render_report(results, summary, header):
+    L = ["# QA execution report", "", header, "", f"Suite cases: {summary['suite']['cases']}; outcomes: {json.dumps(summary['suite']['by_outcome'], sort_keys=True)}; causes of non-pass: {json.dumps(summary['suite']['by_cause_of_non_pass'], sort_keys=True)}.",
+         "A pass means the verified steps ran and the assertions held at observation time; it is not a statement about correctness beyond the assertion's own authority (a regression baseline is not a specification). An observation-only case never passes or fails.", ""]
+    for r in results:
+        if r.get("negative_control"):
+            continue
+        L += [f"## {r['spec_id']}: {r['outcome']}" + (f" (cause: {r['cause']})" if r["cause"] else ""), f"- case {r['case_id']} revision {r['case_sha256'][:12]}; mode {r['mode']}" + (f"; {r['block_reason']}" if r["block_reason"] else ""),
+              f"- steps attempted {r['steps_attempted']}, completed {r['steps_completed']}, last completed {r['last_completed_step']}; persistent changes may remain: {r['persistent_changes_may_remain']}",
+              f"- assertions: " + (", ".join(f"{a['id'].split('-X')[-1]}={a['result']} [{a['authority']}]" for a in r["assertions"]) or "none"),
+              f"- cleanup: {(r['cleanup'] or {}).get('outcome')}; scope: {(r['cleanup'] or {}).get('restoration_scope', 'not established')}", f"- final state verified: {r['final_state']['verified']}", ""]
+    nc = summary["negative_controls"]
+    if nc["count"]:
+        L += ["## Negative controls (kept apart from the suite)"] + [f"- {x['spec_id']}: outcome {x['outcome']} (expected {x['expected']}), base {x['base_outcome']}, sensitivity {x['sensitivity']}" for x in nc["results"]] + [""]
+    return "\n".join(L) + "\n"
+
+
+def scan_outputs(run_path, secret_values):
+    """Scan every DERIVED file (not the raw evidence directories) for the resolved private values. -> {relative file: count}; values are never returned."""
+    hits, vs = {}, [v for v in secret_values if v]
+    for dp, dn, fn in os.walk(run_path):
+        rel = os.path.relpath(dp, run_path)
+        if rel.split(os.sep)[0] in RAW_DIRS:
+            dn[:] = []; continue
+        for f in fn:
+            p = os.path.join(dp, f)
+            try:
+                t = open(p, encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            c = sum(1 for v in vs if v in t)
+            if c:
+                hits[os.path.relpath(p, run_path)] = c
+    return hits
+
+
+def finish_run(runner, run, auth, spec_header):
+    results = runner.results
+    summary = summarize(results)
+    hits = scan_outputs(run.path, runner.used_secrets)
+    summary["privacy"] = {"derived_files_with_private_values": hits, "scan": "heuristic over derived files; raw captures, hierarchy and screenshots are sensitive source evidence and are not scanned or shared"}
+    summary["identity"] = {k: runner.identity.get(k) for k in ("serial", "package", "apk_sha256", "version_name", "version_code")}
+    summary["authorization"] = {"authorized_by": auth.get("authorized_by"), "run_label": auth.get("run_label"), "spec_hashes": sorted({r["spec_sha256"] for r in results}), "data_binding_names": sorted((auth.get("data_bindings") or {}))}
+    summary["interrupted"] = runner.interrupted
+    summary["chain"] = runner.chain
+    summary["uncertain_state_at_end"] = runner.uncertain
+    run.write_json("exec/summary.json", summary)
+    with open(run.p("report.md"), "w") as fh:
+        fh.write(render_report(results, summary, f"Run {run.run_id}; spec set {spec_header['plan']['test_cases_sha256'][:12]}; authorized by {auth.get('authorized_by')}"))
+    if runner.sensitive_inputs:
+        run.update_manifest(sensitive_evidence={"credentials_entered": True, "note": "raw captures, hierarchy and screenshots may show entered values: sensitive source evidence"})
+    return summary
+
+
+def compare_runs(run_dirs):
+    """Repeatability across SEPARATELY authorized runs: only runs with equivalent identity, spec hash and data bindings are compared. A repeat is not a retry; agreement is not proof of absence of flakiness."""
+    runs = []
+    for d in run_dirs:
+        s = json.load(open(os.path.join(d, "exec", "summary.json")))
+        res = [json.loads(l) for l in open(os.path.join(d, "exec", "results.jsonl")) if l.strip()]
+        runs.append({"dir": os.path.basename(d.rstrip("/")), "identity": s["identity"], "binds": s["authorization"]["data_binding_names"], "results": {r["spec_id"]: r for r in res}})
+    ncs = [(r["dir"], x) for r in runs for x in r["results"].values() if x.get("negative_control")]
+    for r in runs:
+        r["results"] = {k: v for k, v in r["results"].items() if not v.get("negative_control")}
+    out = {"runs": [r["dir"] for r in runs], "cases": {}, "equivalent_identity": len({json.dumps(r["identity"], sort_keys=True) for r in runs}) == 1 and len({tuple(r["binds"]) for r in runs}) == 1}
+    ids = sorted(set().union(*[set(r["results"]) for r in runs])) if runs else []
+    for i in ids:
+        rs = [r["results"].get(i) for r in runs]
+        if any(x is None for x in rs):
+            out["cases"][i] = {"assessment": "not_comparable: missing from a run"}; continue
+        if len({x["spec_sha256"] for x in rs}) != 1 or not out["equivalent_identity"]:
+            out["cases"][i] = {"assessment": "not_comparable: spec, device, build or data bindings differ"}; continue
+        sig = lambda x: (x["outcome"], x["cause"], tuple((a["id"], a["result"]) for a in x["assertions"]), x["steps_completed"])
+        same = len({sig(x) for x in rs}) == 1
+        out["cases"][i] = {"outcomes": [x["outcome"] for x in rs], "causes": [x["cause"] for x in rs],
+                           "assessment": (f"consistent in {len(rs)} runs: not proof of absence of flakiness" if same else "inconsistent across runs: flaky candidate (the cause category of each run is kept)")}
+    allbase = {k: v for r in runs for k, v in r["results"].items()}
+    out["negative_control_pairs"] = [{"run": d, "spec_id": x["spec_id"], "of": x["negative_control"]["of"], "perturbation": x["negative_control"]["perturbation"], "expected": x["negative_control"]["expected_result"], "outcome": x["outcome"],
+                                      "base_outcome": (allbase.get(x["negative_control"]["of"]) or {}).get("outcome", "not_in_these_runs"),
+                                      "sensitivity": "demonstrated" if ((allbase.get(x["negative_control"]["of"]) or {}).get("outcome") == "pass" and x["outcome"] == x["negative_control"]["expected_result"]) else "not_demonstrated"} for d, x in ncs]
+    out["meaning"] = "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+    return out

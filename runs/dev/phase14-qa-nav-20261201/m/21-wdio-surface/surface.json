@@ -1,0 +1,130 @@
+{
+ "classes": {
+  "concern_hypothesis": "a potential concern whose preconditions are not all evidenced; impact is conditional; NOT a proven security finding",
+  "inferred_indicator": "an inference or a name-shape indicator; inherited inference stays inference",
+  "observed_fact": "a declaration or measurement in a source record; a declaration is not a verified behaviour",
+  "reproduced_behaviour": "behaviour reproduced in an existing, explicitly authorized reproduction record (none is created by this layer)"
+ },
+ "counts": {
+  "by_classification": {
+   "concern_hypothesis": 3,
+   "observed_fact": 4
+  },
+  "by_rule_and_classification": {
+   "S1": {
+    "concern_hypothesis": 1,
+    "observed_fact": 2
+   },
+   "S2": {
+    "concern_hypothesis": 1,
+    "observed_fact": 1
+   },
+   "S6": {
+    "concern_hypothesis": 1,
+    "observed_fact": 1
+   }
+  },
+  "concern_hypotheses": 3,
+  "coverage_gaps": 4,
+  "evidence_files": 6,
+  "inputs_model_inputs": 9,
+  "preconditions_by_status": {
+   "supported": 4,
+   "unknown": 6
+  },
+  "reproduced_behaviours": 0,
+  "results_with_qualifications": 0,
+  "results_with_unsealed_evidence": 0,
+  "rule_notes": {
+   "S4_event_records_dry_run_not_performed": 0,
+   "S4_permission_records_read": 0,
+   "S4_sensitive_or_dangerous_among_them": 0,
+   "S6_storage_names_masked_at_collection": 0
+  },
+  "surface_items": 4
+ },
+ "label": "wdio-nav",
+ "model": {
+  "counts": {
+   "contradictions": 0,
+   "entities": 65,
+   "entities_by_type": {
+    "action": 3,
+    "activity": 1,
+    "app": 1,
+    "app_build": 1,
+    "component": 14,
+    "device": 2,
+    "permission": 18,
+    "run": 1,
+    "state": 3,
+    "storage_diff": 3,
+    "storage_item": 15,
+    "storage_snapshot": 3
+   },
+   "evidence_by_seal": {
+    "sealed_verified": 14
+   },
+   "evidence_files": 14,
+   "inferred_by_rule": {
+    "R4": 1
+   },
+   "observations": 50,
+   "observations_by_value_state": {
+    "present": 50
+   },
+   "qualified_relationships": 1,
+   "relationships": 118,
+   "relationships_by_state": {
+    "inferred": 1,
+    "observed": 116,
+    "unverified": 1
+   },
+   "relationships_by_type": {
+    "action_from_state": 3,
+    "action_in_run": 3,
+    "action_to_state": 3,
+    "build_declares_permission": 18,
+    "build_of": 1,
+    "build_on_device": 1,
+    "component_of_build": 14,
+    "diff_compares": 6,
+    "diff_reports_change": 24,
+    "possibly_same_as": 1,
+    "run_of_build": 1,
+    "run_on_device": 1,
+    "snapshot_lists_item": 36,
+    "state_in_activity": 3,
+    "state_in_run": 3
+   },
+   "unresolved": 0
+  },
+  "label": "wdio-nav",
+  "sha256_model_json": "853ebb0457aa1b0b4646309f8f9eeaf0df180232fc70eb9a71fd60fcd1e849c9"
+ },
+ "reproduction": {
+  "records_used": 0,
+  "statement": "no reproduction evidence supplied: no result is reproduced behaviour",
+  "supplied": false
+ },
+ "reproduction_records_used": 0,
+ "rules": {
+  "S1": "exported components and entry points (manifest declarations, guarding permission, intent filters)",
+  "S2": "deep links and intent filters (declared schemes, hosts, browsable filters; declared is not exercised)",
+  "S3": "authentication boundaries (Phase 8 inferred gates; none recorded is not evidence that none exist)",
+  "S4": "permission behavior (recorded permission states, sensitive categories)",
+  "S5": "API and workflow (observed endpoints, cleartext, attribution, decryption, timing-only associations)",
+  "S6": "storage and sensitive data (areas, modes, backup and debug flags, sensitive-looking NAMES only)",
+  "S7": "unexplored areas and missing evidence (coverage gaps, identity limits, unsealed inputs)"
+ },
+ "rules_file": "surface-rules.generic.json",
+ "schema": "me.surface/1",
+ "standing_statements": [
+  "nothing in this output is classified as a vulnerability",
+  "no reproduction evidence supplied: no result is reproduced behaviour",
+  "the word 'confirmed' is not used as a class: a declaration and a concern are different things",
+  "absence of evidence is never read as safe, unused or not vulnerable",
+  "no component was invoked, no link opened, no stored value read, no backup extracted and no protected evidence opened",
+  "metadata can be sensitive: review before sharing; not claimed safe to share"
+ ]
+}

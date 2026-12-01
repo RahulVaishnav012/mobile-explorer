@@ -109,6 +109,17 @@ class Explorer:
                                ("uncertain: another action ended after the before-capture was taken (the screen may have changed since: restored or navigated), so the before-capture may not show the state this action started from" if stale else "yes"))
         else:
             chk["brackets"] = "uncertain: a capture or an action time is missing"
+        if b and ep(b) is not None and isinstance(rec.get("t_start"), (int, float)):
+            chk["before_capture_age_s"] = round(rec["t_start"] - ep(b), 2)          # ordering is not freshness: this is how old the before-capture was when the action started
+        fresh = getattr(self, "_fresh_pre", None); self._fresh_pre = None
+        if fresh and b is not None:
+            fb = b.get("fingerprints") or {}
+            same = (all(fb.get(k) == fresh["fingerprints"].get(k) for k in ("l1", "l2", "l3")) if fb else None)
+            chk["pre_action_observation"] = {"t_epoch": fresh["t_epoch"], "age_of_before_capture_at_check_s": round(fresh["t_epoch"] - ep(b), 2) if ep(b) is not None else None, "family_equals_digest": fresh.get("family_equals_digest"),
+                                             "fingerprints_equal_to_before_capture": same, "fingerprint_layers_compared": ["l1", "l2", "l3"], "fresh_fingerprints": fresh["fingerprints"], "fingerprint_scheme": fresh.get("fingerprint_scheme"), "retained_as_capture": False,
+                                             "meaning": "the service re-observed the screen immediately before acting (in memory, not stored as a capture) and refused if the family or the target had changed; equal fingerprints say the before-capture had the same screen-model fingerprints at that moment; they are hashes of the screen structure and text model, not a value-by-value comparison, so they do not prove that every visible value was unchanged"}
+        else:
+            chk["pre_action_observation"] = None                                    # no immediate pre-action observation was recorded for this action
         rec["capture_check"] = chk
         if isinstance(rec.get("t_end"), (int, float)):
             self._prev_t_end = rec["t_end"]

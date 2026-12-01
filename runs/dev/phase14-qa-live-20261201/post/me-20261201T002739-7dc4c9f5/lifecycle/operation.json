@@ -1,0 +1,206 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "platform",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "summary": {
+   "package": "me.fixture.authlab",
+   "version": "1.0 (1)",
+   "sdk": {
+    "min": 24,
+    "target": 29
+   },
+   "components": {
+    "activity": 1
+   },
+   "exported": [
+    "me.fixture.authlab.MainActivity"
+   ],
+   "launcher": [
+    "me.fixture.authlab.MainActivity"
+   ],
+   "limitations": []
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261201T002739-7dc4c9f5/lifecycle/apk"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.58
+  },
+  {
+   "step": "platform_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.74
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.79
+  },
+  {
+   "step": "manifest",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.57
+  }
+ ],
+ "checks": [
+  {
+   "check": "platform_collect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996"
+   },
+   "observed": {
+    "base.apk": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.authlab",
+   "observed": "me.fixture.authlab",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

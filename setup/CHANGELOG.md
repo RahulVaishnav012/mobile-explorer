@@ -2,6 +2,60 @@
 
 Newest first. Only record validation that was actually performed.
 
+## 2026-12-01 — Phase 15 corrections and extension to scroll, swipe, long-press, permissions and network (offline)
+- **Change:** predicate-verified cleanup, dependent-case safety, precondition classes, explicit run order and chain check, gesture and guarded-operation steps, engine swipe/long-press adapters.
+- **Validation:** 20 offline checks on the simulated engine, recorded snapshots and fake guarded operations; regression suites pass; no device contact.
+- **Limitations:** live paths and the new Appium adapters never run; no long-press fixture; system-level restoration never measured.
+- **Related:** DEC-144, IMP-141, EV-147.
+
+## 2026-12-01 — Phase 15 offline implementation (IN_PROGRESS)
+- **Change:** executable specifications for approved cases (`qa generate`), per-run authorization, interpreter (`qa run`), compare, outcome/cause model, cleanup records, negative-control twins.
+- **Validation:** 14 offline checks on the simulated engine, Phase 14 fixtures and recorded captures (read-only); no device contact; no approval or authorization given.
+- **Limitations:** live path and storage probe never run; no navigation between cases; preconditions about stored state are declared, not verified; cleanup executable only from approved records.
+- **Related:** DEC-143, IMP-140, EV-146.
+
+## 2026-12-01 — Phase 14 COMPLETE (owner-approved, twelve qualifications)
+- **Change:** records only; Phase 15 proposal written, not started.
+- **Validation:** none rerun for the closure (owner instruction); closing evidence is the recorded verifications of DEC-132 to DEC-141.
+- **Limitations:** see the twelve qualifications in `setup/PHASE14_SCOPE.md` section 20.
+- **Related:** DEC-142, IMP-139.
+
+## 2026-12-01 — Final-code recording check and delay wording
+- **Change:** plan states the after-capture delay and that it is not necessarily the immediate result; test README documents the baseline prerequisite.
+- **Validation:** one live Forms tap on wdiodemoapp with the final code; independent recomputation of the pre-action equality; Phase 14 suite 40/40.
+- **Limitations:** stage timestamps are not recorded inside observe and capture; the host-exec stage is inferred from the event log.
+- **Related:** DEC-141, IMP-138, EV-145.
+
+## 2026-12-01 — NIA process diagnostic, one-action wdiodemoapp validation, documented reference runs
+- **Change:** pre-action observation record carries fingerprint basis and values.
+- **Validation:** read-only diagnostic of the NIA process; one live Forms tap with snapshot after it and verified stop; regression-guard suites run with their documented reference scripts.
+- **Limitations:** the cause of the NIA service start remains unresolved; the one-action run predates the stored fingerprint values, so its equality cannot be re-computed.
+- **Related:** DEC-140, IMP-137, EV-144.
+
+## 2026-12-01 — Stop verification identifies the remaining process; freshness recorded
+- **Change:** stop verifier records poll history and owner of a remaining process; data operations refuse on an unverified stop; before-capture age and pre-action observation recorded; plan states freshness basis.
+- **Validation:** offline only (lifecycle 31, agent 35, Phase 14 40, other affected suites); no device operation.
+- **Limitations:** why the NIA process reappeared is undetermined (read-only diagnostic proposed); existing recordings have no pre-action observation record.
+- **Related:** DEC-139, IMP-136, EV-143.
+
+## 2026-12-01 — Navigation recordings on two more apps, `agent snapshot`, honest capture pairing
+- **Change:** `agent snapshot`; heuristic capture pairs classified conflicting/not_determinable; exclusive vs overlapping plan counts; package-kind counts.
+- **Validation:** two live navigation-only sessions (Now in Android, wdiodemoapp) with recorded capture ids and one coordinated snapshot each; independent verification 0 differences; focused suites pass.
+- **Limitations:** NIA lifecycle stop did not verify (process reappeared); NIA storage changes cannot be attributed to navigation; wdiodemoapp build identity is new, not matched to older runs.
+- **Related:** DEC-138, IMP-135, EV-142.
+
+## 2026-12-01 — Phase 14 proposals completed, three-application matrix, terminal-output fix
+- **Change:** complete Q7 proposals (screen, fields, observed control identity, residual state, blockers, variants), build-identity block, typed-value masking in agent digests, stale skill-structure test lists.
+- **Validation:** offline only; AuthLab, Now in Android and wdiodemoapp matrices independently verified (0 differences); focused suites pass; no device operation.
+- **Limitations:** capture-id path validated on AuthLab only; navigation recordings for the other two apps and an in-session storage snapshot are proposals awaiting authorization.
+- **Related:** DEC-137, IMP-134, EV-141.
+
+## 2026-12-01 — Phase 14 live AuthLab recording and measured cleanup scope
+- **Change:** cleanup `measured_scope` in the QA planner; state-change patterns extended; scoped register/forget policy.
+- **Validation:** one authorized live recording (registration, account removal); `verify_live.py` 0 differences; model and surface checks ok; Phase 14 tests 36 passed.
+- **Limitations:** account-level restoration only; file-level and system differences remain; registration's stored keys not directly measured.
+- **Related:** DEC-136, IMP-133, EV-140.
+
 ## 2026-11-19 — Phase 9 Gate D (CA persistence, automatic lifecycle, real app)
 - **Change:** connectivity preflight, abandoned-journal recovery, busy-port ownership report, labelled automatic CA reprovisioning, declared-package attribution state.
 - **Validation:** live on the selected AVD (reboot, Now in Android HTTPS capture, collector loss); offline 261 passed.

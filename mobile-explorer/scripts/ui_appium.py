@@ -115,6 +115,22 @@ class AppiumUI(AppiumAdapter, UIEngine):
                                                    "direction": direction, "percent": percent})
         return {"performed": True, "can_scroll_more": v if isinstance(v, bool) else None}
 
+    def swipe(self, surface, direction, percent=0.6):
+        """One swipeGesture inside the bound surface's current bounds (a swipe interaction, not a container scroll). Returns the gesture geometry."""
+        l, t, r, b = surface["bounds"]
+        if r <= l or b <= t or direction not in ("up", "down", "left", "right") or not (0.0 < percent <= 1.0):
+            raise EngineError("swipe needs positive surface bounds, a direction and a percent in (0, 1]")
+        self._script("mobile: swipeGesture", {"left": l, "top": t, "width": r - l, "height": b - t, "direction": direction, "percent": percent})
+        return {"performed": True, "geometry": {"bounds": [l, t, r, b], "direction": direction, "percent": percent}}
+
+    def long_press(self, element, duration_ms=1000):
+        """One longClickGesture at the centre of the element for duration_ms. Nothing that appears is selected."""
+        l, t, r, b = element["bounds"]
+        if not (200 <= int(duration_ms) <= 10000):
+            raise EngineError("long-press duration must be between 200 and 10000 ms")
+        self._script("mobile: longClickGesture", {"x": (l + r) // 2, "y": (t + b) // 2, "duration": int(duration_ms)})
+        return {"performed": True, "geometry": {"x": (l + r) // 2, "y": (t + b) // 2, "duration_ms": int(duration_ms)}}
+
     def device_info(self):
         props = (getattr(self.scope, "device", None) or {}).get("props", {}) or {}
         keys = {"model": "ro.product.model", "android_release": "ro.build.version.release", "sdk": "ro.build.version.sdk",

@@ -1,0 +1,44 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261201T041130-381539d4",
+ "package": "com.wdiodemoapp",
+ "mode": "agent_led",
+ "updated": "2026-12-01T04:12:53-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0002",
+ "version": 3,
+ "decisions": 2,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.widget.ScrollView||0": [
+   0,
+   0
+  ],
+  "S0002|android.widget.ScrollView||0": null
+ },
+ "stop": {
+  "reason": "End the one-action validation session after the single authorized Forms tap",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ],
+  "at": "2026-12-01T04:12:53-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "End the one-action validation session after the single authorized Forms tap",
+  "evidence": [
+   "S0001",
+   "S0002"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

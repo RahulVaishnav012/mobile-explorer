@@ -1,0 +1,27 @@
+{
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true
+ },
+ "auth_state_before": {
+  "state": "anonymous",
+  "evidence_texts": [
+   "Signed out"
+  ]
+ },
+ "expect_texts": [
+  "AuthLab registration",
+  "Account created (local fixture)"
+ ],
+ "preconditions": [
+  "no account exists in the fixture (read-only snapshot before the run: 0 preference keys)",
+  "signed out"
+ ],
+ "secret_env": [
+  "ME_FIX_EMAIL",
+  "ME_FIX_PW",
+  "ME_FIX_PW2",
+  "ME_FIX_PW_WRONG",
+  "ME_FIX_RESET_CODE"
+ ]
+}

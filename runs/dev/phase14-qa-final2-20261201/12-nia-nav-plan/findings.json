@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "id": "FD:e82e8bd4baa6a6b1",
+   "measured": {
+    "discovered": 43,
+    "excluded": 29,
+    "share": 0.674
+   },
+   "origin": "deterministic",
+   "rule": "LED-HIGH-EXCLUSION",
+   "severity": "warning",
+   "statement": "29 of 43 controls items of com.google.samples.apps.nowinandroid.demo.debug are excluded, unsupported or blocked: the plan says nothing about their behaviour",
+   "subject": "com.google.samples.apps.nowinandroid.demo.debug/controls",
+   "threshold": 0.3
+  }
+ ],
+ "meaning": "deterministic findings: always shown; an agent review can add context but never removes or downgrades one",
+ "schema": "me.qa/1-findings"
+}

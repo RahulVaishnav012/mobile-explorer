@@ -1150,6 +1150,8 @@ def cmd_qa(args):
             counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note, args.links, args.spec_only, args.control_effects)
             return emit({"ok": True, "command": "qa build", "out": args.out, "counts": counts, "read_only": True,
                          "meaning": "plans, not results: no case was executed, none is passed, failed or covered; expectations are kept by source; plans can be sensitive and are not claimed safe to share"}, EXIT_OK)
+        if sc in ("generate", "spec-check", "case-hash", "compare", "run"):
+            return _qa_exec(args, sc)
         if not args.qa:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
         if sc == "review":
@@ -1171,6 +1173,152 @@ def cmd_qa(args):
     except (OSError, ValueError, KeyError) as e:
         raise CliError("usage_error", f"qa {sc}: {e}", EXIT_USAGE)
     raise CliError("usage_error", "unknown qa command", EXIT_USAGE)
+
+
+def _qa_exec(args, sc):
+    """Phase 15: declarative executable specifications (me_testgen) and their interpreter (me_testrun). generate, spec-check, case-hash and compare are offline; run needs an explicit authorization file."""
+    import me_testgen as G, me_testrun as T
+    if sc == "case-hash":
+        if not args.qa:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
+        rows = [r for r in G.case_hashes(args.qa) if not args.id or r["case_id"] == args.id]
+        return emit({"ok": True, "command": "qa case-hash", "cases": rows, "read_only": True, "meaning": "the revision hash of each plan case, for an approval record to bind to; this lists hashes, it approves nothing"}, EXIT_OK)
+    if sc == "generate":
+        probs = [m for c, m in ((args.qa, "--qa PLAN_DIR"), (args.approvals, "--approvals FILE (me.qa-exec-approvals/1)"), (args.out and not os.path.exists(args.out), "--out must be a NEW directory")) if not c]
+        if probs:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
+        counts = G.generate(args.qa, args.root or os.getcwd(), args.approvals, args.out, args.rules, time.strftime("%Y-%m-%dT%H:%M:%S%z"), negatives=tuple(args.negative_control or ()), cleanup_path=args.cleanup_records)
+        return emit({"ok": True, "command": "qa generate", "out": args.out, "counts": counts, "read_only": True,
+                     "meaning": "executable specifications for approved cases only; nothing was run; a run needs its own authorization bound to the spec hashes"}, EXIT_OK)
+    if sc == "spec-check":
+        if not args.specs:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--specs DIR is required"])
+        r = G.check(args.specs, args.qa)
+        return emit(dict(r, command="qa spec-check"), EXIT_OK if r["ok"] else EXIT_FAILURE)
+    if sc == "compare":
+        if not args.run_dir or len(args.run_dir) < 2:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["two or more --run-dir DIR are required"])
+        return emit(dict(T.compare_runs(args.run_dir), ok=True, command="qa compare"), EXIT_OK)
+    return _qa_run(args, G, T)
+
+
+def _qa_run(args, G, T):
+    import me_runner
+    from me_run import RunDir
+    probs = [m for c, m in ((args.specs, "--specs DIR"), (args.authorization, "--authorization FILE")) if not c]
+    if probs:
+        raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
+    chk = G.check(args.specs)
+    if not chk["ok"]:
+        raise CliError("spec_invalid", "the specification set failed its check; nothing was run", EXIT_USAGE, problems=chk["problems"][:10])
+    hdr, specs = G.load_specs(args.specs)
+    sel = args.select or "suite"
+    specs = [s_ for s_ in specs if (sel == "all") or (sel == "negative-controls") == bool(s_.get("negative_control"))]
+    if not specs:
+        raise CliError("usage_error", f"no specification matches --select {sel}", EXIT_USAGE)
+    auth = T.load_auth(args.authorization)
+    specs = T.order_specs(specs, auth)                         # run order = the authorization's explicit case order; specs it does not list are not run
+    if not specs:
+        raise CliError("usage_error", "the authorization lists none of the selected specifications (case id and spec hash)", EXIT_USAGE)
+    rules = hdr.get("rules") or G.DEFAULT_RULES
+    simulated = args.engine == "simulated"
+    cfg = load_cfg(args, require_remote=not simulated)
+    pkg = auth["package"]
+    scope = None if simulated else scope_for(cfg)
+    run_id = scope.run_id if scope else me_runner.new_run_id()
+    run = RunDir(cfg["runs_dir"], run_id, subdirs=("device", "logs", "errors", "actions", "exec"))
+    run.update_manifest(engine=args.engine, command="qa run", mode="qa_execution", authorized=True, target={"package": pkg}, config=cfg.redacted(), device=None, counts={},
+                        qa_execution={"spec_set": hdr["plan"]["test_cases_sha256"], "authorized_by": auth.get("authorized_by"), "run_label": auth.get("run_label"),
+                                      "note": "every step comes from an approved spec under an explicit authorization; the interpreter chooses nothing"})
+    log(f"run {run_id} -> {run.path} (qa run, {len(specs)} specs)")
+    status, exit_code, summary = "failed", EXIT_FAILURE, None
+    try:
+        if simulated:
+            from me_sim import GraphSimEngine
+            engine = GraphSimEngine(args.scenario)
+            engine.open(pkg, ".Home")
+            ident = {"serial": args.serial or (auth.get("device") or {}).get("serial"), "package": pkg, "installed": True, "apk_sha256": (auth.get("build") or {}).get("apk_sha256"),
+                     "version_name": (auth.get("build") or {}).get("version_name"), "version_code": (auth.get("build") or {}).get("version_code"), "simulated": True}
+            runner = T.ExecRunner(engine, run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds)
+            runner.run_all()
+        else:
+            import me_lifecycle as L
+            serial = choose_device(list_devices(scope, cfg), args.serial or cfg.get("device_serial"))["serial"]
+            with scope.session(serial, args.engine):
+                run.write_json("device/device.json", scope.device)
+                run.update_manifest(device=scope.device)
+                ops = L.Ops(scope, serial, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=False)       # read-only identity steps under the session's lock
+                st = ops.state()
+                info = ops.apk_info(None, True) if st.get("installed") else {}
+                f0 = ((info.get("apk_set") or {}).get("files") or [{}])[0]
+                ident = {"serial": serial, "package": pkg, "installed": bool(st.get("installed")), "apk_sha256": f0.get("sha256"), "version_name": st.get("version_name"), "version_code": st.get("version_code")}
+                run.write_json("exec/identity.json", ident)
+                os.makedirs(run.p("storage"), exist_ok=True)
+
+                probe_n = [0]
+
+                def collector(label, _serial=serial):
+                    """Read-only storage snapshot through the session's own scope (the same collector as `storage-snapshot`); the file stays in the run and its data is summarised without values."""
+                    import me_storage
+                    probe_n[0] += 1
+                    o2 = L.Ops(scope, _serial, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=False)
+                    o2.sink = run
+                    res_ = me_storage.op_snapshot(o2, {"label": f"{label}-{probe_n[0]}", "series": "qa-run", "pre": o2.state()})
+                    run.write_json(res_["artifact"]["path"], res_["artifact"]["data"])
+                    return res_["artifact"]["data"]
+                probe = lambda label: T.snapshot_probe(collector, label)
+                guard_n = [0]
+
+                def guarded(op, gargs, _serial=serial):
+                    """The EXISTING guarded operations (permissions, permission-set, permission-prompt(-inspect), device-behavior) run through lifecycle.execute under the session's lock. Their own tokens were already validated by the runner."""
+                    o3 = L.Ops(scope, _serial, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=True)
+                    o3.sink = run
+                    rec_ = L.execute(op, o3, dict(gargs))
+                    res_ = rec_.get("result") if isinstance(rec_.get("result"), dict) else {}
+                    data, art = None, None
+                    if res_.get("artifact"):
+                        a_ = res_.pop("artifact"); guard_n[0] += 1
+                        art = f"{os.path.dirname(a_['path'])}/{guard_n[0]:02d}-{os.path.basename(a_['path'])}"
+                        run.write_json(art, a_["data"]); data = a_["data"]
+                    return {"outcome": rec_["outcome"], "error": rec_.get("error"), "checks_failed": [c["check"] for c in rec_.get("checks", []) if not c["ok"]], "summary": res_.get("summary"), "artifact": art, "data": data}
+                bad = T.identity_problems(auth, ident)
+                args.package, args.activity = pkg, None
+                from me_engine import UIEngine
+                engine = None
+                try:
+                    if not bad:
+                        activity = _activity_for(scope, cfg, serial, args)
+                        engine = make_engine(scope, serial, cfg, args.engine)
+                        engine.open(pkg, activity)
+                    runner = T.ExecRunner(engine or UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, storage_probe=probe, guarded_exec=guarded, ack_provider=T.file_ack_provider(run, timeout_s=args.ack_timeout))
+                    runner.run_all()
+                finally:
+                    try:
+                        engine and engine._e.close()
+                    except Exception:
+                        pass
+        summary = T.finish_run(runner, run, auth, hdr)
+        status = "interrupted" if summary["interrupted"] else "completed"
+        exit_code = EXIT_OK if not summary["privacy"]["derived_files_with_private_values"] and not summary["interrupted"] else EXIT_PARTIAL
+    except me_runner.DeviceBusy as e:
+        status, exit_code = "device_busy", EXIT_BUSY; run.add_error("device_busy", e)
+    except CliError:
+        raise
+    except Exception as e:
+        run.add_error("qa_run_failed", f"{type(e).__name__}: {str(e)[:200]}")
+        status = "failed"
+    finally:
+        try:
+            import me_report
+            run.finish(status, status, counts={"specs": len(specs)})
+            run.update_manifest(integrity="integrity.json")
+            me_report.build_integrity(run.path)
+            import me_privacy
+            me_privacy.restrict(run.path)
+        except Exception:
+            pass
+    return emit({"ok": exit_code == EXIT_OK, "command": "qa run", "status": status, "run_id": run_id, "run_dir": run.path, "summary": summary and {"suite": summary["suite"], "negative_controls": summary["negative_controls"], "privacy": summary["privacy"]},
+                 "meaning": "results with outcome and cause kept apart; a negative control's deliberate failure is not an application failure; raw captures are sensitive source evidence"}, exit_code)
 
 
 def cmd_surface(args):
@@ -1672,7 +1820,9 @@ def cmd_agent(args):
         out.update(command="agent audit", run_dir=run)
         return emit(out, EXIT_OK if out["ok"] else EXIT_PARTIAL)
     req = {"cmd": {"look": "look", "capabilities": "capabilities", "memory": "memory", "status": "status", "end": "end", "renew": "renew",
-                   "switch-engine": "switch_engine", "act": "act"}[sub]}
+                   "switch-engine": "switch_engine", "act": "act", "snapshot": "snapshot"}[sub]}
+    if sub == "snapshot":
+        req.update(label=args.label, series=args.series)
     if sub == "memory":
         req["brief"] = bool(args.brief)
     if sub == "end":
@@ -1812,7 +1962,7 @@ def _agent_serve(args):
         session = me_agent.AgentSession(engine, run, args.package, lambda eng: Recorder(run, eng, args.package, "simulated" if name == "simulated" else "device"),
                                         activity=args.activity, deny_pattern=args.deny_pattern, input_policy=ipol, dialog_exceptions=dx, settle_s=args.settle_seconds,
                                         allow_text_only=args.allow_text_only, allow_engines=allow, engine_name=name, engine_factory=factory, scope=scope, idle_s=idle_s,
-                                        log=log, policy_info=info, resume_from=args.resume_from, control_exceptions=cx, device_serial=serial_, auth_flow=af)
+                                        log=log, policy_info=info, resume_from=args.resume_from, control_exceptions=cx, device_serial=serial_, auth_flow=af, snapshot_fn=state.get("snapshot_fn"))
         state["session"] = session
         first = session.start()
         sock_path = os.path.join(me_agent.socket_dir(), f"{args.run_id}.sock")
@@ -1850,6 +2000,12 @@ def _agent_serve(args):
                 run.write_json("device/device.json", scope.device)
                 run.update_manifest(device=scope.device)
                 log(f"device {serial} locked; metadata {scope.device.get('props')}")
+                def _snap(label, series, _serial=serial):
+                    import me_storage, me_lifecycle as L
+                    ops = L.Ops(scope, _serial, args.package, cfg["sdk_root"], cfg.get("java_home"), run_id=args.run_id, locked=False)      # read-only steps only: the session keeps the lock
+                    ops.sink = run
+                    return me_storage.op_snapshot(ops, {"label": label, "series": series, "pre": ops.state()})
+                state["snapshot_fn"] = _snap
                 activity = _activity_for(scope, cfg, serial, args)
                 run.update_manifest(target={"package": args.package, "activity": activity})
                 args.activity = activity
@@ -2322,6 +2478,8 @@ def build_parser():
             px.add_argument("--reason", default="ended by the client")
         if nm == "renew":
             px.add_argument("--idle-minutes", required=True, help="minutes from now, or 'off'")
+    sn = asub.add_parser("snapshot", help="read-only storage snapshot taken by the owning session between actions (same collector as storage-snapshot; not an action)")
+    sn.add_argument("--run"); sn.add_argument("--label"); sn.add_argument("--series")
     sw = asub.add_parser("switch-engine", help="switch to another engine named in --allow-engines at start (one at a time)")
     sw.add_argument("--run"); sw.add_argument("--to", required=True); sw.add_argument("--reason", required=True)
     ac = asub.add_parser("act", help="validate and perform exactly one action")
@@ -2343,7 +2501,18 @@ def build_parser():
     for k_ in ("control-from", "control-to", "action-from", "action-to", "reverse-to"):
         st_.add_argument("--" + k_, help="attribute: snapshot JSON (control window: control-from -> control-to with no action; action window: action-from -> action-to; reverse window: action-to -> reverse-to)")
     qa_ = sub.add_parser("qa", help="offline tool-neutral QA plans over a relationship model (Phase 14): build into a new directory, check, trace to evidence, query; nothing is executed")
-    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review"))
+    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "compare", "run"))
+    qa_.add_argument("--specs", help="spec-check, run: a me.qa-exec-set/1 directory made by `qa generate`")
+    qa_.add_argument("--authorization", help="run: a per-run authorization (me.qa-run-authorization/1) bound to the device, package, build, case ids and spec hashes")
+    qa_.add_argument("--negative-control", action="append", choices=("wrong_expected_text", "wrong_family", "missing_trigger"), help="generate: also compile deliberately faulty twins of the verdict specs (kept apart in results)")
+    qa_.add_argument("--cleanup-records", help="generate: owner-approved cleanup steps for named cases (me.qa-exec-cleanup/1); every step names a recorded action whose file hash and action line are verified")
+    qa_.add_argument("--run-dir", action="append", help="compare: a qa run directory (repeat; two or more)")
+    qa_.add_argument("--engine", choices=("appium", "simulated"), default="appium", help="run: the engine (simulated: no device, for offline checks)")
+    qa_.add_argument("--scenario", default="g-basic", help="run with the simulated engine only")
+    qa_.add_argument("--serial", help="run: the device serial (must equal the authorization's)")
+    qa_.add_argument("--ack-timeout", type=float, default=300.0, help="run: seconds to wait for a permission-prompt image acknowledgement file (exec/ack-N.json) before giving no answer")
+    qa_.add_argument("--select", choices=("suite", "negative-controls", "all"), help="run: which specs to run (default: suite, without the deliberately faulty twins; run those separately, after repositioning the device)")
+    qa_.add_argument("--settle-seconds", type=float, default=1.0, help="run: settle time before each observation (default 1.0; not shortened to hide delay)")
     qa_.add_argument("--model", help="build: the Phase 12 model directory; check: optional cross-check")
     qa_.add_argument("--root", help="build, check, trace: the directory the evidence paths are relative to")
     qa_.add_argument("--out", help="build: a NEW output directory"); qa_.add_argument("--label")

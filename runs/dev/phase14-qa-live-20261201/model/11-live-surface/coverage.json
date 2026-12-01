@@ -1,0 +1,61 @@
+{
+ "gaps": [
+  {
+   "area": "permission behavior",
+   "evidence": [],
+   "id": "S7:46d8736820cc0586",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a permission inventory collected with the application installed"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "no permission inventory was among the supplied evidence: permission behavior was not assessed"
+  },
+  {
+   "area": "unexplored UI",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 13,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "cb53bc14c86dbe1d",
+     "e": "evidence:8014317495ef6308",
+     "loc": "json:/"
+    }
+   ],
+   "id": "S7:b1bdfee8af0a4912",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [
+    "run:2edd3088031a279a"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration of the pending and blocked areas"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "run me-20261201T002226-1e292a0d: result partial_unresolved_or_blocked; 0 unresolved scroll regions, 0 blocked frontiers, 13 pending frontier actions: parts of the application were not explored"
+  },
+  {
+   "area": "components without runtime evidence",
+   "counts": {
+    "activities_declared": 1,
+    "without_runtime_evidence": 1
+   },
+   "evidence": [],
+   "id": "S7:e38cd25d080e24b9",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [
+    "component:a7a1daae6de64c10"
+   ],
+   "resolving_evidence": [
+    "exploration that reaches them, or an authorized invocation"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "1 of 1 activities declared in supplied manifests have no matching runtime evidence; static presence only: this is not a statement about use"
+  }
+ ],
+ "meaning": "what could not be assessed; absence of evidence is not evidence of absence, safety or non-use",
+ "schema": "me.surface/1-coverage"
+}

@@ -1,0 +1,150 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261201T002226-1e292a0d",
+ "skill_version": "0.1.0",
+ "started_at": "2026-12-01T00:22:27-0500",
+ "finished_at": "2026-12-01T00:26:56-0500",
+ "status": "completed",
+ "termination_reason": "agent_stop",
+ "errors": [],
+ "mode": "agent_led",
+ "engine": "appium",
+ "authorized": true,
+ "target": {
+  "package": "me.fixture.authlab",
+  "activity": "me.fixture.authlab.MainActivity"
+ },
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": "/usr/lib/jvm/java-21-openjdk-amd64",
+  "device_serial": "emulator-5556",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase14-qa-live-20261201/rec",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "engine": "appium",
+  "props": {
+   "ro.build.version.release": "14",
+   "ro.build.version.sdk": "34",
+   "ro.product.cpu.abi": "x86_64",
+   "ro.product.model": "sdk_gphone64_x86_64"
+  }
+ },
+ "counts": {
+  "states": 4,
+  "actions_attempted": 7,
+  "actions_skipped": 5,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "new_state": 3,
+   "input_unverified": 1,
+   "known_state": 2,
+   "no_change": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 2,
+  "termination": {
+   "reason": "agent_stop",
+   "detail": "Authorized recording plan complete: registered once and forgot the account created in this session",
+   "evidence": [
+    "S0004",
+    "C0009"
+   ]
+  },
+  "strategy": "family",
+  "families": 4,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 7,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 2,
+  "pending_frontier": 13,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "partial_unresolved_or_blocked",
+  "eligible_traversal_finished": true,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "state_model": {
+  "state": "me.state/2",
+  "capture": "me.capture/1",
+  "transition": "me.transition/1",
+  "fingerprint": "me.fp/3",
+  "agent_memory": "me.agent-memory/1"
+ },
+ "agent": {
+  "idle_minutes": 20.0,
+  "allow_text_only": false,
+  "allow_engines": [],
+  "policy": {
+   "file": "setup/policies/me.fixture.authlab.register-cleanup.json",
+   "target": "me.fixture.authlab",
+   "deny_pattern": "",
+   "dialog_actions": null,
+   "control_actions": null,
+   "auth_flow": [
+    {
+     "id": "authlab-register-cleanup",
+     "account": "acct-fixture-1",
+     "serial": "emulator-5556",
+     "fields": [
+      "reg-email",
+      "reg-password"
+     ],
+     "controls": [
+      {
+       "kind": "submit",
+       "label": "Register",
+       "max_taps": 1,
+       "screen_desc": null,
+       "screen_texts": []
+      },
+      {
+       "kind": "action",
+       "label": "Forget test account",
+       "max_taps": 1,
+       "screen_desc": null,
+       "screen_texts": [
+        "AuthLab settings"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "input_policy": null,
+  "resume_from": null,
+  "note": "every action in this run was requested by the agent; the service chooses nothing (see agent/requests.jsonl and agent/device-calls.jsonl)"
+ },
+ "sensitive_evidence": {
+  "credentials_entered": true,
+  "accounts": [
+   "acct-fixture-1"
+  ],
+  "note": "typed account values may appear in this run's raw hierarchy and screenshots (password fields are masked by the app); share only a redacted workflow export"
+ },
+ "report": "report.md",
+ "report_json": "reports/report.json",
+ "integrity": "integrity.json"
+}

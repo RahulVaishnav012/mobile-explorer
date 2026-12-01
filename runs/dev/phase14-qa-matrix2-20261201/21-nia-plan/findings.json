@@ -1,0 +1,67 @@
+{
+ "findings": [
+  {
+   "id": "FD:27ffc60ab53bf425",
+   "measured": {
+    "discovered": 133,
+    "excluded": 79,
+    "share": 0.594
+   },
+   "origin": "deterministic",
+   "rule": "LED-HIGH-EXCLUSION",
+   "severity": "warning",
+   "statement": "79 of 133 controls items of com.google.samples.apps.nowinandroid.demo.debug are excluded, unsupported or blocked: the plan says nothing about their behaviour",
+   "subject": "com.google.samples.apps.nowinandroid.demo.debug/controls",
+   "threshold": 0.3
+  },
+  {
+   "id": "FD:6956bb1ef5abf90d",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "NO-JOURNEY",
+   "severity": "warning",
+   "statement": "no workflow record or recorded sequence of me.fixture.netlab supports an ordered journey: planning is per transition only (no journey was invented)",
+   "subject": "me.fixture.netlab",
+   "threshold": null
+  },
+  {
+   "id": "FD:799c77b42fd7fcaa",
+   "measured": {
+    "candidate": 8,
+    "discovered": 12,
+    "share": 0.667
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "8 of 12 controls items of me.fixture.netlab only have a candidate entry with an unknown expected result",
+   "subject": "me.fixture.netlab/controls",
+   "threshold": 0.5
+  },
+  {
+   "id": "FD:b47a11f67b448cc0",
+   "measured": {
+    "state_changing": 5,
+    "without_cleanup": 4
+   },
+   "origin": "deterministic",
+   "rule": "STATE-CHANGE-NO-CLEANUP",
+   "severity": "warning",
+   "statement": "4 of 5 possibly state-changing cases have no evidenced cleanup",
+   "subject": "cases",
+   "threshold": null
+  },
+  {
+   "id": "FD:1b3441357a16c0e4",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "SEQUENCE-FRAGMENTS",
+   "severity": "info",
+   "statement": "4 chain(s) of performed actions are shorter than the minimum sequence length and are planned per transition only",
+   "subject": "journeys",
+   "threshold": null
+  }
+ ],
+ "meaning": "deterministic findings: always shown; an agent review can add context but never removes or downgrades one",
+ "schema": "me.qa/1-findings"
+}

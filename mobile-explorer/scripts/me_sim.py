@@ -300,6 +300,10 @@ def graph_scenarios():
         "ORDER1": _scr(".Orders", [_it("Order 1001: 2 items", None, "id/title", False), _it("Back to orders", "<back>", "id/btn_back")]),
         "RESET": _scr(".Reset", [_it("Reset your password", None, "id/title", False), _ed("Email", "id/email"), _it("Send reset link", "<back>", "id/btn_send")]),
         "REG": _scr(".Register", [_it("Create account", None, "id/title", False), _ed("Email", "id/email"), _ed("Password", "id/pw", True), _it("Register", "<back>", "id/btn_register")])}}
+    s["g-gestures"] = {"start": "HOME", "screens": {                         # Phase 15: scroll container, a long-press target (opens a context screen), a swipeable row (dismisses), a plain control
+        "HOME": _scr(".Home", [_it("Hold me", ("longpress", "MENU"), "id/hold"), _it("Swipe row", ("swipe", "GONE"), "id/swipe"), _it("Plain", "OTHER", "id/btn")],
+                     [_it(f"Row {i:02d}", {10: "OTHER"}.get(i)) for i in range(1, 11)]),
+        "MENU": _scr(".Menu", [_it("Context menu", None, "id/title", False), _it("Close menu", "<back>", "id/btn")]), "GONE": leaf(".Gone", "Dismissed"), "OTHER": leaf(".Other", "Other screen")}}
     s["g-form"] = {"start": "HOME", "screens": {
         "HOME": _scr(".Home", [_ed("Type something", "id/field"), _it("You typed: {v}", None, "id/echo", False), _ed("Password", "id/pw", True),
                                _ed("Nickname", "id/nick"), _it("Submit", "SENT", "id/submit"), _it("About", "ABOUT", "id/btn")]),
@@ -482,6 +486,29 @@ class GraphSimEngine(UIEngine):
         self.typed.append((self.stack[-1], hit[1], text))
         self.kb = True
         return {"typed": len(text), "method": "simulated"}
+
+    def _hit_at(self, element):
+        l, t, r, b = element["bounds"]
+        cx, cy = (l + r) // 2, (t + b) // 2
+        return next((go for (x0, y0, x1, y1, go) in self._hits if x0 <= cx <= x1 and y0 <= cy <= y1), None)
+
+    def long_press(self, element, duration_ms=1000):
+        self.log.append(("long_press", element.get("text") or element.get("desc"), duration_ms))
+        if self.foreground != self.package or self._scr()["window"] == "permission":
+            raise EngineError("the target app is not operated here (simulated permission/foreign window)")
+        go = self._hit_at(element)
+        if isinstance(go, tuple) and go[0] == "longpress":
+            self.stack.append(go[1])
+        return {"performed": True, "geometry": {"duration_ms": duration_ms}}
+
+    def swipe(self, surface, direction, percent=0.6):
+        self.log.append(("swipe", direction, surface.get("text") or surface.get("desc")))
+        if self.foreground != self.package or self._scr()["window"] == "permission":
+            raise EngineError("the target app is not operated here (simulated permission/foreign window)")
+        go = self._hit_at(surface)
+        if isinstance(go, tuple) and go[0] == "swipe" and direction in ("left", "right"):
+            self.stack.append(go[1])
+        return {"performed": True, "geometry": {"direction": direction, "percent": percent}}
 
     def scroll(self, container, direction="down", percent=0.6):
         self.log.append(("scroll", direction))

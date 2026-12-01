@@ -1,0 +1,176 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "stop",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "me.fixture.authlab/.MainActivity",
+  "pids": [
+   5411
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "pids_before": [
+   5411
+  ],
+  "state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+   ],
+   "version_code": 1,
+   "version_name": "1.0",
+   "uid": 10196,
+   "first_install": "2026-11-17 15:55:30",
+   "last_update": "2026-11-17 15:55:30",
+   "signatures": "signatures:[342e5e7]",
+   "system": false,
+   "stopped": true,
+   "granted_permissions": [],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.35
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.71
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.66
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.7
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.36
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.07
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.66
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.68
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

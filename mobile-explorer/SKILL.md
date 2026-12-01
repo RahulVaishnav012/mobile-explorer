@@ -39,7 +39,7 @@ ME is separate from Site Explorer. It never imports from or modifies Site Explor
 | Storage: files, databases (schema), preferences, snapshots, diffs, persistence | [reference/storage.md](reference/storage.md) | `storage-snapshot`, `storage` |
 | Static APK analysis: manifest, resources, libraries, endpoint references, comparison with runtime evidence | [reference/static-analysis.md](reference/static-analysis.md) | `static-analyze`, `static` |
 | Relationship model linking existing evidence (entities, relationships, observations, evidence references): build, check, trace, query | [reference/relationship-model.md](reference/relationship-model.md) | `model` |
-| Attack surface over a model (labelled hypotheses; no vulnerability classes) or tool-neutral QA plans from evidence (expectation sources apart; nothing executed) | [reference/attack-surface.md](reference/attack-surface.md), [reference/qa-planning.md](reference/qa-planning.md) | `surface`, `qa` |
+| Attack surface over a model (labelled hypotheses; no vulnerability classes), tool-neutral QA plans from evidence (nothing executed), or executable specifications of approved cases and their authorized runs | [reference/attack-surface.md](reference/attack-surface.md), [reference/qa-planning.md](reference/qa-planning.md), [reference/qa-execution.md](reference/qa-execution.md) | `surface`, `qa` |
 | Unsure, or combining tasks | [reference/INDEX.md](reference/INDEX.md) | |
 
 Resolve this directory as `SKILL_DIR` and run every command as `python3 -B "$SKILL_DIR/scripts/me.py" ...` (the flag keeps bytecode out of the skill). Global options (`--runs-dir`, `--config`) go before the command.

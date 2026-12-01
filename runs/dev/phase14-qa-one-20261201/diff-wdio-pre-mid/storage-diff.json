@@ -1,0 +1,63 @@
+{
+ "schema": "me.storage-diff/1",
+ "package": "com.wdiodemoapp",
+ "before": {
+  "label": "pre",
+  "series": "one-wdio",
+  "completeness": "complete"
+ },
+ "after": {
+  "label": "after1",
+  "series": "one-wdio",
+  "completeness": "complete"
+ },
+ "references": [],
+ "files": {
+  "added": [],
+  "removed": [],
+  "changed": [
+   {
+    "area": "internal",
+    "path": "files",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   },
+   {
+    "area": "internal",
+    "path": "files/profileInstalled",
+    "class": "files",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "app_state_candidate"
+   }
+  ]
+ },
+ "databases": [],
+ "preferences": [],
+ "policy": null,
+ "counts_by_category": {
+  "app_state_candidate": 1,
+  "directory_metadata": 1
+ },
+ "counts": {
+  "files_added": 0,
+  "files_removed": 0,
+  "files_changed": 2,
+  "files_changed_outside_volatile_areas": 2,
+  "databases_changed": 0,
+  "preference_files_changed": 0
+ },
+ "evidence_completeness": {
+  "state": "complete",
+  "notes": []
+ },
+ "interpretation": "A change between two snapshots shows what differs, not which action caused it; link the diff to the workflow, state or action that was exercised (references).",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host)."
+}

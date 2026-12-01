@@ -1,0 +1,297 @@
+{
+ "authlab": {
+  "cases": 185,
+  "by_kind": {
+   "state_changing_operation": 7,
+   "navigation_transition": 26,
+   "candidate_untested_action": 43,
+   "form_input_candidate": 80,
+   "recorded_input": 9,
+   "workflow_replay": 9,
+   "recorded_sequence": 6,
+   "specification_only_proposal": 5
+  },
+  "packages": [
+   "me.fixture.authlab"
+  ],
+  "cases_per_package": {
+   "me.fixture.authlab": 185
+  },
+  "isolation_violations": 0,
+  "run_refs_not_loaded_as_run_inputs": {},
+  "expectation_sources": {
+   "observed": 57,
+   "unknown": 121,
+   "specification_supplied": 15,
+   "inferred": 2
+  },
+  "authority_mismatch": 0,
+  "approved": 0,
+  "execution_authorized": 0,
+  "no_given": 0,
+  "transition_without_semantics": 0,
+  "state_change_classes": {
+   "state_changing_suspected": 6,
+   "no_signal_found": 26,
+   "state_changing_signalled": 1,
+   "contains_state_changing_steps": 5,
+   "null": 4
+  },
+  "cleanup_classes": {
+   "unknown": 168,
+   "isolated_state_required": 4,
+   "no_cleanup_required": 9,
+   "supported_cleanup_sequence": 3,
+   "supported_inverse_action": 1
+  },
+  "cleanup_package_mismatch": 0,
+  "links_claimed_verified": 0,
+  "link_basis_of_visible_change": {
+   "None": 31,
+   "recorded_capture_ids": 7,
+   "time_heuristic": 1
+  },
+  "recorded_capture_id_comparisons": 7,
+  "build_identity": {
+   "cases_with_identity_block": 180,
+   "direct_for_this_run_true": 0,
+   "run_to_build_basis": {
+    "no_link": 207,
+    "inferred_continuity": 48
+   },
+   "direct_hash_records_total": 96
+  },
+  "ledger_vs_model": {
+   "states": [
+    22,
+    22
+   ],
+   "transitions": [
+    39,
+    39
+   ],
+   "workflows": [
+    9,
+    9
+   ]
+  },
+  "ledger_dispositions": {
+   "linked_to_planned_case": 124,
+   "candidate_requiring_information": 58,
+   "excluded_with_reason": 13
+  },
+  "unaccounted": 0,
+  "privacy": {
+   "typed_values_considered": 1,
+   "files_scanned": 23,
+   "hits": [],
+   "password_values": "not scanned: the app masks the password and the private reference file is not read here"
+  },
+  "overwrite_refusal": {
+   "10-authlab-model": {
+    "exit": 64,
+    "unchanged": true
+   },
+   "13-authlab-plan": {
+    "exit": 64,
+    "unchanged": true
+   }
+  },
+  "privacy_scan_in_check": true
+ },
+ "nia": {
+  "cases": 92,
+  "by_kind": {
+   "candidate_untested_action": 49,
+   "state_changing_operation": 5,
+   "navigation_transition": 11,
+   "form_input_candidate": 16,
+   "recorded_sequence": 3,
+   "workflow_replay": 1,
+   "candidate_error_response": 4,
+   "candidate_network_failure": 3
+  },
+  "packages": [
+   "com.google.samples.apps.nowinandroid.demo.debug",
+   "me.fixture.netlab"
+  ],
+  "cases_per_package": {
+   "com.google.samples.apps.nowinandroid.demo.debug": 77,
+   "me.fixture.netlab": 15
+  },
+  "isolation_violations": 0,
+  "run_refs_not_loaded_as_run_inputs": {},
+  "expectation_sources": {
+   "unknown": 72,
+   "observed": 20
+  },
+  "authority_mismatch": 0,
+  "approved": 0,
+  "execution_authorized": 0,
+  "no_given": 0,
+  "transition_without_semantics": 0,
+  "state_change_classes": {
+   "state_changing_signalled": 2,
+   "no_signal_found": 11,
+   "state_changing_suspected": 3,
+   "contains_state_changing_steps": 1
+  },
+  "cleanup_classes": {
+   "unknown": 89,
+   "supported_inverse_action": 2,
+   "supported_cleanup_sequence": 1
+  },
+  "cleanup_package_mismatch": 0,
+  "links_claimed_verified": 0,
+  "link_basis_of_visible_change": {
+   "time_heuristic": 11,
+   "None": 6
+  },
+  "recorded_capture_id_comparisons": 0,
+  "build_identity": {
+   "cases_with_identity_block": 92,
+   "direct_for_this_run_true": 0,
+   "run_to_build_basis": {
+    "inferred_continuity": 88,
+    "no_link": 28
+   },
+   "direct_hash_records_total": 88
+  },
+  "ledger_vs_model": {
+   "states": [
+    19,
+    19
+   ],
+   "transitions": [
+    17,
+    17
+   ],
+   "workflows": [
+    1,
+    1
+   ]
+  },
+  "ledger_dispositions": {
+   "linked_to_planned_case": 52,
+   "candidate_requiring_information": 59,
+   "excluded_with_reason": 77,
+   "blocked": 5
+  },
+  "unaccounted": 0,
+  "privacy": {
+   "typed_values_considered": 0,
+   "files_scanned": 23,
+   "hits": [],
+   "password_values": "not scanned: the app masks the password and the private reference file is not read here"
+  },
+  "overwrite_refusal": {
+   "20-nia-model": {
+    "exit": 64,
+    "unchanged": true
+   },
+   "21-nia-plan": {
+    "exit": 64,
+    "unchanged": true
+   }
+  },
+  "privacy_scan_in_check": true
+ },
+ "wdio": {
+  "cases": 98,
+  "by_kind": {
+   "navigation_transition": 42,
+   "form_input_candidate": 16,
+   "recorded_input": 2,
+   "recorded_sequence": 10,
+   "permission_state_recorded": 11,
+   "permission_dependent_behaviour_candidate": 12,
+   "permission_dialog_answered": 2,
+   "permission_dialog_observed": 2,
+   "permission_configuration_change": 1
+  },
+  "packages": [
+   "com.wdiodemoapp"
+  ],
+  "cases_per_package": {
+   "com.wdiodemoapp": 98
+  },
+  "isolation_violations": 0,
+  "run_refs_not_loaded_as_run_inputs": {
+   "permission_dependent_behaviour_candidate": 6,
+   "permission_dialog_answered": 6,
+   "permission_dialog_observed": 6,
+   "permission_state_recorded": 3,
+   "permission_configuration_change": 3
+  },
+  "expectation_sources": {
+   "observed": 70,
+   "unknown": 28
+  },
+  "authority_mismatch": 0,
+  "approved": 0,
+  "execution_authorized": 0,
+  "no_given": 0,
+  "transition_without_semantics": 0,
+  "state_change_classes": {
+   "no_signal_found": 42
+  },
+  "cleanup_classes": {
+   "unknown": 95,
+   "supported_inverse_action": 3
+  },
+  "cleanup_package_mismatch": 0,
+  "links_claimed_verified": 0,
+  "link_basis_of_visible_change": {
+   "time_heuristic": 24,
+   "None": 32
+  },
+  "recorded_capture_id_comparisons": 0,
+  "build_identity": {
+   "cases_with_identity_block": 70,
+   "direct_for_this_run_true": 0,
+   "run_to_build_basis": {
+    "no_link": 102
+   },
+   "direct_hash_records_total": 0
+  },
+  "ledger_vs_model": {
+   "states": [
+    16,
+    16
+   ],
+   "transitions": [
+    112,
+    112
+   ],
+   "workflows": [
+    0,
+    0
+   ]
+  },
+  "ledger_dispositions": {
+   "linked_to_planned_case": 122,
+   "excluded_with_reason": 82,
+   "candidate_requiring_information": 14,
+   "unsupported": 7
+  },
+  "unaccounted": 0,
+  "privacy": {
+   "typed_values_considered": 1,
+   "files_scanned": 23,
+   "hits": [],
+   "password_values": "not scanned: the app masks the password and the private reference file is not read here"
+  },
+  "overwrite_refusal": {
+   "30-wdio-model": {
+    "exit": 64,
+    "unchanged": true
+   },
+   "32-wdio-plan": {
+    "exit": 64,
+    "unchanged": true
+   }
+  },
+  "privacy_scan_in_check": true
+ },
+ "differences": []
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "me.qa-execution-rules/1",
+ "note": "external, application-independent parameters for compiling and interpreting executable specifications; nothing here names an application",
+ "supported_kinds": [
+  "navigation_transition",
+  "state_changing_operation",
+  "workflow_replay",
+  "specification_only_proposal"
+ ],
+ "supported_actions": [
+  "tap",
+  "back",
+  "input",
+  "scroll",
+  "swipe",
+  "long_press",
+  "permission_inspect",
+  "permission_set",
+  "permission_prompt",
+  "network_scenario"
+ ],
+ "assertion_text_present_fields": [
+  "postcondition_visible",
+  "expect_texts"
+ ],
+ "assertion_text_absent_fields": [
+  "postcondition_absent",
+  "expect_absent"
+ ],
+ "max_steps": 20,
+ "max_observation_delay_s": 30.0,
+ "gesture_bounds": {
+  "directions": [
+   "up",
+   "down",
+   "left",
+   "right"
+  ],
+  "scroll_percent": [
+   0.1,
+   0.9
+  ],
+  "swipe_percent": [
+   0.1,
+   0.9
+  ],
+  "long_press_ms": [
+   300,
+   5000
+  ],
+  "scroll_until_max_attempts": 15
+ },
+ "permission_choices": [
+  "allow",
+  "allow-while-using",
+  "allow-always",
+  "deny",
+  "deny-dont-ask"
+ ],
+ "network_scenarios": [
+  "network"
+ ]
+}

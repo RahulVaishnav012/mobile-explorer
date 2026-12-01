@@ -44,6 +44,7 @@ SUITES = [
     ("model", 12, "tests/phase12/test_model_offline.py", None, None, "relationship model: deterministic output, identity scoping, qualified links, consistency and evidence checks, query and trace, privacy"),
     ("surface", 13, "tests/phase13/test_surface_offline.py", None, None, "attack surface layer: classes kept apart, preconditions, conditional impact, name indicators only, coverage gaps, unsealed evidence visible, determinism, trace"),
     ("qa", 14, "tests/phase14/test_qa_offline.py", None, None, "QA planning layer: expectation sources kept apart, statuses and approvals, reconciliation without merging distinct outcomes, privacy, separate priority/confidence/risk, check rejects invalid plans, determinism, trace, query"),
+    ("qa-exec", 15, "tests/phase15/test_exec_offline.py", None, None, "Phase 15: approved cases to declarative specifications, authorization, interpreter, outcomes and causes, cleanup, negative controls, repeatability (simulated engine only)"),
 ]
 
 

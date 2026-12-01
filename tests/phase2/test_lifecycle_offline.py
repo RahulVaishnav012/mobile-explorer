@@ -134,7 +134,9 @@ class FakeHost:
         elif step.startswith(("inventory", "status_inventory", "status_compare_inventory", "install_pre_inventory", "install_post_inventory", "reset_p", "restore_p", "reinstall_p")) and "inventory" in step:
             out = inv_text(self.data) if (self.data is not None and self.installed) else ""
         elif step == "force_stop":
-            mut(); self.running = []; self.fg = "com.launcher/.L"
+            mut(); self.running = [self.pid_counter + 500] if getattr(self, "respawn", False) else []; self.fg = "com.launcher/.L"
+        elif step == "process_identity":
+            out = getattr(self, "ps_out", "")
         elif step == "resolve_activity":
             out = getattr(self, "launchers", None) or f"{PKG}/.MainActivity"
         elif step == "am_start":
@@ -1156,6 +1158,47 @@ def t_backup_metadata_permissions_and_coverage_reports():
     return {"chunks": len(cmds)}
 
 
+def t_stop_verification_identifies_the_remaining_process():
+    ps = lambda user, pid, name=None: f"PID USER PPID STAT ETIME NAME\n{pid} {user} 1 S 00:03 {name or PKG}\n"
+    # a process of the TARGET uid appears after the force-stop: verification fails and says whose it is, with the poll history
+    h = FakeHost(); h.running = [7]; h.respawn = True; h.ps_out = ps("u0_a150", 4500)
+    rec = L.execute("stop", ops_for(h), {})
+    res = rec["result"]["residual_process"]; assert rec["outcome"] == "verification_failed" and any(c["check"] == "no_process" and not c["ok"] for c in rec["checks"])
+    assert res["classification"] == "target_uid_process_present_after_force_stop" and res["new_pid_after_force_stop"] is True and res["processes"][0]["user"] == "u0_a150" and res["target_uid"] == 10150
+    assert rec["result"]["poll_history"] and all("stopped_flag" in x and "t_s" in x for x in rec["result"]["poll_history"]) and "does not say why" in res["meaning"]
+    # a name match owned by ANOTHER uid is not a surviving target process
+    h = FakeHost(); h.running = [7]; h.respawn = True; h.ps_out = ps("u0_a999", 4500)
+    rec = L.execute("stop", ops_for(h), {}); assert rec["outcome"] == "ok" and rec["result"]["residual_process"]["classification"] == "other_uid_name_match_only"
+    # identity that cannot be read stays a failure and is reported as unavailable, never as a pass
+    h = FakeHost(); h.running = [7]; h.respawn = True; h.ps_out = "ps: bad -o\n"
+    rec = L.execute("stop", ops_for(h), {}); assert rec["outcome"] == "verification_failed" and rec["result"]["residual_process"]["classification"] == "identity_unavailable"
+    # a clean stop records no residual process and the read-only process step is never run
+    h = FakeHost(); h.running = [7]; rec = L.execute("stop", ops_for(h), {})
+    assert rec["outcome"] == "ok" and rec["result"]["residual_process"] is None and "process_identity" not in h.calls
+    assert L.uid_of_user("u0_a194") == 10194 and L.uid_of_user("10194") == 10194 and L.uid_of_user("shell") is None and L.parse_ps("garbage")==[]
+    return {}
+
+
+def t_data_operations_refuse_when_the_stop_is_not_verified():
+    ps = "PID USER PPID STAT ETIME NAME\n4500 u0_a150 1 S 00:03 " + PKG + "\n"
+    h = FakeHost(); h.running = [7]; h.respawn = True; h.ps_out = ps
+    rec = L.execute("backup", ops_for(h), {})
+    assert rec["outcome"] == "failed" and rec["error"]["code"] == "stop_not_verified" and "backup_tar" not in h.calls and h.mutations == ["force_stop"], (rec["outcome"], h.calls)
+    assert rec["error"]["extra"]["residual_process"]["classification"] == "target_uid_process_present_after_force_stop" and rec["error"]["extra"]["operation"] == "no data step ran"
+    # a verified stop lets the same operation run
+    h2 = FakeHost(); h2.running = [7]; rec2 = L.execute("backup", ops_for(h2), {}); assert rec2["outcome"] == "ok" and "backup_tar" in h2.calls
+    # reset on top of a verified backup is refused when the stop does not verify: no pm clear
+    mp = rec2["result"]["manifest"] if "manifest" in rec2["result"] else None
+    h3 = FakeHost(); h3.running = [7]; h3.respawn = True; h3.ps_out = ps
+    h3.backups = h2.backups; h3.host_files = h2.host_files
+    if mp:
+        r3 = L.execute("reset", ops_for(h3), {"backup": mp, "acknowledged_recovery_limits": f"reset:{PKG}"}); assert r3["outcome"] in ("failed", "refused") and "pm_clear" not in h3.calls
+    # restart keeps its own flow: the failed stop check is recorded and the launch result is reported
+    h4 = FakeHost(); h4.running = [7]; h4.respawn = True; h4.ps_out = ps
+    r4 = L.execute("restart", ops_for(h4), {}); assert any(c["check"] == "no_process" and not c["ok"] for c in r4["checks"]) and r4["outcome"] == "verification_failed"
+    return {}
+
+
 TESTS = [("P1 exact operation:package authorization", t_authorization), ("P2 protected packages refused", t_protected),
          ("P3 CLI refusals happen before any host contact or run directory", t_cli_refusals_before_host),
          ("P4 parsers on real device output", t_parsers_real_fixtures), ("P5 inventory comparison and owner/context mapping", t_compare_and_mapping),
@@ -1178,6 +1221,8 @@ TESTS = [("P1 exact operation:package authorization", t_authorization), ("P2 pro
          ("P27 Android 11+ install paths with ~~ are accepted; traversal and shell metacharacters stay refused before any copy", t_android11_plus_install_paths),
          ("P28 root compatibility: the su form is verified by the bounded probe (su -c or su 0), every root command renders and runs for both forms, none exists without a verified form, wipe guard and package validation intact", t_root_su_forms_and_safeguards),
          ("P29 backup metadata is owner-only from creation; backup, restore and reset report areas inspected, in the backup and excluded; file restoration apart from unverified application recovery", t_backup_metadata_permissions_and_coverage_reports),
+         ("P25 backup, restore, reset and reinstall refuse before any data step when the stop is not verified; restart reports the failed check", t_data_operations_refuse_when_the_stop_is_not_verified),
+         ("P24 stop verification identifies the remaining process by owner uid, keeps the poll history, never passes on unreadable identity, ignores a name match of another uid", t_stop_verification_identifies_the_remaining_process),
          ("P23 status --backup reports match / different / unverified, never a restoration; restore keeps its separate results", t_file_comparison_outcomes)]
 
 if __name__ == "__main__":

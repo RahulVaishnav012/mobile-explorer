@@ -1,0 +1,52 @@
+{
+ "schema": "me.qa-links/1",
+ "records": [
+  {
+   "id": "LV-cleanup",
+   "workflow_id": "W-63626768",
+   "package": "me.fixture.authlab",
+   "run": "me-20261201T002226-1e292a0d",
+   "role": "cleanup",
+   "actions": [
+    "A0005",
+    "A0006",
+    "A0007"
+   ],
+   "basis": "recorded_reason",
+   "effect_note": "Back, Settings, Forget test account: the owner-authorized cleanup of the account created in this session; the reasons are the agent's own words in the run",
+   "evidence": [
+    {
+     "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/actions/actions.jsonl",
+     "sha256": "797a85ec03faf0c151e18e872358813f1e1e31bc070f3c31ce2015085c5b9fb9",
+     "locator": "file"
+    }
+   ],
+   "effect_checks": [
+    {
+     "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/captures/C0009.json",
+     "text": "Test account forgotten"
+    }
+   ],
+   "measured_scope": {
+    "account_level": "no account keys remain: the post-run snapshot lists 0 preference keys (as before the run) and the screen showed 'Test account forgotten'. The creation of the account in storage was not itself measured (no snapshot between registration and cleanup).",
+    "file_level_differences": [
+     "a shared_prefs directory and the preference file authlab.xml (empty: 0 keys) exist after and did not before",
+     "cache/oat_primary (directories) were added"
+    ],
+    "system_state_differences": [
+     "cache/oat_primary/x86_64/base.art, a compiled-code cache entry, was created by the first launch",
+     "the directory metadata of the data directory and of cache changed"
+    ],
+    "not_measured": [
+     "the keys the registration created (no mid-run snapshot)",
+     "device-wide state outside the application's data"
+    ],
+    "evidence": [
+     "runs/dev/phase14-qa-live-20261201/pre/me-20261201T002036-e2ae6f82/storage/snapshot-pre.json",
+     "runs/dev/phase14-qa-live-20261201/post/me-20261201T002734-5549fc9c/storage/snapshot-post.json",
+     "runs/dev/phase14-qa-live-20261201/diff-pre-post/storage-diff.json"
+    ]
+   }
+  }
+ ]
+}

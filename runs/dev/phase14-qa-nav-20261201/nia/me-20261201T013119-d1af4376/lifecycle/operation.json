@@ -1,0 +1,164 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "storage-snapshot",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "label": "post",
+  "no_cross_check": false,
+  "series": "nav-nia",
+  "access": "auto",
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   8663
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "label": "post",
+  "series": "nav-nia",
+  "access_used": "run-as",
+  "evidence_completeness": "complete",
+  "gaps": 0,
+  "entries": 73,
+  "databases": 3,
+  "preference_files": 5,
+  "preference_keys": 13,
+  "by_class": {
+   "cache": 27,
+   "datastore": 2,
+   "directory": 26,
+   "files": 6,
+   "no_backup": 2,
+   "shared_preferences": 4,
+   "sqlite_db": 3,
+   "sqlite_sidecar": 3
+  },
+  "by_area": {
+   "device_protected": 5,
+   "internal": 68
+  },
+  "capabilities": [
+   {
+    "capability": "storage_inspection_run_as",
+    "state": "available_authorized",
+    "reason": "the application is debuggable and run-as works"
+   },
+   {
+    "capability": "storage_inspection_root",
+    "state": "available_authorized",
+    "reason": "root verified (uid=0 verified through `su -c id`)"
+   },
+   {
+    "capability": "storage_inspection_shared_app_dirs",
+    "state": "available_authorized",
+    "reason": "the application's own shared-storage directories are listed with the shell identity"
+   }
+  ],
+  "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host).",
+  "artifact_file": "storage/snapshot-post.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   8663
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.42
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.62
+  },
+  {
+   "step": "storage_run_as_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "storage_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.06
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  }
+ ],
+ "checks": [],
+ "outcome": "ok"
+}

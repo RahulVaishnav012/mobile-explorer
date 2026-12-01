@@ -1,0 +1,269 @@
+# logcat (main, system, crash buffers as dumped), last 6000 lines, filtered to lines that mention com.wdiodemoapp or its process ids [14974], plus FATAL EXCEPTION and ANR lines; 268 of 268 matching lines kept
+12-01 14:41:25.347   824   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@b206dc9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=125 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity } baseActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} topActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} origActivity=null realActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} numActivities=1 lastActiveTime=13674919 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b82cce} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{16607ef com.wdiodemoapp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 14:41:25.347   622  1168 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-01 14:41:25.360   622   653 I ActivityManager: Start proc 13504:com.wdiodemoapp/u0a193 for next-top-activity {com.wdiodemoapp/com.wdiodemoapp.MainActivity}
+12-01 14:41:25.366   622  2486 D CoreBackPreview: Window{d8a6605 u0 Splash Screen com.wdiodemoapp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d3af568, mPriority=0, mIsAnimationCallback=false}
+12-01 14:41:25.424 13504 13504 I com.wdiodemoapp: Using CollectorTypeCC GC.
+12-01 14:41:25.426 13504 13504 W com.wdiodemoapp: Unexpected CPU variant for x86: x86_64.
+12-01 14:41:25.426 13504 13504 W com.wdiodemoapp: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 14:41:25.434 13504 13504 E com.wdiodemoapp: Not starting debugger since process cannot load the jdwp agent.
+12-01 14:41:25.480   622   641 V WindowManager: Sent Transition #19 createdAt=12-01 14:41:25.342 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=125 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity } baseActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} topActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} origActivity=null realActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} numActivities=1 lastActiveTime=13674919 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e4ddf5f Task{1162e49 #125 type=standard A=10193:com.wdiodemoapp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{3b13dac com.wdiodemoapp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 14:41:25.481   622   641 V WindowManager:     info={id=19 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e4ddf5f Task{1162e49 #125 type=standard A=10193:com.wdiodemoapp}}} m=OPEN f=NONE leash=Surface(name=Task=125)/@0xf4a3bb9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{114663f Task{2e26144 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe85e21c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-01 14:41:25.510 13504 13504 D nativeloader: Configuring clns-6 for other apk /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/lib/x86_64:/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.wdiodemoapp
+12-01 14:41:25.514 13504 13504 V GraphicsEnvironment: ANGLE GameManagerService for com.wdiodemoapp: false
+12-01 14:41:25.514 13504 13504 V GraphicsEnvironment: com.wdiodemoapp is not listed in per-application setting
+12-01 14:41:25.527 13504 13504 W SoLoader: Recording new base apk path: /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk
+12-01 14:41:25.527 13504 13504 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk!/lib/x86_64]]
+12-01 14:41:25.535 13504 13504 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/lib/x86_64 flags = 0]]
+12-01 14:41:25.849   622  2477 D CoreBackPreview: Window{2c74ae5 u0 com.wdiodemoapp/com.wdiodemoapp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@abd47c8, mPriority=0, mIsAnimationCallback=false}
+12-01 14:41:26.331   622   641 I ActivityTaskManager: Displayed com.wdiodemoapp/.MainActivity for user 0: +976ms
+12-01 14:41:26.377   622  2486 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #9883} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (14 skipped)
+12-01 14:41:26.417   622  2486 I ImeTracker: com.wdiodemoapp:128d10ba: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 14:41:26.417   622  2486 I ImeTracker: com.wdiodemoapp:128d10ba: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 14:41:26.432  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wdiodemoapp fieldId=0 fieldName=null extras=null}, false)
+12-01 14:41:26.656   622  2486 D CoreBackPreview: Window{d8a6605 u0 Splash Screen com.wdiodemoapp}: Setting back callback null
+12-01 14:41:26.696   622  2477 W InputManager-JNI: Input channel object 'd8a6605 Splash Screen com.wdiodemoapp (client)' was disposed without first being removed with the input manager!
+12-01 14:41:31.071 13504 13627 D ProfileInstaller: Skipping profile installation for com.wdiodemoapp
+12-01 14:41:38.248   622  2477 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #9891} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (13 skipped)
+12-01 14:41:39.405 13722 13751 I appium  : Created the new session with id 68e5f40d-2b6d-45fc-89e2-140f8e47aa79 and capabilities {appPackage=com.wdiodemoapp, networkConnectionEnabled=true, noReset=true, warnings={}, databaseEnabled=false, deviceName=emulator-5556, platform=LINUX, deviceUDID=emulator-5556, appActivity=com.wdiodemoapp.MainActivity, desired={platformName=Android, automationName=UiAutomator2, udid=emulator-5556, noReset=true, newCommandTimeout=60.0, adbExecTimeout=30000.0, systemPort=8211.0, appPackage=com.wdiodemoapp, appActivity=com.wdiodemoapp.MainActivity}, newCommandTimeout=60.0, adbExecTimeout=30000.0, automationName=UiAutomator2, webStorageEnabled=false, locationContextEnabled=false, takesScreenshot=true, javascriptEnabled=true, platformName=Android, udid=emulator-5556, systemPort=8211.0}
+12-01 14:41:39.413 13722 13751 I appium  : AppiumResponse: {"sessionId":"68e5f40d-2b6d-45fc-89e2-140f8e47aa79","value":{"capabilities":{"firstMatch":[{"platformName":"Android","automationName":"UiAutomator2","udid":"emulator-5556","noReset":true,"newCommandTimeout":60.0,"adbExecTimeout":30000.0,"systemPort":8211.0,"appPackage":"com.wdiodemoapp","appActivity…
+12-01 14:41:39.737   622  2241 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.wdiodemoapp/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-01 14:41:39.738   824   869 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity}
+12-01 14:41:41.017 13722 13754 I appium  : AppiumResponse: {"sessionId":"68e5f40d-2b6d-45fc-89e2-140f8e47aa79","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 14:41:57.965 13722 13754 I appium  : AppiumResponse: {"sessionId":"68e5f40d-2b6d-45fc-89e2-140f8e47aa79","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 14:42:16.138   622   683 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #9902} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (13 skipped)
+12-01 14:42:22.890 13722 13754 I appium  : AppiumResponse: {"sessionId":"68e5f40d-2b6d-45fc-89e2-140f8e47aa79","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 14:42:25.140 13722 13754 I appium  : AppiumResponse: {"sessionId":"68e5f40d-2b6d-45fc-89e2-140f8e47aa79","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 14:42:31.227   622  1168 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #9919} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (21 skipped)
+12-01 14:42:44.581   622   652 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #9923} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (7 skipped)
+12-01 14:43:16.721   622  1168 I ActivityManager: Force stopping com.wdiodemoapp appid=10193 user=0: from pid 14108
+12-01 14:43:16.721   622  1168 I ActivityManager: Killing 13504:com.wdiodemoapp/u0a193 (adj 0): stop com.wdiodemoapp due to from pid 14108
+12-01 14:43:16.722   622  1168 W ActivityTaskManager: Force removing ActivityRecord{775ec50 u0 com.wdiodemoapp/.MainActivity t125 f}}: app died, no saved state
+12-01 14:43:16.723   824   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@15b2967 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=125 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} numActivities=0 lastActiveTime=13675032 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7183314} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 14:43:16.727   622  1168 I AppsFilter: interaction: PackageSetting{a7c64f1 io.appium.uiautomator2.server.test/10198} -> PackageSetting{565f27a com.wdiodemoapp/10193} BLOCKED
+12-01 14:43:16.727   622  1168 I AppsFilter: interaction: PackageSetting{e974876 com.google.samples.apps.nowinandroid.demo.debug/10194} -> PackageSetting{565f27a com.wdiodemoapp/10193} BLOCKED
+12-01 14:43:16.727   622  1168 I AppsFilter: interaction: PackageSetting{4c58244 com.example.android.dfn.dsl/10204} -> PackageSetting{565f27a com.wdiodemoapp/10193} BLOCKED
+12-01 14:43:16.727   622  1168 I AppsFilter: interaction: PackageSetting{a615f2d io.appium.settings/10197} -> PackageSetting{565f27a com.wdiodemoapp/10193} BLOCKED
+12-01 14:43:16.730  1035  1035 D CarrierSvcBindHelper: onHandleForceStop: [com.wdiodemoapp]
+12-01 14:43:16.744   622  2486 V ActivityManager: Got obituary of 13504:com.wdiodemoapp
+12-01 14:43:16.744   622  2486 I WindowManager: WIN DEATH: Window{2c74ae5 u0 com.wdiodemoapp/com.wdiodemoapp.MainActivity}
+12-01 14:43:16.744   622  2477 I ImeTracker: com.wdiodemoapp:36f2c71a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-01 14:43:16.744   622  2477 I ImeTracker: com.wdiodemoapp:36f2c71a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 14:43:16.744   622  2486 W InputManager-JNI: Input channel object '2c74ae5 com.wdiodemoapp/com.wdiodemoapp.MainActivity (client)' was disposed without first being removed with the input manager!
+12-01 14:43:16.759   622   635 W WindowManager: Failed to deliver inset control state change to w=Window{2c74ae5 u0 com.wdiodemoapp/com.wdiodemoapp.MainActivity EXITING}
+12-01 14:43:16.959   622   641 V WindowManager: Sent Transition #21 createdAt=12-01 14:43:16.722 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=125 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} numActivities=0 lastActiveTime=13675032 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e4ddf5f Task{1162e49 #125 type=standard A=10193:com.wdiodemoapp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 14:43:16.959   622   641 V WindowManager:     info={id=21 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{e4ddf5f Task{1162e49 #125 type=standard A=10193:com.wdiodemoapp}}} m=CLOSE f=NONE leash=Surface(name=Task=125)/@0xf4a3bb9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{114663f Task{2e26144 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe85e21c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{1f997f4 token=android.os.Binder@9c195c7})/@0xc188eee sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-01 14:43:16.977   622   645 W WindowManager: Failed to deliver inset control state change to w=Window{2c74ae5 u0 com.wdiodemoapp/com.wdiodemoapp.MainActivity EXITING}
+12-01 14:43:17.219   622  2486 W WindowManager: Exception thrown during dispatchAppVisibility Window{2c74ae5 u0 com.wdiodemoapp/com.wdiodemoapp.MainActivity EXITING}
+12-01 15:08:53.313   824   869 V WindowManagerShell: Transition requested: android.os.BinderProxy@3902671 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=126 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity } baseActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} topActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} origActivity=null realActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} numActivities=1 lastActiveTime=15322886 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c7cfc56} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{69dd4d7 com.wdiodemoapp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 15:08:53.315   622   635 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-01 15:08:53.334   622  4920 D CoreBackPreview: Window{ca6074d u0 Splash Screen com.wdiodemoapp}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@65cdd50, mPriority=0, mIsAnimationCallback=false}
+12-01 15:08:53.393   622   653 I ActivityManager: Start proc 14974:com.wdiodemoapp/u0a193 for next-top-activity {com.wdiodemoapp/com.wdiodemoapp.MainActivity}
+12-01 15:08:53.400 14974 14974 I com.wdiodemoapp: Using CollectorTypeCC GC.
+12-01 15:08:53.402 14974 14974 W com.wdiodemoapp: Unexpected CPU variant for x86: x86_64.
+12-01 15:08:53.402 14974 14974 W com.wdiodemoapp: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 15:08:53.405 14974 14974 E com.wdiodemoapp: Not starting debugger since process cannot load the jdwp agent.
+12-01 15:08:53.412   622   641 V WindowManager: Sent Transition #22 createdAt=12-01 15:08:53.307 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=126 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wdiodemoapp/.MainActivity } baseActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} topActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} origActivity=null realActivity=ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity} numActivities=1 lastActiveTime=15322886 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f59d305 Task{52bd476 #126 type=standard A=10193:com.wdiodemoapp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{2688f5a com.wdiodemoapp.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 15:08:53.412   622   641 V WindowManager:     info={id=22 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{f59d305 Task{52bd476 #126 type=standard A=10193:com.wdiodemoapp}}} m=OPEN f=NONE leash=Surface(name=Task=126)/@0x9b4fc4e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{114663f Task{2e26144 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xe85e21c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-01 15:08:53.473 14974 14974 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10193; state: ENABLED
+12-01 15:08:53.473 14974 14974 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10193; state: ENABLED
+12-01 15:08:53.496 14974 14974 D nativeloader: Configuring clns-6 for other apk /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/lib/x86_64:/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.wdiodemoapp
+12-01 15:08:53.515 14974 14974 V GraphicsEnvironment: Currently set values for:
+12-01 15:08:53.516 14974 14974 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-01 15:08:53.516 14974 14974 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-01 15:08:53.516 14974 14974 V GraphicsEnvironment: ANGLE GameManagerService for com.wdiodemoapp: false
+12-01 15:08:53.517 14974 14974 V GraphicsEnvironment: com.wdiodemoapp is not listed in per-application setting
+12-01 15:08:53.517 14974 14974 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-01 15:08:53.533 14974 14974 W SoLoader: Initializing SoLoader: 0
+12-01 15:08:53.533 14974 14974 W SoLoader: Recording new base apk path: /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk
+12-01 15:08:53.533 14974 14974 W SoLoader: Previously recorded 0 base apk paths.
+12-01 15:08:53.534 14974 14974 I SoLoader: Preparing SO source: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-01 15:08:53.535 14974 14974 I SoLoader: Preparing SO source: DirectorySoSource[root = /system/lib64 flags = 2]
+12-01 15:08:53.536 14974 14974 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk!/lib/x86_64]]
+12-01 15:08:53.551 14974 14974 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/lib/x86_64 flags = 0]]
+12-01 15:08:53.551 14974 14974 I SoLoader: init finish: 4 SO sources prepared
+12-01 15:08:53.551 14974 14974 W SoLoader: SoLoader initialized: 8
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing 12 pre-merged libs (including stub)
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x709ca733fef0
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x709ca7408fb0
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x709ca741ac10
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x709ca7455870
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x709ca750ae60
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x709ca7521f70
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x709ca7528750
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x709ca7544850
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x709ca75f34e0
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x709ca75fb220
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x709ca76028a0
+12-01 15:08:53.603 14974 14974 D jni_lib_merge: About to register 11 actual methods.
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing 12 pre-merged libs (including stub)
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x709ca733fef0
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x709ca7408fb0
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x709ca741ac10
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x709ca7455870
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x709ca750ae60
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x709ca7521f70
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x709ca7528750
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x709ca7544850
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x709ca75f34e0
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x709ca75fb220
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x709ca76028a0
+12-01 15:08:53.617 14974 14974 D jni_lib_merge: About to register 11 actual methods.
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing 12 pre-merged libs (including stub)
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x709ca733fef0
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x709ca7408fb0
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x709ca741ac10
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x709ca7455870
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x709ca750ae60
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x709ca7521f70
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x709ca7528750
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x709ca7544850
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x709ca75f34e0
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x709ca75fb220
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x709ca76028a0
+12-01 15:08:53.631 14974 14974 D jni_lib_merge: About to register 11 actual methods.
+12-01 15:08:53.664 14974 14974 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-01 15:08:53.668 14974 14994 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-01 15:08:53.670 14974 14994 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-01 15:08:53.681 14974 14994 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-01 15:08:53.716 14974 14974 W unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Schedule
+12-01 15:08:53.716 14974 14974 W unknown:BridgelessReact: ReactHost{0}.attachSurface(surfaceId = 0)
+12-01 15:08:53.719 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask()
+12-01 15:08:53.719 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Start
+12-01 15:08:53.719 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getJSBundleLoader()
+12-01 15:08:53.719 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating BridgelessReactContext
+12-01 15:08:53.719 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Creating ReactInstance
+12-01 15:08:53.722 14974 14974 W unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+12-01 15:08:53.723 14974 14974 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-01 15:08:53.732 14974 14974 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10193; state: DISABLED
+12-01 15:08:53.734 14974 14974 W OpenGLRenderer: Unknown dataspace 0
+12-01 15:08:53.753 14974 14997 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-01 15:08:53.753 14974 14997 D jni_lib_merge: Preparing 4 pre-merged libs (including stub)
+12-01 15:08:53.753 14974 14997 D jni_lib_merge: Preparing to register libhermes_executor_so.  onload_func: 0x709ca17e8a00
+12-01 15:08:53.753 14974 14997 D jni_lib_merge: Preparing to register libhermesinstancejni_so.  onload_func: 0x709ca17f0190
+12-01 15:08:53.753 14974 14997 D jni_lib_merge: Preparing to register libjsijniprofiler_so.  onload_func: 0x709ca17f0920
+12-01 15:08:53.753 14974 14997 D jni_lib_merge: About to register 3 actual methods.
+12-01 15:08:53.757   622  4920 D CoreBackPreview: Window{d896962 u0 com.wdiodemoapp/com.wdiodemoapp.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d137e5, mPriority=0, mIsAnimationCallback=false}
+12-01 15:08:53.780 14974 14992 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-01 15:08:53.780 14974 14992 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-01 15:08:53.798 14974 14997 I ExpoModulesCore: ✅ AppContext was initialized
+12-01 15:08:53.833 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Loading JS Bundle
+12-01 15:08:53.847 14974 14997 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): DevSupportManager.onNewReactContextCreated()
+12-01 15:08:53.847 14974 14997 W unknown:BridgelessReact: ReactHost{0}.startSurface(surfaceId = 0): Execute
+12-01 15:08:53.858 14974 14992 I Gralloc4: mapper 4.x is not supported
+12-01 15:08:53.934 14974 14998 W BridgelessReactContext: [WARNING] Bridgeless doesn't support CatalystInstance. Accessing an API that's not part of the new architecture is not encouraged usage.
+12-01 15:08:53.941 14974 14992 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-01 15:08:53.946 14974 14998 I ExpoModulesCore: ✅ JSI interop was installed
+12-01 15:08:53.949 14974 14974 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-01 15:08:53.950 14974 14974 W unknown:BridgelessReact: ReactHost{0}.getOrCreateReactInstanceTask(): Executing ReactInstanceEventListeners
+12-01 15:08:53.965 14974 14998 I ExpoModulesCore: ✅ Constants were exported
+12-01 15:08:53.982 14974 14998 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10193; state: ENABLED
+12-01 15:08:53.987 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenFooterManager
+12-01 15:08:53.989 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.uimanager.LayoutShadowNode
+12-01 15:08:53.991 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.tabs.TabScreenViewManager
+12-01 15:08:53.992 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class expo.modules.kotlin.views.GroupViewManagerWrapper
+12-01 15:08:53.994 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContainerViewManager
+12-01 15:08:53.995 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.tabs.TabsHostViewManager
+12-01 15:08:53.997 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ModalScreenViewManager
+12-01 15:08:53.998 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewManager
+12-01 15:08:53.999 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaViewShadowNode
+12-01 15:08:53.999 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.safearea.SafeAreaViewManager
+12-01 15:08:53.999 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.safearea.paper.SafeAreaViewShadowNode
+12-01 15:08:54.000 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenViewManager
+12-01 15:08:54.001 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackViewManager
+12-01 15:08:54.001 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.th3rdwave.safeareacontext.SafeAreaProviderManager
+12-01 15:08:54.001 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.SearchBarManager
+12-01 15:08:54.003 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.webview.RNCWebViewManager
+12-01 15:08:54.005 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderConfigViewManager
+12-01 15:08:54.005 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenContentWrapperManager
+12-01 15:08:54.006 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.stack.host.StackHostViewManager
+12-01 15:08:54.006 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.ScreenStackHeaderSubviewManager
+12-01 15:08:54.007 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.rnscreens.gamma.stack.screen.StackScreenViewManager
+12-01 15:08:54.008 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.picker.ReactDialogPickerManager
+12-01 15:08:54.010 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.picker.ReactPickerShadowNode
+12-01 15:08:54.010 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.reactnativecommunity.picker.ReactDropdownPickerManager
+12-01 15:08:54.028 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerButtonViewManager
+12-01 15:08:54.029 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.safeareaview.ReactSafeAreaViewManager
+12-01 15:08:54.030 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.modal.ReactModalHostManager
+12-01 15:08:54.032 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageViewManager
+12-01 15:08:54.032 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.frescosupport.FrescoBasedReactTextInlineImageShadowNode
+12-01 15:08:54.033 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ReactProgressBarViewManager
+12-01 15:08:54.034 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.progressbar.ProgressBarShadowNode
+12-01 15:08:54.035 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollViewManager
+12-01 15:08:54.037 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.image.ReactImageManager
+12-01 15:08:54.040 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextViewManager
+12-01 15:08:54.040 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.text.ReactTextShadowNode
+12-01 15:08:54.042 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactHorizontalScrollContainerViewManager
+12-01 15:08:54.043 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.unimplementedview.ReactUnimplementedViewManager
+12-01 15:08:54.045 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.scroll.ReactScrollViewManager
+12-01 15:08:54.047 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.view.ReactViewManager
+12-01 15:08:54.048 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.drawer.ReactDrawerLayoutManager
+12-01 15:08:54.050 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchManager
+12-01 15:08:54.050 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.switchview.ReactSwitchShadowNode
+12-01 15:08:54.051 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.swiperefresh.SwipeRefreshLayoutManager
+12-01 15:08:54.053 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputManager
+12-01 15:08:54.054 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.facebook.react.views.textinput.ReactTextInputShadowNode
+12-01 15:08:54.056 14974 14998 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class com.swmansion.gesturehandler.react.RNGestureHandlerRootViewManager
+12-01 15:08:54.107 14974 14998 D CompatibilityChangeReporter: Compat change id reported: 289878283; UID 10193; state: ENABLED
+12-01 15:08:54.108 14974 14998 I ReactNativeJS: Running "main"
+12-01 15:08:54.294 14974 14974 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10193; state: ENABLED
+12-01 15:08:54.323 14974 14999 W unknown:ReactNative: StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-01 15:08:54.324 14974 14999 W unknown:ReactNative: StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-01 15:08:54.341 14974 14974 W [RNScreens]: backTitleFontFamily prop is not available on Android
+12-01 15:08:54.341 14974 14974 W [RNScreens]: disableBackButtonMenu prop is not available on Android
+12-01 15:08:54.341 14974 14974 W [RNScreens]: backTitleVisible prop is not available on Android
+12-01 15:08:54.341 14974 14974 W [RNScreens]: topInsetEnabled prop is not available on Android
+12-01 15:08:54.342 14974 14974 W [RNScreens]: largeTitleHideShadow prop is not available on Android
+12-01 15:08:54.342 14974 14974 W [RNScreens]: largeTitleFontWeight prop is not available on Android
+12-01 15:08:54.342 14974 14974 W [RNScreens]: userInterfaceStyle prop is not available on Android
+12-01 15:08:54.342 14974 14974 W [RNScreens]: largeTitleFontFamily prop is not available on Android
+12-01 15:08:54.346 14974 14974 I ReactNative: [GESTURE HANDLER] Initialize gesture handler for root view com.facebook.react.runtime.ReactSurfaceView{c685e5a V.E...... ......ID 0,0-1080,2400 #1}
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Entering merged library JNI_OnLoad.
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing 12 pre-merged libs (including stub)
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libfabricjni_so.  onload_func: 0x709ca733fef0
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libreact_devsupportjni_so.  onload_func: 0x709ca7408fb0
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libreact_featureflagsjni_so.  onload_func: 0x709ca741ac10
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libreact_newarchdefaults_so.  onload_func: 0x709ca7455870
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libreactnativeblob_so.  onload_func: 0x709ca750ae60
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x709ca7521f70
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libreactnativejni_common_so.  onload_func: 0x709ca7528750
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register librninstance_so.  onload_func: 0x709ca7544850
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libturbomodulejsijni_so.  onload_func: 0x709ca75f34e0
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libuimanagerjni_so.  onload_func: 0x709ca75fb220
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: Preparing to register libyoga_so.  onload_func: 0x709ca76028a0
+12-01 15:08:54.347 14974 14998 D jni_lib_merge: About to register 11 actual methods.
+12-01 15:08:54.494   622   641 I ActivityTaskManager: Displayed com.wdiodemoapp/.MainActivity for user 0: +1s184ms
+12-01 15:08:54.518 14974 14974 D SplashScreenView: Building from parcel drawable: android.graphics.drawable.BitmapDrawable@9a2465f
+12-01 15:08:54.519 14974 14974 D SplashScreenView: Build android.window.SplashScreenView{bde1975 V.E...... ......ID 0,0-0,0}
+12-01 15:08:54.519 14974 14974 D SplashScreenView: Icon: view: androidx.appcompat.widget.AppCompatImageView{ed0ad0a V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: android.graphics.drawable.BitmapDrawable@9a2465f size: 504
+12-01 15:08:54.519 14974 14974 D SplashScreenView: Branding: view: android.view.View{34ee97b G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-01 15:08:54.691   622   635 D CoreBackPreview: Window{ca6074d u0 Splash Screen com.wdiodemoapp}: Setting back callback null
+12-01 15:08:54.691   622  4920 W InputManager-JNI: Input channel object 'ca6074d Splash Screen com.wdiodemoapp (client)' was disposed without first being removed with the input manager!
+12-01 15:08:54.703   622  1168 I ImeTracker: com.wdiodemoapp:88d32679: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 15:08:54.703   622  1168 I ImeTracker: com.wdiodemoapp:88d32679: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 15:08:54.717  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wdiodemoapp fieldId=0 fieldName=null extras=null}, false)
+12-01 15:08:55.155 14974 14974 D SplashScreenView: remove starting view
+12-01 15:08:55.948 14974 14992 D EGL_emulation: app_time_stats: avg=106.79ms min=12.98ms max=683.96ms count=11
+12-01 15:08:59.415 14974 15100 D ProfileInstaller: Skipping profile installation for com.wdiodemoapp
+12-01 15:09:06.691 14974 14984 W System  : A resource failed to call release. 
+12-01 15:09:06.978   622  1168 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #10582} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (14 skipped)
+12-01 15:09:08.136 15195 15225 I appium  : Created the new session with id 43207695-f9f1-453e-82ec-bc5781d06486 and capabilities {appPackage=com.wdiodemoapp, networkConnectionEnabled=true, noReset=true, warnings={}, databaseEnabled=false, deviceName=emulator-5556, platform=LINUX, deviceUDID=emulator-5556, appActivity=com.wdiodemoapp.MainActivity, desired={platformName=Android, automationName=UiAutomator2, udid=emulator-5556, noReset=true, newCommandTimeout=60.0, adbExecTimeout=30000.0, systemPort=8211.0, appPackage=com.wdiodemoapp, appActivity=com.wdiodemoapp.MainActivity}, newCommandTimeout=60.0, adbExecTimeout=30000.0, automationName=UiAutomator2, webStorageEnabled=false, locationContextEnabled=false, takesScreenshot=true, javascriptEnabled=true, platformName=Android, udid=emulator-5556, systemPort=8211.0}
+12-01 15:09:08.144 15195 15225 I appium  : AppiumResponse: {"sessionId":"43207695-f9f1-453e-82ec-bc5781d06486","value":{"capabilities":{"firstMatch":[{"platformName":"Android","automationName":"UiAutomator2","udid":"emulator-5556","noReset":true,"newCommandTimeout":60.0,"adbExecTimeout":30000.0,"systemPort":8211.0,"appPackage":"com.wdiodemoapp","appActivity…
+12-01 15:09:08.445   824   869 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.wdiodemoapp/com.wdiodemoapp.MainActivity}
+12-01 15:09:08.445 14974 14974 W unknown:BridgelessReact: ReactHost{0}.onHostPause(activity)
+12-01 15:09:08.445   622  1208 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.wdiodemoapp/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-01 15:09:08.445 14974 14974 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostPause()
+12-01 15:09:08.446 14974 14974 W unknown:BridgelessReact: ReactHost{0}.onHostResume(activity)
+12-01 15:09:08.446 14974 14974 W unknown:BridgelessReact: ReactHost{0}.ReactContext.onHostResume()
+12-01 15:09:09.727 15195 15230 I appium  : AppiumResponse: {"sessionId":"43207695-f9f1-453e-82ec-bc5781d06486","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 15:09:21.213   622  1208 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #10604} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (25 skipped)
+12-01 15:09:23.233 15195 15230 I appium  : AppiumResponse: {"sessionId":"43207695-f9f1-453e-82ec-bc5781d06486","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 15:09:31.214   622  1208 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #10610} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (9 skipped)
+12-01 15:09:48.814 15195 15230 I appium  : AppiumResponse: {"sessionId":"43207695-f9f1-453e-82ec-bc5781d06486","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 15:09:49.968 14974 14992 D EGL_emulation: app_time_stats: avg=6725.64ms min=14.30ms max=53638.49ms count=8
+12-01 15:09:51.371 15195 15230 I appium  : AppiumResponse: {"sessionId":"43207695-f9f1-453e-82ec-bc5781d06486","value":"<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>\r\n<hierarchy index=\"0\" class=\"hierarchy\" rotation=\"0\" width=\"1080\" height=\"2201\">\r\n  <android.widget.FrameLayout index=\"0\" package=\"com.wdiodemoapp\" class=\"android.…
+12-01 15:09:51.620 14974 14992 D EGL_emulation: app_time_stats: avg=313.40ms min=14.60ms max=1387.26ms count=5
+12-01 15:10:07.238   622  4920 W ProcessStats: Tracking association SourceState{a6b73d1 com.wdiodemoapp/10193 BTop #10613} whose proc state 2 is better than process ProcessState{3f14dc4 com.google.android.gms.persistent/10124 pkg=com.google.android.gms} proc state 4 (5 skipped)

@@ -1,0 +1,286 @@
+{
+ "schema": "me.storage-diff/1",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "before": {
+  "label": "mid1",
+  "series": "nav-nia",
+  "completeness": "complete"
+ },
+ "after": {
+  "label": "post-stopped",
+  "series": "nav-nia",
+  "completeness": "complete"
+ },
+ "references": [],
+ "files": {
+  "added": [
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6D800108000127FAD8B23B19091B",
+    "class": "directory",
+    "size": 4096,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6D800108000127FAD8B23B19091B/report",
+    "class": "files",
+    "size": 808,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6D800108000127FAD8B23B19091B/start-time",
+    "class": "files",
+    "size": 0,
+    "category": "app_state_candidate"
+   }
+  ],
+  "removed": [
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6CD90214000121D7A883B9A72B5F",
+    "class": "directory",
+    "size": 4096,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6CD90214000121D7A883B9A72B5F/aqs.9acab560f2fa4fc9af4de80d4ffe56e7",
+    "class": "files",
+    "size": 0,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6CD90214000121D7A883B9A72B5F/report",
+    "class": "files",
+    "size": 808,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6CD90214000121D7A883B9A72B5F/start-time",
+    "class": "files",
+    "size": 0,
+    "category": "app_state_candidate"
+   }
+  ],
+  "changed": [
+   {
+    "area": "internal",
+    "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug/no_backup/androidx.work.workdb.lck",
+    "class": "cache",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": true,
+    "category": "volatile_cache"
+   },
+   {
+    "area": "internal",
+    "path": "cache/nia-database.lck",
+    "class": "cache",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": true,
+    "category": "volatile_cache"
+   },
+   {
+    "area": "internal",
+    "path": "databases/nia-database",
+    "class": "sqlite_db",
+    "fields": [
+     "size",
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "databases/nia-database-shm",
+    "class": "sqlite_sidecar",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "database_sidecar"
+   },
+   {
+    "area": "internal",
+    "path": "databases/nia-database-wal",
+    "class": "sqlite_sidecar",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "database_sidecar"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   },
+   {
+    "area": "internal",
+    "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   },
+   {
+    "area": "internal",
+    "path": "no_backup/androidx.work.workdb-shm",
+    "class": "no_backup",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "no_backup/androidx.work.workdb-wal",
+    "class": "no_backup",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "app_state_candidate"
+   },
+   {
+    "area": "internal",
+    "path": "shared_prefs",
+    "class": "directory",
+    "fields": [
+     "mtime"
+    ],
+    "volatile_area": false,
+    "category": "directory_metadata"
+   },
+   {
+    "area": "internal",
+    "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+    "class": "shared_preferences",
+    "fields": [
+     "mtime",
+     "content"
+    ],
+    "volatile_area": false,
+    "category": "app_state_candidate"
+   }
+  ]
+ },
+ "databases": [
+  {
+   "path": "databases/nia-database",
+   "tables_added": [],
+   "tables_removed": [],
+   "columns_changed": [],
+   "row_count_changes": [
+    {
+     "table": "newsResourcesFts",
+     "before": 4976,
+     "after": 5287
+    },
+    {
+     "table": "newsResourcesFts_content",
+     "before": 4976,
+     "after": 5287
+    },
+    {
+     "table": "newsResourcesFts_docsize",
+     "before": 4976,
+     "after": 5287
+    },
+    {
+     "table": "newsResourcesFts_segdir",
+     "before": 16,
+     "after": 2
+    },
+    {
+     "table": "newsResourcesFts_segments",
+     "before": 368,
+     "after": 296
+    },
+    {
+     "table": "topicsFts",
+     "before": 304,
+     "after": 323
+    },
+    {
+     "table": "topicsFts_content",
+     "before": 304,
+     "after": 323
+    },
+    {
+     "table": "topicsFts_docsize",
+     "before": 304,
+     "after": 323
+    },
+    {
+     "table": "topicsFts_segdir",
+     "before": 16,
+     "after": 2
+    },
+    {
+     "table": "topicsFts_segments",
+     "before": 0,
+     "after": 7
+    }
+   ],
+   "indexes_changed": [],
+   "schema_changed": false,
+   "provisional": false,
+   "category": "app_state_candidate"
+  }
+ ],
+ "preferences": [
+  {
+   "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "keys_added": [],
+   "keys_removed": [],
+   "type_changed": [],
+   "value_changed": [
+    "fire-global"
+   ],
+   "category": "app_state_candidate"
+  }
+ ],
+ "policy": null,
+ "counts_by_category": {
+  "app_state_candidate": 13,
+  "database_sidecar": 2,
+  "directory_metadata": 3,
+  "volatile_cache": 2
+ },
+ "counts": {
+  "files_added": 3,
+  "files_removed": 4,
+  "files_changed": 11,
+  "files_changed_outside_volatile_areas": 9,
+  "databases_changed": 1,
+  "preference_files_changed": 1
+ },
+ "evidence_completeness": {
+  "state": "complete",
+  "notes": []
+ },
+ "interpretation": "A change between two snapshots shows what differs, not which action caused it; link the diff to the workflow, state or action that was exercised (references).",
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host)."
+}

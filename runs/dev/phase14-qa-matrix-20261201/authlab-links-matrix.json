@@ -1,0 +1,126 @@
+{
+ "schema": "me.qa-links/1",
+ "note": "Explicit links proposed by ME from the recorded action reasons of the runs. A position in a run is never a link.",
+ "records": [
+  {
+   "id": "LK-expiry-setup",
+   "workflow_id": "W-12a2e002",
+   "package": "me.fixture.authlab",
+   "run": "me-20261113T050830-378c27be",
+   "role": "setup",
+   "actions": [
+    "A0001",
+    "A0002",
+    "A0003"
+   ],
+   "basis": "recorded_reason",
+   "effect_note": "Settings opened and 'Timeout 30 seconds' chosen, then back to the home screen to log in; the first reason names the expiry scenario, the last says to log in",
+   "evidence": [
+    {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be/actions/actions.jsonl",
+     "sha256": "2a05f59cbc2b85b935ad181cf85b3b4fe029a90b3e64d481d393d2ba84fbbf9c",
+     "locator": "file"
+    }
+   ],
+   "effect_checks": [
+    {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be/captures/C0004.json",
+     "text": "Session timeout set to 30 seconds"
+    }
+   ]
+  },
+  {
+   "id": "LK-expiry-cleanup",
+   "workflow_id": "W-12a2e002",
+   "package": "me.fixture.authlab",
+   "run": "me-20261113T050830-378c27be",
+   "role": "cleanup",
+   "actions": [
+    "A0008",
+    "A0009"
+   ],
+   "basis": "recorded_reason",
+   "effect_note": "Settings opened and 'Timeout 600 seconds' chosen; the first reason says Cleanup: restore the default 600-second timeout",
+   "evidence": [
+    {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be/actions/actions.jsonl",
+     "sha256": "2a05f59cbc2b85b935ad181cf85b3b4fe029a90b3e64d481d393d2ba84fbbf9c",
+     "locator": "file"
+    }
+   ],
+   "effect_checks": [
+    {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be/captures/C0011.json",
+     "text": "Session timeout set to 600 seconds"
+    }
+   ]
+  },
+  {
+   "id": "LK-login-sibling-logout",
+   "workflow_id": "W-64c832bb",
+   "package": "me.fixture.authlab",
+   "run": "me-20261113T050149-a8fa9d38",
+   "role": "sibling_observation",
+   "actions": [
+    "A0009"
+   ],
+   "basis": "same_run_only",
+   "effect_note": "a later Logout in the same run, after unrelated booking actions (A0004-A0008); no recorded link to the login workflow",
+   "evidence": [
+    {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38/actions/actions.jsonl",
+     "sha256": "11c544d33cb034f982f544bcabe3fb4b910bb9e59be7e6bc840aaf246158336a",
+     "locator": "file"
+    }
+   ],
+   "effect_checks": []
+  },
+  {
+   "id": "LV-cleanup",
+   "workflow_id": "W-63626768",
+   "package": "me.fixture.authlab",
+   "run": "me-20261201T002226-1e292a0d",
+   "role": "cleanup",
+   "actions": [
+    "A0005",
+    "A0006",
+    "A0007"
+   ],
+   "basis": "recorded_reason",
+   "effect_note": "Back, Settings, Forget test account: the owner-authorized cleanup of the account created in this session; the reasons are the agent's own words in the run",
+   "evidence": [
+    {
+     "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/actions/actions.jsonl",
+     "sha256": "797a85ec03faf0c151e18e872358813f1e1e31bc070f3c31ce2015085c5b9fb9",
+     "locator": "file"
+    }
+   ],
+   "effect_checks": [
+    {
+     "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/captures/C0009.json",
+     "text": "Test account forgotten"
+    }
+   ],
+   "measured_scope": {
+    "account_level": "no account keys remain: the post-run snapshot lists 0 preference keys (as before the run) and the screen showed 'Test account forgotten'. The creation of the account in storage was not itself measured (no snapshot between registration and cleanup).",
+    "file_level_differences": [
+     "a shared_prefs directory and the preference file authlab.xml (empty: 0 keys) exist after and did not before",
+     "cache/oat_primary (directories) were added"
+    ],
+    "system_state_differences": [
+     "cache/oat_primary/x86_64/base.art, a compiled-code cache entry, was created by the first launch",
+     "the directory metadata of the data directory and of cache changed"
+    ],
+    "not_measured": [
+     "the keys the registration created (no mid-run snapshot)",
+     "device-wide state outside the application's data"
+    ],
+    "evidence": [
+     "runs/dev/phase14-qa-live-20261201/pre/me-20261201T002036-e2ae6f82/storage/snapshot-pre.json",
+     "runs/dev/phase14-qa-live-20261201/post/me-20261201T002734-5549fc9c/storage/snapshot-post.json",
+     "runs/dev/phase14-qa-live-20261201/diff-pre-post/storage-diff.json"
+    ]
+   }
+  }
+ ]
+}

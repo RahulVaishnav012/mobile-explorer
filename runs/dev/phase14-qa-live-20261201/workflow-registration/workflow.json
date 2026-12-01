@@ -1,0 +1,288 @@
+{
+ "schema": "me.workflow/1",
+ "id": "W-63626768",
+ "name": "registration-live-20261201",
+ "kind": "registration",
+ "package": "me.fixture.authlab",
+ "created_at": "2026-12-01T00:28:26-0500",
+ "source": {
+  "run": "me-20261201T002226-1e292a0d",
+  "actions": [
+   "A0001",
+   "A0002",
+   "A0003",
+   "A0004"
+  ],
+  "run_sealed": true,
+  "integrity_sha256": "4051106e5c985a844af49b5cc527772605a3ea7fea8e45653e35994a19d88e31"
+ },
+ "account": {
+  "ref": "acct-fixture-1",
+  "approved": true,
+  "note": "a reference only: credentials are never stored in a workflow record"
+ },
+ "preconditions": {
+  "state": "S0001",
+  "observed_capture": "C0002",
+  "family": "a083473e026b8e65",
+  "activity": ".MainActivity",
+  "visible_texts": [
+   "AuthLab",
+   "Signed out",
+   "message",
+   "Email",
+   "input-email",
+   "Password",
+   "input-password",
+   "Login",
+   "Sign up",
+   "Forgot password",
+   "My bookings",
+   "Settings"
+  ],
+  "auth_state": {
+   "state": "anonymous",
+   "evidence_texts": [
+    "Signed out"
+   ],
+   "support": "observed: every evidence text is visible in the recorded screen"
+  },
+  "declared_by_claude": [
+   "no account exists in the fixture (read-only snapshot before the run: 0 preference keys)",
+   "signed out"
+  ],
+  "signals": [
+   "login_form",
+   "registration_form",
+   "password_reset"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "action": "A0001",
+   "type": "tap",
+   "outcome": "new_state",
+   "from_state": "S0001",
+   "to_state": "S0002",
+   "element": {
+    "label": "Sign up",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "1fc7744e8d463619"
+   },
+   "reason": "Open the registration screen (authorized recording plan step 1)",
+   "t": "2026-12-01T00:23:56-0500",
+   "seconds_since_previous_step": null,
+   "from_family": "a083473e026b8e65",
+   "to_family": "0d76412f0abea614"
+  },
+  {
+   "n": 2,
+   "action": "A0002",
+   "type": "input",
+   "outcome": "new_state",
+   "from_state": "S0002",
+   "to_state": "S0003",
+   "element": {
+    "label": "Email",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "desc": "input-reg-email",
+    "key": "c5c960c12a5a5354"
+   },
+   "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+   "t": "2026-12-01T00:24:21-0500",
+   "input": {
+    "rule": "account:reg-email",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reg-email",
+     "text": "Email",
+     "label": "Email"
+    },
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_EMAIL",
+    "account": "acct-fixture-1"
+   },
+   "seconds_since_previous_step": 25,
+   "from_family": "0d76412f0abea614",
+   "to_family": "33ab4b147461248d"
+  },
+  {
+   "n": 3,
+   "action": "A0003",
+   "type": "input",
+   "outcome": "input_unverified",
+   "from_state": "S0003",
+   "to_state": null,
+   "element": {
+    "label": "Password",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "desc": "input-reg-password",
+    "key": "1cce88a798aadf18"
+   },
+   "reason": "typed '<redacted>'; observed field text '<masked by the app>'; keyboard shown",
+   "t": "2026-12-01T00:25:14-0500",
+   "input": {
+    "rule": "account:reg-password",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reg-password",
+     "text": "Password",
+     "label": "Password"
+    },
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_PW",
+    "account": "acct-fixture-1"
+   },
+   "seconds_since_previous_step": 53,
+   "from_family": "33ab4b147461248d",
+   "to_family": null
+  },
+  {
+   "n": 4,
+   "action": "A0004",
+   "type": "tap",
+   "outcome": "known_state",
+   "from_state": "S0003",
+   "to_state": "S0002",
+   "element": {
+    "label": "Register",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "desc": "",
+    "key": "a3ef998b1a5d3a88"
+   },
+   "reason": "Register once with the typed synthetic account (authorized recording plan: the state-changing action)",
+   "t": "2026-12-01T00:25:34-0500",
+   "seconds_since_previous_step": 20,
+   "from_family": "33ab4b147461248d",
+   "to_family": "0d76412f0abea614"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "A0001",
+   "from": "S0001",
+   "to": "S0002",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0002",
+   "from": "S0002",
+   "to": "S0003",
+   "outcome": "new_state"
+  },
+  {
+   "action": "A0003",
+   "from": "S0003",
+   "to": null,
+   "outcome": "input_unverified"
+  },
+  {
+   "action": "A0004",
+   "from": "S0003",
+   "to": "S0002",
+   "outcome": "known_state"
+  }
+ ],
+ "postconditions": {
+  "state": "S0002",
+  "family": "0d76412f0abea614",
+  "expect_texts": [
+   "AuthLab registration",
+   "Account created (local fixture)"
+  ],
+  "expect_absent": [],
+  "observed_in": "S0002",
+  "observed_capture": "C0006",
+  "auth_state": {
+   "state": "unknown",
+   "support": "none declared"
+  },
+  "signals": [
+   "registration_form"
+  ],
+  "note": "expect_texts and expect_absent were checked against the final screen's recorded hierarchy"
+ },
+ "auth_gates": [
+  {
+   "kind": "gated_navigation",
+   "action": "A0005",
+   "control": "BACK",
+   "from_state": "S0002",
+   "gate_state": "S0001",
+   "signals": [
+    "login_form",
+    "registration_form",
+    "password_reset"
+   ],
+   "basis": "inferred: the action led to a screen that asks for authentication although the control is not a login control"
+  }
+ ],
+ "source_coverage": {
+  "states_recorded": 4,
+  "candidate_actions": {
+   "explored": 7,
+   "excluded_by_policy_or_safety": 4,
+   "blocked": 0,
+   "unsupported": 0,
+   "failed_or_unknown_delivery": 0,
+   "pending_untested": 13,
+   "other": 0
+  },
+  "run_status": "completed",
+  "note": "candidate actions of the recorded screens only: 'explored' = performed, 'excluded' = refused by the safety or target policy, 'blocked' = a dialog or similar stopped it, 'pending_untested' = never tried. Screens never reached are not counted. This is not a measure of application coverage and exhausting the recorded graph would not make it one."
+ },
+ "evidence": {
+  "states": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "screenshots": [
+   "screenshots/S0001.png",
+   "screenshots/S0002.png"
+  ],
+  "hierarchy": [
+   "hierarchy/S0001.xml",
+   "hierarchy/S0002.xml"
+  ],
+  "note": "paths are relative to the source run; copies without credentials come from `workflow export`"
+ },
+ "notes": null,
+ "limitations": [
+  "a record shows one sequence that was performed once; it is not a model of the app and says nothing about the screens and actions the run left untested (see source_coverage)",
+  "declared items (auth state without visible evidence, preconditions) are Claude's statements",
+  "the source run's raw evidence can contain typed values: treat it as sensitive and share only the redacted export",
+  "account values were typed by reference; the source run's hierarchy files may show non-password values: use `workflow export`"
+ ],
+ "replay": {
+  "verified": null,
+  "how": "repeat the steps in a new agent-led run, then `workflow compare`"
+ },
+ "redaction": {
+  "replacements": {},
+  "secret_values_given": 0,
+  "limits": [
+   "original (sealed) evidence is not modified; only copies are redacted",
+   "only the secrets given, password fields, the listed token shapes and e-mail addresses are recognised: other sensitive text is not detected",
+   "screenshots are redacted only inside rectangles taken from the hierarchy (password fields and nodes showing a given secret, an e-mail or a token); other visible text is untouched",
+   "an empty replacement count is not proof that no secret was present"
+  ],
+  "secret_refs_missing": [
+   "ME_FIX_EMAIL",
+   "ME_FIX_PW",
+   "ME_FIX_PW2",
+   "ME_FIX_PW_WRONG",
+   "ME_FIX_RESET_CODE"
+  ]
+ }
+}

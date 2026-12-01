@@ -1,0 +1,249 @@
+{
+ "schema": "me.qa-spec-only/1",
+ "package": "me.fixture.authlab",
+ "note": "contract rows that no recorded run exercised, planned as PROPOSALS; runtime observation: not_observed; no control or locator is invented",
+ "population": {
+  "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+  "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+  "locator": "json:/transitions",
+  "id_field": "id"
+ },
+ "rows": [
+  {
+   "id": "timeout_30",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/11"
+   },
+   "from": "CONFIG",
+   "event": "tap Timeout 30 seconds",
+   "to": "CONFIG",
+   "expected": "Contract row 'timeout_30' (tap Timeout 30 seconds): the application shows Session timeout: 30 seconds; Session timeout set to 30 seconds.",
+   "mapping_basis": "the contract row is the case; the source line shows what a timeout choice stores",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 112-115 (setTimeout)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the Settings screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[11] from 'CONFIG'"
+    }
+   ],
+   "data_references": [
+    "no typed value: a timeout choice is a control"
+   ],
+   "capabilities": [
+    "navigation",
+    "persistent_change"
+   ],
+   "state_change": {
+    "classification": "state_changing_declared",
+    "note": "a timeout choice stores timeout_s (FixtureModel.setTimeout, lines 112-115)",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 112-115"
+   },
+   "authorization_extra": [
+    "authorization for a stored setting change (the session timeout)"
+   ],
+   "cleanup": {
+    "kind": "restore",
+    "basis": "specification",
+    "text": "read the current 'Session timeout: N seconds' on the Settings screen before the test and afterwards choose the Timeout control with the same value; the default is 600 seconds",
+    "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table (Session expiry row)",
+    "applies_when": "package me.fixture.authlab 1.0 (1), after a timeout choice",
+    "effects": {
+     "restores": [
+      "the effective session timeout returns to the recorded pre-test value (30, 120 or 600 seconds)"
+     ],
+     "also_affects": [],
+     "not_affected": [
+      "account",
+      "bookings counter",
+      "draft",
+      "session"
+     ],
+     "exact_inverse": true,
+     "exact_only_if": "the pre-test value is read from the Settings screen first and restored by choosing that value; judged by the effective value (if the stored key was absent, choosing 600 stores the key explicitly: same effective value, not an identical stored state)",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 112-115"
+    }
+   }
+  },
+  {
+   "id": "register_again",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/8"
+   },
+   "from": "REGISTER (account exists)",
+   "event": "tap Register",
+   "to": "REGISTER",
+   "expected": "Contract row 'register_again' (tap Register): the application shows Registration refused: an account already exists.",
+   "mapping_basis": "the contract row is the case; the source shows the refusal branch writes nothing",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 85-86 (register: refusal when an account exists)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "an account already exists and the registration screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[8] from 'REGISTER (account exists)'"
+    }
+   ],
+   "dependencies": [
+    {
+     "text": "the test account exists (created in a separate earlier session)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "data_references": [
+    "the registration fields are not specified by the row: any values; no value is in the plan"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the refusal branch of register() sets only the message (FixtureModel.java line 86); the label wording 'Register' alone would suggest a state change",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 86"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required: a refused registration stores nothing",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 86: the refusal returns before any st.put"
+    ],
+    "conditions": [
+     "an account already exists (otherwise the registration would create one)",
+     "the refusal branch of register() writes no stored value"
+    ],
+    "residue": [
+     "typed text may remain in the registration fields on screen only"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1), an account exists"
+   }
+  },
+  {
+   "id": "reset_fail",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/10"
+   },
+   "from": "RESET",
+   "event": "wrong code or unknown e-mail, tap Apply reset",
+   "to": "RESET",
+   "expected": "Contract row 'reset_fail' (wrong code or unknown e-mail, tap Apply reset): the application shows Reset failed: wrong code or unknown e-mail.",
+   "mapping_basis": "the contract row is the case; the source shows the failure branch writes nothing",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 96-98 (applyReset: failure branch)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the reset screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[10] from 'RESET'"
+    }
+   ],
+   "data_references": [
+    "the reset code: a value that differs from the code derived by the documented formula (never written in the plan); the e-mail by reference, or an unknown e-mail"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the failure branch of applyReset() sets only the message (FixtureModel.java line 98); the label wording 'Apply reset' alone would suggest a state change",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 98"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required: a refused reset stores nothing",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 98: the failure branch returns before any st.put"
+    ],
+    "conditions": [
+     "the code or the e-mail does not match, so the failure branch is taken",
+     "the failure branch writes no stored value"
+    ],
+    "residue": [
+     "typed text may remain in the reset fields on screen only"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1)"
+   }
+  },
+  {
+   "id": "access",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/3"
+   },
+   "from": "HOME_SIGNED_IN",
+   "event": "tap My bookings",
+   "to": "BOOKINGS",
+   "expected": "Contract row 'access' (tap My bookings): the application shows AuthLab my bookings.",
+   "mapping_basis": "the contract row is the case; the source shows the signed-in branch of go() only changes the screen",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the test account is signed in on the home screen (session not expired)",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[3] from 'HOME_SIGNED_IN'"
+    }
+   ],
+   "dependencies": [
+    {
+     "text": "the test account is registered and signed in (a login in a separate workflow or session; the sessions are not joined)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "data_references": [
+    "no typed value"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the signed-in branch of go() assigns the screen (FixtureModel.java lines 65-73); if the session had expired, signedIn() would remove the stored session start first",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required while the session has not expired; the screen position is residue",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73"
+    ],
+    "conditions": [
+     "the session has not expired (an expired session is removed by signedIn() on this event)",
+     "the signed-in branch of go() writes no stored value"
+    ],
+    "residue": [
+     "the bookings screen is shown instead of the home screen"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1), signed in"
+   }
+  }
+ ]
+}

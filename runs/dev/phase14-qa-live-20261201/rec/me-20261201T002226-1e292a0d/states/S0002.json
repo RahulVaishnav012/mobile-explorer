@@ -1,0 +1,366 @@
+{
+ "schema": "me.state/2",
+ "id": "S0002",
+ "family": "0d76412f0abea614",
+ "fingerprint": "0d76412f0abea614",
+ "dfs_identity": {
+  "scheme": "family/1",
+  "key": "0d76412f0abea614"
+ },
+ "package": "me.fixture.authlab",
+ "activity": ".MainActivity",
+ "depth": 1,
+ "parent": "S0001",
+ "via_action": "A0001",
+ "elements": [
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "Email",
+   "label": "Email",
+   "desc": "input-reg-email",
+   "bounds": [
+    52,
+    430,
+    1028,
+    548
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "5c928ad505"
+  },
+  {
+   "class": "android.widget.EditText",
+   "resource_id": "",
+   "text": "Password",
+   "label": "Password",
+   "desc": "input-reg-password",
+   "bounds": [
+    52,
+    548,
+    1028,
+    666
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": true,
+   "toggle": false,
+   "key": "d90b838989"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Register",
+   "label": "Register",
+   "desc": "",
+   "bounds": [
+    52,
+    666,
+    1028,
+    792
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "37e17cf358"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Back",
+   "label": "Back",
+   "desc": "",
+   "bounds": [
+    52,
+    792,
+    1028,
+    918
+   ],
+   "clickable": true,
+   "enabled": true,
+   "scrollable": false,
+   "editable": false,
+   "toggle": false,
+   "key": "e4c6587737"
+  }
+ ],
+ "captures": [
+  "C0003",
+  "C0006"
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "42ae10f120f3027e",
+  "l2": "6c79a2268ef4dc38",
+  "l3": "2706eef1ecc88955",
+  "content_outside": "112a65808048eabe",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.authlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "b31978c9cef54f99",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "decision": "new",
+ "uncertain_with": [],
+ "screenshot": "screenshots/S0002.png",
+ "hierarchy": "hierarchy/S0002.xml",
+ "coverage": [],
+ "variants": {
+  "distinct_content_variants": 2,
+  "observations": 4,
+  "changed_observations": 2,
+  "first": {
+   "t": "2026-12-01T00:25:34-0500",
+   "values": {
+    "TextView#3": "Account created (local fixture)"
+   }
+  },
+  "last": {
+   "t": "2026-12-01T00:25:48-0500",
+   "values": {
+    "TextView#3": "Account created (local fixture)"
+   }
+  },
+  "sample": [
+   {
+    "t": "2026-12-01T00:25:34-0500",
+    "values": {
+     "TextView#3": "Account created (local fixture)"
+    }
+   },
+   {
+    "t": "2026-12-01T00:25:48-0500",
+    "values": {
+     "TextView#3": "Account created (local fixture)"
+    }
+   }
+  ],
+  "sample_limit": 20,
+  "discarded_samples": 0,
+  "counts_exact": true
+ },
+ "dialog": null,
+ "status": "open",
+ "actions": [
+  {
+   "n": 1,
+   "type": "input",
+   "key": "c5c960c12a5a5354",
+   "label": "Email",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "new_state",
+   "reason": "the screen family changed after typing (for example the keyboard appeared): typed '<redacted>'; observed field text '<redacted>'; keyboard shown",
+   "aid": "A0002",
+   "to": "S0003",
+   "effect": "navigation",
+   "el": {
+    "key": "c5c960c12a5a5354",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "text": "Email",
+    "label": "Email",
+    "desc": "input-reg-email",
+    "bounds": [
+     52,
+     430,
+     1028,
+     548
+    ]
+   },
+   "input": {
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_EMAIL",
+    "account": "acct-fixture-1",
+    "rule": "account:reg-email",
+    "flow": "authlab-register-cleanup",
+    "field_id": "reg-email",
+    "note": "account value by reference; never recorded",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reg-email",
+     "text": "Email",
+     "label": "Email"
+    }
+   },
+   "base": "c5c960c12a5a5354",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 2,
+   "type": "input",
+   "key": "1cce88a798aadf18",
+   "label": "Password",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1cce88a798aadf18",
+    "class": "android.widget.EditText",
+    "resource_id": "",
+    "text": "Password",
+    "label": "Password",
+    "desc": "input-reg-password",
+    "bounds": [
+     52,
+     548,
+     1028,
+     666
+    ]
+   },
+   "input": {
+    "value": "<redacted>",
+    "secret": true,
+    "secret_ref": "env:ME_FIX_PW",
+    "account": "acct-fixture-1",
+    "rule": "account:reg-password",
+    "flow": "authlab-register-cleanup",
+    "field_id": "reg-password",
+    "note": "account value by reference; never recorded",
+    "field": {
+     "class": "android.widget.EditText",
+     "resource_id": "",
+     "desc": "input-reg-password",
+     "text": "Password",
+     "label": "Password"
+    }
+   },
+   "base": "1cce88a798aadf18",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 3,
+   "type": "tap",
+   "key": "a3ef998b1a5d3a88",
+   "label": "Register",
+   "ref": null,
+   "status": "skipped",
+   "attempts": 0,
+   "outcome": "skipped_risky",
+   "reason": "the account policy's submit control needs every credential field typed first",
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "a3ef998b1a5d3a88",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Register",
+    "label": "Register",
+    "desc": "",
+    "bounds": [
+     52,
+     666,
+     1028,
+     792
+    ]
+   },
+   "base": "a3ef998b1a5d3a88",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 4,
+   "type": "tap",
+   "key": "1fc7744e8d463619",
+   "label": "Back",
+   "ref": null,
+   "status": "pending",
+   "attempts": 0,
+   "outcome": null,
+   "reason": null,
+   "aid": null,
+   "to": null,
+   "effect": null,
+   "el": {
+    "key": "1fc7744e8d463619",
+    "class": "android.widget.Button",
+    "resource_id": "",
+    "text": "Back",
+    "label": "Back",
+    "desc": "",
+    "bounds": [
+     52,
+     792,
+     1028,
+     918
+    ]
+   },
+   "base": "1fc7744e8d463619",
+   "abs": null,
+   "seen": 2
+  },
+  {
+   "n": 5,
+   "type": "back",
+   "key": "back",
+   "label": "BACK",
+   "ref": null,
+   "status": "done",
+   "attempts": 1,
+   "outcome": "known_state",
+   "reason": null,
+   "aid": "A0005",
+   "to": "S0001",
+   "effect": "navigation",
+   "el": null
+  }
+ ],
+ "arrival": "action",
+ "path": [
+  {
+   "type": "tap",
+   "key": "1fc7744e8d463619",
+   "ref": null,
+   "to_family": "0d76412f0abea614",
+   "from_state": "S0001",
+   "from_family": "a083473e026b8e65"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "gaps": [
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 3
+   },
+   "evidence": [],
+   "id": "QG:222218f22da672f2",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "3 offered actions of com.wdiodemoapp on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 1,
+    "text input is off (no input policy)": 2
+   }
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:6ef38c7260cfc898",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:87e03224588b29dc"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "permission-dependent",
+   "evidence": [],
+   "id": "QG:76703a4804178dce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a surface report built with the existing --permission-event pathway over the historical permission operation records, or permission inventories with sensitive or dangerous permissions"
+   ],
+   "statement": "the surface report holds no S4 permission facts (it read 0 permission records, 0 of them sensitive or dangerous; permission operation records are not part of the Phase 12 model, so a surface report carries them only when they are supplied with --permission-event): permission-dependent cases were not planned. This is missing input, not evidence that the application has no permission-dependent functionality"
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:7b616edb3bad0a5f",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for com.wdiodemoapp: authentication and session cases were not planned"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 17,
+    "unresolved_coverage": 2
+   },
+   "evidence": [
+    {
+     "digest": "bc8afb0ccf9d1f13",
+     "e": "evidence:6133a035346d4046",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:9daa4e0d228e0c8d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:b0a97eae4062b6c7"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261201T043722-fcbf275c: result partial_unresolved_or_blocked; 2 unresolved scroll regions, 0 blocked frontiers, 17 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:c2566ecaebd8f0bc",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:87e03224588b29dc"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'text-input' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

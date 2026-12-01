@@ -1,0 +1,199 @@
+{
+ "actions": [
+  {
+   "action": "A0001",
+   "type": "tap",
+   "before": "C0002",
+   "after": "C0003",
+   "start_to_end_ms": 206,
+   "before_gap_ms": 19235,
+   "after_gap_ms": 3734,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.104,
+   "bracket_verified_from_raw_files": true
+  },
+  {
+   "action": "A0002",
+   "type": "input",
+   "before": "C0003",
+   "after": "C0004",
+   "start_to_end_ms": 5338,
+   "before_gap_ms": 15140,
+   "after_gap_ms": 4791,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.054,
+   "bracket_verified_from_raw_files": true
+  },
+  {
+   "action": "A0003",
+   "type": "input",
+   "before": "C0004",
+   "after": "C0005",
+   "start_to_end_ms": 6467,
+   "before_gap_ms": 21532,
+   "after_gap_ms": 25419,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.763,
+   "bracket_verified_from_raw_files": true
+  },
+  {
+   "action": "A0004",
+   "type": "tap",
+   "before": "C0005",
+   "after": "C0006",
+   "start_to_end_ms": 196,
+   "before_gap_ms": 14037,
+   "after_gap_ms": 6322,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.07,
+   "bracket_verified_from_raw_files": true
+  },
+  {
+   "action": "A0005",
+   "type": "back",
+   "before": "C0006",
+   "after": "C0007",
+   "start_to_end_ms": 184,
+   "before_gap_ms": 13794,
+   "after_gap_ms": 5394,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.068,
+   "bracket_verified_from_raw_files": true
+  },
+  {
+   "action": "A0006",
+   "type": "tap",
+   "before": "C0007",
+   "after": "C0008",
+   "start_to_end_ms": 138,
+   "before_gap_ms": 9706,
+   "after_gap_ms": 4852,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.043,
+   "bracket_verified_from_raw_files": true
+  },
+  {
+   "action": "A0007",
+   "type": "tap",
+   "before": "C0008",
+   "after": "C0009",
+   "start_to_end_ms": 111,
+   "before_gap_ms": 12792,
+   "after_gap_ms": 9271,
+   "brackets_recorded": "yes",
+   "overhead_ms": 0.048,
+   "bracket_verified_from_raw_files": true
+  }
+ ],
+ "run_device": "emulator-5556",
+ "run_status": "completed",
+ "seals": {
+  "workflow": {
+   "workflow.json": true
+  },
+  "diff": {
+   "storage-diff.json": true,
+   "storage-diff.md": true
+  }
+ },
+ "model_evidence_by_seal": {
+  "sealed_verified": 13
+ },
+ "identity_records": [
+  {
+   "collected_at": "2026-12-01T00:27:44-0500",
+   "apk_sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996",
+   "last_update": "2026-11-17 15:55:30",
+   "version": 1,
+   "serial": "emulator-5556"
+  },
+  {
+   "collected_at": "2026-12-01T00:20:46-0500",
+   "apk_sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996",
+   "last_update": "2026-11-17 15:55:30",
+   "version": 1,
+   "serial": "emulator-5556"
+  }
+ ],
+ "run_of_build": [
+  [
+   "inferred",
+   "R4",
+   "install_token_and_last_update"
+  ]
+ ],
+ "storage": {
+  "pre": {
+   "entries": 6,
+   "databases": 0,
+   "preference_files": 0,
+   "preference_keys": 0,
+   "by_class": {
+    "directory": 6
+   },
+   "by_area": {
+    "device_protected": 3,
+    "internal": 3
+   }
+  },
+  "post": {
+   "entries": 11,
+   "databases": 0,
+   "preference_files": 1,
+   "preference_keys": 0,
+   "by_class": {
+    "cache": 1,
+    "directory": 9,
+    "shared_preferences": 1
+   },
+   "by_area": {
+    "device_protected": 3,
+    "internal": 8
+   }
+  },
+  "preference_keys_pre_post": [
+   0,
+   0
+  ]
+ },
+ "diff": {
+  "files_added": 5,
+  "files_removed": 0,
+  "files_changed": 2,
+  "files_changed_outside_volatile_areas": 2,
+  "databases_changed": 0,
+  "preference_files_changed": 1
+ },
+ "account_level_restored": true,
+ "file_level_differences_remain": true,
+ "visible": {
+  "registration": true,
+  "removal": true
+ },
+ "plan_case": {
+  "id": "Q3-a5bdb816a148696e",
+  "authority": "specification",
+  "cleanup_class": "supported_cleanup_sequence",
+  "cleanup_tier": [
+   "declared_free_text"
+  ],
+  "link_verified": false,
+  "effect_status": "visible_only",
+  "measured_scope_present": true,
+  "conditions": [
+   "the effect of the linked cleanup is confirmed by a visible message only (the stored value is not verified)",
+   "the cleanup link rests on free-text action reasons: declared, not verified",
+   "the cleanup left measured file-level or system-state differences: account-level restoration is not complete restoration",
+   "a specification or source-derived expectation or cleanup is a proposal not yet reviewed by the owner"
+  ],
+  "build_links": [
+   "inferred_R4_install_token_and_last_update"
+  ],
+  "status": "ready_for_review",
+  "authorized": false
+ },
+ "visible_change_link_basis": {
+  "recorded_capture_ids": 7
+ },
+ "differences": []
+}

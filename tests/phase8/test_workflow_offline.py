@@ -169,7 +169,7 @@ def t_account_policy_refusals():
     s, e, run = mk()
     em = eid(s, "Email")
     assert act(s, "type", element=em, reason="first")["verdict"] == "performed"
-    again = next(x for x in s.digest["elements"] if x["label"] == "Email" or x["label"] == "<redacted>" or x["editable"] and x["scoped_auth"] and x["scoped_auth"].endswith("email") or x["label"] == USER)
+    again = next(x for x in s.digest["elements"] if x["label"] == "Email" or x["label"] == "<redacted>" or x["label"] == "(typed value withheld)" or x["editable"] and x["scoped_auth"] and x["scoped_auth"].endswith("email") or x["label"] == USER)
     r = act(s, "type", element=again["id"], reason="second time")
     assert r["verdict"] == "refused" and len(e.typed) == 1, r
     # submit: one tap only; a deny pattern still wins; a login control with no account policy is just an ordinary control
@@ -665,6 +665,19 @@ def t_precondition_uses_the_capture_before_a_no_change_action():
     return {}
 
 
+def t_terminal_output_never_shows_typed_values():
+    """What a person sees in the terminal (every act response, every look digest, the helper-printed element list) must not contain a referenced credential value, whether it sits in a field label, a static text or an input record."""
+    s, e, run = mk()
+    seen = [json.dumps(s.digest)]
+    r1, r2, r3 = login(s)
+    seen += [json.dumps(r) for r in (r1, r2, r3)] + [json.dumps(s.digest)]
+    look = s.handle({"cmd": "look"}, {"pid": 4242}); seen.append(json.dumps(look))
+    blob = "\n".join(seen)
+    assert USER not in blob and PW not in blob, "a referenced value reached terminal-visible output"
+    assert "(typed value withheld)" in blob or all(x["label"] != USER for x in s.digest["elements"])
+    return {"outputs_scanned": len(seen)}
+
+
 TESTS = [("W1 redaction: secrets, token shapes, password fields, e-mail, XML stays well-formed, screenshot rectangles, honest limits", t_redaction),
          ("W2 the account policy types by reference: values never recorded, masked password reported honestly, counters and sensitivity flag, submit only after the fields", t_account_policy_types_by_reference),
          ("W3 account policy refusals: device, package, screen, missing secret reference, budgets, deny pattern, no policy, resumed session", t_account_policy_refusals),
@@ -683,7 +696,8 @@ TESTS = [("W1 redaction: secrets, token shapes, password fields, e-mail, XML sta
          ("W17 engine typing boundary: ordinary typing strict, account values printable ASCII only through the account path, unsupported engines say so", t_engine_typing_boundary),
          ("W19 the precondition of a no-change action is read from the capture before it, not the one after", t_precondition_uses_the_capture_before_a_no_change_action),
          ("W18 the postcondition is judged on the capture taken right after the last action (a revisited state keeps its first capture)", t_postcondition_uses_the_capture_after_the_action),
-         ("W12 a run that typed account values says so in its report; a plain run does not", t_report_flags_sensitive_evidence)]
+         ("W12 a run that typed account values says so in its report; a plain run does not", t_report_flags_sensitive_evidence),
+         ("W20 terminal-visible output (acts, looks, helper element list) never shows a referenced credential value; a typed value in a label is withheld", t_terminal_output_never_shows_typed_values)]
 
 if __name__ == "__main__":
     for name, fn in TESTS:

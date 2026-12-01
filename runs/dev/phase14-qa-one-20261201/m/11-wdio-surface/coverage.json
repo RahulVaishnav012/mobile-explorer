@@ -1,0 +1,75 @@
+{
+ "gaps": [
+  {
+   "area": "permission behavior",
+   "evidence": [],
+   "id": "S7:46d8736820cc0586",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a permission inventory collected with the application installed"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "no permission inventory was among the supplied evidence: permission behavior was not assessed"
+  },
+  {
+   "area": "auth boundaries",
+   "evidence": [],
+   "id": "S7:5e7fcae0789183fa",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the login and gated screens"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "no workflow evidence was supplied: authentication boundaries were not assessed"
+  },
+  {
+   "area": "unexplored UI",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 17,
+    "unresolved_coverage": 2
+   },
+   "evidence": [
+    {
+     "digest": "0604dd0a044121f0",
+     "e": "evidence:283805a17a7b4864",
+     "loc": "json:/"
+    }
+   ],
+   "id": "S7:71117b506779e535",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [
+    "run:c662a995650e5a7f"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration of the pending and blocked areas"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "run me-20261201T041130-381539d4: result partial_unresolved_or_blocked; 2 unresolved scroll regions, 0 blocked frontiers, 17 pending frontier actions: parts of the application were not explored"
+  },
+  {
+   "area": "components without runtime evidence",
+   "counts": {
+    "activities_declared": 3,
+    "without_runtime_evidence": 3
+   },
+   "evidence": [],
+   "id": "S7:7c5a2b7e55b6cb9b",
+   "meaning": "absence of evidence is not evidence of absence, safety or non-use",
+   "model_refs": [
+    "component:14fc4ed070d63967",
+    "component:c623154dac86b43d",
+    "component:cd6f4752ce303ebc"
+   ],
+   "resolving_evidence": [
+    "exploration that reaches them, or an authorized invocation"
+   ],
+   "seal_basis": "sealed_only",
+   "statement": "3 of 3 activities declared in supplied manifests have no matching runtime evidence; static presence only: this is not a statement about use"
+  }
+ ],
+ "meaning": "what could not be assessed; absence of evidence is not evidence of absence, safety or non-use",
+ "schema": "me.surface/1-coverage"
+}

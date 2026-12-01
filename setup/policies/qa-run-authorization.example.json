@@ -1,0 +1,57 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "EXAMPLE-ONLY: copy, fill in and review; this example authorizes nothing",
+ "authorized_by": "<the owner's name or role>",
+ "device": {
+  "serial": "<the selected device serial>",
+  "avd_name": "<optional>"
+ },
+ "package": "<package under test>",
+ "build": {
+  "apk_sha256": "<installed apk sha256 (or name version_name and version_code instead)>"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "<plan case id>",
+   "spec_sha256": "<spec hash from exec-specs.jsonl>"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {
+  "<data reference name used by an input step>": "env:<ENVIRONMENT_VARIABLE_NAME>"
+ },
+ "acknowledged_dependencies": [
+  "<plan case ids whose recorded dependencies you state are satisfied>"
+ ],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": [
+   {
+    "case_id": "<plan case id>",
+    "evidence": "<why re-entry after an infrastructure failure is safe for this case>"
+   }
+  ]
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [
+  {
+   "case_id": "<plan case id>",
+   "precondition_ids": [
+    "D1"
+   ],
+   "attested_by": "<who states it>",
+   "evidence": "<how it was checked by other means; an attestation grants permission and proves nothing about the application state>"
+  }
+ ],
+ "operation_tokens": [
+  "<exact token of each guarded operation, for example permission-set:<package>:<permission>:<grant|revoke>, permission-prompt:<serial>:<package>:<permission>:<choice>, device-behavior:network:<package>>"
+ ]
+}

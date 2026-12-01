@@ -4,6 +4,7 @@ the service must validate, perform exactly one action, record it and never do an
 
 Run:  ME_TEST_OUT=<fresh absolute dir> python3 -B tests/phase4/test_agent_offline.py
 """
+import hashlib
 import sys
 sys.dont_write_bytecode = True
 import json, os, re, stat, subprocess, tempfile, time, traceback
@@ -941,6 +942,69 @@ def t_control_exception_by_label():
     return {}
 
 
+def t_snapshot_by_the_owning_session():
+    calls = []
+    def fake(label, series, outcome="complete", boom=False):
+        calls.append((label, series))
+        if boom:
+            raise RuntimeError("collector link lost")
+        return {"summary": {"label": label, "series": series, "access_used": "run-as", "evidence_completeness": outcome, "gaps": 0 if outcome == "complete" else 2, "entries": 6, "databases": 0, "preference_files": 0, "preference_keys": 0, "capabilities": {}},
+                "artifact": {"path": f"storage/snapshot-{label}.json", "data": {"schema": "me.storage-snapshot/1", "label": label}}}
+    # no collector (no device scope): honest refusal, nothing changes, the session continues
+    s0, e0, run0 = mk()
+    r0 = s0.handle({"cmd": "snapshot"}, {}); assert r0["verdict"] == "unsupported" and r0["error"]["code"] == "snapshot_unsupported" and not dev(e0)
+    assert act(s0, "tap", element=eid(s0, "Beta"), reason="the session still works after the refusal")["verdict"] == "performed"
+    # with a collector: between actions, position recorded, no engine call, no state change, not an action
+    s, e, run = mk(snapshot_fn=lambda label, series: fake(label, series))
+    r = act(s, "tap", element=eid(s, "Beta"), reason="open Beta to see where it leads"); assert r["verdict"] == "performed"
+    v, cur, ncall, nlog = s.version, s.cur, s.engine.calls, len(e.log)
+    q = s.handle({"cmd": "snapshot", "label": "mid1"}, {"pid": 1})
+    assert q["verdict"] == "performed" and q["snapshot"]["after_completed_action"] == "A0001" and q["snapshot"]["file"] == "storage/snapshot-mid1.json" and calls == [("mid1", "default")]
+    assert s.version == v and s.cur == cur and s.engine.calls == ncall and len(e.log) == nlog and len(open(run.p("actions/actions.jsonl")).readlines()) == 1      # not an action, no device call through the engine
+    rec = [json.loads(l) for l in open(run.p("agent/snapshots.jsonl"))][0]
+    assert rec["outcome"] == "collected" and rec["chosen_next_action"] is None and rec["engine_calls_by_this_request"] == 0 and rec["sha256"] == hashlib.sha256(open(run.p("storage/snapshot-mid1.json"), "rb").read()).hexdigest() and "between the last completed action" in rec["position"]
+    assert A.audit(run.path)["ok"]
+    # a later action still works and the next snapshot is bracketed by the new action
+    assert act(s, "back", reason="return to the previous screen")["verdict"] in ("performed",)
+    q2 = s.handle({"cmd": "snapshot"}, {}); assert q2["snapshot"]["after_completed_action"] == "A0002" and q2["snapshot"]["label"] == "mid2"
+    # partial evidence is reported as partial, a failure is recorded and leaves the session healthy, a repeated label and a bad label are refused
+    sp, ep, rp = mk(snapshot_fn=lambda label, series: fake(label, series, "partial"))
+    qp = sp.handle({"cmd": "snapshot", "label": "p1"}, {}); assert qp["verdict"] == "partial" and "not a complete picture" in qp["note"]
+    sf, ef, rf = mk(snapshot_fn=lambda label, series: fake(label, series, boom=True))
+    qf = sf.handle({"cmd": "snapshot", "label": "f1"}, {}); assert qf["verdict"] == "unavailable" and qf["error"]["code"] == "snapshot_unavailable" and "session is still running" in qf["error"]["note"]
+    assert sf.handle({"cmd": "look"}, {})["ok"] and act(sf, "tap", element=eid(sf, "Beta"), reason="the session survived the failed collection")["verdict"] == "performed"
+    assert [json.loads(l)["outcome"] for l in open(rf.p("agent/snapshots.jsonl"))] == ["unavailable"] and not os.path.exists(rf.p("storage/snapshot-f1.json"))
+    assert s.handle({"cmd": "snapshot", "label": "mid1"}, {})["error"]["code"] == "label_in_use" and s.handle({"cmd": "snapshot", "label": "bad label!"}, {})["error"]["code"] == "usage_error"
+    s.handle({"cmd": "end", "reason": "done"}, {}); assert s.handle({"cmd": "snapshot", "label": "late"}, {})["error"]["code"] == "session_ended"
+    # the request carries no action: the collector is called with a label and a series only
+    assert all(len(c) == 2 for c in calls)
+    return {}
+
+
+def t_pre_action_freshness_is_recorded():
+    s, e, run = mk()
+    r = act(s, "tap", element=eid(s, "Beta"), reason="open Beta to see where it leads"); assert r["verdict"] == "performed"
+    a = [json.loads(l) for l in open(run.p("actions/actions.jsonl"))][0]; chk = a["capture_check"]
+    assert isinstance(chk["before_capture_age_s"], float) and chk["before_capture_age_s"] >= 0                          # ordering is not freshness: the age of the before-capture is recorded
+    po = chk["pre_action_observation"]
+    assert po and po["family_equals_digest"] is True and po["retained_as_capture"] is False and "re-observed the screen immediately before acting" in po["meaning"] and po["t_epoch"] <= a["t_start"] + 1.0
+    assert po["fingerprint_layers_compared"] == ["l1", "l2", "l3"] and "not a value-by-value comparison" in po["meaning"] and "fingerprint_scheme" in po and set(po["fresh_fingerprints"]) == {"l1", "l2", "l3"}
+    if po["fingerprints_equal_to_before_capture"] is True:
+        bc = json.load(open(run.p("captures/" + a["before_capture_id"] + ".json")))["fingerprints"]; assert all(po["fresh_fingerprints"][k] == bc[k] for k in ("l1", "l2", "l3"))        # the recorded basis can be re-checked from the capture file
+    assert po["fingerprints_equal_to_before_capture"] in (True, False, None) and po["age_of_before_capture_at_check_s"] >= 0
+    # the snapshot taken after that action names it, states what the association is NOT, and is not earlier than the action's end
+    s2, e2, run2 = mk(snapshot_fn=lambda label, series: {"summary": {"access_used": "run-as", "evidence_completeness": "complete", "gaps": 0}, "artifact": {"path": f"storage/snapshot-{label}.json", "data": {"label": label}}})
+    act(s2, "tap", element=eid(s2, "Beta"), reason="open Beta to see where it leads"); q = s2.handle({"cmd": "snapshot", "label": "after1"}, {})
+    rec = [json.loads(l) for l in open(run2.p("agent/snapshots.jsonl"))][0]; last = [json.loads(l) for l in open(run2.p("actions/actions.jsonl"))][-1]
+    assert q["snapshot"]["after_completed_action"] == last["id"] == "A0001" and rec["after_completed_action"] == "A0001" and "does not say that the action caused" in rec["association_meaning"]
+    if isinstance(last.get("t_end"), (int, float)):
+        assert rec["t_start_epoch"] >= last["t_end"]
+    # a refused action (stale target) leaves no action record, so a snapshot after it still names the previous completed action
+    r = act(s2, "tap", element="E99", reason="a target that is not on the screen")
+    assert r["verdict"] == "refused" and s2.handle({"cmd": "snapshot", "label": "after2"}, {})["snapshot"]["after_completed_action"] == "A0001"
+    return {}
+
+
 TESTS = [("G1 nothing happens without a request; explore() disabled; outside calls refused", t_no_autonomy),
          ("G2 look: digest with policy verdicts, viewing JPEG separate from the untouched PNG, code only inside the image", t_view_and_digest),
          ("G3 one act request performs exactly one device action and is recorded", t_one_action),
@@ -973,6 +1037,8 @@ TESTS = [("G1 nothing happens without a request; explore() disabled; outside cal
          ("G29 the exception is refused for another device, package, control, class, screen or visible text, after a deny pattern, and in a resumed session", t_control_exception_mismatches),
          ("G30 the control_actions policy is exact and narrow; the device binding is checked; exploration and observation never see it", t_control_actions_policy),
          ("G31 a scoped exception can name a control by its exact label; up to three, unique ids", t_control_exception_by_label),
+         ("G32 a session snapshot is read-only, taken by the owning session between actions, bracketed by the last completed action, never an action or an engine call; unsupported, partial and failed collections are reported and leave the session healthy", t_snapshot_by_the_owning_session),
+         ("G33 the pre-action re-observation is recorded (age of the before-capture, fingerprint agreement, not retained as a capture); a snapshot after an action names that action and claims no causation", t_pre_action_freshness_is_recorded),
          ("G19 progressive reference loading: concise SKILL.md routes, details live in on-demand references", t_progressive_loading)]
 
 if __name__ == "__main__":

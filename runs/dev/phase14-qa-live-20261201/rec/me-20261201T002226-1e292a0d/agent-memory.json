@@ -1,0 +1,73 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261201T002226-1e292a0d",
+ "package": "me.fixture.authlab",
+ "mode": "agent_led",
+ "updated": "2026-12-01T00:26:42-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0004",
+ "version": 9,
+ "decisions": 8,
+ "refusals": [],
+ "unsupported_frontiers": [],
+ "offsets": {},
+ "stop": {
+  "reason": "Authorized recording plan complete: registered once and forgot the account created in this session",
+  "evidence": [
+   "S0004",
+   "C0009"
+  ],
+  "at": "2026-12-01T00:26:42-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "Authorized recording plan complete: registered once and forgot the account created in this session",
+  "evidence": [
+   "S0004",
+   "C0009"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": {
+  "file": "setup/policies/me.fixture.authlab.register-cleanup.json",
+  "target": "me.fixture.authlab",
+  "deny_pattern": "",
+  "dialog_actions": null,
+  "control_actions": null,
+  "auth_flow": [
+   {
+    "id": "authlab-register-cleanup",
+    "account": "acct-fixture-1",
+    "serial": "emulator-5556",
+    "fields": [
+     "reg-email",
+     "reg-password"
+    ],
+    "controls": [
+     {
+      "kind": "submit",
+      "label": "Register",
+      "max_taps": 1,
+      "screen_desc": null,
+      "screen_texts": []
+     },
+     {
+      "kind": "action",
+      "label": "Forget test account",
+      "max_taps": 1,
+      "screen_desc": null,
+      "screen_texts": [
+       "AuthLab settings"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

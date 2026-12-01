@@ -1,0 +1,130 @@
+{
+ "schema": "me.platform/1",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5556",
+ "collected_at": "2026-12-01T00:27:44-0500",
+ "sources": {
+  "runtime_context": "device:getprop",
+  "installed_package": "device:dumpsys package",
+  "install_location": "device:pm path + dumpsys package codePath",
+  "declared": "manifest:6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996",
+  "foreground": "device:dumpsys activity activities",
+  "process": "device:pidof"
+ },
+ "limitations": [],
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the platform inventory is complete.",
+  "Components are the ones declared in the manifest of the installed base APK; receivers, services and providers registered at runtime, and components of split or dynamic-feature APKs, are not enumerated.",
+  "`exported` follows the manifest and the target-SDK defaults; the effective access also depends on permissions and the platform release, and was not tested.",
+  "Declared is not observed and observed is not reachable: reachability of a component was not tested, and an exported component is not a finding without separate evidence."
+ ],
+ "runtime_context": {
+  "android_release": "14",
+  "sdk_level": 34,
+  "model": "sdk_gphone64_x86_64",
+  "manufacturer": "Google",
+  "abi": "x86_64",
+  "build_fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+  "device_kind": "emulator",
+  "device_kind_basis": [
+   "ro.kernel.qemu=1",
+   "ro.hardware=ranchu",
+   "ro.build.characteristics=emulator",
+   "serial=emulator-5556"
+  ]
+ },
+ "package_info": {
+  "name": "me.fixture.authlab",
+  "version_name": "1.0",
+  "version_code": 1,
+  "min_sdk": 24,
+  "target_sdk": 29,
+  "compile_sdk": 29,
+  "uid": 10196,
+  "installer": "null",
+  "first_install_time": "2026-11-17 15:55:30",
+  "last_update_time": "2026-11-17 15:55:30",
+  "system_package": false,
+  "flags": [
+   "HAS_CODE",
+   "ALLOW_CLEAR_USER_DATA"
+  ],
+  "install_location": {
+   "apk_paths": [
+    "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+   ],
+   "code_path": "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==",
+   "data_dir": "/data/user/0/me.fixture.authlab",
+   "primary_cpu_abi": "null"
+  }
+ },
+ "apk": {
+  "sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996",
+  "name": "base.apk",
+  "signer_sha256": [
+   "0b74d1fdd5bb493c5a91d4db4b639d3569a951698495108ddd1634e16cef2ceb"
+  ]
+ },
+ "permissions": {
+  "declared_by_manifest": [],
+  "requested_on_device": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "runtime_granted": {
+   "android.permission.POST_NOTIFICATIONS": false
+  },
+  "declared_permissions": []
+ },
+ "application_flags": {
+  "label": "AuthLab fixture",
+  "allowBackup": false
+ },
+ "components": [
+  {
+   "kind": "activity",
+   "name": "me.fixture.authlab.MainActivity",
+   "exported": true,
+   "exported_basis": "explicit",
+   "enabled": true,
+   "permission": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.MAIN"
+     ],
+     "categories": [
+      "android.intent.category.LAUNCHER"
+     ],
+     "data": []
+    }
+   ],
+   "entry_point": "launcher"
+  }
+ ],
+ "resolver_components": {
+  "activity": [
+   "me.fixture.authlab.MainActivity"
+  ],
+  "receiver": [],
+  "service": []
+ },
+ "runtime": {
+  "foreground": {
+   "package": "com.google.android.apps.nexuslauncher",
+   "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "is_target_app": false
+  },
+  "foreground_activities": [],
+  "pids": [],
+  "process_running": false,
+  "stopped": "true",
+  "user0": {
+   "installed": "true",
+   "hidden": "false",
+   "suspended": "false",
+   "stopped": "true",
+   "notLaunched": "false",
+   "enabled": "0"
+  }
+ }
+}

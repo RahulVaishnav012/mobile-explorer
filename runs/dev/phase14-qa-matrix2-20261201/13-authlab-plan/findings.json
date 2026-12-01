@@ -1,0 +1,47 @@
+{
+ "findings": [
+  {
+   "id": "FD:41ab27c03dc01fe3",
+   "measured": {
+    "candidate": 47,
+    "discovered": 86,
+    "share": 0.547
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "47 of 86 controls items of me.fixture.authlab only have a candidate entry with an unknown expected result",
+   "subject": "me.fixture.authlab/controls",
+   "threshold": 0.5
+  },
+  {
+   "id": "FD:498475f121d87307",
+   "measured": {
+    "state_changing": 13,
+    "without_cleanup": 6
+   },
+   "origin": "deterministic",
+   "rule": "STATE-CHANGE-NO-CLEANUP",
+   "severity": "warning",
+   "statement": "6 of 13 possibly state-changing cases have no evidenced cleanup",
+   "subject": "cases",
+   "threshold": null
+  },
+  {
+   "id": "FD:ec3ea995aab5181c",
+   "measured": {
+    "candidate": 11,
+    "discovered": 20,
+    "share": 0.55
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "11 of 20 forms_fields items of me.fixture.authlab only have a candidate entry with an unknown expected result",
+   "subject": "me.fixture.authlab/forms_fields",
+   "threshold": 0.5
+  }
+ ],
+ "meaning": "deterministic findings: always shown; an agent review can add context but never removes or downgrades one",
+ "schema": "me.qa/1-findings"
+}

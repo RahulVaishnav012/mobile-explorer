@@ -1,0 +1,155 @@
+{
+ "run": {
+  "id": "me-20261201T041130-381539d4",
+  "status": "completed",
+  "serial": "emulator-5556",
+  "engine": "appium",
+  "package": "com.wdiodemoapp"
+ },
+ "action": {
+  "id": "A0001",
+  "type": "tap",
+  "label": "Forms",
+  "before": "C0002",
+  "after": "C0003",
+  "action_ms": 209,
+  "before_gap_s": 11.1,
+  "after_gap_s": 13.51,
+  "bracketed_from_raw": true,
+  "same_device": true,
+  "overhead_ms": 0.03
+ },
+ "pre_action_observation": {
+  "t_epoch": 1796116343.335,
+  "between_before_capture_and_action_start": true,
+  "seconds_before_action_start": 0.002,
+  "recorded_equal": true,
+  "equal_recomputed_from_capture_file": null,
+  "fresh_fingerprint_values_stored": false,
+  "retained_as_capture": false,
+  "layers_in_record": null,
+  "note": "this run was recorded before the record carried the fresh fingerprint values and the layer list: only the boolean and the time were stored, so equality cannot be re-computed for this run"
+ },
+ "snapshot": {
+  "after_completed_action": "A0001",
+  "completed_actions": 1,
+  "starts_after_action_end": true,
+  "seconds_after_action_end": 17.9,
+  "sha_ok": true,
+  "evidence_completeness": "complete",
+  "access": "su -c",
+  "engine_calls": 0,
+  "chosen_next_action": null,
+  "causation_disclaimer": true
+ },
+ "plan_visible_change": [
+  {
+   "case": "From the MainActivity screen, tap 'Forms' (Button): explorer",
+   "basis": "recorded_capture_ids",
+   "status": "changed",
+   "age": 11.1,
+   "statement": "the service re-observed the screen immediately before acting (in memory) and its fingerprints equal the before-capture's: the before-capture had the same screen fingerprints at that moment (it was 11.1 s old; fingerprints are structural hashes of layers l1-l3, not proof that every visible value was unchanged)"
+  }
+ ],
+ "plan_causation_wording_hits": [],
+ "plan_storage_evidence": [
+  "no storage diff references this action"
+ ],
+ "stop": {
+  "outcome": "ok",
+  "checks": [
+   {
+    "check": "no_process",
+    "expected": [],
+    "observed": [],
+    "ok": true
+   },
+   {
+    "check": "not_foreground",
+    "expected": true,
+    "observed": true,
+    "ok": true
+   }
+  ],
+  "poll_history": [
+   {
+    "t_s": 2.46,
+    "pids": [],
+    "stopped_flag": true,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   }
+  ],
+  "residual_process": null
+ },
+ "evidence_by_seal": {
+  "sealed_verified": 13
+ },
+ "storage_windows": {
+  "pre-mid": {
+   "files_added": 0,
+   "files_removed": 0,
+   "files_changed": 2,
+   "files_changed_outside_volatile_areas": 2,
+   "databases_changed": 0,
+   "preference_files_changed": 0
+  },
+  "mid-post": {
+   "files_added": 0,
+   "files_removed": 0,
+   "files_changed": 0,
+   "files_changed_outside_volatile_areas": 0,
+   "databases_changed": 0,
+   "preference_files_changed": 0
+  },
+  "pre-post": {
+   "files_added": 0,
+   "files_removed": 0,
+   "files_changed": 2,
+   "files_changed_outside_volatile_areas": 2,
+   "databases_changed": 0,
+   "preference_files_changed": 0
+  }
+ },
+ "identity_records": [
+  [
+   "2026-12-01T04:11:04-0500",
+   "fe1d605ce099",
+   "2.2.0",
+   21
+  ],
+  [
+   "2026-12-01T04:13:35-0500",
+   "fe1d605ce099",
+   "2.2.0",
+   21
+  ]
+ ],
+ "run_of_build": [
+  [
+   "inferred",
+   "R4"
+  ]
+ ],
+ "plan_scope_runs": [
+  "me-20261201T041130-381539d4"
+ ],
+ "approved": 0,
+ "authorized": 0,
+ "ledger_vs_model": {
+  "states": [
+   2,
+   2
+  ],
+  "transitions": [
+   1,
+   1
+  ]
+ },
+ "typed_inputs": 0,
+ "privacy": {
+  "derived_and_helper_files_scanned": 79,
+  "canary_hits": [],
+  "raw_run_note": "raw run screenshots, hierarchy and snapshots are sensitive source evidence"
+ },
+ "differences": []
+}

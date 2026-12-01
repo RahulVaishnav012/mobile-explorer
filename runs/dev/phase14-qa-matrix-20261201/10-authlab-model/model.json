@@ -1,0 +1,919 @@
+{
+ "counts": {
+  "contradictions": 0,
+  "entities": 98,
+  "entities_by_type": {
+   "action": 39,
+   "activity": 1,
+   "app": 1,
+   "app_build": 1,
+   "component": 1,
+   "device": 3,
+   "run": 6,
+   "state": 22,
+   "storage_diff": 1,
+   "storage_item": 11,
+   "storage_snapshot": 3,
+   "workflow": 9
+  },
+  "evidence_by_seal": {
+   "sealed_verified": 44,
+   "unsealed": 8
+  },
+  "evidence_files": 52,
+  "inferred_by_rule": {
+   "R2": 22,
+   "R4": 1
+  },
+  "observations": 97,
+  "observations_by_value_state": {
+   "present": 97
+  },
+  "qualified_relationships": 23,
+  "relationships": 245,
+  "relationships_by_state": {
+   "inferred": 23,
+   "observed": 221,
+   "unverified": 1
+  },
+  "relationships_by_type": {
+   "action_from_state": 39,
+   "action_in_run": 39,
+   "action_to_state": 26,
+   "build_of": 1,
+   "build_on_device": 1,
+   "component_of_build": 1,
+   "diff_compares": 2,
+   "diff_reports_change": 8,
+   "equivalent_by_fingerprint": 22,
+   "possibly_same_as": 1,
+   "run_of_build": 1,
+   "run_on_device": 6,
+   "snapshot_lists_item": 23,
+   "state_in_activity": 22,
+   "state_in_run": 22,
+   "workflow_has_action": 31
+  },
+  "unresolved": 5
+ },
+ "identity_keys": {
+  "action": {
+   "key_fields": [
+    "run",
+    "action"
+   ],
+   "meaning": "an action of one run; run-local"
+  },
+  "activity": {
+   "key_fields": [
+    "package",
+    "class"
+   ],
+   "meaning": "a runtime activity class name of a package"
+  },
+  "app": {
+   "key_fields": [
+    "package"
+   ],
+   "meaning": "an application package name"
+  },
+  "app_build": {
+   "key_fields": [
+    "package",
+    "apk_sha256",
+    "version_code",
+    "version_name"
+   ],
+   "meaning": "one build: with an apk hash the hash identifies it; without one, package and version only (a weaker, separate identity)"
+  },
+  "component": {
+   "key_fields": [
+    "build",
+    "kind",
+    "name"
+   ],
+   "meaning": "a component declared in the manifest of one build"
+  },
+  "device": {
+   "key_fields": [
+    "serial",
+    "model",
+    "sdk",
+    "abi"
+   ],
+   "meaning": "a device as identified by serial and the properties recorded; unknown properties are null (a weaker, separate identity)"
+  },
+  "endpoint": {
+   "key_fields": [
+    "scheme",
+    "host",
+    "port",
+    "method",
+    "path_pattern"
+   ],
+   "meaning": "an endpoint exactly as observed (the normalized pattern is part of the key); not the application's API"
+  },
+  "permission": {
+   "key_fields": [
+    "name"
+   ],
+   "meaning": "a permission name"
+  },
+  "qa_test": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 14): a link point only"
+  },
+  "run": {
+   "key_fields": [
+    "run_id"
+   ],
+   "meaning": "one ME run (its own run id)"
+  },
+  "security_observation": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 13): a link point only; nothing is classified here"
+  },
+  "state": {
+   "key_fields": [
+    "run",
+    "state"
+   ],
+   "meaning": "a state of one run; run-local, never merged with another run's state"
+  },
+  "static_reference": {
+   "key_fields": [
+    "build",
+    "ref_kind",
+    "scheme",
+    "host",
+    "port",
+    "path"
+   ],
+   "meaning": "a URL, path string or pattern found in the files of one build (static presence only: not a request, not an API, not proof of use)"
+  },
+  "storage_diff": {
+   "key_fields": [
+    "package",
+    "before",
+    "after"
+   ],
+   "meaning": "a comparison of two snapshots"
+  },
+  "storage_item": {
+   "key_fields": [
+    "package",
+    "area",
+    "path"
+   ],
+   "meaning": "a stored file or directory entry (name and metadata only)"
+  },
+  "storage_snapshot": {
+   "key_fields": [
+    "package",
+    "serial",
+    "series",
+    "label"
+   ],
+   "meaning": "one storage snapshot"
+  },
+  "workflow": {
+   "key_fields": [
+    "workflow"
+   ],
+   "meaning": "a recorded workflow (its id)"
+  }
+ },
+ "inputs": [
+  {
+   "input": "run:runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+   "kind": "run",
+   "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+   "seal": {
+    "run_dir": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+    "state": "sealed_verified"
+   },
+   "sensitivity": {
+    "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show",
+    "state": "source_contains_recorded_typed_values",
+    "typed_value_count": 1
+   },
+   "sha256": "fe4bbbf90bce10f8623afd1babe96c65d0ff497007698594a71ef1211276a6db"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+    "state": "sealed_verified"
+   },
+   "sensitivity": {
+    "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show",
+    "state": "source_contains_recorded_typed_values",
+    "typed_value_count": 1
+   },
+   "sha256": "578b8a50f181222b8c1899c7532d26c6b8e3ff0753042eb07036494868c4bc09"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T050006-2290a7e8",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050006-2290a7e8",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050006-2290a7e8",
+    "state": "sealed_verified"
+   },
+   "sensitivity": {
+    "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show",
+    "state": "source_contains_recorded_typed_values",
+    "typed_value_count": 1
+   },
+   "sha256": "d16bea4ebca9a23b1282117cb09208b58441767e0fa88742324575c11f245f9e"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+    "state": "sealed_verified"
+   },
+   "sensitivity": {
+    "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show",
+    "state": "source_contains_recorded_typed_values",
+    "typed_value_count": 1
+   },
+   "sha256": "2ba4db045d59b11369704fab532b489698c76353edfc36e3a2e4dfc4386809e1"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+    "state": "sealed_verified"
+   },
+   "sensitivity": {
+    "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show",
+    "state": "source_contains_recorded_typed_values",
+    "typed_value_count": 1
+   },
+   "sha256": "fb71ace536b19a77212c710d138e9af5ae34c25e980dabcbd746798a975148e4"
+  },
+  {
+   "input": "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01",
+   "kind": "run",
+   "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01",
+   "seal": {
+    "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01",
+    "state": "sealed_verified"
+   },
+   "sensitivity": {
+    "meaning": "the source run records values typed into editable fields (an unredacted old run): the SOURCE evidence is sensitive; this model withholds the values from its labels but a scan can only find values the records show",
+    "state": "source_contains_recorded_typed_values",
+    "typed_value_count": 3
+   },
+   "sha256": "b9d1103d3802cb980feb329f0cc22ff1431f0c7900ded7043f8071010f3ad0c9"
+  },
+  {
+   "input": "platform:runs/dev/phase14-qa-live-20261201/post/me-20261201T002739-7dc4c9f5/device/platform.json",
+   "kind": "platform",
+   "path": "runs/dev/phase14-qa-live-20261201/post/me-20261201T002739-7dc4c9f5/device/platform.json",
+   "seal": {
+    "run_dir": "runs/dev/phase14-qa-live-20261201/post/me-20261201T002739-7dc4c9f5",
+    "state": "sealed_verified"
+   },
+   "sha256": "e6569c2978ecf5b70f1d695b3635ba308a27bd95238b584572120c0d472722b3"
+  },
+  {
+   "input": "platform:runs/dev/phase14-qa-live-20261201/pre/me-20261201T002041-d8c18bf2/device/platform.json",
+   "kind": "platform",
+   "path": "runs/dev/phase14-qa-live-20261201/pre/me-20261201T002041-d8c18bf2/device/platform.json",
+   "seal": {
+    "run_dir": "runs/dev/phase14-qa-live-20261201/pre/me-20261201T002041-d8c18bf2",
+    "state": "sealed_verified"
+   },
+   "sha256": "c171505255cb33950a1264e80770b801a5da293675739882238032cb56b61ace"
+  },
+  {
+   "input": "static:runs/dev/phase11-static-20261124/14-fixtures-final/authlab/inventory.json",
+   "kind": "static",
+   "path": "runs/dev/phase11-static-20261124/14-fixtures-final/authlab/inventory.json",
+   "seal": {
+    "record": "me.static-integrity/1",
+    "run_dir": "runs/dev/phase11-static-20261124/14-fixtures-final/authlab",
+    "state": "sealed_verified"
+   },
+   "sha256": "38b4ad2f108d0e4b92280773c2952f8fb1467e7e5e5c1634b938f95740b136a9"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase10-storage-20261124/06-fixture-readonly/me-20261124T014821-12c5b576/storage/snapshot-fx-me.fixture.authlab.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase10-storage-20261124/06-fixture-readonly/me-20261124T014821-12c5b576/storage/snapshot-fx-me.fixture.authlab.json",
+   "seal": {
+    "run_dir": "runs/dev/phase10-storage-20261124/06-fixture-readonly/me-20261124T014821-12c5b576",
+    "state": "sealed_verified"
+   },
+   "sha256": "dccce3128f0a62a98cf475455243972dff37d9e59b849dd0a634b1fbb9dd4d87"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase14-qa-live-20261201/post/me-20261201T002734-5549fc9c/storage/snapshot-post.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase14-qa-live-20261201/post/me-20261201T002734-5549fc9c/storage/snapshot-post.json",
+   "seal": {
+    "run_dir": "runs/dev/phase14-qa-live-20261201/post/me-20261201T002734-5549fc9c",
+    "state": "sealed_verified"
+   },
+   "sha256": "94908ebb37658e787df199fad7da3046c3762d4d76178924c7851bdcddf31fec"
+  },
+  {
+   "input": "storage-snapshot:runs/dev/phase14-qa-live-20261201/pre/me-20261201T002036-e2ae6f82/storage/snapshot-pre.json",
+   "kind": "storage-snapshot",
+   "path": "runs/dev/phase14-qa-live-20261201/pre/me-20261201T002036-e2ae6f82/storage/snapshot-pre.json",
+   "seal": {
+    "run_dir": "runs/dev/phase14-qa-live-20261201/pre/me-20261201T002036-e2ae6f82",
+    "state": "sealed_verified"
+   },
+   "sha256": "208382036e79cc041423fbe34e642cb540aca1ac5fb2c5e594d1e1c273f959ba"
+  },
+  {
+   "input": "storage-diff:runs/dev/phase14-qa-live-20261201/diff-pre-post/storage-diff.json",
+   "kind": "storage-diff",
+   "path": "runs/dev/phase14-qa-live-20261201/diff-pre-post/storage-diff.json",
+   "seal": {
+    "record": "me.static-integrity/1",
+    "run_dir": "runs/dev/phase14-qa-live-20261201/diff-pre-post",
+    "state": "sealed_verified"
+   },
+   "sha256": "1ed141fc54c1578bfcca219eaee31526acefd4c29886ca04caa72e717647efba"
+  },
+  {
+   "input": "workflow:runs/dev/phase14-qa-live-20261201/workflow-registration/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase14-qa-live-20261201/workflow-registration/workflow.json",
+   "seal": {
+    "record": "me.static-integrity/1",
+    "run_dir": "runs/dev/phase14-qa-live-20261201/workflow-registration",
+    "state": "sealed_verified"
+   },
+   "sha256": "3848d8d61b5f12d454966f32f139d150417a830e8256affe9bae714e45eb79a5"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/booking/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/booking/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T050149-a8fa9d38",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "ce39336b9f63bb8ab3b0d7dd55805fee40b3ba1121b821b5ea0b12fd94cd451b"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "e696670c4d862d68f0fda8bea9be84b1404d795d2886cf219ddba9207c4ec068"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/gated-navigation/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/gated-navigation/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T050006-2290a7e8",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "71572e4b132dc3c985db5b131496296d2b3a3ac82318de716c070cf4c0983d1d"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "74e5940b02b79900ef0d9da2a26907e29b6270f976faf1e60c2c54ae86e88104"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/login-failure/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/login-failure/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T050006-2290a7e8",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "71572e4b132dc3c985db5b131496296d2b3a3ac82318de716c070cf4c0983d1d"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "86597c01328e1cbe1c1ae1da1cc60dd06177e9220317738722bbadb258b5ef1d"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/login-success/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/login-success/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T050149-a8fa9d38",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "ce39336b9f63bb8ab3b0d7dd55805fee40b3ba1121b821b5ea0b12fd94cd451b"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "be4f0ec4960873769d9059ee18253416a31c6f67383cceb4facbb248623bef66"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/logout-loss-of-access/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/logout-loss-of-access/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T050149-a8fa9d38",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "ce39336b9f63bb8ab3b0d7dd55805fee40b3ba1121b821b5ea0b12fd94cd451b"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "691032746ea4b5fb4255c0cabcdb2cd6612cd6146daa13cc5c0a665575ab5a42"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/password-reset/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/password-reset/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T051222-72191f01",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "0614d23cabcebf0c6f3bf1c2546c64006c50a63c1c89333b181994d782a73b17"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "f3de404c7707e48a7d03970343131353f545b61b579d4caa4d9b32859e5e5b58"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/registration/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/registration/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T045737-273828a8",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "d360839ac29661ecb968d06014537a9a716cfde406174997b55dd51dea16bd9f"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "33aa066088f2a3c845d1820148734e55e055ec605f0005cd9640a0aae79a53c5"
+  },
+  {
+   "input": "workflow:runs/dev/phase8-validation-20261113/live/workflows/session-expiry/workflow.json",
+   "kind": "workflow",
+   "path": "runs/dev/phase8-validation-20261113/live/workflows/session-expiry/workflow.json",
+   "provenance": {
+    "stated_sources": [
+     {
+      "run": "me-20261113T050830-378c27be",
+      "run_in_inputs": true,
+      "source_integrity_matches_stated": true,
+      "stated_integrity_sha256": "bc9e7a4f0bd2d1edf2d90ff4c7413cf393d8c0c7109e37ed6b6494aafe120101"
+     }
+    ]
+   },
+   "seal": {
+    "run_dir": null,
+    "state": "unsealed"
+   },
+   "seal_note": "no independent integrity record verifies this file: the digest is the CURRENT digest; building or sealing this model does not verify the original retrospectively",
+   "sha256": "534d9d04cf13410e1d2f412331d6499e26968accf6d2b186d1d96b270dfe51b6"
+  }
+ ],
+ "label": "authlab-matrix",
+ "limitations": [
+  "The model links what the supplied records say; it adds no observation. An association is never causation: timing and declared references stay marked as such.",
+  "Run-local ids are scoped to their run; builds and devices with missing identity are separate entities with qualified links, not merged.",
+  "Metadata can be sensitive (names, hosts, paths, counts, timestamps); the model is not claimed safe to share and needs privacy review.",
+  "Protected network evidence is referenced by flow id only and was not opened; bodies, headers, values and keys are never copied.",
+  "Evidence status 'resolved' means the referenced record still exists and has the recorded digest; it does not mean the claim is true.",
+  "Absent, not observed, unknown and unsupported are different statements; a missing record is never read as 'absent'.",
+  "Zero consistency errors from `check` means the model is internally consistent; it does not mean identity is verified, coverage is exhaustive, or any association is causation.",
+  "Sealing or hashing a derived model does not retrospectively verify its unsealed inputs; their current digests and stated sources are recorded."
+ ],
+ "privacy": "Identifiers, names, counts and references only; no bodies, headers, credentials, tokens, stored values or keys; protected evidence was not opened. Metadata can still be sensitive: review before sharing; the model is not claimed safe to share.",
+ "relationship_types": {
+  "action_from_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "action_in_run": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "action_timing_overlaps_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "action_to_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "activity_matches_component": {
+   "cross_scope": true,
+   "from": [
+    "activity"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "component"
+   ]
+  },
+  "app_permission_state": {
+   "cross_scope": false,
+   "from": [
+    "app"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_declares_permission": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_of": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app"
+   ]
+  },
+  "build_on_device": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "component_of_build": {
+   "cross_scope": false,
+   "from": [
+    "component"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "concerns": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  "diff_compares": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_snapshot"
+   ]
+  },
+  "diff_references_action": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  },
+  "diff_reports_change": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "equivalent_by_fingerprint": {
+   "cross_scope": true,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "possibly_same_as": {
+   "cross_scope": true,
+   "from": [
+    "app_build",
+    "device"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build",
+    "device"
+   ]
+  },
+  "run_observed_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "run_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "run_on_device": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "run_possibly_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "snapshot_lists_item": {
+   "cross_scope": false,
+   "from": [
+    "storage_snapshot"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "state_in_activity": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "activity"
+   ]
+  },
+  "state_in_run": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "static_reference_in_build": {
+   "cross_scope": false,
+   "from": [
+    "static_reference"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "static_reference_matches_endpoint": {
+   "cross_scope": true,
+   "from": [
+    "static_reference"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "supports": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "evidence"
+   ]
+  },
+  "workflow_has_action": {
+   "cross_scope": false,
+   "from": [
+    "workflow"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  }
+ },
+ "rules": {
+  "R0": "identity qualification: two records with the same package (builds) or serial (devices) whose known identity fields do not conflict and where at least one has unknown fields are linked `possibly_same_as` (unverified, qualified); conflicting fields are NOT linked and are recorded as a contradiction",
+  "R1": "a runtime activity and a manifest component are linked when the activity's package equals the component build's package and the class names are exactly equal; inferred, qualified because the run's build is not verified equal to the component's build",
+  "R2": "two states of different runs with the same package and the same me.fp family fingerprint are linked `equivalent_by_fingerprint`; inferred, qualified (different runs, devices and builds are not merged; the entities stay separate)",
+  "R3": "a static reference and an observed endpoint are linked when the application package is the same and the text matches by an explicit class: exact (scheme, host, port and path equal), pattern (host and port equal, literal path segments equal, a static placeholder segment matches one segment), path_only (a static path string without host equal to or matching the endpoint path), host_only (host and port equal, path different or absent); inferred; qualified when the observing run is not chained to the static build or the endpoint's attribution to the application is not established; never a statement that code issued the request, and an unmatched static reference is not claimed unused",
+  "R4": "a run is linked to a build when an identity record with the apk hash exists on the same device at or before the run's start, a later record exists at or after its end, every loaded record of that device between them carries the same installation marker (install path token where recorded, and last-update time), and no record contradicts; inferred, with the stated uncertainty (the marker is an Android installation property, not a recorded guarantee, and only the loaded records are considered)"
+ },
+ "schema": "me.model/1",
+ "sensitive_sources": [
+  "run:runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+  "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+  "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T050006-2290a7e8",
+  "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+  "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+  "run:runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01"
+ ],
+ "summaries": {
+  "static_reference_matching": {
+   "considered": 0,
+   "heuristic_candidates_not_imported": 0,
+   "inventory_rows_imported": 0,
+   "inventory_rows_seen": 0,
+   "match_relationships": 0,
+   "match_relationships_by_class": {},
+   "matched_unique_references": 0,
+   "matched_unique_references_by_strongest_class": {},
+   "not_matchable": {
+    "pattern_with_placeholder_host": 0
+   },
+   "note": "unique references and match relationships are different counts (one reference can match several endpoints, and several rows can name one reference); a reference without a match was not matched by the supplied runtime evidence, which is not a claim that it is unused; heuristic host and IP candidates are not imported by design",
+   "pairs_excluded_incompatible_build_evidence": 0,
+   "unique_static_references": 0,
+   "unmatched_by_reason": {
+    "no_observed_endpoint_of_the_same_application": 0,
+    "observed_endpoints_of_the_application_but_none_matched": 0
+   },
+   "unmatched_unique_references": 0,
+   "well_known_namespace_rows_excluded": 0
+  }
+ }
+}

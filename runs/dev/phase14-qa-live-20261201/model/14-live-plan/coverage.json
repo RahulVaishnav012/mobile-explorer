@@ -1,0 +1,112 @@
+{
+ "gaps": [
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:05b02bdc981ee999",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:af1be9021aa0a4d0"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-password' of me.fixture.authlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:48af68cd23a10dfd",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:0061aeb6d4cdba63"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-reg-email' of me.fixture.authlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 4
+   },
+   "evidence": [],
+   "id": "QG:4d7663ba6da255f1",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "4 offered actions of me.fixture.authlab on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "account field refused: input budget used or secret reference not set in the environment": 1,
+    "text input is off (no input policy)": 2,
+    "the account policy's submit control needs every credential field typed first": 1
+   }
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:591ab7c356a742fa",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:af1be9021aa0a4d0"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-email' of me.fixture.authlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "permission-dependent",
+   "evidence": [],
+   "id": "QG:76703a4804178dce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a surface report built with the existing --permission-event pathway over the historical permission operation records, or permission inventories with sensitive or dangerous permissions"
+   ],
+   "statement": "the surface report holds no S4 permission facts (it read 0 permission records, 0 of them sensitive or dangerous; permission operation records are not part of the Phase 12 model, so a surface report carries them only when they are supplied with --permission-event): permission-dependent cases were not planned. This is missing input, not evidence that the application has no permission-dependent functionality"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:c79e5ed271de268d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:796f1d022bd2d465"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-reg-password' of me.fixture.authlab was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 13,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "cb53bc14c86dbe1d",
+     "e": "evidence:8014317495ef6308",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:d7c9489a30e6019f",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2edd3088031a279a"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261201T002226-1e292a0d: result partial_unresolved_or_blocked; 0 unresolved scroll regions, 0 blocked frontiers, 13 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

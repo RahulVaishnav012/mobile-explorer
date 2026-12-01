@@ -410,6 +410,9 @@ def assess(ctx, spec, approvals, rules):
         for l in getattr(ctx, "links", []):
             if l["_conflicts"] and (any(x.get("link") == l["id"] for x in c.get("step_plan") or []) or any(y.get("id") == l["id"] for y in (c["cleanup"].get("links") or []))):
                 conds.append("a link's expected confirmation was not found in the recorded captures (conflict kept)")
+        msc = c["cleanup"].get("measured_scope")
+        if msc and (msc.get("file_level_differences") or msc.get("system_state_differences")):
+            conds.append("the cleanup left measured file-level or system-state differences: account-level restoration is not complete restoration")
         if c["seal_basis"] != "sealed_only":
             conds.append("evidence is not integrity-verified (unsealed or unverified seal)")
         if any(("identity is unverified" in q or "not established" in q or "weaker" in q) for q in c["qualifications"]):
@@ -533,7 +536,10 @@ def load_links(ctx, path):
             continue
         effect = "visible_confirmed" if checks_ok and all(checks_ok) else "unconfirmed"
         conflicts = [f"the confirming text '{ck.get('text')}' was not found in {ck.get('path')}" for ck, o in zip(r.get("effect_checks") or [], checks_ok) if not o]
-        ctx.links.append(dict(r, effect=effect, _tier=LINK_TIERS[r["basis"]], _conflicts=conflicts, _checks=[{"path": ck.get("path"), "text": ck.get("text"), "found": o} for ck, o in zip(r.get("effect_checks") or [], checks_ok)], _detail=detail, _evidence=ev, _strength=LINK_BASES[r["basis"]]))
+        ms = r.get("measured_scope")
+        if ms is not None and not (ms.get("evidence") and ms.get("account_level")):
+            gap(ctx, "link record", f"link record {rid}: measured_scope needs evidence and an account-level statement; it was ignored", [], [], ["the snapshot or diff files and an account-level statement"]); ms = None
+        ctx.links.append(dict(r, _measured=ms, effect=effect, _tier=LINK_TIERS[r["basis"]], _conflicts=conflicts, _checks=[{"path": ck.get("path"), "text": ck.get("text"), "found": o} for ck, o in zip(r.get("effect_checks") or [], checks_ok)], _detail=detail, _evidence=ev, _strength=LINK_BASES[r["basis"]]))
 
 
 def link_cleanup(ctx, v, links):
@@ -549,6 +555,9 @@ def link_cleanup(ctx, v, links):
             "text": "perform the linked recorded cleanup actions: " + " | ".join(steps),
             "applies_to": {"package": v.get("package"), "workflow": v.get("id"), "run": links[0]["run"], "starting_condition": "the state left by the workflow in the linked run"},
             "links": [{"id": l["id"], "basis": l["basis"], "tier": l["_tier"], "strength": l["_strength"], "effect": l["effect"], "effect_note": ctx.safe(l.get("effect_note"), 200), "conflicts": l["_conflicts"]} for l in links],
+            "measured_scope": next(({"account_level": ctx.safe(l["_measured"]["account_level"], 300), "file_level_differences": [ctx.safe(x, 200) for x in l["_measured"].get("file_level_differences") or []], "system_state_differences": [ctx.safe(x, 200) for x in l["_measured"].get("system_state_differences") or []],
+                                  "not_measured": [ctx.safe(x, 200) for x in l["_measured"].get("not_measured") or []], "evidence": [ctx.safe(x, 200) for x in l["_measured"]["evidence"]],
+                                  "meaning": "measured by snapshots before and after: account-level restoration is reported separately from file-level and system-state differences; an absent account is not complete restoration"} for l in links if l.get("_measured")), None),
             "verification": {"link_tiers": sorted({l["_tier"] for l in links}), "link_verified": False, "meaning": "a link is a recorded or declared association; it is never a verification that the cleanup restores anything", "effect_supported_by_captures": not unconf, "effect_unconfirmed": unconf,
                              "free_text_declared": any(l["_tier"] == "declared_free_text" for l in links), "conflicts": [c_ for l in links for c_ in l["_conflicts"]]}, "effect_status": status, "effect_checks": [c_ for l in links for c_ in l["_checks"]], "evidence": refs,
             "limitations": ["recorded once in one run; valid only from the state the linked run left, for the same package"] + (["the effect of the restoration is NOT confirmed by the run's evidence: whether the earlier state was restored is unknown"] if unconf else ["the restoration is confirmed by a visible message in the recorded captures only; the stored value itself is not verified"]) +
@@ -734,9 +743,22 @@ def visible_change(ctx, run_ent, aid):
         return {"status": "not_determinable", "reason": "no action record or no captures with timestamps in the run directory"}
     chk = a.get("capture_check") or {}
     by_id = {c[1]: c for c in rd["caps"]}
-    link = "time_heuristic"
+    link = "time_heuristic"; fresh_rec = None
     if a.get("before_capture_id") in by_id and a.get("after_capture_id") in by_id and chk.get("brackets") == "yes" and chk.get("device_match") is not False:
         b, f = by_id[a["before_capture_id"]], by_id[a["after_capture_id"]]; link = "recorded_capture_ids"      # explicit ids written by the recorder, verified to bracket the action
+        age = round(a["t_start"] - b[0], 1) if isinstance(a.get("t_start"), (int, float)) else None
+        epb = (b[3] or {}).get("ts_epoch"); age = round(a["t_start"] - epb, 1) if isinstance(epb, (int, float)) and isinstance(a.get("t_start"), (int, float)) else age
+        po = chk.get("pre_action_observation")
+        if po and po.get("fingerprints_equal_to_before_capture") is True:
+            fresh = f"the service re-observed the screen immediately before acting (in memory) and its fingerprints equal the before-capture's: the before-capture had the same screen fingerprints at that moment (it was {age} s old; fingerprints are structural hashes of layers l1-l3, not proof that every visible value was unchanged)"
+        elif po and po.get("fingerprints_equal_to_before_capture") is False:
+            fresh = f"the immediate pre-action observation differs from the before-capture ({age} s old): the before-capture may not show the state the action started from"
+        else:
+            fresh = f"no immediate pre-action observation was recorded; the before-capture is {age} s older than the action, and ordering alone does not show the exact state immediately before the action"
+        epf = (f[3] or {}).get("ts_epoch"); epf = epf if isinstance(epf, (int, float)) else f[0]; adel = round(epf - a["t_end"], 1) if isinstance(epf, (int, float)) and isinstance(a.get("t_end"), (int, float)) else None
+        if adel is not None:
+            fresh += f"; the after-capture was taken {adel} s after the action ended, so it shows the screen at that later time and is not necessarily the immediate result of the action"
+        fresh_rec = {"before_capture_age_s": age, "after_capture_delay_s": adel, "pre_action_observation": po, "statement": fresh, "ordering_is_not_freshness": True}
     else:
         t0 = a.get("t_start") if isinstance(a.get("t_start"), (int, float)) else _epoch(a.get("t"))
         t1 = a.get("t_end") if isinstance(a.get("t_end"), (int, float)) else t0
@@ -749,6 +771,15 @@ def visible_change(ctx, run_ent, aid):
         if not bef or not aft:
             return {"status": "not_determinable", "reason": "no capture before and after the action by time"}
         b, f = bef[-1], aft[0]
+        tr_ = rd["trans"].get(aid); rec_ = ((tr_[0].get("from_capture"), tr_[0].get("to_capture")), tr_[1]) if tr_ else None      # the explorer's own transition record, written when the action ran
+        heur_ = {"before": b[1], "after": f[1]}
+        if rec_ is None or not (rec_[0][0] and rec_[0][1]):
+            return {"status": "not_determinable", "link_basis": "time_heuristic", "heuristic_pair": heur_, "reason": "the pair would rest on a time heuristic alone and no recorded pair corroborates it, so no visible outcome is stated",
+                    "refs": [b[2], f[2]]}
+        if (b[1], f[1]) != rec_[0]:
+            return {"status": "conflicting", "link_basis": "time_heuristic", "heuristic_pair": heur_, "transition_record_pair": {"before": rec_[0][0], "after": rec_[0][1], "record": rec_[1]},
+                    "reason": f"the time heuristic selects captures {b[1]} and {f[1]} but the explorer's transition record names {rec_[0][0]} and {rec_[0][1]}; neither pair is verified to bracket the action, so none is used and no visible outcome is stated",
+                    "refs": sorted({b[2], f[2]})}
         between = 0
         for oid, o in rd["actions"].items():
             if oid == aid:
@@ -775,7 +806,7 @@ def visible_change(ctx, run_ent, aid):
                 withheld[0] += 1; continue
             keep.append(ctx.safe(x, 40))
         return keep[:5]
-    return {"status": "changed" if (layers or rem or add) else "no_difference_found", "link_basis": link, "before_capture": b[1], "after_capture": f[1], "layers_changed": layers, "texts_removed": len(rem), "texts_added": len(add),
+    return {"status": "changed" if (layers or rem or add) else "no_difference_found", "link_basis": link, "freshness": fresh_rec, "pair_corroboration": ("the time-heuristic pair equals the explorer's transition record pair (neither verified to bracket the action)" if link == "time_heuristic" else None), "before_capture": b[1], "after_capture": f[1], "layers_changed": layers, "texts_removed": len(rem), "texts_added": len(add),
             "removed_short_labels": short(rem), "added_short_labels": short(add), "labels_withheld_as_typed_values": withheld[0], "signature": [fb.get("l1"), fb.get("l2"), fb.get("l3"), ff.get("l1"), ff.get("l2"), ff.get("l3")], "refs": [b[2], f[2]]}
 
 
@@ -1458,6 +1489,27 @@ def rule_sequences(ctx):
 
 
 
+def _observed_identity(ctx, spec, kind):
+    """Identity of a control or field as OBSERVED on a captured screen of an earlier run (class, label or field key, capture, hash). It is never a locator and the contract row was not exercised there. Editable text is never read."""
+    ob = (spec or {}).get("observed_in") or {}
+    pth = os.path.join(ctx.root, ob.get("path", ""))
+    if not os.path.isfile(pth):
+        return None, f"{ob.get('path')} is missing"
+    doc = M.read_json(pth)
+    for el in doc.get("elements") or []:
+        edit = str(el.get("class", "")).endswith("EditText")
+        if kind == "field" and edit and el.get("desc") and el.get("desc") == spec.get("field_key"):
+            ident = {"field_key": el["desc"], "class": el.get("class")}
+        elif kind == "control" and not edit and el.get("text") == spec.get("label") and str(el.get("class", "")).endswith("Button"):
+            ident = {"label": ctx.safe(el.get("text"), 80), "class": el.get("class"), "content_desc": el.get("desc") or None}
+        else:
+            continue
+        ident.update({"observed_in": {"path": ob["path"], "capture": doc.get("id"), "sha256": M.sha256_file(pth), "screen_activity": doc.get("activity")}, "exercised_for_this_row": False,
+                      "binding": "the identity of an element visible on a captured screen of an earlier run; this contract row was not exercised there; a later phase must bind it on the live screen"})
+        return ident, None
+    return None, f"no matching element in {ob.get('path')}"
+
+
 def rule_spec_only(ctx):
     """Specification-only proposals (Q7): one case per supplied contract row that no recorded run exercised. They cite the exact contract row and source lines, say runtime_observation is not_observed, carry NO control,
     locator or recorded outcome, and are proposals: approval and execution authorization stay separate."""
@@ -1501,17 +1553,59 @@ def rule_spec_only(ctx):
         caps = list(r.get("capabilities") or ["navigation"])
         auth = [DEFAULT_AUTH] + [ctx.safe(x, 300) for x in r.get("authorization_extra") or []]
         sc = r.get("state_change") or {"classification": "no_signal_found", "note": "no state-change statement for this row; no signal is not evidence that nothing is stored"}
-        steps = [{"n": 1, "role": "contract_event", "intent": ctx.safe(r.get("event"), 300), "control": None, "binding_note": "no recorded run exercised this contract row: the control, its attributes and any locator are NOT known; a later phase must bind them from the application"}]
-        given = [f"the application {pkg} is in the state named by the contract row: {ctx.safe(r.get('from'), 200)}"] + [ctx.safe(x["text"], 240) + f" [{x.get('basis') or 'documented_contract'}]" for x in r.get("preconditions") or []]
-        cid = make_case(ctx, "Q7", "specification_only_proposal", f"Specification-only proposal ({r['id']}): {ctx.safe(r.get('event'), 120)}", [pkg, "spec_only", r["id"]], given=given, when=[ctx.safe(r.get("event"), 300) + " (a contract event: no control is recorded)"],
-                        then=["the expected result of the contract row applies (see the expected results); runtime behaviour was not observed"], expected=[e], data_refs=[ctx.safe(x, 300) for x in r.get("data_references") or ["no typed value is named by the row"]], cleanup=cleanup,
+        steps, fdata, extra_ev, miss = [], [], [], []
+        for fld in r.get("fields") or []:
+            ident, w_ = _observed_identity(ctx, fld, "field")
+            if w_:
+                miss.append(w_)
+            steps.append({"n": len(steps) + 1, "role": "input_field", "intent": ctx.safe(fld.get("intent") or f"enter the value for the field '{fld.get('name')}'", 300), "control_identity": ident, "identity_unresolved": w_, "data_reference": ctx.safe(fld.get("data_reference"), 200), "secret_field": bool(fld.get("secret")),
+                          "binding_note": "the field identity is observed on an earlier captured screen; the value comes from the named private reference and is never stored in the plan"})
+            fdata.append(ctx.safe(f"{fld.get('name')}: {fld.get('data_reference')}", 300))
+            if ident:
+                extra_ev.append(ctx.own_ref(ident["observed_in"]["path"], "file"))
+        if r.get("control"):
+            ident, w_ = _observed_identity(ctx, r["control"], "control")
+            if w_:
+                miss.append(w_)
+            steps.append({"n": len(steps) + 1, "role": "submit" if r.get("fields") else "action", "intent": ctx.safe(r.get("event"), 300), "control_identity": ident, "identity_unresolved": w_,
+                          "binding_note": "the control identity is observed on an earlier captured screen; this contract row was not exercised there; a later phase must bind it on the live screen"})
+            if ident:
+                extra_ev.append(ctx.own_ref(ident["observed_in"]["path"], "file"))
+        if not steps:
+            steps = [{"n": 1, "role": "contract_event", "intent": ctx.safe(r.get("event"), 300), "control": None, "binding_note": "no recorded run exercised this contract row: the control, its attributes and any locator are NOT known; a later phase must bind them from the application"}]
+        if miss:
+            gap(ctx, "specification-only row", f"row {r.get('id')}: control identity not resolved: " + "; ".join(miss), [], [], ["the captured screen that shows the control, with an unchanged file"])
+        ev = ev + [x for i_, x in enumerate(extra_ev) if x not in extra_ev[:i_] and x not in ev]
+        stc = r.get("starting_condition") or {}
+        start = None
+        if stc:
+            ob_ = stc.get("observed_screen") or {}
+            found_, missing_ = [], []
+            pth_ = os.path.join(ctx.root, ob_.get("path", ""))
+            if os.path.isfile(pth_):
+                seen_ = {str(e_.get("text") or "") for e_ in M.read_json(pth_).get("elements") or [] if not str(e_.get("class", "")).endswith("EditText")}
+                for t_ in ob_.get("texts") or []:
+                    (found_ if t_ in seen_ else missing_).append(ctx.safe(t_, 80))
+            else:
+                missing_ = [f"{ob_.get('path')} is missing"]
+            start = {"screen": ctx.safe(stc.get("screen"), 160), "supported_when": [ctx.safe(x, 240) for x in stc.get("supported_when") or []], "basis": ctx.safe(stc.get("basis") or "documented_contract", 120), "reference": stc.get("reference") or e["reference"],
+                     "screen_observed_in": {"path": ob_.get("path"), "texts_found": found_, "texts_missing": missing_}}
+            if missing_:
+                gap(ctx, "specification-only row", f"row {r.get('id')}: the starting screen texts were not all found in the cited capture: {missing_}", [], [], ["the captured screen that shows the starting screen"])
+            elif ob_.get("path"):
+                ev = ev + [x for x in [ctx.own_ref(ob_["path"], "file")] if x not in ev]
+        if cleanup is not None:
+            cleanup["residual_state"] = [ctx.safe(x, 240) for x in cl.get("residual_state") or []]
+        given = [f"the application {pkg} is in the state named by the contract row: {ctx.safe(r.get('from'), 200)}"] + ([f"starting screen: {start['screen']}; supported when: " + "; ".join(start["supported_when"])] if start else []) + [ctx.safe(x["text"], 240) + f" [{x.get('basis') or 'documented_contract'}]" for x in r.get("preconditions") or []]
+        cid = make_case(ctx, "Q7", "specification_only_proposal", f"Specification-only proposal ({r['id']}): {ctx.safe(r.get('event'), 120)}", [pkg, "spec_only", r["id"]], given=given, when=([f"{x['intent']} ({'field' if x['role'] == 'input_field' else 'control'} identity observed on an earlier captured screen; not exercised for this row)" for x in steps] if any(x.get("control_identity") for x in steps) else [ctx.safe(r.get("event"), 300) + " (a contract event: no control is recorded)"]),
+                        then=["the expected result of the contract row applies (see the expected results); runtime behaviour was not observed"], expected=[e], data_refs=fdata or [ctx.safe(x, 300) for x in r.get("data_references") or ["no typed value is named by the row"]], cleanup=cleanup,
                         capabilities=caps, authorization=auth, factors={"state_changing": sc.get("classification") in ("state_changing_declared", "state_changing_signalled"), "permission_dependent": False},
                         evidence=ev, model_refs=[], scope={"package": pkg, "device": None, "runs": [], "build_links": [], "occurrences": 0},
                         quals=["a specification-only proposal: no recorded run exercised this contract row; nothing was observed", "the application build and device are not part of this proposal's evidence"],
                         limits=["a proposal, not a performed workflow", "controls and locators are unknown until a later phase binds them", "the contract states the application's intended behaviour; whether the installed build follows it is unverified"], resolving=["a later authorized execution that observes the behaviour"],
                         extra={"category": "specification_only", "linked_review_inputs": None, "runtime_observation": {"state": "not_observed", "meaning": "no recorded run exercised this contract row; no outcome, control or locator was observed"},
                                "state_change": {"classification": sc["classification"], "note": ctx.safe(sc.get("note"), 300), "signals": ([{"kind": "specification_declares_state_change", "strength": "structural", "note": ctx.safe(sc.get("note"), 240), "reference": sc.get("reference")}] if sc.get("classification") == "state_changing_declared" else [])},
-                               "contract_rows": [r["id"]], "dependencies": [{"text": ctx.safe(d["text"], 240), "reference": d.get("reference") or e["reference"], "basis": d.get("basis") or "documented_contract", "joined_sessions": False, "note": "a dependency on state another session or step is expected to have established; the sessions are NOT joined"} for d in r.get("dependencies") or []] or None,
+                               "contract_rows": [r.get("contract_row_id") or r["id"]], "variant": r.get("variant"), "starting_condition": start, "dependencies": [{"text": ctx.safe(d["text"], 240), "reference": d.get("reference") or e["reference"], "basis": d.get("basis") or "documented_contract", "joined_sessions": False, "note": "a dependency on state another session or step is expected to have established; the sessions are NOT joined"} for d in r.get("dependencies") or []] or None,
                                "execution_blockers": [{"text": ctx.safe(b["text"], 300), "resolution": ctx.safe(b["resolution"], 300), "source": e["reference"]} for b in r.get("execution_blockers") or []] or None, "steps_override": steps})
         c = ctx.cases[cid]
         for k in ("dependencies", "execution_blockers"):
@@ -1800,6 +1894,51 @@ def build_findings(ctx, ledger, summ):
 
 
 # ================================ build and write ================================
+def finalize_spec_only(ctx):
+    """For each specification-only proposal: review, approval and execution kept as separate statements, with the blockers and the case-specific prerequisites."""
+    for c in ctx.cases.values():
+        if c.get("kind") != "specification_only_proposal":
+            continue
+        er = c.get("execution_readiness") or {}
+        c["review_and_execution"] = {"review": {"authority": (c.get("review") or {}).get("authority"), "status": c.get("status"), "approved_by_owner": False},
+                                     "execution": {"authorized": False, "ready_for_execution": False, "blocked": bool(er.get("blocked")), "reasons": er.get("reasons")},
+                                     "execution_blockers": c.get("execution_blockers") or [], "case_specific_prerequisites": [d["text"] for d in c.get("dependencies") or []] + [x for x in (c.get("starting_condition") or {}).get("supported_when") or []],
+                                     "meaning": "review is not approval and approval is not execution authorization; none of the three has been given"}
+
+
+def attach_build_identity(ctx):
+    """scope.build_identity: the DIRECT apk-hash records (platform inventories on the device, each a separate observation of the installed package at its own time) are listed apart from the run-to-build link, which stays an inference
+    from bracketing records. A run that did not record its own build is never directly tied to a hash."""
+    run_ent = {e["key"]["run_id"]: e for e in ctx.by_type.get("run", [])}
+    for c in ctx.cases.values():
+        ids = (c["scope"].get("runs") or [])
+        out = []
+        for rid in ids:
+            re_ = run_ent.get(rid)
+            if not re_:
+                continue
+            rel = next((r for r in ctx.rel_by_type.get("run_of_build", []) if r["from"] == re_["id"]), None)
+            if not rel:
+                out.append({"run": rid, "run_to_build": {"basis": "no_link", "link": ctx.run_link(re_["id"])}, "direct_apk_hash_records": [], "direct_for_this_run": False})
+                continue
+            build = ctx.ents[rel["to"]]; eids = {x["e"] for x in rel.get("evidence") or []}; recs = []
+            for o in ctx.obs:
+                v = o.get("value") or {}
+                if o["kind"] == "installation_marker" and v.get("apk_sha256") and v["apk_sha256"] == build["key"].get("apk_sha256") and any(x["e"] in eids for x in o["evidence"]):
+                    ev0 = ctx.evs[o["evidence"][0]["e"]]
+                    recs.append({"collected_at": o["ts"], "apk_sha256_prefix": v["apk_sha256"][:12], "evidence_file": ev0["file"], "seal": (ev0.get("seal") or {}).get("state")})
+            recs.sort(key=lambda x: x["collected_at"] or "")
+            out.append({"run": rid, "direct_apk_hash_records": recs, "run_to_build": {"basis": "inferred_continuity", "link": ctx.run_link(re_["id"]), "rule": rel.get("rule")}, "direct_for_this_run": False,
+                        "meaning": "each hash record observes the installed package at its own time; that this run used that apk is an inference from the records bracketing it (installation marker), not a direct verification"})
+        if out:
+            c["scope"]["build_identity"] = out
+
+
+def _pkg_kind(ctx, pkg):
+    pats = ctx.rules.get("fixture_package_patterns") or []
+    return "fixture" if pkg and any(re.search(p_, pkg) for p_ in pats) else "application_or_unclassified"
+
+
 def build(model_dir, root, out_dir, rules_path=None, surface_dir=None, expectations=None, approvals=None, label=None, time_stamp=None, cleanup_notes=None, links=None, spec_only=None, control_effects=None):
     if os.path.exists(out_dir):
         raise ValueError("the output directory must be new")
@@ -1825,8 +1964,9 @@ def build(model_dir, root, out_dir, rules_path=None, surface_dir=None, expectati
         raise ValueError("the spec-only file is not a me.qa-spec-only/1 file")
     load_links(ctx, links)
     spec, appr = read_spec(ctx, expectations, approvals)
-    rule_q1(ctx); rule_q2(ctx); rule_q3(ctx); rule_q4(ctx); rule_q5(ctx); rule_sequences(ctx); rule_spec_only(ctx); rule_coverage(ctx)
+    rule_q1(ctx); rule_q2(ctx); rule_q3(ctx); rule_q4(ctx); rule_q5(ctx); rule_sequences(ctx); rule_spec_only(ctx); attach_build_identity(ctx); rule_coverage(ctx)
     assess(ctx, spec, appr, ctx.rules)
+    finalize_spec_only(ctx)
     overlaps(ctx)
     contracts(ctx)
     for r in spec:
@@ -1848,7 +1988,13 @@ def write(ctx, out_dir, label, time_stamp, rules_path, surface_dir, expectations
         e.pop("inputs", None)
     cnt = {"cases": len(cases), "by_rule": M._count(cases, "rule"), "by_status": M._count(cases, "status"), "by_kind": M._count(cases, "kind"), "by_priority_tier": M._count([{"t": c["priority"]["tier"]} for c in cases], "t"),
            "by_evidence_confidence": M._count([{"t": c["evidence_confidence"]["level"]} for c in cases], "t"), "by_execution_risk": M._count([{"t": c["execution_risk"]["level"]} for c in cases], "t"),
-           "by_expectation_sources": M._count([{"t": "+".join(c["expectation_sources"])} for c in cases], "t"), "expectation_review_required": sum(1 for c in cases if c["expectation_review"]["required"]),
+           "by_expectation_sources": M._count([{"t": "+".join(c["expectation_sources"])} for c in cases], "t"),
+           "by_strongest_expectation_source": M._count([{"t": next(x for x in ("specification_supplied", "inferred", "observed", "unknown") if x in c["expectation_sources"])} for c in cases], "t"),
+           "expectation_source_membership": {"counts": dict(sorted(collections.Counter(x for c in cases for x in set(c["expectation_sources"])).items())), "overlapping": True,
+                                             "meaning": "how many cases carry each source; a case with two sources is counted under both, so these do not add up to the case count (by_expectation_sources and by_strongest_expectation_source do)"},
+           "by_package": M._count([{"t": c["scope"].get("package") or "(no package)"} for c in cases], "t"),
+           "by_package_kind": {"fixture_packages_by_policy_pattern": M._count([{"t": _pkg_kind(ctx, c["scope"].get("package"))} for c in cases], "t"),
+                               "meaning": "a package is a fixture only when it matches a pattern of the external rules file (fixture_package_patterns); a fixture's cases are not application cases"}, "expectation_review_required": sum(1 for c in cases if c["expectation_review"]["required"]),
            "cleanup_unknown": sum(1 for c in cases if c["cleanup"]["source"] == "unknown"), "executed": 0, "covered_by_execution": 0, "coverage_gaps": len(gaps), "evidence_files": len(evs),
            "cases_with_unsealed_evidence": sum(1 for c in cases if c["seal_basis"] != "sealed_only"), "occurrences_reconciled": sum(max(0, c["scope"].get("occurrences", 1) - 1) for c in cases if c["kind"] in TRANSITION_KINDS + ("candidate_untested_action",)),
            "rule_notes": {k: v for k, v in sorted(ctx.counters.items())},
@@ -1902,7 +2048,7 @@ def render_plan(h, cases, gaps, findings=None, journeys=None, ledger=None):
         L += ["## Deterministic findings (always shown; an agent review cannot remove or downgrade them)"] + ([f"- [{f['severity']}] {f['rule']}: {f['statement']}" for f in findings] or ["- none"]) + [""]
         L += ["## Planning coverage ledger (dispositions only: nothing is tested or passed)"] + [f"- {pop}: " + ", ".join(f"{k} {v}" for k, v in d.items()) for pop, d in sorted((ledger or {}).items())] + ["- unaccounted items are defects and appear in findings; the full ledger is in ledger.jsonl", ""]
         L += ["## Journeys (workflow-first)", f"- {json.dumps(h['counts']['journeys'], sort_keys=True)}; no inferred candidate workflow was generated: a journey needs recorded evidence of an ordered sequence (a recorded workflow, or consecutive performed actions with state continuity)", ""]
-    L += ["## Counts", f"- cases: {c['cases']} (executed: 0; covered by execution: 0)", f"- by status: {json.dumps(c['by_status'], sort_keys=True)}", f"- by expectation source: {json.dumps(c['by_expectation_sources'], sort_keys=True)}",
+    L += ["## Counts", f"- cases: {c['cases']} (executed: 0; covered by execution: 0)", f"- by status: {json.dumps(c['by_status'], sort_keys=True)}", f"- by expectation source (mutually exclusive combinations, add up to the cases): {json.dumps(c['by_expectation_sources'], sort_keys=True)}", f"- by strongest expectation source (exclusive): {json.dumps(c.get('by_strongest_expectation_source'), sort_keys=True)}; source membership (OVERLAPPING, does not add up): {json.dumps(c.get('expectation_source_membership', {}).get('counts'), sort_keys=True)}", f"- by package: {json.dumps(c.get('by_package'), sort_keys=True)}; by package kind (fixtures are not application cases): {json.dumps(c.get('by_package_kind', {}).get('fixture_packages_by_policy_pattern'), sort_keys=True)}",
           f"- expectation review required: {c['expectation_review_required']}; cleanup unknown: {c['cleanup_unknown']}", f"- priority tiers: {json.dumps(c['by_priority_tier'], sort_keys=True)}; evidence confidence: {json.dumps(c['by_evidence_confidence'], sort_keys=True)}; execution risk: {json.dumps(c['by_execution_risk'], sort_keys=True)}",
           f"- coverage gaps: {c['coverage_gaps']}; occurrences reconciled into existing cases: {c['occurrences_reconciled']}",
           f"- counted separately: {json.dumps(c['separate_counts'], sort_keys=True)}", f"- cleanup by source: {json.dumps(c['cleanup_by_source'], sort_keys=True)}; open approval conditions: {json.dumps(c['approval_conditions_open'], sort_keys=True)}",
@@ -1919,7 +2065,13 @@ def render_plan(h, cases, gaps, findings=None, journeys=None, ledger=None):
                   f"- Cleanup ({x['cleanup']['source']}): {x['cleanup']['text'][:140]}", f"- Needs: {', '.join(x['required_capabilities'])}; authorization: {'; '.join(a[:90] for a in x['future_execution_authorization'])}",
                   f"- Priority {x['priority']['tier']} (factors: {', '.join(f['factor'] for f in x['priority']['factors']) or 'none'}); evidence confidence {x['evidence_confidence']['level']}; execution risk {x['execution_risk']['level']}",
                   f"- Review: expectation review {'required' if x['expectation_review']['required'] else 'mapping only'}; review blockers: {'; '.join(x['review_blockers']) or 'none'}; open approval conditions: {'; '.join(x['approval_conditions']) or 'none'}",
-                  f"- Execution: not authorized (approval would not authorize it){'; also covered by ' + ', '.join(o['id'] for o in x['also_covered_by']) if x.get('also_covered_by') else ''}", ""]
+                  f"- Execution: not authorized (approval would not authorize it){'; also covered by ' + ', '.join(o['id'] for o in x['also_covered_by']) if x.get('also_covered_by') else ''}"]
+            if x["kind"] == "specification_only_proposal":
+                sc_ = x.get("starting_condition") or {}
+                L += [f"- Starting condition: screen {sc_.get('screen')}; supported when: {'; '.join(sc_.get('supported_when') or []) or 'not stated'}; screen texts found in the cited capture: {sc_.get('screen_observed_in', {}).get('texts_found')}"]
+                L += [f"- Step {d_['n']} ({d_['role']}): {d_['intent']}; identity: {json.dumps({k_: v_ for k_, v_ in (d_.get('control_identity') or {}).items() if k_ in ('label', 'field_key', 'class')}) if d_.get('control_identity') else 'not resolved'}" + (f"; data reference: {d_['data_reference']}" if d_.get('data_reference') else "") for d_ in x.get("steps_detail") or []]
+                L += [f"- Residual state after cleanup: {'; '.join((x.get('cleanup') or {}).get('residual_state') or []) or 'not stated'}", f"- Review/approval/execution: {json.dumps(x.get('review_and_execution', {}).get('review'))}; execution authorized False; prerequisites: {'; '.join(x.get('review_and_execution', {}).get('case_specific_prerequisites') or []) or 'none'}"]
+            L += [""]
         if len(rs) > 60:
             L += [f"... {len(rs) - 60} more in test-cases.jsonl", ""]
     L += ["## Coverage gaps and unsupported areas (nothing here means covered)"] + [f"- **{g['id']}** ({g['area']}) {g['statement']}; to resolve: {'; '.join(g['resolving_evidence'])}" for g in gaps[:80]] + [""]
@@ -2130,6 +2282,14 @@ def check(qa_dir, root=None, evidence=True, model_dir=None):
                 problems.append(f"{i}: a specification-only proposal needs rule Q7 and a contract or deduction expectation with provenance")
             if not any("no recorded run exercised" in q_ for q_ in c.get("qualifications") or []):
                 problems.append(f"{i}: a specification-only proposal must say no recorded run exercised the row")
+            for d_ in c.get("steps_detail") or []:
+                ci_ = d_.get("control_identity")
+                if d_.get("role") in ("input_field", "submit", "action") and not (not ci_ and d_.get("identity_unresolved")) and (not ci_ or ci_.get("exercised_for_this_row") is not False or not (ci_.get("observed_in") or {}).get("path")):
+                    problems.append(f"{i}: a specification-only step names a control only as an identity observed on an earlier captured screen, never exercised for this row")
+            if c.get("cleanup") and not (c["cleanup"].get("residual_state")):
+                problems.append(f"{i}: a specification-only proposal's cleanup must state the residual state")
+            if not c.get("review_and_execution") or c["review_and_execution"]["execution"].get("authorized") is not False:
+                problems.append(f"{i}: a specification-only proposal must keep review, approval and execution authorization apart")
         if c.get("kind") in ("workflow_replay", "recorded_sequence") and not (c.get("workflow_meaning") or {}).get("purpose_basis"):
             problems.append(f"{i}: a workflow or sequence must say what its purpose rests on (or that it has none)")
         if (c.get("workflow_meaning") or {}).get("kind") == "recorded_sequence" and (c["workflow_meaning"].get("purpose") is not None):
@@ -2168,6 +2328,8 @@ def check(qa_dir, root=None, evidence=True, model_dir=None):
             problems.append(f"{i}: 'no cleanup required' needs its supporting conditions and evidence or provenance")
         if cl0.get("kind") == "no_cleanup_required" and cl0.get("source") == "unknown":
             problems.append(f"{i}: 'no cleanup required' cannot be an unknown cleanup")
+        if cl0.get("measured_scope") is not None and not (cl0["measured_scope"].get("evidence") and cl0["measured_scope"].get("account_level")):
+            problems.append(f"{i}: a measured cleanup scope needs evidence and an account-level statement")
         if cl0.get("effect_status") in ("unconfirmed", "visible_only") and not any("effect of the linked cleanup" in x for x in (c.get("approval_conditions") or [])):
             problems.append(f"{i}: the limits of a linked cleanup's effect are not listed as an open approval condition")
         if cl0.get("rule", "").startswith("QC4") and not (cl0.get("links") and all(x.get("basis") in LINK_BASES and x.get("basis") != "same_run_only" for x in cl0["links"])):
@@ -2319,6 +2481,18 @@ def check(qa_dir, root=None, evidence=True, model_dir=None):
         problems.append("the counts differ from the files, or executed/covered is not zero")
     if sum(c0["by_status"].values()) != len(cases):
         problems.append("the status counts do not add up")
+    for k_ in ("by_rule", "by_kind", "by_expectation_sources", "by_strongest_expectation_source", "by_package", "by_priority_tier", "by_evidence_confidence", "by_execution_risk", "cleanup_by_class", "cleanup_by_source"):
+        if k_ in c0 and sum(c0[k_].values()) != len(cases):
+            problems.append(f"the mutually exclusive category counts {k_} add up to {sum(c0[k_].values())}, not {len(cases)} cases")
+    if "by_package_kind" in c0 and sum(c0["by_package_kind"]["fixture_packages_by_policy_pattern"].values()) != len(cases):
+        problems.append("the package-kind counts do not add up")
+    mem_ = (c0.get("expectation_source_membership") or {})
+    if mem_ and mem_.get("overlapping") is not True:
+        problems.append("the overlapping expectation-source membership must be labelled overlapping")
+    if c0.get("by_package") is not None:
+        exp_ = collections.Counter(c.get("scope", {}).get("package") or "(no package)" for c in cases)
+        if dict(exp_) != c0["by_package"]:
+            problems.append("the package counts differ from the cases")
     blob = "\n".join(canon(c) for c in cases)
     for kind, rx in R.TOKEN_PATTERNS:
         if kind in ("long_hex", "masked_password", "long_b64"):

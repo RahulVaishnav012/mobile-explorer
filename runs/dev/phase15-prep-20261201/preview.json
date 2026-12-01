@@ -1,0 +1,1894 @@
+{
+ "nia": [
+  {
+   "case_id": "Q1-1733ca355ac07578",
+   "case_sha256": "ccd464744a95997384dda1458035c354e7420080e45f7c62adb4ff8837f47ca7",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T012928-e600c2e6"
+   ],
+   "title": "From the MainActivity screen, tap 'Saved' (View): explorer outcome new_state [visible text: ['Compos",
+   "steps": [
+    [
+     "tap",
+     "Saved",
+     "50fc378e04faabb8",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "850f9d4164bfc9db"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "a5c63795530125b7"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "No saved updates",
+       "Saved"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Compose",
+       "Done",
+       "Headlines",
+       "Now in Android",
+       "UI"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0002",
+     "C0003"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-4a9e26dc650b8fd9",
+   "case_sha256": "24c9e8ac179204b2b0bd189b64b895ce5971bad374c06652bcf7a558309c3009",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T012928-e600c2e6"
+   ],
+   "title": "From the MainActivity screen, tap 'For you' (View): explorer outcome known_state [visible text: ['Ac",
+   "steps": [
+    [
+     "tap",
+     "For you",
+     "411e354e89b3be48",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "1d889322dfecd164"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "850f9d4164bfc9db"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Compose",
+       "Done",
+       "Headlines",
+       "Now in Android",
+       "UI"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Accessibility",
+       "Android Auto",
+       "Android Studio & Tools",
+       "Android TV",
+       "Architecture"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0004",
+     "C0005"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-a2aa2f2197d25ebc",
+   "case_sha256": "a4d14c97aeb995d3ec6983a72e73e9db4ac8f2c00186b497cea324de0036d39f",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T012928-e600c2e6"
+   ],
+   "title": "From the MainActivity screen, tap 'Interests' (View): explorer outcome new_state [visible text: ['No",
+   "steps": [
+    [
+     "tap",
+     "Interests",
+     "50fc378e04faabb8",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "a5c63795530125b7"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "1d889322dfecd164"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Accessibility",
+       "Android Auto",
+       "Android Studio & Tools",
+       "Android TV",
+       "Architecture"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "No saved updates",
+       "Saved"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0003",
+     "C0004"
+    ]
+   ]
+  }
+ ],
+ "wdio": [
+  {
+   "case_id": "Q1-37df9e7121d247df",
+   "case_sha256": "423d097fd9d4eb927609230bbed399640fe82a02974a9817eb908a8617ad8b64",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T013305-c4bd54ea"
+   ],
+   "title": "From the MainActivity screen, tap 'Login' (Button): explorer outcome new_state [visible text: ['Acti",
+   "steps": [
+    [
+     "tap",
+     "Login",
+     "2081fcab1527878d",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "73d8c0b4297b7a99"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "947a558ecdea7745"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Email",
+       "LOGIN",
+       "Login",
+       "Login / Sign up Form",
+       "Login-screen"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Active",
+       "Buttons",
+       "Click to turn the switch ON",
+       "Dropdown",
+       "Dropdown:"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0003",
+     "C0004"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-ad3b52fea9f021a1",
+   "case_sha256": "498bd92a42e4bcdcfa905e532314a7735f6fd94a89410147f479e287fbfd688f",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T013305-c4bd54ea"
+   ],
+   "title": "From the MainActivity screen, tap 'Forms' (Button): explorer outcome new_state [visible text: ['Demo",
+   "steps": [
+    [
+     "tap",
+     "Forms",
+     "75993294c521db64",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "59053019112168db"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "73d8c0b4297b7a99"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Active",
+       "Buttons",
+       "Click to turn the switch ON",
+       "Dropdown",
+       "Dropdown:"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Demo app for the appium-boilerplate",
+       "Home-screen",
+       "Support",
+       "WEBDRIVER",
+       "\udb80\udc32"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0002",
+     "C0003"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-e70c417ca75d434a",
+   "case_sha256": "3369ff2452490b9bc9d3821a137b14475f5925f2c3effbc144891e399b20d4f5",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T013305-c4bd54ea"
+   ],
+   "title": "From the MainActivity screen, tap 'Home' (Button): explorer outcome known_state [visible text: ['Ema",
+   "steps": [
+    [
+     "tap",
+     "Home",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "947a558ecdea7745"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "59053019112168db"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Demo app for the appium-boilerplate",
+       "Home-screen",
+       "Support",
+       "WEBDRIVER",
+       "\udb80\udc32"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Email",
+       "LOGIN",
+       "Login",
+       "Login / Sign up Form",
+       "Login-screen"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0004",
+     "C0005"
+    ]
+   ]
+  }
+ ],
+ "authlab": [
+  {
+   "case_id": "Q1-077554f28217c733",
+   "case_sha256": "1fbf357724023a3e324ae9ad86f87842a309edcf8e1962bd3d20eaada6c036b1",
+   "kind": "state_changing_operation",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, tap 'Register' (Button): explorer outcome known_state [visible text: [",
+   "steps": [
+    [
+     "tap",
+     "Register",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "possible"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "33ab4b147461248d"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "0d76412f0abea614"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Account created (local fixture)",
+       "Email",
+       "Password"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "message",
+       "<redacted:masked_password>"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "state_changing_suspected",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0005",
+     "C0006"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-07c66f2a8c088fc3",
+   "case_sha256": "6854b2c5c5dc67ff7079de57c0d9de0e846f8501d9fb4fdaf67dd112526c6976",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, back 'BACK' (control): explorer outcome known_state [visible text: ['A",
+   "steps": [
+    [
+     "back",
+     "BACK",
+     "back",
+     "system_back",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "0d76412f0abea614"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "a083473e026b8e65"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "AuthLab",
+       "Forgot password",
+       "Login",
+       "My bookings",
+       "Settings"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Account created (local fixture)",
+       "AuthLab registration",
+       "Back",
+       "Register",
+       "Registration"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0006",
+     "C0007"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-31df9479ca937cf2",
+   "case_sha256": "1dc5fed7ea24b68a742333442c82b1dad4a2d36d04bc7c89ea92ddec5c7d3000",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, input '(label not copied)' (EditText): explorer outcome new_state [vis",
+   "steps": [],
+   "start": [
+    [
+     "screen_family",
+     "0d76412f0abea614"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "33ab4b147461248d"
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Email"
+      ]
+     }
+    ]
+   ],
+   "refusals": [
+    "the control type 'input' or its identity is not supported: no step was invented"
+   ],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0003",
+     "C0004"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-3f1bfc35f942d0a1",
+   "case_sha256": "776a1a22c149708f3ca479618b92663bdc201af201f2eed58a8dccef9648073e",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, input '(label not copied)' (EditText): explorer outcome input_unverifi",
+   "steps": [],
+   "start": [
+    [
+     "screen_family",
+     "33ab4b147461248d"
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "<redacted:masked_password>"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "Password"
+      ]
+     }
+    ]
+   ],
+   "refusals": [
+    "the control type 'input' or its identity is not supported: no step was invented"
+   ],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0004",
+     "C0005"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-9b9f4a3957d0c634",
+   "case_sha256": "7cdbe72893ca64f02cc618a52c6488a6ba7ac4cccac74e3e343bcef914105e8a",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, tap 'Settings' (Button): explorer outcome new_state [visible text: ['A",
+   "steps": [
+    [
+     "tap",
+     "Settings",
+     "18e10371e09f4b6a",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "a083473e026b8e65"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "6d223b1a0c2e37d6"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "AuthLab settings",
+       "Back",
+       "Forget test account",
+       "Session timeout: 600 seconds",
+       "Start over"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "AuthLab",
+       "Email",
+       "Forgot password",
+       "Login",
+       "My bookings"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0007",
+     "C0008"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-d3aee444f3b93609",
+   "case_sha256": "65f97035ad0012b06cd8df258f54c9ab32b4e432a7dc51116fee7313393886a3",
+   "kind": "state_changing_operation",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, tap 'Forget test account' (Button): explorer outcome no_change (same s",
+   "steps": [
+    [
+     "tap",
+     "Forget test account",
+     "18e10371e09f4b6a",
+     "recorded_key",
+     "possible"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "6d223b1a0c2e37d6"
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "Test account forgotten"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "message"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "state_changing_suspected",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0008",
+     "C0009"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q1-e44d627e091599fe",
+   "case_sha256": "90540fc4fdb83432a6db32f66c090362acfda99313875357b2dc13b57cf00c2e",
+   "kind": "navigation_transition",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "From the MainActivity screen, tap 'Sign up' (Button): explorer outcome new_state [visible text: ['Au",
+   "steps": [
+    [
+     "tap",
+     "Sign up",
+     "1fc7744e8d463619",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_family",
+     "a083473e026b8e65"
+    ]
+   ],
+   "assertions": [
+    [
+     "family_equals",
+     "regression_baseline",
+     {
+      "family": "0d76412f0abea614"
+     }
+    ],
+    [
+     "texts_present",
+     "regression_baseline",
+     {
+      "texts": [
+       "AuthLab registration",
+       "Back",
+       "Register",
+       "Registration"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "regression_baseline",
+     {
+      "texts": [
+       "AuthLab",
+       "Forgot password",
+       "Login",
+       "My bookings",
+       "Settings"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "unknown",
+   "blockers": [],
+   "expectation_sources": [
+    "observed"
+   ],
+   "review_authority": "regression_baseline",
+   "data_references": [],
+   "state_change": "no_signal_found",
+   "visible_change": [
+    [
+     "recorded_capture_ids",
+     "changed",
+     "C0002",
+     "C0003"
+    ]
+   ]
+  },
+  {
+   "case_id": "Q3-050d9bb4a6a0155a",
+   "case_sha256": "608e243b5cb906ccb926cd0f53ee36573ab21ec3b3bda939d403e9e4d2f1a55a",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T050149-a8fa9d38"
+   ],
+   "title": "Workflow 'booking' (business_flow): repeat the 4 recorded step(s)",
+   "steps": [
+    [
+     "tap",
+     "My bookings",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "New booking",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Add item: Seat",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Confirm booking",
+     "1fc7744e8d463619",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "AuthLab my bookings",
+       "Bookings placed: 1",
+       "Booking confirmed: 1001",
+       "Booking 1001: confirmed"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "isolated_state_required",
+   "blockers": [
+    "the pre-test bookings counter and draft are not established, and Start over woul"
+   ],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [],
+   "state_change": "contains_state_changing_steps",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-0b1c9648b610582e",
+   "case_sha256": "f9b1a7a19cff706e724afdef6567c24c502fc54419f7a06c6fc38a0bab3ae0fd",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T045737-273828a8"
+   ],
+   "title": "Workflow 'registration' (registration): repeat the 4 recorded step(s)",
+   "steps": [
+    [
+     "tap",
+     "Sign up",
+     "1fc7744e8d463619",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reg-email",
+     "c5c960c12a5a5354",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reg-password",
+     "1cce88a798aadf18",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Register",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "AuthLab registration",
+       "Account created (local fixture)"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "isolated_state_required",
+   "blockers": [
+    "the documented starting condition (no account) is not established: the fixture's"
+   ],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "account:reg-email",
+    "account:reg-password"
+   ],
+   "state_change": "contains_state_changing_steps",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-7a000071bea755ca",
+   "case_sha256": "cb7c5e86c15a263e7fe0b5e555e9d8e3e4ff9eaf9dddd9335206cd47bfb5fcc8",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T050006-2290a7e8"
+   ],
+   "title": "Workflow 'login failure' (auth_failure): repeat the 3 recorded step(s)",
+   "steps": [
+    [
+     "input",
+     "input-email",
+     "c5c960c12a5a5354",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-password",
+     "1cce88a798aadf18",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Login",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Login failed: invalid email or password",
+       "Signed out"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "specification",
+     {
+      "texts": [
+       "Welcome back"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "account:email",
+    "account:password"
+   ],
+   "state_change": null,
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-8bb4599935def14e",
+   "case_sha256": "ecc7ed7e18930559a75875bf225ccd283f1e7714a68b75149fc57c755bdeb40e",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T050830-378c27be"
+   ],
+   "title": "Workflow 'session expiry' (session_expiry): repeat the 4 recorded step(s)",
+   "steps": [
+    [
+     "input",
+     "input-email",
+     "c5c960c12a5a5354",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-password",
+     "1cce88a798aadf18",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Login",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "My bookings",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Session expired. Please log in again.",
+       "Signed out"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "specification",
+     {
+      "texts": [
+       "AuthLab my bookings"
+      ]
+     }
+    ]
+   ],
+   "refusals": [
+    "step 1: no supported control (type None); the step is not simplified away",
+    "step 2: no supported control (type None); the step is not simplified away",
+    "step 3: no supported control (type None); the step is not simplified away",
+    "step 7: no supported control (type None); the step is not simplified away"
+   ],
+   "notes": [],
+   "cleanup_class": "supported_cleanup_sequence",
+   "blockers": [],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "account:email",
+    "account:password"
+   ],
+   "state_change": null,
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-a5bdb816a148696e",
+   "case_sha256": "03666240b6565d2cf8edcb30455742935e2f254d518e8383ec5e7da9a87c4855",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261201T002226-1e292a0d"
+   ],
+   "title": "Workflow 'registration-live-20261201' (registration): repeat the 4 recorded step(s)",
+   "steps": [
+    [
+     "tap",
+     "Sign up",
+     "1fc7744e8d463619",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reg-email",
+     "c5c960c12a5a5354",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reg-password",
+     "1cce88a798aadf18",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Register",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "AuthLab registration",
+       "Account created (local fixture)"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "supported_cleanup_sequence",
+   "blockers": [],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "account:reg-email",
+    "account:reg-password"
+   ],
+   "state_change": "contains_state_changing_steps",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-ada20c25ef3a2189",
+   "case_sha256": "b6abceb63f3b375d38d6f7730bd4d14c9601a2f1aea61214c7dad920d8996d09",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T050149-a8fa9d38"
+   ],
+   "title": "Workflow 'logout and loss of access' (logout): repeat the 3 recorded step(s)",
+   "steps": [
+    [
+     "tap",
+     "Back",
+     "2081fcab1527878d",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Logout",
+     "1fc7744e8d463619",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "My bookings",
+     "75993294c521db64",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Please log in to continue",
+       "Signed out"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "specification",
+     {
+      "texts": [
+       "Welcome back",
+       "AuthLab my bookings"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [],
+   "state_change": "contains_state_changing_steps",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-bbbac95cbd7d8d21",
+   "case_sha256": "985e0bb11682bd7607d40b413a01f34c2a168aca6dfb782c95a029e3fe86af4b",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T050149-a8fa9d38"
+   ],
+   "title": "Workflow 'login success' (login): repeat the 3 recorded step(s)",
+   "steps": [
+    [
+     "input",
+     "input-email",
+     "c5c960c12a5a5354",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-password",
+     "1cce88a798aadf18",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Login",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Signed in",
+       "Welcome back",
+       "Login succeeded"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "specification",
+     {
+      "texts": [
+       "Signed out"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "supported_cleanup_sequence",
+   "blockers": [],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "account:email",
+    "account:password"
+   ],
+   "state_change": null,
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-e8398a12a0d9022b",
+   "case_sha256": "dc92e4fc93ac2ea6fde6b41f674b0c4af7ade04f583eafd6f89891d13ea34553",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T050006-2290a7e8"
+   ],
+   "title": "Workflow 'gated navigation' (navigation_gate): repeat the 1 recorded step(s)",
+   "steps": [
+    [
+     "tap",
+     "My bookings",
+     "75993294c521db64",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Please log in to continue",
+       "Signed out"
+      ]
+     }
+    ],
+    [
+     "texts_absent",
+     "specification",
+     {
+      "texts": [
+       "AuthLab my bookings"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [],
+   "state_change": null,
+   "visible_change": []
+  },
+  {
+   "case_id": "Q3-f50d4bffe60383f0",
+   "case_sha256": "b70c31408ccd734cf86699177eb2520d573303e32a415785e87938d51251cb2b",
+   "kind": "workflow_replay",
+   "status": "ready_for_review",
+   "runs": [
+    "me-20261113T051222-72191f01"
+   ],
+   "title": "Workflow 'password reset' (password_reset): repeat the 5 recorded step(s)",
+   "steps": [
+    [
+     "tap",
+     "Forgot password",
+     "2081fcab1527878d",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-email",
+     "c5c960c12a5a5354",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-code",
+     "1cce88a798aadf18",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-password",
+     "3fc0452a2231039e",
+     "recorded_key",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Apply reset",
+     "a3ef998b1a5d3a88",
+     "recorded_key",
+     "unknown"
+    ]
+   ],
+   "start": [],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Password changed (local fixture)",
+       "Signed out"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "isolated_state_required",
+   "blockers": [
+    "exact restoration cannot be supported: the stored salt and hash are new random v"
+   ],
+   "expectation_sources": [
+    "observed",
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "account:reset-code",
+    "account:reset-email",
+    "account:reset-password"
+   ],
+   "state_change": "contains_state_changing_steps",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q7-1408ccaf93bf82d4",
+   "case_sha256": "8b7fbeee9ce03e91cc57a5fe9374682d92b9bf2f6907e54035330ec311f815b0",
+   "kind": "specification_only_proposal",
+   "status": "ready_for_review",
+   "runs": [],
+   "title": "Specification-only proposal (reset_fail_unknown_email): unknown e-mail with the code derived for it,",
+   "steps": [
+    [
+     "input",
+     "input-reset-email",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-code",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-password",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Apply reset",
+     null,
+     "observed_identity",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_texts",
+     [
+      "AuthLab password reset",
+      "Password reset"
+     ]
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Reset failed: wrong code or unknown e-mail"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [
+    "the case needs an existing test account, which another session must create (and "
+   ],
+   "expectation_sources": [
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "input-reset-code",
+    "input-reset-email",
+    "input-reset-password"
+   ],
+   "state_change": "no_write_by_source_deduction",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q7-2803ab9048b493a3",
+   "case_sha256": "d1a39d71e6e1d4a7c0670580281ff02a6109b1c02d665f564c7938ae3fcd43bc",
+   "kind": "specification_only_proposal",
+   "status": "ready_for_review",
+   "runs": [],
+   "title": "Specification-only proposal (timeout_30): tap Timeout 30 seconds",
+   "steps": [
+    [
+     "tap",
+     "Timeout 30 seconds",
+     null,
+     "observed_identity",
+     "possible"
+    ]
+   ],
+   "start": [
+    [
+     "screen_texts",
+     [
+      "AuthLab settings"
+     ]
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Session timeout: 30 seconds",
+       "Session timeout set to 30 seconds"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "supported_inverse_action",
+   "blockers": [],
+   "expectation_sources": [
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [],
+   "state_change": "state_changing_declared",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q7-2c09a0e1b0bd9246",
+   "case_sha256": "2e0e87c6bd423e7003a472c2af68e2a37b5365c6dcbc26b1f71292b765cf4ddf",
+   "kind": "specification_only_proposal",
+   "status": "ready_for_review",
+   "runs": [],
+   "title": "Specification-only proposal (reset_fail_wrong_code): registered e-mail with a wrong code, tap Apply ",
+   "steps": [
+    [
+     "input",
+     "input-reset-email",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-code",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reset-password",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Apply reset",
+     null,
+     "observed_identity",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_texts",
+     [
+      "AuthLab password reset",
+      "Password reset"
+     ]
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Reset failed: wrong code or unknown e-mail"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [
+    "the case needs an existing test account, which another session must create (and "
+   ],
+   "expectation_sources": [
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "input-reset-code",
+    "input-reset-email",
+    "input-reset-password"
+   ],
+   "state_change": "no_write_by_source_deduction",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q7-b694c56576fbc1c0",
+   "case_sha256": "13341ec60ea9ffafda3c7fd5851b21d1a4899e4c7f3e22032a418cb7093631e0",
+   "kind": "specification_only_proposal",
+   "status": "ready_for_review",
+   "runs": [],
+   "title": "Specification-only proposal (register_again): tap Register",
+   "steps": [
+    [
+     "input",
+     "input-reg-email",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "input",
+     "input-reg-password",
+     null,
+     "observed_identity",
+     "unknown"
+    ],
+    [
+     "tap",
+     "Register",
+     null,
+     "observed_identity",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_texts",
+     [
+      "AuthLab registration",
+      "Registration"
+     ]
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "Registration refused: an account already exists"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [
+    "the case needs an existing test account, which another session must create (and "
+   ],
+   "expectation_sources": [
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [
+    "input-reg-email",
+    "input-reg-password"
+   ],
+   "state_change": "no_write_by_source_deduction",
+   "visible_change": []
+  },
+  {
+   "case_id": "Q7-d4bc7c569e55f414",
+   "case_sha256": "f343b40e15a2fd15750966e0c960f4f849c16a7407a9b6c29570a672c0017ce9",
+   "kind": "specification_only_proposal",
+   "status": "ready_for_review",
+   "runs": [],
+   "title": "Specification-only proposal (access): tap My bookings",
+   "steps": [
+    [
+     "tap",
+     "My bookings",
+     null,
+     "observed_identity",
+     "unknown"
+    ]
+   ],
+   "start": [
+    [
+     "screen_texts",
+     [
+      "Signed in"
+     ]
+    ]
+   ],
+   "assertions": [
+    [
+     "texts_present",
+     "specification",
+     {
+      "texts": [
+       "AuthLab my bookings"
+      ]
+     }
+    ]
+   ],
+   "refusals": [],
+   "notes": [],
+   "cleanup_class": "no_cleanup_required",
+   "blockers": [
+    "the case needs a registered, signed-in test account, which other sessions must e"
+   ],
+   "expectation_sources": [
+    "specification_supplied"
+   ],
+   "review_authority": "specification",
+   "data_references": [],
+   "state_change": "no_write_by_source_deduction",
+   "visible_change": []
+  }
+ ]
+}

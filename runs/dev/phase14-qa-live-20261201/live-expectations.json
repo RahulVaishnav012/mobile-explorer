@@ -1,0 +1,57 @@
+{
+ "schema": "me.qa-expectations/1",
+ "records": [
+  {
+   "id": "ALV-registration",
+   "case_id": "Q3-a5bdb816a148696e",
+   "basis": "specification",
+   "expected": "Contract transition 'register_ok': the application shows 'Account created (local fixture)' on the registration screen (a registration does not sign in).",
+   "source_reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[7] id 'register_ok'; runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table",
+   "starting_conditions": [
+    {
+     "text": "the application starts on the signed-out home screen; no account exists (verified before the run by a read-only storage snapshot: 0 preference keys)",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase14-qa-live-20261201/pre/ snapshot-pre.json; runs/dev/phase8-fixture-20261113/expected-states.json transitions[7] and [8]"
+    }
+   ],
+   "step_roles": {
+    "tap 'Sign up'": "navigate",
+    "tap 'Register'": "submit"
+   },
+   "dependencies": [],
+   "data_references": [
+    "account e-mail (must contain '@') and password (at least 8 characters) by environment reference (ME_FIX_EMAIL, ME_FIX_PW); no value is in the plan"
+   ],
+   "provenance": {
+    "derivation": "fixture_specification_derived",
+    "proposal_status": "proposed_not_owner_reviewed",
+    "derived_by": "ME (Claude); a proposal, not reviewed by the owner",
+    "files": [
+     {
+      "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+      "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+      "locator": "json:/transitions/7"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/FIXTURE.md",
+      "sha256": "4f889610dab8ccb6e391732f6e1560a22527289001c3a5e97f225ddc7ca5bc71",
+      "locator": "Behavior table"
+     },
+     {
+      "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+      "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+      "locator": "lines 85-89 (register), 116 (forgetAccount)"
+     }
+    ],
+    "mapping_basis": "the NEW live registration steps (Sign up, e-mail, password, Register) correspond to contract transition 'register_ok'; mapped by me"
+   },
+   "state_change_declared": {
+    "text": "registration stores the account (acct_email, acct_salt, acct_hash; FixtureModel.register, lines 85-89)",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 85-89"
+   },
+   "contract_rows": [
+    "register_ok"
+   ]
+  }
+ ]
+}

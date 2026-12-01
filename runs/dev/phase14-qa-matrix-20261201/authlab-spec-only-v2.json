@@ -1,0 +1,563 @@
+{
+ "schema": "me.qa-spec-only/1",
+ "package": "me.fixture.authlab",
+ "note": "v2: completed proposals (starting condition and screen, fields with data references, control identity observed on earlier captured screens and never exercised for the row, expected result with provenance, cleanup with residual state, blockers); the reset_fail row is split into two variants whose setup differs",
+ "population": {
+  "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+  "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+  "locator": "json:/transitions",
+  "id_field": "id"
+ },
+ "rows": [
+  {
+   "id": "timeout_30",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/11"
+   },
+   "from": "CONFIG",
+   "event": "tap Timeout 30 seconds",
+   "to": "CONFIG",
+   "expected": "Contract row 'timeout_30' (tap Timeout 30 seconds): the application shows Session timeout: 30 seconds; Session timeout set to 30 seconds.",
+   "mapping_basis": "the contract row is the case; the source line shows what a timeout choice stores",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 112-115 (setTimeout)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the Settings screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[11] from 'CONFIG'"
+    }
+   ],
+   "data_references": [
+    "no typed value: a timeout choice is a control"
+   ],
+   "capabilities": [
+    "navigation",
+    "persistent_change"
+   ],
+   "state_change": {
+    "classification": "state_changing_declared",
+    "note": "a timeout choice stores timeout_s (FixtureModel.setTimeout, lines 112-115)",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 112-115"
+   },
+   "authorization_extra": [
+    "authorization for a stored setting change (the session timeout)"
+   ],
+   "cleanup": {
+    "kind": "restore",
+    "basis": "specification",
+    "text": "read the current 'Session timeout: N seconds' on the Settings screen before the test and afterwards choose the Timeout control with the same value; the default is 600 seconds",
+    "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Behavior table (Session expiry row)",
+    "applies_when": "package me.fixture.authlab 1.0 (1), after a timeout choice",
+    "effects": {
+     "restores": [
+      "the effective session timeout returns to the recorded pre-test value (30, 120 or 600 seconds)"
+     ],
+     "also_affects": [],
+     "not_affected": [
+      "account",
+      "bookings counter",
+      "draft",
+      "session"
+     ],
+     "exact_inverse": true,
+     "exact_only_if": "the pre-test value is read from the Settings screen first and restored by choosing that value; judged by the effective value (if the stored key was absent, choosing 600 stores the key explicitly: same effective value, not an identical stored state)",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 112-115"
+    },
+    "residual_state": [
+     "the effective session timeout equals the pre-test value after the inverse choice; if the stored key timeout_s was absent before, it is now stored explicitly (same effective value, not an identical store)",
+     "the Settings screen and a message 'Session timeout set to N seconds' remain (screen state, not stored)"
+    ]
+   },
+   "starting_condition": {
+    "screen": "Settings (contract state CONFIG)",
+    "supported_when": [
+     "the Settings screen is shown (reached from the home screen by the Settings button; how it is reached is not part of this row)",
+     "the current 'Session timeout: N seconds' is read first so it can be restored"
+    ],
+    "basis": "documented_contract",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[11] from 'CONFIG'",
+    "observed_screen": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T021003-1047d147/captures/C0007.json",
+     "texts": [
+      "AuthLab settings"
+     ]
+    }
+   },
+   "control": {
+    "label": "Timeout 30 seconds",
+    "observed_in": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T021003-1047d147/captures/C0007.json"
+    }
+   }
+  },
+  {
+   "id": "register_again",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/8"
+   },
+   "from": "REGISTER (account exists)",
+   "event": "tap Register",
+   "to": "REGISTER",
+   "expected": "Contract row 'register_again' (tap Register): the application shows Registration refused: an account already exists.",
+   "mapping_basis": "the contract row is the case; the source shows the refusal branch writes nothing",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 85-86 (register: refusal when an account exists)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "an account already exists and the registration screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[8] from 'REGISTER (account exists)'"
+    }
+   ],
+   "dependencies": [
+    {
+     "text": "the test account exists (created in a separate earlier session)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "data_references": [
+    "the registration fields are not specified by the row: any values; no value is in the plan"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the refusal branch of register() sets only the message (FixtureModel.java line 86); the label wording 'Register' alone would suggest a state change",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 86"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required: a refused registration stores nothing",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 86: the refusal returns before any st.put"
+    ],
+    "conditions": [
+     "an account already exists (otherwise the registration would create one)",
+     "the refusal branch of register() writes no stored value"
+    ],
+    "residue": [
+     "typed text may remain in the registration fields on screen only"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1), an account exists",
+    "residual_state": [
+     "no stored value is written by the refusal branch (source deduction, line 86)",
+     "typed text may remain in the registration fields on screen only; the message 'Registration refused: an account already exists' remains (screen state)",
+     "the pre-existing account is untouched; removing it is a separate cleanup of the setup session, not of this case"
+    ]
+   },
+   "starting_condition": {
+    "screen": "Registration (contract state REGISTER, account exists)",
+    "supported_when": [
+     "a test account already exists (created by a separate earlier session; the sessions are not joined)",
+     "the registration screen is shown"
+    ],
+    "basis": "documented_contract",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[8] from 'REGISTER (account exists)'",
+    "observed_screen": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045431-bb660931/captures/C0003.json",
+     "texts": [
+      "AuthLab registration",
+      "Registration"
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "registration e-mail",
+     "field_key": "input-reg-email",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045431-bb660931/captures/C0003.json"
+     },
+     "data_reference": "private environment reference for a synthetic e-mail (ME_FIX_EMAIL); the value is not stored in the plan; the row states no required value",
+     "secret": false,
+     "intent": "enter the registration e-mail"
+    },
+    {
+     "name": "registration password",
+     "field_key": "input-reg-password",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045431-bb660931/captures/C0003.json"
+     },
+     "data_reference": "private environment reference for a synthetic password (ME_FIX_PW); the value is not stored in the plan; the row states no required value",
+     "secret": true,
+     "intent": "enter the registration password"
+    }
+   ],
+   "control": {
+    "label": "Register",
+    "observed_in": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045431-bb660931/captures/C0003.json"
+    }
+   },
+   "execution_blockers": [
+    {
+     "text": "the case needs an existing test account, which another session must create (and later remove)",
+     "resolution": "a separately authorized setup session that registers the test account, and a separately authorized cleanup; the sessions are not joined here"
+    }
+   ]
+  },
+  {
+   "id": "reset_fail_wrong_code",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/10"
+   },
+   "from": "RESET",
+   "event": "registered e-mail with a wrong code, tap Apply reset",
+   "to": "RESET",
+   "expected": "Contract row 'reset_fail' (wrong code or unknown e-mail, tap Apply reset): the application shows Reset failed: wrong code or unknown e-mail. The contract names both causes under one row and one message; this variant exercises: registered e-mail with a wrong code.",
+   "mapping_basis": "one contract row, two named causes: this variant keeps the e-mail known and makes the CODE the only cause; the source shows both causes take the same failure branch (applyReset, lines 96-98)",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 96-98 (applyReset: failure branch)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the e-mail equals the registered e-mail, so only the code can make the reset fail",
+     "basis": "source_deduction",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 96-98"
+    },
+    {
+     "text": "the reset screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[10] from 'RESET'"
+    }
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the failure branch of applyReset() sets only the message (FixtureModel.java line 98); the label wording 'Apply reset' alone would suggest a state change",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 98"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required: a refused reset stores nothing",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 98: the failure branch returns before any st.put"
+    ],
+    "conditions": [
+     "the code or the e-mail does not match, so the failure branch is taken",
+     "the failure branch writes no stored value"
+    ],
+    "residue": [
+     "typed text may remain in the reset fields on screen only"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1)",
+    "residual_state": [
+     "no stored value is written by the failure branch (source deduction, line 98): the stored account, session and password hash are unchanged",
+     "typed text may remain in the reset fields on screen only; the message 'Reset failed: wrong code or unknown e-mail' remains (screen state)",
+     "the pre-existing account is untouched; removing it is a separate cleanup of the setup session"
+    ]
+   },
+   "contract_row_id": "reset_fail",
+   "variant": "registered e-mail with a wrong code",
+   "starting_condition": {
+    "screen": "Password reset (contract state RESET)",
+    "supported_when": [
+     "a test account exists and its e-mail is known to the test",
+     "the reset screen is shown"
+    ],
+    "basis": "documented_contract",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[10] from 'RESET'",
+    "observed_screen": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json",
+     "texts": [
+      "AuthLab password reset",
+      "Password reset"
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "reset e-mail",
+     "field_key": "input-reset-email",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+     },
+     "data_reference": "private environment reference for the registered account's e-mail (ME_FIX_EMAIL)",
+     "secret": false,
+     "intent": "enter the reset e-mail"
+    },
+    {
+     "name": "reset code",
+     "field_key": "input-reset-code",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+     },
+     "data_reference": "a code that differs from the code derived by the documented formula for that e-mail (computed locally and checked to differ; never written in the plan)",
+     "secret": false,
+     "intent": "enter the reset code"
+    },
+    {
+     "name": "new password",
+     "field_key": "input-reset-password",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+     },
+     "data_reference": "private environment reference for a synthetic new password of at least 8 characters (ME_FIX_PW_NEW), so that the length rule cannot be the cause of the failure; not stored in the plan",
+     "secret": true,
+     "intent": "enter the new password"
+    }
+   ],
+   "control": {
+    "label": "Apply reset",
+    "observed_in": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+    }
+   },
+   "dependencies": [
+    {
+     "text": "a test account exists (created by a separate earlier session; the sessions are not joined)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "execution_blockers": [
+    {
+     "text": "the case needs an existing test account, which another session must create (and later remove)",
+     "resolution": "a separately authorized setup session that registers the test account, and a separately authorized cleanup; the sessions are not joined here"
+    }
+   ]
+  },
+  {
+   "id": "reset_fail_unknown_email",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/10"
+   },
+   "from": "RESET",
+   "event": "unknown e-mail with the code derived for it, tap Apply reset",
+   "to": "RESET",
+   "expected": "Contract row 'reset_fail' (wrong code or unknown e-mail, tap Apply reset): the application shows Reset failed: wrong code or unknown e-mail. The contract names both causes under one row and one message; this variant exercises: unknown e-mail with the code derived for it.",
+   "mapping_basis": "one contract row, two named causes: this variant makes the E-MAIL the only cause (the code is the correct one for the e-mail typed); the setup differs from the wrong-code variant because the typed e-mail must not equal the registered one; the case where no account exists is a third setup that the contract does not name and is not planned here",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 96-98 (applyReset: failure branch)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the typed e-mail differs from the registered e-mail, so only the e-mail can make the reset fail",
+     "basis": "source_deduction",
+     "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 96-98"
+    },
+    {
+     "text": "the reset screen is shown",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[10] from 'RESET'"
+    }
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the failure branch of applyReset() sets only the message (FixtureModel.java line 98); the label wording 'Apply reset' alone would suggest a state change",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 98"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required: a refused reset stores nothing",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java line 98: the failure branch returns before any st.put"
+    ],
+    "conditions": [
+     "the code or the e-mail does not match, so the failure branch is taken",
+     "the failure branch writes no stored value"
+    ],
+    "residue": [
+     "typed text may remain in the reset fields on screen only"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1)",
+    "residual_state": [
+     "no stored value is written by the failure branch (source deduction, line 98): the stored account, session and password hash are unchanged",
+     "typed text may remain in the reset fields on screen only; the message 'Reset failed: wrong code or unknown e-mail' remains (screen state)",
+     "the pre-existing account is untouched; removing it is a separate cleanup of the setup session"
+    ]
+   },
+   "contract_row_id": "reset_fail",
+   "variant": "unknown e-mail with the code derived for it",
+   "starting_condition": {
+    "screen": "Password reset (contract state RESET)",
+    "supported_when": [
+     "a test account exists with a different e-mail from the one typed",
+     "the reset screen is shown"
+    ],
+    "basis": "documented_contract",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[10] from 'RESET'",
+    "observed_screen": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json",
+     "texts": [
+      "AuthLab password reset",
+      "Password reset"
+     ]
+    }
+   },
+   "fields": [
+    {
+     "name": "reset e-mail",
+     "field_key": "input-reset-email",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+     },
+     "data_reference": "private environment reference for a synthetic e-mail that differs from the registered account's e-mail (ME_FIX_EMAIL_OTHER)",
+     "secret": false,
+     "intent": "enter the reset e-mail"
+    },
+    {
+     "name": "reset code",
+     "field_key": "input-reset-code",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+     },
+     "data_reference": "the code derived by the documented formula for the OTHER e-mail (computed locally; never written in the plan)",
+     "secret": false,
+     "intent": "enter the reset code"
+    },
+    {
+     "name": "new password",
+     "field_key": "input-reset-password",
+     "observed_in": {
+      "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+     },
+     "data_reference": "private environment reference for a synthetic new password of at least 8 characters (ME_FIX_PW_NEW), so that the length rule cannot be the cause of the failure; not stored in the plan",
+     "secret": true,
+     "intent": "enter the new password"
+    }
+   ],
+   "control": {
+    "label": "Apply reset",
+    "observed_in": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01/captures/C0003.json"
+    }
+   },
+   "dependencies": [
+    {
+     "text": "a test account exists (created by a separate earlier session; the sessions are not joined)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "execution_blockers": [
+    {
+     "text": "the case needs an existing test account, which another session must create (and later remove)",
+     "resolution": "a separately authorized setup session that registers the test account, and a separately authorized cleanup; the sessions are not joined here"
+    }
+   ]
+  },
+  {
+   "id": "access",
+   "basis": "explicit_contract",
+   "contract_ref": {
+    "path": "runs/dev/phase8-fixture-20261113/expected-states.json",
+    "sha256": "095ceecb9a7f4f429602ea0d13c80744109ee11d891e14d279e7087cd3a34385",
+    "locator": "json:/transitions/3"
+   },
+   "from": "HOME_SIGNED_IN",
+   "event": "tap My bookings",
+   "to": "BOOKINGS",
+   "expected": "Contract row 'access' (tap My bookings): the application shows AuthLab my bookings.",
+   "mapping_basis": "the contract row is the case; the source shows the signed-in branch of go() only changes the screen",
+   "source_refs": [
+    {
+     "path": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java",
+     "sha256": "9112a6bb8240c7f06e074d1079f2ec741e48d1d228606602ae6525f091232ab1",
+     "locator": "lines 65-73 (go)"
+    }
+   ],
+   "preconditions": [
+    {
+     "text": "the test account is signed in on the home screen (session not expired)",
+     "basis": "documented_contract",
+     "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[3] from 'HOME_SIGNED_IN'"
+    }
+   ],
+   "dependencies": [
+    {
+     "text": "the test account is registered and signed in (a login in a separate workflow or session; the sessions are not joined)",
+     "reference": "runs/dev/phase8-fixture-20261113/FIXTURE.md Account row"
+    }
+   ],
+   "data_references": [
+    "no typed value"
+   ],
+   "state_change": {
+    "classification": "no_write_by_source_deduction",
+    "note": "the signed-in branch of go() assigns the screen (FixtureModel.java lines 65-73); if the session had expired, signedIn() would remove the stored session start first",
+    "reference": "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73"
+   },
+   "cleanup": {
+    "kind": "no_cleanup_required",
+    "basis": "source_deduction",
+    "text": "no cleanup required while the session has not expired; the screen position is residue",
+    "rule": "R-src2: a code path that writes no stored value leaves nothing to restore",
+    "premises": [
+     "runs/dev/phase8-fixture-20261113/source/me/fixture/authlab/FixtureModel.java lines 65-73"
+    ],
+    "conditions": [
+     "the session has not expired (an expired session is removed by signedIn() on this event)",
+     "the signed-in branch of go() writes no stored value"
+    ],
+    "residue": [
+     "the bookings screen is shown instead of the home screen"
+    ],
+    "applies_when": "package me.fixture.authlab 1.0 (1), signed in",
+    "residual_state": [
+     "no stored value is written by the signed-in branch (source deduction, lines 65-73)",
+     "the screen is now 'AuthLab my bookings' (screen state); the signed-in session from the setup session continues until it expires or a logout, which belongs to the setup session's cleanup, not to this case"
+    ]
+   },
+   "starting_condition": {
+    "screen": "Home, signed in (contract state HOME_SIGNED_IN)",
+    "supported_when": [
+     "a test account is registered and signed in (separate earlier sessions; not joined)",
+     "the session timeout has not elapsed (an expired session is removed on this event)"
+    ],
+    "basis": "documented_contract",
+    "reference": "runs/dev/phase8-fixture-20261113/expected-states.json transitions[3] from 'HOME_SIGNED_IN'",
+    "observed_screen": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38/captures/C0005.json",
+     "texts": [
+      "Signed in"
+     ]
+    }
+   },
+   "control": {
+    "label": "My bookings",
+    "observed_in": {
+     "path": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38/captures/C0005.json"
+    }
+   },
+   "execution_blockers": [
+    {
+     "text": "the case needs a registered, signed-in test account, which other sessions must establish (and later log out and remove)",
+     "resolution": "separately authorized setup and cleanup sessions; the sessions are not joined here"
+    }
+   ]
+  }
+ ]
+}

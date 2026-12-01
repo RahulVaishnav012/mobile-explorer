@@ -10,14 +10,14 @@
 | Field | Value |
 |---|---|
 | Project | Mobile Explorer (ME) — RedOps Android exploration, runtime intelligence, attack-surface analysis, QA automation |
-| Status | Phases 0-13 COMPLETE (Phase 13 closed 2026-11-27 by the owner within the demonstrated offline scope with nine retained qualifications, DEC-128; `setup/PHASE13_SCOPE.md` section 8) (Phase 12 closed 2026-11-27 by the owner within the demonstrated scope with eight retained qualifications, DEC-125; `setup/PHASE12_SCOPE.md` section 8) (Sections L, M, N, O, P, Q, R, S, T, U, V; Phase 11 in `setup/PHASE11_SCOPE.md` section 11). Phase 10 closed 2026-11-24 by the owner within the demonstrated scope with seven retained qualifications (DEC-114; Section V). Phase 11 closed 2026-11-26 by the owner within the demonstrated scope with seven retained qualifications (DEC-121). Phase 9 closed 2026-11-23 (DEC-109). Test target: Now in Android demo build (`setup/TEST_TARGET.md`) |
+| Status | Phases 0-14 COMPLETE (Phase 14 closed 2026-12-01 by the owner within the demonstrated scope with twelve retained qualifications, DEC-142; `setup/PHASE14_SCOPE.md` section 20) (Phase 13 closed 2026-11-27 by the owner within the demonstrated offline scope with nine retained qualifications, DEC-128; `setup/PHASE13_SCOPE.md` section 8) (Phase 12 closed 2026-11-27 by the owner within the demonstrated scope with eight retained qualifications, DEC-125; `setup/PHASE12_SCOPE.md` section 8) (Sections L, M, N, O, P, Q, R, S, T, U, V; Phase 11 in `setup/PHASE11_SCOPE.md` section 11). Phase 10 closed 2026-11-24 by the owner within the demonstrated scope with seven retained qualifications (DEC-114; Section V). Phase 11 closed 2026-11-26 by the owner within the demonstrated scope with seven retained qualifications (DEC-121). Phase 9 closed 2026-11-23 (DEC-109). Test target: Now in Android demo build (`setup/TEST_TARGET.md`) |
 | Canonical project root | `/home/kali/Desktop/Mobile Exploration` (working directory of the initializing session; see Note 1) |
 | Canonical tracker path | `/home/kali/Desktop/Mobile Exploration/MOBILE_EXPLORER_PROGRESS.md` |
-| Current phase | Phase 14. Phases 0-13 are `COMPLETE` (Phase 13 closed 2026-11-27, DEC-128). Phase 14 (QA Test Planning) is `IN_PROGRESS` (DEC-129, follow-up DEC-130; awaiting owner approval to close). Phase 15 not started. |
-| Last updated | 2026-11-27 (DEC-135: Phase 14 gap resolution round, IN_PROGRESS) |
-| Overall completion | Phases COMPLETE: 14 of 20 (Phases 0 to 13). No numeric percentage is reported (no defined, verified formula) |
+| Current phase | Phase 15 (QA Test Generation + Execution) `IN_PROGRESS` since 2026-12-01 (DEC-143): offline implementation done and verified (`setup/PHASE15_SCOPE.md`); live validation proposed, not authorized; not COMPLETE. Phases 0-14 `COMPLETE`. Phase 16 not started. |
+| Last updated | 2026-12-01 (DEC-143: Phase 15 offline implementation, IN_PROGRESS) |
+| Overall completion | Phases COMPLETE: 15 of 20 (Phases 0 to 14). No numeric percentage is reported (no defined, verified formula) |
 | Current blockers | None open |
-| Immediate next action | Owner review of Phase 14 (setup/PHASE14_SCOPE.md); no COMPLETE and no Phase 15 without approval. Backlog B1-B7 (`setup/PHASE12_SCOPE.md` section 8.2, `setup/PHASE13_SCOPE.md` section 8.2) is proposed, not implemented and not scheduled. |
+| Immediate next action | Owner review of the Phase 15 offline implementation and live validation proposal (`setup/PHASE15_SCOPE.md` section 5); no device execution without approvals and per-run authorization. Backlog B1-B7 (`setup/PHASE12_SCOPE.md` section 8.2, `setup/PHASE13_SCOPE.md` section 8.2) is proposed, not implemented and not scheduled. |
 
 **Note 1 (root ambiguity, resolved provisionally):** The workspace was empty at initialization. The path `/home/kali/Documents/Application Discovery/MOBILE_EXPLORER_PROGRESS.md` named in the task does not exist, and no prior tracker or ME files were found under `/home/kali` (depth 5). The working directory `/home/kali/Desktop/Mobile Exploration` was therefore used. **Owner to confirm** or relocate the tracker. **[Update 2026-10-14: root confirmed — BLK-002 RESOLVED, basis EV-047.]**
 
@@ -88,8 +88,8 @@ Status wording for tasks: `Not yet attempted`, `Implemented; not yet validated`,
 | 11 | Static APK Analysis | IN_PROGRESS | accessible APK + tooling | started 2026-11-24 (DEC-115); implemented; validated on fixtures (source ground truth) and the demo build; awaiting review | `setup/PHASE11_SCOPE.md` |
 | 12 | Unified Relationship Model | NOT_STARTED | 3–11 | — | — |
 | 13 | Attack Surface Intelligence | NOT_STARTED | 6, 7, 8, 9, 10, 11 (12 recommended) | — | — |
-| 14 | QA Test Planning | NOT_STARTED | 3, 8 | — | — |
-| 15 | QA Test Generation + Execution | NOT_STARTED | 14, reliable execution, 0 (engine) | — | — |
+| 14 | QA Test Planning | COMPLETE (2026-12-01, DEC-142) | 3, 8 | setup/PHASE14_SCOPE.md | `qa/` plans (derived, offline) |
+| 15 | QA Test Generation + Execution | IN_PROGRESS (offline implementation, DEC-143) | 14, reliable execution, 0 (engine) | setup/PHASE15_SCOPE.md | `qa/` specs, run results (live: not yet) |
 | 16 | Retry + Recovery + Locator Intelligence | NOT_STARTED | 4, 15 (and earlier) | — | — |
 | 17 | Advanced Runtime Intelligence | NOT_STARTED | 3–10 | — | — |
 | 18 | Coverage + Advanced Reporting | NOT_STARTED | multiple (4, 5, 9, 14, 15, …) | — | — |
@@ -347,7 +347,7 @@ Conventions: every phase's "Actual implementation status" and "Actual validation
 8–9. Not yet attempted / Not yet validated. 10–12. None. 13. After dependencies.
 
 ### PHASE 14 — QA Test Planning
-**Status: `NOT_STARTED`**
+**Status: `COMPLETE` (closed 2026-12-01 by the owner within the demonstrated scope, twelve retained qualifications, DEC-142; `setup/PHASE14_SCOPE.md` section 20)**
 1. **Objective:** Structured QA plans from discovered states/workflows.
 2. **Scope:** Testable screens/transitions; forms/validation; auth/session; permission-dependent; error/empty/network-failure; preconditions/data/actions/expected/cleanup; risk prioritization; source-state/evidence links.
 3. **Dependencies:** Phases 3 and 8.
@@ -358,7 +358,7 @@ Conventions: every phase's "Actual implementation status" and "Actual validation
 8–9. Not yet attempted / Not yet validated. 10–12. None. 13. After Phases 3, 8.
 
 ### PHASE 15 — QA Test Generation + Execution
-**Status: `NOT_STARTED`**
+**Status: `IN_PROGRESS` (offline implementation done 2026-12-01, DEC-143; authorized live evidence pending; not COMPLETE)**
 1. **Objective:** Generate and execute automated QA tests; report outcomes.
 2. **Scope:** Tests using selected engine; stable selectors; setup/teardown/assertions; execute on designated device; pass/fail/blocked/inconclusive; failure screenshots/logs; flaky/environment failure identification; link to plans/states; controlled data and cleanup.
 3. **Dependencies:** Phase 14; reliable execution; Phase 0 engine selection.
@@ -577,6 +577,7 @@ Earlier user-reported observations (SSH works, KVM usable, 3 AVDs, `emulator-555
 | 2026-10-27 (Phase 4 follow-up, live) | 4 | Live steps of the follow-up (DEC-075, IMP-071, EV-071): Maestro root cause and mitigation, final-code confirmation, fixture completion, wdiodemoapp partial run, protocol v4. AC-4.10 open; campaign not run. Evidence `runs/dev/phase4b-followup-20261027-033746/RESULTS_SUMMARY.md`. |
 
 ---
+| 2026-12-01 | 14 | Phase 14 closed COMPLETE by the owner within the demonstrated scope with twelve retained qualifications (plans only, nothing executed; review/approval/execution separate; observed baselines and deductions are not specification correctness; per-case cleanup/identity/integrity/prerequisites; three-app validation within recorded capabilities; historical conflicts and privacy disclosures kept; fresh pre-action fingerprints are not screenshots or value comparisons; after-captures are later observed states; NIA service-restart cause unresolved and data operations keep refusing after an unverified stop; host-delay attribution partly inferred; NIA/wdiodemoapp specifications external; plans need privacy review before sharing). | `MOBILE_EXPLORER_PROGRESS.md`, `Decision.md`, `Implementation_log.md`, `setup/CHANGELOG.md`, `setup/PHASE14_SCOPE.md`, `setup/PHASE15_PROPOSAL.md` | records only; no test rerun (owner instruction) | COMPLETE | Phase 15 proposal awaits owner approval |
 
 ## J. Next Session / Next Agent Handoff
 
@@ -1046,3 +1047,11 @@ Retained qualifications: (1) data-clear and file-restore validation fixture-only
 - EV-139 (2026-11-30): DEC-135: gap round: Phase 12 narrow privacy correction, recording fixes (capture ids, times, bracket check, seals), Q7 specification-only proposals, cleanup classes and control-effects table, read-only measurement of AuthLab (APK hash equals documented; no stored state), recording plan awaiting authorization; independent verification 0 differences; no generator requirement blocked. Still IN_PROGRESS; Phase 15 not started.
 
 - EV-139 (2026-11-30): DEC-135: privacy fixed at the source, recording fixes, 13 of 13 contract rows planned, cleanup classified, existing AuthLab install inspected read-only (no stored state, APK hash equals the documented build), compact recording plan awaiting owner approval; verification 0 differences. Still IN_PROGRESS; Phase 15 not started.
+- EV-140 (2026-12-01): DEC-136: authorized live AuthLab recording (register once, Forget test account); account-level restoration only, file-level differences remain; planning import verified (0 differences, checks ok, 36 tests). Still IN_PROGRESS; Phase 15 not started.
+- EV-141 (2026-12-01): DEC-137: six AuthLab proposals completed (reset_fail split), three-application matrix verified offline (0 differences), terminal-output typed-value fix with regression W20, build-identity block; navigation-only recordings for NIA/wdiodemoapp and an in-session storage snapshot proposed, awaiting authorization. Still IN_PROGRESS; Phase 15 not started.
+- EV-142 (2026-12-01): DEC-138: counts reconciled; heuristic pairs demoted; NIA and wdiodemoapp navigation-only recordings done (recorded capture ids, coordinated snapshots); agent snapshot implemented; verification 0 differences. Still IN_PROGRESS; Phase 15 not started.
+- EV-143 (2026-12-01): DEC-139: NIA stop outcome analysed from existing evidence (process of target name persisted, owner unrecorded); stop verifier and data-operation refusal fixed; freshness fields; snapshot association tests; live diagnostic and one-tap snapshot check proposed. Still IN_PROGRESS; Phase 15 not started.
+- EV-144 (2026-12-01): DEC-140: NIA process diagnosed read-only (target uid, service start 75 ms after force-stop, cause unresolved); wdiodemoapp one-action session verified (0 differences); regression-guard suites run with documented references. Still IN_PROGRESS; Phase 15 not started.
+- EV-145 (2026-12-01): DEC-141: final-code wdiodemoapp recording verified (0 differences); delay stages measured; F2/F3 prerequisite documented. Still IN_PROGRESS; Phase 15 not started.
+- EV-146 (2026-12-01): DEC-143: Phase 15 offline implementation: me_testgen.py, me_testrun.py, qa generate/spec-check/case-hash/compare/run; tests E1-E14 14 of 14 on the simulated engine and recorded evidence; no device contact, no approval; live validation proposed (setup/PHASE15_SCOPE.md section 5). Phase 15 IN_PROGRESS; Phase 16 not started.
+- EV-147 (2026-12-01): DEC-144: Phase 15 corrections and scroll/swipe/long-press/permission/network extension implemented offline (20 of 20 checks; regression green); authorization package and live matrix presented (setup/PHASE15_SCOPE.md section 7); nothing executed, approved or authorized. Phase 15 IN_PROGRESS; Phase 16 not started.

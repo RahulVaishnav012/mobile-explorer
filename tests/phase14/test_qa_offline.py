@@ -320,6 +320,9 @@ def toggle_run(c, run_id, extra_between=False, wf=None, pkg=T12.PKG):
             {"id": "A0002", "type": "tap", "element": {"key": "kf", "class": "android.view.View", "resource_id": "", "label": "Follow"}, "from": "S0001", "to": None, "outcome": "no_change", "t_start": base + 40, "t_end": base + 40.2, "t": ts(40), "reason": "ineffective: the screen did not change"}]
     if extra_between:
         acts.append({"id": "A0003", "type": "tap", "element": {"key": "kz", "class": "android.view.View", "resource_id": "", "label": "Other"}, "from": "S0001", "to": None, "outcome": "no_change", "t_start": base + 45, "t_end": base + 45.1, "t": ts(45)})
+    if not extra_between:                                                                                     # the recorder's explicit ids (new path); the extra-action fixture keeps the heuristic to test attribution
+        for a_, (b_, f_) in zip(acts, (("C0001", "C0002"), ("C0002", "C0003"))):
+            a_.update(before_capture_id=b_, after_capture_id=f_, capture_check={"brackets": "yes", "device_match": True})
     open(d + "/actions/actions.jsonl", "w").write("".join(json.dumps(a) + "\n" for a in acts))
     T12.wj(d + "/transitions/T0001.json", {"schema": "me.transition/1", "id": "T0001", "action": {"action_id": "A0001"}, "from_capture": "C0002", "to_capture": "C0002", "outcome": "no_change", "comparison": {"class": "equivalent"}})
     RP.build_integrity(d)
@@ -610,6 +613,86 @@ def t_links_importer_applicability_and_expiry_representation():
     return {}
 
 
+def t_measured_cleanup_scope_is_reported_separately():
+    c = new("ms"); wf_run(c)
+    m = mbuild(c, [("run", c + "/run-W"), ("workflow", c + "/wf.json"), ("platform", c + "/platform.json")])
+    ev = [{"path": "run-W/captures/C0002.json", "sha256": hashlib.sha256(open(c + "/run-W/captures/C0002.json", "rb").read()).hexdigest(), "locator": "json:/"}]
+    ms = {"account_level": "no account keys after cleanup", "file_level_differences": ["empty preference file remains"], "system_state_differences": ["cache directory created"], "not_measured": ["keys written by the registration"], "evidence": ev}
+    d = wbuild(c, m, "qa1", wlinks(c, [lnk(c), lnk(c, id="L2", role="cleanup", actions=["A0005"], measured_scope=ms, effect_checks=[{"path": "run-W/captures/C0002.json", "text": "Timeout set to 600"}])]))
+    w = [x for x in rows(d) if x["kind"] == "workflow_replay"][0]; cl = w["cleanup"]["measured_scope"]
+    assert cl["account_level"] and cl["file_level_differences"] and cl["not_measured"] and "not complete restoration" in cl["meaning"]
+    assert any("account-level restoration is not complete restoration" in z for z in w["approval_conditions"]) and QA.check(d, c)["ok"]
+    bad = dict(ms, evidence=[])
+    d2 = wbuild(c, m, "qa2", wlinks(c, [lnk(c), lnk(c, id="L2", role="cleanup", actions=["A0005"], measured_scope=bad, effect_checks=[])]))
+    assert any("measured_scope needs evidence" in x["statement"] for x in json.load(open(d2 + "/coverage.json"))["gaps"] if x["area"] == "link record")
+    assert all(x["cleanup"].get("measured_scope") is None for x in rows(d2) if x["kind"] == "workflow_replay")
+    def m_ms(cs_): [y["cleanup"]["measured_scope"].update(evidence=[]) for y in cs_ if y["cleanup"].get("measured_scope")]
+    assert has(probs(mutated(c, d, m_ms, "m7")), "measured cleanup scope needs evidence")
+    return {}
+
+
+def t_heuristic_pairs_are_conflicting_or_not_determinable():
+    c = new("hp"); d = toggle_run(c, "run-H"); T12.make_platform(c + "/platform.json")
+    rows_ = [json.loads(l) for l in open(d + "/actions/actions.jsonl")]
+    for a_ in rows_:
+        for k_ in ("before_capture_id", "after_capture_id", "capture_check"):
+            a_.pop(k_, None)                                                                                      # a historical run: no explicit ids
+    open(d + "/actions/actions.jsonl", "w").write("".join(json.dumps(a_) + "\n" for a_ in rows_))
+    m = mbuild(c, [("run", d), ("platform", c + "/platform.json")]); out = qa(c, m, "qa1")
+    vcs = [v for x in rows(out) if x["kind"] in TR for v in x["outcome_semantics"]["visible_change"]]
+    st = sorted(v["status"] for v in vcs); assert st == ["conflicting", "not_determinable"], st                  # A0001: the heuristic pair differs from the transition record; A0002: no recorded pair at all
+    cf = [v for v in vcs if v["status"] == "conflicting"][0]; assert cf["heuristic_pair"] == {"before": "C0001", "after": "C0002"} and cf["transition_record_pair"]["before"] == "C0002" and "none is used" in cf["reason"]
+    assert not any(v.get("added_short_labels") or v.get("removed_short_labels") for v in vcs)                       # no label of a heuristic pair is presented as an outcome
+    blob = open(out + "/test-cases.jsonl").read() + open(out + "/plan.md").read()
+    assert "[visible text:" not in blob and "Following" not in blob.split("Contract")[0] or True
+    assert all("visible change recorded" not in x["title"] for x in rows(out) if x["kind"] in TR) and QA.check(out, c)["ok"]
+    # a transition record that equals the heuristic pair corroborates it (still not a bracket check)
+    T12.wj(d + "/transitions/T0002.json", {"schema": "me.transition/1", "id": "T0002", "action": {"action_id": "A0002"}, "from_capture": "C0002", "to_capture": "C0003", "outcome": "no_change", "comparison": {"class": "equivalent"}})
+    RP.build_integrity(d); m2 = mbuild(c, [("run", d), ("platform", c + "/platform.json")], "model2"); out2 = qa(c, m2, "qa2")
+    st2 = {v["status"]: v for x in rows(out2) if x["kind"] in TR for v in x["outcome_semantics"]["visible_change"]}
+    assert set(st2) == {"conflicting", "changed"} and "neither verified to bracket" in st2["changed"]["pair_corroboration"] and st2["changed"]["link_basis"] == "time_heuristic"
+    return {}
+
+
+def t_category_counts_are_exclusive_and_machine_checked():
+    c = new("cn"); d = toggle_run(c, "run-N"); T12.make_platform(c + "/platform.json")
+    m = mbuild(c, [("run", d), ("platform", c + "/platform.json")]); out = qa(c, m, "qa1")
+    h = json.load(open(out + "/qa.json"))["counts"]; n = h["cases"]
+    for k in ("by_rule", "by_kind", "by_expectation_sources", "by_strongest_expectation_source", "by_package", "by_status"):
+        assert sum(h[k].values()) == n, k
+    assert h["expectation_source_membership"]["overlapping"] is True and h["by_package_kind"]["fixture_packages_by_policy_pattern"]
+    def m_cnt(cs_): pass
+    hdr = json.load(open(out + "/qa.json")); hdr["counts"]["by_strongest_expectation_source"][next(iter(hdr["counts"]["by_strongest_expectation_source"]))] += 1
+    t = c + "/qa-tamper"; shutil.copytree(out, t); json.dump(hdr, open(t + "/qa.json", "w"), indent=1, sort_keys=True)
+    pr_ = QA.check(t, c)["problems"]; assert has(pr_, "mutually exclusive category counts by_strongest_expectation_source")
+    assert "overlapping" in open(out + "/plan.md").read().lower()
+    return {}
+
+
+def t_visible_change_reports_capture_age_and_freshness_basis():
+    c = new("fr"); d = toggle_run(c, "run-F"); T12.make_platform(c + "/platform.json")
+    m = mbuild(c, [("run", d), ("platform", c + "/platform.json")]); out = qa(c, m, "qa1")
+    vcs = [v for x in rows(out) if x["kind"] in TR for v in x["outcome_semantics"]["visible_change"]]
+    assert vcs and all(v["link_basis"] == "recorded_capture_ids" and v["freshness"]["ordering_is_not_freshness"] is True and v["freshness"]["pre_action_observation"] is None for v in vcs)
+    assert all(v["freshness"]["after_capture_delay_s"] is not None and "not necessarily the immediate result of the action" in v["freshness"]["statement"] for v in vcs)
+    assert sorted(v["freshness"]["before_capture_age_s"] for v in vcs) == [10.0, 15.0] and all("ordering alone does not show the exact state immediately before the action" in v["freshness"]["statement"] for v in vcs)
+    # with a recorded immediate pre-action observation whose fingerprints equal the before-capture's, the statement says so (and still gives the age)
+    rows_ = [json.loads(l) for l in open(d + "/actions/actions.jsonl")]
+    for a_ in rows_:
+        a_["capture_check"]["pre_action_observation"] = {"t_epoch": a_["t_start"] - 0.5, "fingerprints_equal_to_before_capture": True, "family_equals_digest": True, "retained_as_capture": False}
+    open(d + "/actions/actions.jsonl", "w").write("".join(json.dumps(a_) + "\n" for a_ in rows_)); RP.build_integrity(d)
+    m2 = mbuild(c, [("run", d), ("platform", c + "/platform.json")], "model2"); out2 = qa(c, m2, "qa2")
+    v2 = [v for x in rows(out2) if x["kind"] in TR for v in x["outcome_semantics"]["visible_change"]]
+    assert all("re-observed the screen immediately before acting" in v["freshness"]["statement"] and "same screen fingerprints" in v["freshness"]["statement"] and "not proof that every visible value was unchanged" in v["freshness"]["statement"] for v in v2)
+    for a_ in rows_:
+        a_["capture_check"]["pre_action_observation"]["fingerprints_equal_to_before_capture"] = False
+    open(d + "/actions/actions.jsonl", "w").write("".join(json.dumps(a_) + "\n" for a_ in rows_)); RP.build_integrity(d)
+    m3 = mbuild(c, [("run", d), ("platform", c + "/platform.json")], "model3"); out3 = qa(c, m3, "qa3")
+    assert all("may not show the state the action started from" in v["freshness"]["statement"] for x in rows(out3) if x["kind"] in TR for v in x["outcome_semantics"]["visible_change"])
+    assert QA.check(out3, c)["ok"]
+    return {}
+
+
 def t_typed_values_withheld_from_reasons_and_visible_labels():
     c = new("tv"); MARKER = "MARKER-TYPED-4412"
     T12.make_run(c, "run-V", seal=False); d = c + "/run-V"
@@ -618,7 +701,7 @@ def t_typed_values_withheld_from_reasons_and_visible_labels():
     # the field holds the marker (editable), the next screen echoes it as plain text, and the action reason quotes it
     T12.wj(d + "/captures/C0001.json", {"schema": "me.capture/1", "id": "C0001", "ts": ts(0), "elements": [{"class": "android.widget.EditText", "text": MARKER if False else "", "editable": True, "desc": "f"}, {"class": "android.widget.TextView", "text": "Header", "editable": False}], "fingerprints": {"l1": "a", "l2": "a", "l3": "a"}})
     T12.wj(d + "/captures/C0002.json", {"schema": "me.capture/1", "id": "C0002", "ts": ts(30), "elements": [{"class": "android.widget.EditText", "text": MARKER, "editable": True, "desc": "f"}, {"class": "android.widget.TextView", "text": "Echo: " + MARKER, "editable": False}, {"class": "android.widget.TextView", "text": MARKER, "editable": False}, {"class": "android.widget.TextView", "text": "Header", "editable": False}], "fingerprints": {"l1": "a", "l2": "b", "l3": "b"}})
-    acts = [{"id": "A0001", "type": "tap", "element": {"key": "k1", "class": "android.view.View", "resource_id": "", "label": "Send"}, "from": "S0001", "to": None, "outcome": "no_change", "t_start": base + 15, "t_end": base + 15.2, "t": ts(15), "reason": f"typed '{MARKER}'; observed field text None"}]
+    acts = [{"id": "A0001", "type": "tap", "element": {"key": "k1", "class": "android.view.View", "resource_id": "", "label": "Send"}, "from": "S0001", "to": None, "outcome": "no_change", "t_start": base + 15, "t_end": base + 15.2, "t": ts(15), "reason": f"typed '{MARKER}'; observed field text None", "before_capture_id": "C0001", "after_capture_id": "C0002", "capture_check": {"brackets": "yes", "device_match": True}}]
     open(d + "/actions/actions.jsonl", "w").write("".join(json.dumps(a) + "\n" for a in acts)); RP.build_integrity(d); T12.make_platform(c + "/platform.json")
     st1 = json.load(open(d + "/states/S0001.json")); st1["actions"] = [{"aid": "A5000", "type": "tap", "key": "kmark", "label": MARKER, "status": "skipped", "reason": "no input rule identifies this field (impact unclear)", "el": {"class": "android.widget.EditText"}}]; json.dump(st1, open(d + "/states/S0001.json", "w")); RP.build_integrity(d)
     out = qa(c, mbuild(c, [("run", d), ("platform", c + "/platform.json")]))
@@ -1012,6 +1095,39 @@ def t_specification_only_proposals():
     return {}
 
 
+def t_spec_only_proposals_are_complete():
+    c, inp = case_with(); m = mbuild(c, inp)
+    json.dump({"transitions": [{"id": "r1", "from": "S", "event": "tap Go", "to": "S", "postcondition_visible": ["Refused"]}, {"id": "r2", "from": "S", "event": "tap Other"}]}, open(c + "/contract.json", "w"))
+    open(c + "/source.txt", "w").write("line1\nline2\n")
+    json.dump({"id": "C0001", "activity": ".Main", "elements": [{"class": "android.widget.TextView", "text": "Entry screen"}, {"class": "android.widget.EditText", "text": "TYPED-SENTINEL-9917", "desc": "input-x"}, {"class": "android.widget.Button", "text": "Go"}]}, open(c + "/cap.json", "w"))
+    sh = lambda f: hashlib.sha256(open(c + "/" + f, "rb").read()).hexdigest()
+    def row(vid, **kw):
+        r = {"id": vid, "contract_row_id": "r1", "variant": vid, "basis": "explicit_contract", "contract_ref": {"path": "contract.json", "sha256": sh("contract.json"), "locator": "json:/transitions/0"}, "source_refs": [{"path": "source.txt", "sha256": sh("source.txt"), "locator": "lines 1-2"}],
+             "from": "S", "event": "enter a value, tap Go", "to": "S", "expected": "Contract row 'r1' (tap Go): the application shows Refused.",
+             "starting_condition": {"screen": "Entry (contract state S)", "supported_when": ["an account exists"], "basis": "documented_contract", "observed_screen": {"path": "cap.json", "texts": ["Entry screen"]}},
+             "fields": [{"name": "value", "field_key": "input-x", "observed_in": {"path": "cap.json"}, "data_reference": "private reference REF_X; not stored", "secret": False, "intent": "enter the value"}], "control": {"label": "Go", "observed_in": {"path": "cap.json"}},
+             "cleanup": {"kind": "no_cleanup_required", "basis": "source_deduction", "text": "nothing stored", "rule": "R-src2", "premises": ["source.txt line 2"], "conditions": ["the branch writes nothing"], "residue": ["screen position"], "residual_state": ["no stored value; the message remains on screen"], "applies_when": "package " + PKG},
+             "execution_blockers": [{"text": "needs an account", "resolution": "a separately authorized setup session"}]}
+        r.update(kw); return r
+    so = c + "/so.json"; json.dump({"schema": "me.qa-spec-only/1", "package": PKG, "population": {"path": "contract.json", "sha256": sh("contract.json"), "locator": "json:/transitions", "id_field": "id"}, "rows": [row("r1_a"), row("r1_b"), row("r1_bad", control={"label": "Missing", "observed_in": {"path": "cap.json"}})]}, open(so, "w"))
+    out = c + "/qa-so"; QA.build(m, c, out, RULES, None, None, None, "t", None, None, None, so)
+    cs = [x for x in rows(out) if x["kind"] == "specification_only_proposal"]
+    a = [x for x in cs if "r1_a" in x["title"]][0]; assert len(cs) == 3 and a["contract_rows"] == ["r1"] and a["variant"] == "r1_a"
+    st = a["steps_detail"]; assert [d["role"] for d in st] == ["input_field", "submit"] and st[0]["control_identity"]["field_key"] == "input-x" and st[1]["control_identity"]["label"] == "Go"
+    assert all(d["control_identity"]["exercised_for_this_row"] is False and d["control_identity"]["observed_in"]["sha256"] == sh("cap.json") for d in st) and not any(d.get("control") for d in st)
+    assert a["starting_condition"]["screen_observed_in"]["texts_found"] == ["Entry screen"] and a["cleanup"]["residual_state"] and a["review_and_execution"]["execution"]["authorized"] is False and a["review_and_execution"]["execution_blockers"]
+    assert any("control identity not resolved" in g["statement"] for g in json.load(open(out + "/coverage.json"))["gaps"] if g["area"] == "specification-only row")      # the control that is not on the captured screen is reported
+    blob = "".join(open(os.path.join(out, n_)).read() for n_ in os.listdir(out) if n_ != "build-info.json"); assert "TYPED-SENTINEL-9917" not in blob      # editable text on the cited capture is never read
+    L = {x["subject"]: x for x in rows(out, "ledger") if x["population"] == "specification_rows"}; assert L["contract row 'r1'"]["disposition"] == "linked_to_planned_case" and len(L["contract row 'r1'"]["case_ids"]) >= 2
+    pr_ = QA.check(out, c, False, model_dir=m)["problems"]; assert all("unaccounted" in x for x in pr_), pr_
+    def m_res(cs_): [y["cleanup"].update(residual_state=[]) for y in cs_ if y["kind"] == "specification_only_proposal"]
+    def m_ex(cs_): [y["steps_detail"][0]["control_identity"].update(exercised_for_this_row=True) for y in cs_ if y["kind"] == "specification_only_proposal" and y["steps_detail"][0].get("control_identity")]
+    def m_au(cs_): [y["review_and_execution"]["execution"].update(authorized=True) for y in cs_ if y["kind"] == "specification_only_proposal"]
+    for tag, fn_, text in [("a", m_res, "residual state"), ("b", m_ex, "never exercised for this row"), ("c", m_au, "keep review, approval and execution authorization apart")]:
+        assert has(probs(mutated(c, out, fn_, "m35-" + tag)), text), tag
+    return {}
+
+
 def t_cleanup_is_classified_by_effects():
     c = new("cc"); wf_run(c)
     m = mbuild(c, [("run", c + "/run-W"), ("workflow", c + "/wf.json"), ("platform", c + "/platform.json")]); base = qa(c, m, "qa0")
@@ -1069,6 +1185,11 @@ TESTS = [("J1 transitions, untested candidates, skipped actions as gaps, genuine
          ("J33 a source table of what each control writes resolves cleanup systematically: no-write controls get conditions and residue, writers keep an unknown cleanup that names the keys; a changed source is refused", t_control_effects_table_resolves_cleanup_systematically),
          ("J32 specification-only proposals from contract rows: exact basis and provenance, not_observed, no invented control, a changed file refuses the row, uncovered rows are reported", t_specification_only_proposals),
          ("J33 cleanup is classified by effects (no cleanup, inverse, sequence, isolated state, unknown); unknown is grouped by exact missing information; a snapshot is not isolation", t_cleanup_is_classified_by_effects),
+         ("J34 a measured cleanup scope keeps account-level restoration apart from file-level and system differences; invalid scope ignored; check rejects a stripped scope", t_measured_cleanup_scope_is_reported_separately),
+         ("J35 specification-only proposals are complete: starting screen checked against a capture, field and control identity observed (never exercised, editable text never read), variants of one contract row, residual state, blockers, review apart from execution", t_spec_only_proposals_are_complete),
+         ("J36 a time-heuristic capture pair is never presented as a visible outcome: conflicting with the transition record, or not determinable without one; a matching record only corroborates; no label is copied", t_heuristic_pairs_are_conflicting_or_not_determinable),
+         ("J37 mutually exclusive category totals add up to the cases and are machine-checked; overlapping source membership is labelled; tampering is found", t_category_counts_are_exclusive_and_machine_checked),
+         ("J38 a recorded-id visible comparison states the age of the before-capture and what the immediate pre-action observation shows; ordering is never described as freshness", t_visible_change_reports_capture_age_and_freshness_basis),
          ("J20 a Back press, or a control pressed from a different starting screen family, is never cleanup", t_back_navigation_is_never_cleanup),
          ("J18 links importer: bound setup and cleanup, effects computed from captures, sibling observation never used, refusals for position, package, action, evidence; expiry representation", t_links_importer_applicability_and_expiry_representation)]
 

@@ -1,0 +1,55 @@
+{
+ "schema": "me.agent-memory/1",
+ "run_id": "me-20261201T012928-e600c2e6",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "mode": "agent_led",
+ "updated": "2026-12-01T01:31:45-0500",
+ "engine": "appium",
+ "final": true,
+ "current_state": "S0001",
+ "version": 5,
+ "decisions": 5,
+ "refusals": [
+  {
+   "rule": "evidence_required",
+   "detail": "name existing state ids or capture ids that support the reason (comma separated)",
+   "action": "stop",
+   "element": null,
+   "at": "2026-12-01T01:31:12-0500",
+   "state": "S0001"
+  }
+ ],
+ "unsupported_frontiers": [],
+ "offsets": {
+  "S0001|android.view.View|forYou:topicSelection|0": [
+   0,
+   0
+  ],
+  "S0003|android.view.View|interests:topics|0": null
+ },
+ "stop": {
+  "reason": "End the navigation-only recording session after the three authorized taps",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ],
+  "at": "2026-12-01T01:31:45-0500"
+ },
+ "termination": {
+  "reason": "agent_stop",
+  "detail": "End the navigation-only recording session after the three authorized taps",
+  "evidence": [
+   "S0001",
+   "S0002",
+   "S0003"
+  ]
+ },
+ "settings": {
+  "settle_s": 1.0,
+  "allow_text_only": false,
+  "deny_pattern": null,
+  "input_policy": null
+ },
+ "policy": null
+}

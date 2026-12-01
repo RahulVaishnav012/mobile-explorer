@@ -1,0 +1,115 @@
+{
+ "run": {
+  "id": "me-20261201T043722-fcbf275c",
+  "serial": "emulator-5556",
+  "package": "com.wdiodemoapp",
+  "status": "completed"
+ },
+ "pre_action_observation": {
+  "scheme_recorded": "me.fp/3",
+  "scheme_in_before_capture": "me.fp/3",
+  "layers_recorded": [
+   "l1",
+   "l2",
+   "l3"
+  ],
+  "fresh_fingerprints_stored": {
+   "l1": "a8c557a540bd074a",
+   "l2": "6cf4b9e8e86e6d04",
+   "l3": "39f7996a2e28faec"
+  },
+  "equality_recorded": true,
+  "equality_recomputed_from_capture_file": true,
+  "layers_where_after_capture_differs_from_before": [
+   "l2",
+   "l3"
+  ],
+  "timeline_s_relative_to_action_start": {
+   "before_capture": -18.714,
+   "pre_action_observation": -0.001,
+   "action_start": 0.0,
+   "action_end": 0.166,
+   "after_capture": 6.419
+  },
+  "stored_captures_within_2s_of_the_pre_action_observation": [],
+  "retained_as_capture": false,
+  "before_capture_files": [
+   "C0002.json",
+   "C0002.png",
+   "C0002.xml"
+  ],
+  "distinction": "the stored before-capture (screenshot, hierarchy and json) is the only retained pre-action screen; the pre-action observation is a time and fingerprint record of an in-memory observation"
+ },
+ "delay": {
+  "action_end_to_after_capture_s": 6.253,
+  "host_exec_calls_in_window": [
+   {
+    "idx": 8,
+    "start_s": 2.108,
+    "end_s": 5.344,
+    "seconds": 3.236,
+    "timeout_s": null
+   }
+  ],
+  "host_exec_seconds": 3.236,
+  "share_host_exec": 0.52,
+  "before_first_host_exec_s": 2.108,
+  "after_last_host_exec_to_capture_record_s": 0.909,
+  "configured_settle_s": 1.0,
+  "settle_basis": "code default of --settle-seconds; not overridden on the command line (me_explorer._observe sleeps it before every observation)",
+  "stages": {
+   "settle_sleep": 1.0,
+   "other_before_host_exec(observe: page source, keyboard command)": 1.108,
+   "host_exec(inferred `dumpsys input_method` window check: timeout 20 s)": 3.236,
+   "after_host_exec(screenshot and capture write)": 0.909
+  },
+  "unknown_stage": "the split inside 'other_before_host_exec' and 'after_host_exec' (Appium page source, keyboard command, screenshot, file writes) has no stage timestamps",
+  "inference_note": "the host exec is identified by its 20 s timeout and its position in the capture sequence; the command text is not logged",
+  "act_request_total_s": 10.18
+ },
+ "plan": [
+  {
+   "basis": "recorded_capture_ids",
+   "status": "changed",
+   "age": 18.7,
+   "after_delay": 6.3,
+   "statement": "the service re-observed the screen immediately before acting (in memory) and its fingerprints equal the before-capture's: the before-capture had the same screen fingerprints at that moment (it was 18.7 s old; fingerprints are structural hashes of layers l1-l3, not proof that every visible value was unchanged); the after-capture was taken 6.3 s after the action ended, so it shows the screen at that later time and is not necessarily the immediate result of the action"
+  }
+ ],
+ "seals": {
+  "sealed_verified": 7
+ },
+ "stop": {
+  "outcome": "ok",
+  "poll_history": [
+   {
+    "t_s": 1.24,
+    "pids": [],
+    "stopped_flag": true,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   }
+  ],
+  "residual_process": null
+ },
+ "identity": [
+  [
+   "fe1d605ce099",
+   "2.2.0"
+  ],
+  [
+   "fe1d605ce099",
+   "2.2.0"
+  ]
+ ],
+ "typed_inputs": 0,
+ "plan_scope_runs": [
+  "me-20261201T043722-fcbf275c"
+ ],
+ "approved": 0,
+ "authorized": 0,
+ "privacy": {
+  "derived_and_helper_files_scanned": 58,
+  "canary_hits": []
+ },
+ "differences": []
+}

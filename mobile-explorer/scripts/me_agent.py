@@ -192,8 +192,9 @@ def _short(s, n=60):
 class AgentSession:
     def __init__(self, engine, run, package, recorder_factory, activity=None, deny_pattern=None, input_policy=None, dialog_exceptions=None, settle_s=1.0,
                  allow_text_only=False, allow_engines=(), engine_name="engine", engine_factory=None, scope=None, idle_s=1200.0, clock=time.monotonic,
-                 sleep=time.sleep, log=None, policy_info=None, resume_from=None, control_exceptions=None, device_serial=None, auth_flow=None, environ=None):
+                 sleep=time.sleep, log=None, policy_info=None, resume_from=None, control_exceptions=None, device_serial=None, auth_flow=None, environ=None, snapshot_fn=None):
         self.run, self.package, self.activity, self.scope = run, package, activity, scope
+        self.snapshot_fn, self.snapshots = snapshot_fn, []       # a read-only storage collector bound to this session's device, package and run (None: the session cannot take one)
         # Scoped control exceptions (policy `control_actions`): each lifts ONLY the toggle exclusion for one named control, on one screen, of one package, on one device,
         # for at most `max_taps` taps in this session. Destructive/deny rules, dialogs and every other control are unchanged. Never applied to a resumed session.
         self.control_exceptions = [dict(x, used=0) for x in (control_exceptions or [])] if resume_from is None else []
@@ -552,22 +553,34 @@ class AgentSession:
             cid_ = f"C{i + 1}"
             cmap[cid_] = {"cref": crefs[i], "bounds": c["bounds"], "class": c["class"], "resource_id": c["resource_id"]}
         n = 0
+        known = {str(i.get("value")) for i in m.inputs if i.get("value") not in (None, "")}                  # values this session typed
+        for fx in self.auth_flow:
+            for fr in fx.get("fields") or []:
+                v_ = self.environ.get(str(fr.get("secret", "")).split(":", 1)[-1])
+                if v_:
+                    known.add(v_)
+        known = sorted((k for k in known if len(k) >= 3), key=len, reverse=True)
+
+        def _mask(t):
+            for k in known:
+                t = t.replace(k, "(typed value withheld)")
+            return t
         for el in rows:
             label = (el.get("text") or el.get("desc") or el.get("label") or "").strip()
             if not (el["clickable"] or el["editable"] or el.get("toggle")):
                 if label:
-                    texts.append(_short(label, 50))
+                    texts.append(_mask(_short(label, 50)))
                 continue
             verdict = el.get("_verdict", "not_actionable")
             if verdict == "not_actionable":
                 if label:
-                    texts.append(_short(label, 50))
+                    texts.append(_mask(_short(label, 50)))
                 continue
             n += 1
             eid = f"E{n}"
             ident = el["_ident"]
             ci = next((k for k, v in cmap.items() if v["cref"] == el["container"]), None) if el["container"] is not None else None
-            elements.append({"id": eid, "label": _short(label, 60), "class": el["class"].split(".")[-1], "resource_id": el["resource_id"].split("/")[-1],
+            elements.append({"id": eid, "label": _mask(_short(label, 60)), "class": el["class"].split(".")[-1], "resource_id": el["resource_id"].split("/")[-1],
                              "bounds": el["bounds"], "container": ci, "editable": bool(el["editable"]), "toggle": bool(el.get("toggle")), "verdict": verdict, "scoped_exception": (lambda x: x["id"] if x else None)(self._exception_for(snap, el)) if el.get("toggle") else None,
                              "scoped_auth": (lambda h: (h[0]["id"] + (":" + h[1]["id"] if isinstance(h[1], dict) and "id" in h[1] and h[1].get("secret") else (":" + h[1]["label"] if isinstance(h[1], dict) and "label" in h[1] else ""))) if h else None)(self._auth_field(snap, el) if el.get("editable") else self._auth_control(snap, el)),
                              "tried": next((x["status"] for x in m.tab.get(sid, []) if x["key"] == ident and x["status"] not in ("pending",)), None)})
@@ -575,7 +588,7 @@ class AgentSession:
         seen_t = set()
         texts = []
         for e in snap["elements"]:                                  # static texts come from the snapshot (the engine's element list keeps controls only)
-            t = _short(e["text"] or e["desc"], 50)
+            t = _mask(_short(e["text"] or e["desc"], 50))
             if not e["interactive"] and t and t not in seen_t:
                 seen_t.add(t)
                 texts.append(t)
@@ -621,7 +634,7 @@ class AgentSession:
         verdict = "ok"
         try:
             fn = {"look": self._look, "capabilities": self._capabilities, "act": self._act, "memory": self._memory, "renew": self._renew,
-                  "switch_engine": self._switch_engine, "status": self._status, "end": self._end}.get(cmd)
+                  "switch_engine": self._switch_engine, "status": self._status, "end": self._end, "snapshot": self._snapshot}.get(cmd)
             if fn is None:
                 raise AgentError("unknown_command", f"unknown command {cmd!r}")
             out = fn(req)
@@ -675,6 +688,51 @@ class AgentSession:
     def _status(self, req):
         return {"ok": True, "verdict": "ok", "run_id": self.run.run_id, "engine": self.engine_name, "state": self.cur, "version": self.version, "decisions": self.decisions,
                 "requests": self.requests, "states": len(self.m.order), "idle_remaining_s": self.idle_remaining(), "pid": os.getpid(), "keepalives": self.keepalives, "link_recoveries": self.engine.recoveries}
+
+    def _snapshot(self, req):
+        """A read-only storage snapshot taken by the OWNING session between requested actions: the session's own device, package and run, the existing read-only collector, no engine call, no action, no state change.
+        Its position is recorded relative to the last completed action. A collection failure is reported and recorded; the session, its lock and its memory are untouched. It never chooses the next action."""
+        import re as _re
+        label = req.get("label") or f"mid{len(self.snapshots) + 1}"
+        series = req.get("series") or "default"
+        if not _re.match(r"^[A-Za-z0-9._-]{1,40}$", str(label)) or not _re.match(r"^[a-z0-9_-]{1,40}$", str(series)):
+            raise AgentError("usage_error", "label must match [A-Za-z0-9._-] and series [a-z0-9_-]")
+        if self.final is not None:
+            raise AgentError("session_ended", "the session has ended")
+        m = self.m
+        if m._inflight_entry is not None and m._inflight_entry.get("status") == "in_flight":
+            raise AgentError("action_in_flight", "an action is still in flight; take the snapshot after it completed")
+        if self.snapshot_fn is None:
+            return {"ok": False, "verdict": "unsupported", "error": {"code": "snapshot_unsupported", "message": "this session has no device scope or storage collector (for example the simulated engine): no snapshot was taken, nothing was changed"}}
+        if any(x.get("label") == label for x in self.snapshots):
+            raise AgentError("label_in_use", f"a snapshot labelled {label!r} was already taken in this session")
+        ap = self.run.p("actions/actions.jsonl"); done = []
+        if os.path.exists(ap):
+            done = [json.loads(l) for l in open(ap) if l.strip()]
+        last = done[-1]["id"] if done else None
+        t0 = time.time(); rec = {"n": len(self.snapshots) + 1, "label": label, "series": series, "after_completed_action": last, "completed_actions": len(done), "state_ref": self.cur, "t_start": iso(), "t_start_epoch": round(t0, 3),
+                                 "position": "between the last completed action and the next requested action; no action was in flight",
+                                 "association_meaning": "position only: the snapshot was taken after the named action completed and before the next request. It does not say that the action caused any difference from another snapshot: background writes, lifecycle effects and timing are not excluded.",
+                                 "engine_calls_by_this_request": 0, "chosen_next_action": None}
+        try:
+            res = self.snapshot_fn(label, series)
+            art = res["artifact"]
+            os.makedirs(self.run.p("storage"), exist_ok=True)
+            self.run.write_json(art["path"], art["data"])
+            rec.update(outcome="collected", file=art["path"], sha256=hashlib.sha256(open(self.run.p(art["path"]), "rb").read()).hexdigest(), access_used=res["summary"].get("access_used"),
+                       evidence_completeness=res["summary"].get("evidence_completeness"), gaps=res["summary"].get("gaps"), counts={k: res["summary"].get(k) for k in ("entries", "databases", "preference_files", "preference_keys") if k in res["summary"]},
+                       capabilities=res["summary"].get("capabilities"))
+            out = {"ok": True, "verdict": "performed" if rec["evidence_completeness"] == "complete" else "partial", "snapshot": {k: rec[k] for k in ("label", "file", "sha256", "access_used", "evidence_completeness", "gaps", "counts", "after_completed_action")},
+                   "note": "read-only; not an action; the session continues unchanged"}
+            if rec["evidence_completeness"] != "complete":
+                out["note"] += "; the evidence is " + str(rec["evidence_completeness"]) + " (see gaps in the snapshot file): not a complete picture of the stored state"
+        except Exception as e:                                         # collection failure never ends or damages the session
+            rec.update(outcome="unavailable", error=f"{type(e).__name__}: {e}"[:300])
+            out = {"ok": False, "verdict": "unavailable", "error": {"code": "snapshot_unavailable", "message": rec["error"], "note": "nothing was changed; the session is still running"}}
+        rec.update(t_end=iso(), t_end_epoch=round(time.time(), 3), seconds=round(time.time() - t0, 2))
+        self.snapshots.append(rec)
+        self.run.append_jsonl("agent/snapshots.jsonl", rec)
+        return out
 
     def _renew(self, req):
         v = req.get("idle")
@@ -766,6 +824,7 @@ class AgentSession:
             self.m._note_blocked(self.m.by_id[self.cur] if self.cur in self.m.by_id else {"id": None}, snap, "permission_dialog")
             return self._refuse(req, "permission_dialog", "a permission dialog is in front; it is never answered, denied or dismissed by this tool")
         fn = {"tap": self._tap, "type": self._tap, "scroll": self._scroll, "back": self._back, "activate": self._activate, "restore": self._restore}[action]
+        self.m._fresh_pre = {"t_epoch": round(time.time(), 3), "fingerprints": {k: snap["fingerprints"].get(k) for k in ("l1", "l2", "l3")}, "fingerprint_scheme": snap["fingerprints"].get("scheme"), "family_equals_digest": fam == self.digest["family"]}
         res = fn(req, obs, snap, ack)
         return res
 

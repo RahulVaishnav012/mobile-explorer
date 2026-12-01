@@ -439,6 +439,26 @@ R 'cd /data/data/@PKG@ 2>/dev/null && find . -type f -exec sha256sum {} + </dev/
 # the cd guard is part of the command: if the package directory cannot be entered, nothing is removed
 WIPE_SCRIPT = RDEV + "R 'cd /data/data/@PKG@ && rm -rf ./* ./.[!.]* ./..?*'\n"
 
+PS_SCRIPT = DEV + 'D "ps -A -o PID,USER,PPID,STAT,ETIME,NAME 2>&1"\n'
+
+
+def parse_ps(text):
+    rows = []
+    for line in (text or "").splitlines():
+        parts = line.split(None, 5)
+        if len(parts) == 6 and parts[0].isdigit():
+            rows.append({"pid": int(parts[0]), "user": parts[1], "ppid": int(parts[2]) if parts[2].isdigit() else None, "stat": parts[3], "etime": parts[4], "name": parts[5]})
+    return rows
+
+
+def uid_of_user(user):
+    """Android process owner name -> uid: u0_a194 is 10194 (user 0, app id 194); a bare number is the uid itself."""
+    m = re.match(r"^u(\d+)_a(\d+)$", user or "")
+    if m:
+        return int(m.group(1)) * 100000 + 10000 + int(m.group(2))
+    return int(user) if (user or "").isdigit() else None
+
+
 PLATFORM_SCRIPT = DEV + r'''
 echo "@@props"
 for K in @PROPS@; do echo "$K=$(D "getprop $K")"; done
@@ -818,10 +838,39 @@ echo "@@end"
         self._exec("force_stop", self._fill(DEV + 'D "am force-stop @PKG@"\n'), 40, mutating=True)
         if self.dry_run:
             return {"pids_before": before["pids"], "dry_run": True}
-        ok, st = self._poll(lambda: (lambda s: (not s["pids"], s))(self.state()), 15)
-        self._check("no_process", [], st["pids"])
+        t0, hist = self._clock(), []
+
+        def probe():
+            s = self.state()
+            hist.append({"t_s": round(self._clock() - t0, 2), "pids": s["pids"], "stopped_flag": s.get("stopped"), "foreground": s.get("foreground")})
+            return (not s["pids"], s)
+        ok, st = self._poll(probe, 15)
+        resid, remaining = None, st["pids"]
+        if st["pids"]:
+            # pidof matches by process NAME only: say whose process remains (read-only `ps`), so an unrelated name match is not mistaken for a surviving target process and a real survivor is identified
+            r = self._exec("process_identity", self._fill(PS_SCRIPT), 30)
+            rows = [x for x in parse_ps(r.get("stdout") or "") if x["pid"] in st["pids"]]
+            uid = st.get("uid")
+            owned = [x for x in rows if uid is not None and uid_of_user(x["user"]) == uid]
+            cls = "identity_unavailable" if not rows or uid is None else ("target_uid_process_present_after_force_stop" if len(owned) == len(rows) else ("other_uid_name_match_only" if not owned else "mixed"))
+            resid = {"pids": st["pids"], "processes": rows, "target_uid": uid, "classification": cls, "pids_before_force_stop": before["pids"], "new_pid_after_force_stop": bool(set(st["pids"]) - set(before["pids"])),
+                     "meaning": "a process whose name equals the package, observed after the force-stop; its owner is checked against the package uid; it does not say why it started"}
+            if cls in ("other_uid_name_match_only",):
+                remaining = []                                     # not the target's process: not counted against the stop
+            elif cls == "mixed":
+                remaining = [x["pid"] for x in owned]
+        self._check("no_process", [], remaining)
         self._check("not_foreground", True, not (st["foreground"] or "").startswith(self.package + "/"))
-        return {"pids_before": before["pids"], "state": st}
+        return {"pids_before": before["pids"], "state": st, "poll_history": hist, "residual_process": resid}
+
+    def stop_for_data_operation(self):
+        """Stop the app before an operation whose result depends on it being stopped (backup copy, restore, reset, reinstall). A stop that did not verify refuses the operation BEFORE any data step: the failed check was
+        previously recorded but the operation went on. (restart keeps its own flow: it launches next and checks for a new process.)"""
+        res = self.stop()
+        if not self.dry_run and any(c["check"] == "no_process" and not c["ok"] for c in self.checks):
+            raise LifecycleError("stop_not_verified", "the application is not verified stopped after the force-stop (a process of the target remains); the data operation was not started", 70,
+                                 {"residual_process": (res or {}).get("residual_process"), "operation": "no data step ran"})
+        return res
 
     def restart(self):
         before = self.state()
@@ -852,7 +901,7 @@ echo "@@end"
         self.require_data_access(st, "backup")
         if not st["data_dir_present"]:
             raise LifecycleError("no_data_dir", "the app has no data directory to back up", 70)
-        self.stop()                                                       # a consistent copy needs a stopped app
+        self.stop_for_data_operation()                                    # a consistent copy needs a stopped app
         before = self.inventory("inventory_before_backup")
         ts = time.strftime("%Y%m%dT%H%M%S", time.localtime(self._clock())) + f"-{label}"
         r = self._exec("backup_tar", self._fill(BACKUP_TAR_SCRIPT, TS=ts), 180, mutating=True)
@@ -948,7 +997,7 @@ echo "@@end"
         snapshot = None
         if st["data_dir_present"]:
             snapshot = self.backup("pre-restore")                         # never replace data that is not itself backed up
-        self.stop()
+        self.stop_for_data_operation()
         if self.dry_run:
             return {"dry_run": True, "snapshot": snapshot}
         old_uid, new_uid, new_cat, rc, frc = self._apply_restore(m, inv, "restore")
@@ -1001,7 +1050,7 @@ echo "@@end"
         st = self.state()
         self.require_installed(st)
         self.require_data_access(st, "reset")
-        self.stop()
+        self.stop_for_data_operation()
         cur = self.require_backup_matches_current(m, inv, "reset_pre_inventory")
         r = self._exec("pm_clear", self._fill(DEV + 'D "pm clear @PKG@"\n'), 60, mutating=True)
         if self.dry_run:
@@ -1095,7 +1144,7 @@ echo "@@end"
             raise LifecycleError("apk_version_differs", f"a reinstall uses the same version ({pre['version_code']}); the APK set is {info['version_code']}. Nothing was changed", 64)
         m, inv = self.load_backup(manifest_path)
         self.require_data_access(pre, "a clean reinstall")
-        self.stop()
+        self.stop_for_data_operation()
         self.require_backup_matches_current(m, inv, "reinstall_pre_inventory")
         r = self._exec("uninstall", self._fill(f'{self.adb} -s {self.serial} uninstall {self.package} </dev/null'), 90, mutating=True)
         if self.dry_run:

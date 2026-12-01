@@ -1,0 +1,20 @@
+{
+ "findings": [
+  {
+   "id": "FD:9f18be99a8644314",
+   "measured": {
+    "candidate": 26,
+    "discovered": 34,
+    "share": 0.765
+   },
+   "origin": "deterministic",
+   "rule": "LED-CANDIDATE-DOMINATES",
+   "severity": "warning",
+   "statement": "26 of 34 controls items of com.wdiodemoapp only have a candidate entry with an unknown expected result",
+   "subject": "com.wdiodemoapp/controls",
+   "threshold": 0.5
+  }
+ ],
+ "meaning": "deterministic findings: always shown; an agent review can add context but never removes or downgrades one",
+ "schema": "me.qa/1-findings"
+}

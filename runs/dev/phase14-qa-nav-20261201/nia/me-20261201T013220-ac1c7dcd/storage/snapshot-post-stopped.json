@@ -1,0 +1,2595 @@
+{
+ "schema": "me.storage-snapshot/1",
+ "label": "post-stopped",
+ "series": "nav-nia",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "created": "2026-12-01T01:32:24-0500",
+ "references": [],
+ "access": {
+  "requested": "auto",
+  "internal_and_device_protected": "run-as",
+  "shared_dirs": "shell",
+  "run_as": {
+   "state": "ok",
+   "detail": "run-as works"
+  },
+  "root": {
+   "state": "ok",
+   "detail": "uid=0 verified through `su -c id`"
+  }
+ },
+ "capabilities": [
+  {
+   "capability": "storage_inspection_run_as",
+   "state": "available_authorized",
+   "reason": "the application is debuggable and run-as works"
+  },
+  {
+   "capability": "storage_inspection_root",
+   "state": "available_authorized",
+   "reason": "root verified (uid=0 verified through `su -c id`)"
+  },
+  {
+   "capability": "storage_inspection_shared_app_dirs",
+   "state": "available_authorized",
+   "reason": "the application's own shared-storage directories are listed with the shell identity"
+  }
+ ],
+ "areas": [
+  {
+   "access": "run-as",
+   "area": "internal",
+   "entries": 67,
+   "reason": null,
+   "state": "ok"
+  },
+  {
+   "access": "run-as",
+   "area": "device_protected",
+   "entries": 5,
+   "reason": null,
+   "state": "ok"
+  },
+  {
+   "access": "shell",
+   "area": "external_app",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  },
+  {
+   "access": "shell",
+   "area": "external_media",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  },
+  {
+   "access": "shell",
+   "area": "external_obb",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  }
+ ],
+ "entries": [
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": ".",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1795073884,
+   "path": "cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user/0",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1794916174,
+   "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug/no_backup",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "7dd0046066bab43873fab84e",
+   "mode": "600",
+   "mtime": 1796107648,
+   "path": "cache/data/user/0/com.google.samples.apps.nowinandroid.demo.debug/no_backup/androidx.work.workdb.lck",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "7dd0046066bab43873fab84e",
+   "mode": "600",
+   "mtime": 1796107648,
+   "path": "cache/nia-database.lck",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2700",
+   "mtime": 1795074182,
+   "path": "cache/image_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "2beec04b15625295f3f81a56",
+   "magic": "6c6962636f72652e696f2e4469736b4c",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/journal",
+   "size": 2892,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "747cc5f4d03f58bd2fa173e9",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/fecb2eb1055c705122c19b715392190127fec2e427e1d347a8609858ae370a0f.1",
+   "size": 2839,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "554b37f8e199955f97514dcf",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/8ffcd63a1afa87e271e902c98d2d0083a199d662b1acfd8faec02bceded182f4.1",
+   "size": 631,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "e1a56d6a39aa06889361cad7",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/a7974734bc356268ad8005214ddd3cf2149e7e7c72764fe381fc48b3adb87ee0.1",
+   "size": 1575,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "777c7179ee90a6422b678fab",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/3c11ec461ab0c28cad670af6f867447570f4ae3940559fc68754da3bf5b0aaca.1",
+   "size": 1617,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "27f9f32a5e13d45c44fdbf8d",
+   "magic": "313739353037343133313538320a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/a7974734bc356268ad8005214ddd3cf2149e7e7c72764fe381fc48b3adb87ee0.0",
+   "size": 858,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "5c297085c4b7d6288d6b06b7",
+   "magic": "313739353037343133313633300a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/8ffcd63a1afa87e271e902c98d2d0083a199d662b1acfd8faec02bceded182f4.0",
+   "size": 861,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "9023c4df079628c709b8d304",
+   "magic": "313739353037343133313637390a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/fecb2eb1055c705122c19b715392190127fec2e427e1d347a8609858ae370a0f.0",
+   "size": 865,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "fb353fbd0b60969f5dd2224a",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/0ecfa90cfb27ba665df0b8ce5cde18a2ff8677fdb0ea23a59c372a30208e5068.1",
+   "size": 1926,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "11d0b1ffb3d7910c4342f529",
+   "magic": "313739353037343133313630300a3137",
+   "mode": "600",
+   "mtime": 1795074134,
+   "path": "cache/image_cache/3c11ec461ab0c28cad670af6f867447570f4ae3940559fc68754da3bf5b0aaca.0",
+   "size": 863,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "00572fd5174975f6296a5378",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/c7abf14f63260337c4e0b27d9f547f2244d4fbf517b7ee9ce9ad9173d6d25f1d.1",
+   "size": 3507,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "73d3b22b5fbe0d397611156f",
+   "magic": "313739353037343133313634320a3137",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/0ecfa90cfb27ba665df0b8ce5cde18a2ff8677fdb0ea23a59c372a30208e5068.0",
+   "size": 868,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "76fdce8c31f8d089ce5a6e91",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074178,
+   "path": "cache/image_cache/cba43716c2f7e0f5eb025f52c76e93f31f542d791dc0b2c4f02684527c236709.1",
+   "size": 1275,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "9357970d1b8bd01e38c23026",
+   "magic": "313739353037343133343738350a3137",
+   "mode": "600",
+   "mtime": 1795074135,
+   "path": "cache/image_cache/c7abf14f63260337c4e0b27d9f547f2244d4fbf517b7ee9ce9ad9173d6d25f1d.0",
+   "size": 870,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "06e95afaeb0781fefd8250e0",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074180,
+   "path": "cache/image_cache/97a87e37188469f797149c0d9d50d9a4e4674f3285bc2c578a094f919e675cde.1",
+   "size": 1844,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "e69382f6c26dd7af99c86dc3",
+   "magic": "313739353037343137373731360a3137",
+   "mode": "600",
+   "mtime": 1795074178,
+   "path": "cache/image_cache/cba43716c2f7e0f5eb025f52c76e93f31f542d791dc0b2c4f02684527c236709.0",
+   "size": 869,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "ab01a46a9643150f529d29d6",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2216cf57f515bfb71c6dfa514829591c8c78db496eeccbff4b46342638b57be9.1",
+   "size": 1533,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "c7bf21d65f3364a697606240",
+   "magic": "313739353037343137373738360a3137",
+   "mode": "600",
+   "mtime": 1795074180,
+   "path": "cache/image_cache/97a87e37188469f797149c0d9d50d9a4e4674f3285bc2c578a094f919e675cde.0",
+   "size": 866,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "c827a2d1831a9ef073cf32a2",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/e32e2a2077f0818f4cb6b6d23cd548614d6bb0efaab08fd96a1a8ca7fa947557.1",
+   "size": 2208,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "7ffaf50e0d09df053ab37c28",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2ef476b88313a7afa87fa8d42d4239088e8a7637f2764b087b703fdf74bdbf8f.1",
+   "size": 1905,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "72f5baf7822d2332e93e2f19",
+   "magic": "313739353037343137383732370a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/98c5afbcc1ecd39b882954ad8d01ef5486b5028add15245506a5510edb186ddb.0",
+   "size": 868,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "c0668de93c05015e1dd02399",
+   "magic": "313739353037343137373839310a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2216cf57f515bfb71c6dfa514829591c8c78db496eeccbff4b46342638b57be9.0",
+   "size": 870,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "2f7bf97023c2bdf823287c3b",
+   "magic": "3c3f786d6c2076657273696f6e3d2231",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/98c5afbcc1ecd39b882954ad8d01ef5486b5028add15245506a5510edb186ddb.1",
+   "size": 2351,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "13ffba3bb8d1d85b495f06b2",
+   "magic": "313739353037343137373932340a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/2ef476b88313a7afa87fa8d42d4239088e8a7637f2764b087b703fdf74bdbf8f.0",
+   "size": 861,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mac": "b2621bb36135b694df4ddefe",
+   "magic": "313739353037343137373733300a3137",
+   "mode": "600",
+   "mtime": 1795074182,
+   "path": "cache/image_cache/e32e2a2077f0818f4cb6b6d23cd548614d6bb0efaab08fd96a1a8ca7fa947557.0",
+   "size": 868,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1794911129,
+   "path": "code_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1796107648,
+   "path": "shared_prefs",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "f5fd439540bcc7038961e478",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1796107648,
+   "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "size": 655,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "7ad5e0d837a7d8e60ec35781",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1795421435,
+   "path": "shared_prefs/com.google.android.gms.measurement.prefs.xml",
+   "size": 340,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "caa3e2d3079105105f7e91fb",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1794916174,
+   "path": "shared_prefs/com.google.firebase.crashlytics.xml",
+   "size": 235,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "b5e8382ea81b0b1e1ce05ac6",
+   "magic": "3c3f786d6c2076657273696f6e3d2731",
+   "mode": "660",
+   "mtime": 1794995681,
+   "path": "shared_prefs/frc_Your:App:Id_fireperf_settings.xml",
+   "size": 117,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1796107487,
+   "path": "files",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1796107648,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1796107648,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory",
+   "name_hint": "sensitive_name_pattern"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1796107648,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6D800108000127FAD8B23B19091B",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "349151b5fb38de3b35ff98b8",
+   "magic": "7b2273646b56657273696f6e223a2231",
+   "mode": "600",
+   "mtime": 1796107648,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6D800108000127FAD8B23B19091B/report",
+   "size": 808,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "7dd0046066bab43873fab84e",
+   "mode": "600",
+   "mtime": 1796107648,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/open-sessions/6B0E6D800108000127FAD8B23B19091B/start-time",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/reports",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/priority-reports",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": "files/.crashlytics.v3/c26448405a71dea5c18925e849a70a8accafbec2/native-reports",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "7dd0046066bab43873fab84e",
+   "mode": "600",
+   "mtime": 1794916174,
+   "path": "files/generatefid.lock",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1796107494,
+   "path": "files/datastore",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "845efce2473f2c22dd68f43b",
+   "magic": "181230b6024001a201050a01311001a2",
+   "mode": "600",
+   "mtime": 1795502545,
+   "path": "files/datastore/user_preferences.pb",
+   "size": 3009,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "datastore"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "ac4df63bdda11ee3d0536e13",
+   "mode": "600",
+   "mtime": 1796107494,
+   "path": "files/datastore/firebase_session_Y29tLmdvb2dsZS5zYW1wbGVzLmFwcHMubm93aW5hbmRyb2lkLmRlbW8uZGVidWc=_data.preferences_pb",
+   "size": 50,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "datastore",
+   "name_hint": "sensitive_name_pattern"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "1d6f22c435a3980dd745233f",
+   "mode": "600",
+   "mtime": 1796107487,
+   "path": "files/profileInstalled",
+   "size": 24,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "1f284ef8d42574a84cb16720",
+   "magic": "7b22466964223a2264545f7a6b543257",
+   "mode": "600",
+   "mtime": 1795425374,
+   "path": "files/PersistedInstallation.W0RFRkFVTFRd+WW91cjpBcHA6SWQ.json",
+   "size": 114,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916176,
+   "path": "databases",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "949ee2526271a45033a540f4",
+   "magic": "53514c69746520666f726d6174203300",
+   "mode": "660",
+   "mtime": 1796107534,
+   "path": "databases/com.google.android.datatransport.events",
+   "size": 57344,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_db"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "7dd0046066bab43873fab84e",
+   "mode": "660",
+   "mtime": 1796107534,
+   "path": "databases/com.google.android.datatransport.events-journal",
+   "size": 0,
+   "type": "regular empty file",
+   "uid": "10194",
+   "class": "sqlite_sidecar"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "834c85e842299fc7fce3bbff",
+   "magic": "53514c69746520666f726d6174203300",
+   "mode": "660",
+   "mtime": 1796107652,
+   "path": "databases/nia-database",
+   "size": 3743744,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_db"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "1950e6533d6e18836b31631c",
+   "magic": "377f0682002de218000010000000000b",
+   "mode": "600",
+   "mtime": 1796107652,
+   "path": "databases/nia-database-wal",
+   "size": 524288,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_sidecar"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "8431bfe40fb02d4f92e9b411",
+   "magic": "18e22d00000000000b00000001000010",
+   "mode": "600",
+   "mtime": 1796107649,
+   "path": "databases/nia-database-shm",
+   "size": 32768,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_sidecar"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916174,
+   "path": "no_backup",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "b8869b14f1613dcbde7b509e",
+   "magic": "53514c69746520666f726d6174203300",
+   "mode": "660",
+   "mtime": 1796107481,
+   "path": "no_backup/androidx.work.workdb",
+   "size": 106496,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "sqlite_db"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "2ab75b136056fb02da61796a",
+   "magic": "377f0682002de2180000100000000004",
+   "mode": "600",
+   "mtime": 1796107653,
+   "path": "no_backup/androidx.work.workdb-wal",
+   "size": 416152,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "no_backup"
+  },
+  {
+   "area": "internal",
+   "gid": "10194",
+   "mac": "8387ebd574769f67a1979e9d",
+   "magic": "18e22d00000000000700000001000010",
+   "mode": "600",
+   "mtime": 1796107648,
+   "path": "no_backup/androidx.work.workdb-shm",
+   "size": 32768,
+   "type": "regular file",
+   "uid": "10194",
+   "class": "no_backup"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10194",
+   "mode": "700",
+   "mtime": 1794916174,
+   "path": ".",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1794911129,
+   "path": "cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "20194",
+   "mode": "2771",
+   "mtime": 1794911129,
+   "path": "code_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916174,
+   "path": "shared_prefs",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10194",
+   "mode": "771",
+   "mtime": 1794916174,
+   "path": "app_phenotype_hermetic",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10194",
+   "class": "directory"
+  }
+ ],
+ "databases": [
+  {
+   "area": "internal",
+   "consistency": {
+    "attempts": 1,
+    "files": [
+     "main",
+     "journal"
+    ],
+    "stable": true
+   },
+   "path": "databases/com.google.android.datatransport.events",
+   "reason": null,
+   "schema": {
+    "integrity_check": "ok",
+    "journal_mode_on_copy": "delete",
+    "page_size": 4096,
+    "tables": [
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "locale",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "android_metadata",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "_id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "event_id",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "name",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "value",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "event_metadata",
+      "row_count": 15
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "sequence_num",
+        "notnull": true,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "event_id",
+        "notnull": true,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "bytes",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_event_payloads_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "event_payloads",
+      "row_count": 0
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "_id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "context_id",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "transport_name",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "timestamp_ms",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "uptime_ms",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "payload",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       },
+       {
+        "has_default": false,
+        "name": "code",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "num_attempts",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "payload_encoding",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": true,
+        "name": "inline",
+        "notnull": true,
+        "pk": false,
+        "type": "BOOLEAN"
+       },
+       {
+        "has_default": false,
+        "name": "product_id",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "pseudonymous_id",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "experiment_ids_clear_blob",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       },
+       {
+        "has_default": false,
+        "name": "experiment_ids_encrypted_blob",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "events_backend_id",
+        "unique": false
+       }
+      ],
+      "kind": "table",
+      "name": "events",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "last_metrics_upload_ms",
+        "notnull": false,
+        "pk": true,
+        "type": "BIGINT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_global_log_event_state_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "global_log_event_state",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "log_source",
+        "notnull": true,
+        "pk": true,
+        "type": "VARCHAR(45)"
+       },
+       {
+        "has_default": false,
+        "name": "reason",
+        "notnull": true,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "events_dropped_count",
+        "notnull": true,
+        "pk": false,
+        "type": "BIGINT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_log_event_dropped_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "log_event_dropped",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "_id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "backend_name",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "priority",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "next_request_ms",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "extras",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "contexts_backend_priority_extras",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "transport_contexts",
+      "row_count": 1
+     }
+    ],
+    "user_version": 7
+   },
+   "state": "ok",
+   "temp_copy": {
+    "dir_mode": "0o700",
+    "file_modes": [
+     "0o600"
+    ],
+    "removed": true
+   },
+   "temp_copy_removed": true,
+   "schema_digest": "9e30404c281190b31c75b2020766c0f1622ffd4f32bd007d4bf9219bb17914cf"
+  },
+  {
+   "area": "internal",
+   "consistency": {
+    "attempts": 1,
+    "files": [
+     "main",
+     "wal"
+    ],
+    "stable": true
+   },
+   "path": "databases/nia-database",
+   "reason": null,
+   "schema": {
+    "integrity_check": "ok",
+    "journal_mode_on_copy": "wal",
+    "page_size": 4096,
+    "tables": [
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "locale",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "android_metadata",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "newsResourceId",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "title",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "content",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "newsResourcesFts",
+      "row_count": 5287
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "docid",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "c0newsResourceId",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "c1title",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "c2content",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "newsResourcesFts_content",
+      "row_count": 5287
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "docid",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "size",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "newsResourcesFts_docsize",
+      "row_count": 5287
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "level",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "idx",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "start_block",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "leaves_end_block",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "end_block",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "root",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_newsResourcesFts_segdir_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "newsResourcesFts_segdir",
+      "row_count": 2
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "blockid",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "block",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "newsResourcesFts_segments",
+      "row_count": 296
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "value",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "newsResourcesFts_stat",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "title",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "content",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "url",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "header_image_url",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "publish_date",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "type",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_news_resources_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "news_resources",
+      "row_count": 311
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "news_resource_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "topic_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "index_news_resources_topics_topic_id",
+        "unique": false
+       },
+       {
+        "name": "index_news_resources_topics_news_resource_id",
+        "unique": false
+       },
+       {
+        "name": "sqlite_autoindex_news_resources_topics_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "news_resources_topics",
+      "row_count": 427
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "query",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "queriedDate",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_recentSearchQueries_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "recentSearchQueries",
+      "row_count": 0
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "identity_hash",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "room_master_table",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "name",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "shortDescription",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": true,
+        "name": "longDescription",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": true,
+        "name": "url",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": true,
+        "name": "imageUrl",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_topics_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "topics",
+      "row_count": 19
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "topicId",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "name",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "shortDescription",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "longDescription",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "topicsFts",
+      "row_count": 323
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "docid",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "c0topicId",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "c1name",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "c2shortDescription",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       },
+       {
+        "has_default": false,
+        "name": "c3longDescription",
+        "notnull": false,
+        "pk": false,
+        "type": ""
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "topicsFts_content",
+      "row_count": 323
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "docid",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "size",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "topicsFts_docsize",
+      "row_count": 323
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "level",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "idx",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "start_block",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "leaves_end_block",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "end_block",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "root",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_topicsFts_segdir_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "topicsFts_segdir",
+      "row_count": 2
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "blockid",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "block",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "topicsFts_segments",
+      "row_count": 7
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "value",
+        "notnull": false,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "topicsFts_stat",
+      "row_count": 1
+     }
+    ],
+    "user_version": 14
+   },
+   "state": "ok",
+   "temp_copy": {
+    "dir_mode": "0o700",
+    "file_modes": [
+     "0o600"
+    ],
+    "removed": true
+   },
+   "temp_copy_removed": true,
+   "schema_digest": "f23f59357e21f8162ee8d5156eceb7c53aa4213fe7b6873d0ec4a55ae7d72571"
+  },
+  {
+   "area": "internal",
+   "consistency": {
+    "attempts": 1,
+    "files": [
+     "main",
+     "wal"
+    ],
+    "stable": true
+   },
+   "path": "no_backup/androidx.work.workdb",
+   "reason": null,
+   "schema": {
+    "integrity_check": "ok",
+    "journal_mode_on_copy": "wal",
+    "page_size": 4096,
+    "tables": [
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "work_spec_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "prerequisite_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "index_Dependency_prerequisite_id",
+        "unique": false
+       },
+       {
+        "name": "index_Dependency_work_spec_id",
+        "unique": false
+       },
+       {
+        "name": "sqlite_autoindex_Dependency_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "Dependency",
+      "row_count": 0
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "key",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "long_value",
+        "notnull": false,
+        "pk": false,
+        "type": "INTEGER"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_Preference_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "Preference",
+      "row_count": 2
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "work_spec_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": true,
+        "name": "generation",
+        "notnull": true,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "system_id",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_SystemIdInfo_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "SystemIdInfo",
+      "row_count": 0
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "name",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "work_spec_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "index_WorkName_work_spec_id",
+        "unique": false
+       },
+       {
+        "name": "sqlite_autoindex_WorkName_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "WorkName",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "work_spec_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "progress",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "sqlite_autoindex_WorkProgress_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "WorkProgress",
+      "row_count": 0
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "state",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "worker_class_name",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "input_merger_class_name",
+        "notnull": true,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "input",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       },
+       {
+        "has_default": false,
+        "name": "output",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       },
+       {
+        "has_default": false,
+        "name": "initial_delay",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "interval_duration",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "flex_duration",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "run_attempt_count",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "backoff_policy",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "backoff_delay_duration",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "last_enqueue_time",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "minimum_retention_duration",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "schedule_requested_at",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "run_in_foreground",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "out_of_quota_policy",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "period_count",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "generation",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "next_schedule_time_override",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "next_schedule_time_override_generation",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "stop_reason",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "trace_tag",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "required_network_type",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": true,
+        "name": "required_network_request",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       },
+       {
+        "has_default": false,
+        "name": "requires_charging",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "requires_device_idle",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "requires_battery_not_low",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "requires_storage_not_low",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "trigger_content_update_delay",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "trigger_max_content_delay",
+        "notnull": true,
+        "pk": false,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "content_uri_triggers",
+        "notnull": true,
+        "pk": false,
+        "type": "BLOB"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "index_WorkSpec_last_enqueue_time",
+        "unique": false
+       },
+       {
+        "name": "index_WorkSpec_schedule_requested_at",
+        "unique": false
+       },
+       {
+        "name": "sqlite_autoindex_WorkSpec_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "WorkSpec",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "tag",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       },
+       {
+        "has_default": false,
+        "name": "work_spec_id",
+        "notnull": true,
+        "pk": true,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [
+       {
+        "name": "index_WorkTag_work_spec_id",
+        "unique": false
+       },
+       {
+        "name": "sqlite_autoindex_WorkTag_1",
+        "unique": true
+       }
+      ],
+      "kind": "table",
+      "name": "WorkTag",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "locale",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "android_metadata",
+      "row_count": 1
+     },
+     {
+      "columns": [
+       {
+        "has_default": false,
+        "name": "id",
+        "notnull": false,
+        "pk": true,
+        "type": "INTEGER"
+       },
+       {
+        "has_default": false,
+        "name": "identity_hash",
+        "notnull": false,
+        "pk": false,
+        "type": "TEXT"
+       }
+      ],
+      "indexes": [],
+      "kind": "table",
+      "name": "room_master_table",
+      "row_count": 1
+     }
+    ],
+    "user_version": 23
+   },
+   "state": "ok",
+   "temp_copy": {
+    "dir_mode": "0o700",
+    "file_modes": [
+     "0o600"
+    ],
+    "removed": true
+   },
+   "temp_copy_removed": true,
+   "schema_digest": "e3a7dac7fc0f8ad08ebec252d304ce245a12218708fbf8f7bfb84437b33c18d7"
+  }
+ ],
+ "preferences": [
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "2b0121af46c794b346c0731b",
+     "name": "last-used-date",
+     "type": "string"
+    },
+    {
+     "mac": "45799437c528590d81559ced",
+     "name": "fire-count",
+     "type": "long"
+    },
+    {
+     "mac": "792a2e8dade03210cf9b2c7c",
+     "name": "fire-global",
+     "type": "long"
+    },
+    {
+     "mac": "7ec3560871c6b9ae716ddb96",
+     "name": "{name:f78581d6a1df}",
+     "size": 1,
+     "type": "string_set"
+    }
+   ],
+   "path": "shared_prefs/FirebaseHeartBeatW0RFRkFVTFRd+WW91cjpBcHA6SWQ.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "6efeab497be6de4ec5da1b3d",
+     "name": "first_open_time",
+     "type": "long"
+    },
+    {
+     "mac": "b51bd928b490adc30458f6b7",
+     "name": "has_been_opened",
+     "type": "boolean"
+    },
+    {
+     "mac": "b0d31d16591b1a7cb7c5bbac",
+     "name": "app_backgrounded",
+     "type": "boolean"
+    },
+    {
+     "mac": "b51bd928b490adc30458f6b7",
+     "name": "allow_remote_dynamite",
+     "type": "boolean"
+    },
+    {
+     "mac": "b51bd928b490adc30458f6b7",
+     "name": "use_service",
+     "type": "boolean"
+    }
+   ],
+   "path": "shared_prefs/com.google.android.gms.measurement.prefs.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "c3f00da8f514bbf6b32587d6",
+     "name": "firebase.installation.id",
+     "type": "string"
+    },
+    {
+     "mac": "635edefd29063b9b5cfb1dfb",
+     "name": "crashlytics.installation.id",
+     "type": "string"
+    }
+   ],
+   "path": "shared_prefs/com.google.firebase.crashlytics.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [
+    {
+     "mac": "abfb8e917cf6247d39701d2c",
+     "name": "last_fetch_status",
+     "type": "int"
+    }
+   ],
+   "path": "shared_prefs/frc_Your:App:Id_fireperf_settings.xml",
+   "state": "ok"
+  },
+  {
+   "area": "internal",
+   "format": "preferences_datastore_protobuf",
+   "keys": [
+    {
+     "mac": "09243218b2256447b3986374",
+     "name": "session_id",
+     "type": "string",
+     "name_hint": "sensitive_name_pattern"
+    }
+   ],
+   "path": "files/datastore/firebase_session_Y29tLmdvb2dsZS5zYW1wbGVzLmFwcHMubm93aW5hbmRyb2lkLmRlbW8uZGVidWc=_data.preferences_pb",
+   "state": "ok"
+  }
+ ],
+ "evidence_completeness": {
+  "state": "complete",
+  "gaps": [],
+  "areas_collected": [
+   "internal",
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb"
+  ],
+  "areas_not_collected": []
+ },
+ "backup_coverage": {
+  "storage_areas_inspected": [
+   "internal",
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb"
+  ],
+  "areas_a_lifecycle_backup_includes": [
+   "internal"
+  ],
+  "areas_a_lifecycle_backup_does_not_include": [
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb",
+   "(Keystore keys, runtime grants, system-side state)"
+  ],
+  "note": "This snapshot inspects storage; it proves neither that a backup exists, nor that files were restored, nor that the application recovered. `restore` reports file restoration; application-state recovery is unverified unless a functional check is made."
+ },
+ "app_state": {
+  "running_when_read": true,
+  "note": "an application that is running can write while it is read; consistency is recorded per database"
+ },
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host).",
+ "limitations": [
+  "Only what the chosen access method can read is listed; an unreadable area is reported as such, never as empty.",
+  "Shared storage means this application's own directories under Android/data, Android/media and Android/obb; files other applications or MediaStore own are not enumerated per application.",
+  "Row counts and sizes are observations at one moment; an application that writes while it is read can make a snapshot differ from the next one (consistency is recorded per database).",
+  "A key, table or column name that is not identifier-like (spaces, very long, unusual characters) is replaced by a stable keyed id ({name:...}): such names can carry data.",
+  "Encrypted stores (SQLCipher, EncryptedSharedPreferences, other encrypted files) are recognised only by their shape; their content is never decrypted.",
+  "Preferences DataStore is parsed for key names and value types only; other protobuf files are classified, not parsed.",
+  "A diff between two snapshots is not a proof of which action changed what; link it to the workflow or state that was exercised."
+ ],
+ "counts": {
+  "entries": 72,
+  "databases": 3,
+  "preference_files": 5,
+  "preference_keys": 13,
+  "by_class": {
+   "cache": 27,
+   "datastore": 2,
+   "directory": 26,
+   "files": 5,
+   "no_backup": 2,
+   "shared_preferences": 4,
+   "sqlite_db": 3,
+   "sqlite_sidecar": 3
+  },
+  "by_area": {
+   "device_protected": 5,
+   "internal": 67
+  }
+ },
+ "series_key_created": false
+}

@@ -1,0 +1,88 @@
+@@avd
+ME_Android14_API34
+@@device_time
+2026-12-01T14:40:26+0530
+1796116226
+@@ps_target_and_children
+  PID USER          PPID STAT      ELAPSED NAME                       
+10234 u0_a194        415 S        02:23:00 com.google.samples.apps.nowinandroid.demo.debug
+@@package_state
+    versionCode=8 minSdk=24 targetSdk=36
+    versionName=0.1.2
+    lastUpdateTime=2026-11-17 15:55:29
+    User 0: ceDataInode=139850 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
+@@activity_processes
+1605:  *APP* UID 10194 ProcessRecord{86005a3 10234:com.google.samples.apps.nowinandroid.demo.debug/u0a194}
+1606-    user #0 uid=10194 gids={3003, 50194, 20194, 9997}
+1607-    mRequiredAbi=x86_64 instructionSet=x86_64
+1608:    class=com.google.samples.apps.nowinandroid.NiaApplication
+1609:    dir=/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk publicDir=/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk data=/data/user/0/com.google.samples.apps.nowinandroid.demo.debug
+1610:    packageList={com.google.samples.apps.nowinandroid.demo.debug}
+1611-    compat={420dpi}
+1612-    thread=android.app.IApplicationThread$Stub$Proxy@e10f1eb
+1613-    pid=10234
+1614-    lastActivityTime=-1h19m0s970ms    startUptimeTime=-2h23m0s145ms    startElapsedTime=-2h23m0s145ms
+1615-    startSeq=93
+1616-    mountMode=DEFAULT
+--
+1633:      - ServiceRecord{68e0f49 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.firebase.sessions.SessionLifecycleService}
+1634-    mConnections:
+1635:      - ConnectionRecord{44cb150 u0 CR IMP com.google.samples.apps.nowinandroid.demo.debug/com.google.firebase.sessions.SessionLifecycleService:@84e0b13 flags=0x41}
+1636-    Published Providers:
+1637-      - androidx.startup.InitializationProvider
+1638:        -> ContentProviderRecord{daecb48 u0 com.google.samples.apps.nowinandroid.demo.debug/androidx.startup.InitializationProvider}
+1639-      - com.google.firebase.provider.FirebaseInitProvider
+1640:        -> ContentProviderRecord{70cade1 u0 com.google.samples.apps.nowinandroid.demo.debug/com.google.firebase.provider.FirebaseInitProvider}
+1641-    Connected Providers:
+1642:      - ee9dad4/com.android.providers.settings/.SettingsProvider->10234:com.google.samples.apps.nowinandroid.demo.debug/u0a194 s1/1 u0/0 +2h22m58s347ms
+1643-    lastCompactTime=8885377 lastCompactProfile=FULL
+1644-    hasPendingCompaction=false    isFreezeExempt=false isPendingFreeze=false isFrozen=true
+1645-    earliestFreezableTimeMs=-1h18m50s969ms
+1646-     Configuration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.69 fontWeightAdjustment=0}
+1647-     OverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+1648-     mLastReportedConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.69 fontWeightAdjustment=0}
+--
+2772:    Proc #13: cch+45 b/ /CEM  ------  t: 0 10234:com.google.samples.apps.nowinandroid.demo.debug/u0a194 (cch-empty)
+2773-        oom: max=1001 curRaw=945 setRaw=945 cur=945 set=945
+2774-        state: cur=CEM  set=CEM  lastPss=125MB lastSwapPss=115MB lastCachedPss=125MB
+2775-        cached=true empty=true hasAboveClient=false
+2776-        run cpu over +1m5s358ms used 0 (0%)
+2777-    Proc #18: cch+55 b/ /CEM  ------  t: 0 8868:android.process.acore/u0a83 (cch-empty)
+2778-        oom: max=1001 curRaw=955 setRaw=955 cur=955 set=955
+--
+2876:      proc=ProcessRecord{86005a3 10234:com.google.samples.apps.nowinandroid.demo.debug/u0a194}
+2877-    UID u0a197: UidRecord{fa8b5ae u0a197 FGS  fgServices change:procadj procs:0 seq(20362,13089)} caps=L--NFU
+2878-      curProcState=4 curCapability=L--NFU
+2879-      proc=ProcessRecord{6ce770e 1726:io.appium.settings/u0a197}
+2880-    UID u0ai1: UidRecord{4c48f4f u0ai1 CEM  idle change:procadj procs:0 seq(20361,18598)} caps=------
+2881-      curProcState=19 curCapability=------
+2882-      proc=ProcessRecord{421ffcd 12376:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a149i-8999}
+--
+2952:    #19: cch+45 CEM  ------ 10234:com.google.samples.apps.nowinandroid.demo.debug/u0a194
+2953-    #18: cch+55 CEM  ------ 12376:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a149i-8999
+2954-    #17: vis    BTOP LCMNFU 1618:com.google.android.googlequicksearchbox:interactor/u0a132
+2955-    #16: prcp   BFGS ---NFU 1644:com.google.android.apps.messaging:rcs/u0a131
+2956-    #15: psvc   PER  LCMNFU 2622:com.google.android.bluetooth/1002
+2957-    #14: cch+55 CEM  ------ 8868:android.process.acore/u0a83
+2958-    #13: cch+65 CEM  ------ 4923:com.android.chrome/u0a149
+--
+3012:    Proc #13: cch+45 b/ /CEM  ------  t: 0 10234:com.google.samples.apps.nowinandroid.demo.debug/u0a194 (cch-empty)
+3013-    Proc #18: cch+55 b/ /CEM  ------  t: 0 8868:android.process.acore/u0a83 (cch-empty)
+3014-    Proc #14: cch+55 b/ /CEM  ------  t: 0 12376:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a149i-8999 (cch-empty)
+3015-    Proc #20: cch+65 b/ /CEM  ------  t: 0 7406:com.android.chrome:privileged_process0/u0a149 (cch-empty)
+3016-    Proc #19: cch+65 b/ /CEM  ------  t: 0 4923:com.android.chrome/u0a149 (cch-empty)
+3017-
+@@events_buffer
+         1796107479.624   622   653 I am_proc_start: [0,8663,10194,com.google.samples.apps.nowinandroid.demo.debug,next-top-activity,{com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity}]
+         1796107479.742   622   682 I am_proc_bound: [0,8663,com.google.samples.apps.nowinandroid.demo.debug]
+         1796107646.547   622  2485 I am_kill : [0,8663,com.google.samples.apps.nowinandroid.demo.debug,0,stop com.google.samples.apps.nowinandroid.demo.debug due to from pid 10230]
+         1796107646.622   622   653 I am_proc_start: [0,10234,10194,com.google.samples.apps.nowinandroid.demo.debug,service,{com.google.samples.apps.nowinandroid.demo.debug/com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService}]
+         1796107646.759   622  2939 I am_proc_bound: [0,10234,com.google.samples.apps.nowinandroid.demo.debug]
+@@events_buffer_oldest_and_newest_line
+--------- beginning of events
+         1796116216.218  3408  3408 I auditd  : type=1400 audit(0.0:447): avc:  denied  { read } for  comm="binder:3408_10" name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=62 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+@@activitymanager_main
+@@activitymanager_main_oldest_and_newest
+--------- beginning of main
+         1796116226.673 12935 12936 W ziparchive: Unable to open '/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.dm': No such file or directory
+@@end
