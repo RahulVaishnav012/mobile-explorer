@@ -1,0 +1,180 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "launch",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "component": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+   ],
+   "version_code": 8,
+   "version_name": "0.1.2",
+   "uid": 10194,
+   "first_install": "2026-11-17 15:55:29",
+   "last_update": "2026-11-17 15:55:29",
+   "signatures": "signatures:[5d391f78]",
+   "system": false,
+   "stopped": false,
+   "granted_permissions": [
+    "android.permission.POST_NOTIFICATIONS"
+   ],
+   "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+   "pids": [
+    9220
+   ],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "launch_outcome": "launched_foreground",
+  "launch_detail": {
+   "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   9220
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.69
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.32
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 5.76
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.97
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.76
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.42
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.19
+  }
+ ],
+ "checks": [
+  {
+   "check": "foreground_is_package",
+   "expected": "com.google.samples.apps.nowinandroid.demo.debug",
+   "observed": "com.google.samples.apps.nowinandroid.demo.debug",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok",
+ "launch_outcome": "launched_foreground"
+}

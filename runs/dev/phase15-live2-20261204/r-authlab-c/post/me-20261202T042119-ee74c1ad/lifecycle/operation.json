@@ -1,0 +1,137 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "permissions",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "package": "me.fixture.authlab",
+  "total": 1,
+  "by_state": {
+   "denied": 1
+  },
+  "dangerous": 1,
+  "relevant_access": {
+   "camera": [],
+   "microphone": [],
+   "location": [],
+   "media_storage": [],
+   "notifications": [
+    {
+     "name": "android.permission.POST_NOTIFICATIONS",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    }
+   ]
+  },
+  "limitations": [
+   "no platform inventory was given: which permissions the manifest declares is not recorded"
+  ],
+  "notifications_active": 0,
+  "artifact_file": "device/permissions.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.82
+  },
+  {
+   "step": "permissions_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  }
+ ],
+ "checks": [
+  {
+   "check": "permissions_collect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

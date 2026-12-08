@@ -1,0 +1,41 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261202T010531-414e8af9",
+ "skill_version": "0.1.0",
+ "started_at": "2026-12-02T01:05:31-0500",
+ "finished_at": "2026-12-02T01:05:33-0500",
+ "status": "device_busy",
+ "termination_reason": "device_busy",
+ "errors": [
+  {
+   "code": "device_busy",
+   "message": "device emulator-5556 is locked: BUSY me-20261202T010404-f42161d4 appium 1796192633",
+   "t": "2026-12-02T01:05:33-0500"
+  }
+ ],
+ "engine": "lifecycle",
+ "command": "stop",
+ "authorized": "stop:com.wdiodemoapp",
+ "target": {
+  "package": "com.wdiodemoapp"
+ },
+ "dry_run": false,
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": "emulator-5556",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase15-o1-20261203/s",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "steps": 0,
+  "checks": 0,
+  "checks_failed": 0
+ }
+}

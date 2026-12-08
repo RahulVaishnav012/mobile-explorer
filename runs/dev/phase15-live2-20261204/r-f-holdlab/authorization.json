@@ -1,0 +1,38 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "f-holdlab",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (third live step, item 5, Group F): ONE run on the installed HoldLab build: launch, approved base tap Q1-ea54e4b9752b70ab rev 5c6dde4e..17dd1, long-press Hold me 800 ms, assertions, system Back, dismissal assertions, stop; never select Option A or B; no uninstall or replacement",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.holdlab",
+ "build": {
+  "apk_sha256": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-ea54e4b9752b70ab",
+   "spec_sha256": "6357e9812fd34aa79cddddf2df80c8144a3a96330e8eb878304edcd40d108959"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": true
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

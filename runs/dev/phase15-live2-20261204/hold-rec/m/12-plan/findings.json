@@ -1,0 +1,26 @@
+{
+ "findings": [
+  {
+   "id": "FD:d9e20059a2b2ba99",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "NO-JOURNEY",
+   "severity": "warning",
+   "statement": "no workflow record or recorded sequence of me.fixture.holdlab supports an ordered journey: planning is per transition only (no journey was invented)",
+   "subject": "me.fixture.holdlab",
+   "threshold": null
+  },
+  {
+   "id": "FD:0795261dbe4da535",
+   "measured": null,
+   "origin": "deterministic",
+   "rule": "SEQUENCE-FRAGMENTS",
+   "severity": "info",
+   "statement": "1 chain(s) of performed actions are shorter than the minimum sequence length and are planned per transition only",
+   "subject": "journeys",
+   "threshold": null
+  }
+ ],
+ "meaning": "deterministic findings: always shown; an agent review can add context but never removes or downgrades one",
+ "schema": "me.qa/1-findings"
+}

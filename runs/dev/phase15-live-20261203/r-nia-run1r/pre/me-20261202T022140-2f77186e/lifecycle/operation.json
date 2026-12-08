@@ -1,0 +1,219 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "platform",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "summary": {
+   "package": "com.google.samples.apps.nowinandroid.demo.debug",
+   "version": "0.1.2 (8)",
+   "sdk": {
+    "min": 24,
+    "target": 36
+   },
+   "components": {
+    "activity": 7,
+    "service": 10,
+    "receiver": 13,
+    "provider": 2
+   },
+   "exported": [
+    "androidx.activity.ComponentActivity",
+    "androidx.compose.ui.tooling.PreviewActivity",
+    "androidx.profileinstaller.ProfileInstallReceiver",
+    "androidx.tracing.perfetto.TracingReceiver",
+    "androidx.work.impl.background.systemjob.SystemJobService",
+    "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+    "com.google.samples.apps.nowinandroid.MainActivity"
+   ],
+   "launcher": [
+    "com.google.samples.apps.nowinandroid.MainActivity"
+   ],
+   "limitations": []
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261202T022140-2f77186e/lifecycle/apk"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  },
+  {
+   "step": "platform_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.32
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.18
+  },
+  {
+   "step": "manifest",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.28
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  }
+ ],
+ "checks": [
+  {
+   "check": "platform_collect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "5a3ac7e9f65050e747ca84d9fcb5455731ec948a5891ad8724bdaba2e7803004"
+   },
+   "observed": {
+    "base.apk": "5a3ac7e9f65050e747ca84d9fcb5455731ec948a5891ad8724bdaba2e7803004"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "com.google.samples.apps.nowinandroid.demo.debug",
+   "observed": "com.google.samples.apps.nowinandroid.demo.debug",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 8,
+   "observed": 8,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

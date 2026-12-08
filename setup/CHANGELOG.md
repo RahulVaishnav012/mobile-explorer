@@ -2,6 +2,60 @@
 
 Newest first. Only record validation that was actually performed.
 
+## 2026-12-03 (2) — Phase 15 seventh step: Wi-Fi visible-response validated; G1 blocked before any gesture
+- **Change:** swipe surface dedupe (one scrollable = one surface).
+- **Validation:** Wi-Fi scenario passed with hierarchy and screenshot captured offline and a verified restoration; session-conflict fix live-validated for that operation; 40 phase 15 checks pass.
+- **Limitations:** G1 not delivered (needs the owner's budget ruling); fresh prompt attempt not authorized yet.
+- **Related:** DEC-153, IMP-150, EV-156.
+
+## 2026-12-03 — Phase 15 sixth step: emulator down; allowance reconciliation; scroll variants and offline Wi-Fi screenshot
+- **Change:** diagnostic scroll variants (percent unit, element origin, inset area); screenshot while offline in the Wi-Fi scenario.
+- **Validation:** 39 phase 15 checks and 28 permission checks pass; no device contact (no emulator running).
+- **Limitations:** device state unknown until the emulator is started; scroll diagnosis, Wi-Fi validation and any fresh prompt test not run.
+- **Related:** DEC-152, IMP-149, EV-155.
+
+## 2026-12-07 — Phase 15 fifth step: pending prompt inspected; permission policy and session-conflict hardening (offline)
+- **Change:** `me.permission-policy/1` policy check (budgets, expiry, special-access refusal, agent acknowledgement where allowed); bounded engine resume, diagnostic screenshot and re-observation around dump-needing guarded operations; diagnostic image in the standalone prompt inspection.
+- **Validation:** standalone prompt inspection succeeded live (read-only); 38 phase 15 checks and 28 permission checks pass; the agent-acknowledged answer was blocked by the harness and not executed.
+- **Limitations:** prompt still pending and unanswered; scroll and Wi-Fi validations not run; session fix not live-validated.
+- **Related:** DEC-151, IMP-148, EV-154.
+
+## 2026-12-06 — Phase 15 fourth live step: ScrollLab, swipe, H attempted, I run
+- **Change:** two-signal scroll boundary, visible-row recording, source-declared identities, trigger tap by description, engine session released around screen-dumping guarded operations.
+- **Validation:** corrected swipe and Wi-Fi scenario demonstrated; ScrollLab scrolls delivered without movement (runner defect, cause open); H trigger delivered but not answered; 37 offline checks pass.
+- **Limitations:** scroll and prompt flow not demonstrated; the permission screen is still in front; G not run.
+- **Related:** DEC-150, IMP-147, EV-153.
+
+## 2026-12-05 — Phase 15 third live step: Groups C, D, E, F; ScrollLab fixture built offline
+- **Change:** non-interactive swipe surfaces resolved from the whole snapshot; ScrollLab fixture (source, model test, signed APK) built offline.
+- **Validation:** C and F passed; D delivered gestures without observed movement (inconclusive exploratory target); E blocked by a runner defect (fixed, E35); 35 offline checks pass.
+- **Limitations:** scroll remains ambiguous on the real app; swipe not demonstrated; ScrollLab not installed; H, G, I not run.
+- **Related:** DEC-149, IMP-146, EV-152.
+
+## 2026-12-04 — Phase 15 second live step: accounting controls, corrected W2, Groups C/D/E attempted, HoldLab recorded
+- **Change:** single-use authorization ledger; account-value typing and pre-delivery refusal handling; gesture-surface key rule; extra Back and owner-supplied assertions.
+- **Validation:** corrected W1-W2-W3 suite passed in two runs; Groups C, D, E blocked by defects found live and fixed offline (34 offline checks pass); HoldLab idle and one tap recorded, app stopped.
+- **Limitations:** C, D, E not demonstrated (single authorized executions spent); long-press, permission, prompt and Wi-Fi groups not run.
+- **Related:** DEC-148, IMP-145, EV-151.
+
+## 2026-12-03 — Phase 15 first bounded live QA validation (groups A and B) and HoldLab install
+- **Change:** derived-label control binding; editable-aware recorded-baseline check; first live `qa run` campaign.
+- **Validation:** NIA, wdiodemoapp and AuthLab navigation suites run twice with verified identity, spec-hash-bound authorizations and start-state comparison; three negative controls demonstrated sensitivity; 30 offline checks pass.
+- **Limitations:** W2 assertion defect (amendment proposed); NIA run 1 infrastructure interruption and intermittent NIA stop verification failure; groups C to I not run.
+- **Related:** DEC-147, IMP-144, EV-150.
+
+## 2026-12-02 (2) — Phase 15 amendment rule, O1 observation, HoldLab build (offline plus one navigation-only observation)
+- **Change:** contradicted observed-regression assertions refuse the revision and propose an amendment with a new hash; specification disagreements preserved; extra tap permission trigger and permission-state precondition; exploratory scroll target authority.
+- **Validation:** 28 offline checks and the skill suite pass; O1: three navigation taps on wdiodemoapp (emulator-5556) with verified identity, clean audit, stopped app and unchanged permissions; HoldLab model 12 of 12 and signature verified.
+- **Limitations:** live `qa run`, gesture and permission features not live-validated; HoldLab not installed.
+- **Related:** DEC-146, IMP-143, EV-149.
+
+## 2026-12-02 — Phase 15 assertion semantics, target resolution and revised live package (offline)
+- **Change:** exact whole-string text matching with an explicit mode; recorded-baseline check of text assertions; `contains_text` surface identity; assertion timing with extra steps; element-movement gesture response; permission restoration reported per dimension.
+- **Validation:** 25 offline checks pass; skill suite 30 pass; assertions of eight real cases checked against their recorded captures (two defective absent texts found and handled); no device contact.
+- **Limitations:** live paths and gesture/permission features not live-validated; wdiodemoapp targets need one navigation-only observation; no long-press target exists without a fixture.
+- **Related:** DEC-145, IMP-142, EV-148.
+
 ## 2026-12-01 — Phase 15 corrections and extension to scroll, swipe, long-press, permissions and network (offline)
 - **Change:** predicate-verified cleanup, dependent-case safety, precondition classes, explicit run order and chain check, gesture and guarded-operation steps, engine swipe/long-press adapters.
 - **Validation:** 20 offline checks on the simulated engine, recorded snapshots and fake guarded operations; regression suites pass; no device contact.

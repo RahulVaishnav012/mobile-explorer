@@ -1,0 +1,589 @@
+{
+ "counts": {
+  "contradictions": 0,
+  "entities": 10,
+  "entities_by_type": {
+   "action": 1,
+   "activity": 1,
+   "app": 1,
+   "app_build": 1,
+   "component": 1,
+   "device": 2,
+   "permission": 1,
+   "run": 1,
+   "state": 1
+  },
+  "evidence_by_seal": {
+   "sealed_verified": 6
+  },
+  "evidence_files": 6,
+  "inferred_by_rule": {},
+  "observations": 7,
+  "observations_by_value_state": {
+   "present": 6,
+   "unknown": 1
+  },
+  "qualified_relationships": 3,
+  "relationships": 11,
+  "relationships_by_state": {
+   "observed": 9,
+   "unverified": 2
+  },
+  "relationships_by_type": {
+   "action_from_state": 1,
+   "action_in_run": 1,
+   "app_permission_state": 1,
+   "build_of": 1,
+   "build_on_device": 1,
+   "component_of_build": 1,
+   "possibly_same_as": 1,
+   "run_on_device": 1,
+   "run_possibly_of_build": 1,
+   "state_in_activity": 1,
+   "state_in_run": 1
+  },
+  "unresolved": 1
+ },
+ "identity_keys": {
+  "action": {
+   "key_fields": [
+    "run",
+    "action"
+   ],
+   "meaning": "an action of one run; run-local"
+  },
+  "activity": {
+   "key_fields": [
+    "package",
+    "class"
+   ],
+   "meaning": "a runtime activity class name of a package"
+  },
+  "app": {
+   "key_fields": [
+    "package"
+   ],
+   "meaning": "an application package name"
+  },
+  "app_build": {
+   "key_fields": [
+    "package",
+    "apk_sha256",
+    "version_code",
+    "version_name"
+   ],
+   "meaning": "one build: with an apk hash the hash identifies it; without one, package and version only (a weaker, separate identity)"
+  },
+  "component": {
+   "key_fields": [
+    "build",
+    "kind",
+    "name"
+   ],
+   "meaning": "a component declared in the manifest of one build"
+  },
+  "device": {
+   "key_fields": [
+    "serial",
+    "model",
+    "sdk",
+    "abi"
+   ],
+   "meaning": "a device as identified by serial and the properties recorded; unknown properties are null (a weaker, separate identity)"
+  },
+  "endpoint": {
+   "key_fields": [
+    "scheme",
+    "host",
+    "port",
+    "method",
+    "path_pattern"
+   ],
+   "meaning": "an endpoint exactly as observed (the normalized pattern is part of the key); not the application's API"
+  },
+  "permission": {
+   "key_fields": [
+    "name"
+   ],
+   "meaning": "a permission name"
+  },
+  "qa_test": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 14): a link point only"
+  },
+  "run": {
+   "key_fields": [
+    "run_id"
+   ],
+   "meaning": "one ME run (its own run id)"
+  },
+  "security_observation": {
+   "key_fields": [
+    "id"
+   ],
+   "meaning": "PLACEHOLDER (Phase 13): a link point only; nothing is classified here"
+  },
+  "state": {
+   "key_fields": [
+    "run",
+    "state"
+   ],
+   "meaning": "a state of one run; run-local, never merged with another run's state"
+  },
+  "static_reference": {
+   "key_fields": [
+    "build",
+    "ref_kind",
+    "scheme",
+    "host",
+    "port",
+    "path"
+   ],
+   "meaning": "a URL, path string or pattern found in the files of one build (static presence only: not a request, not an API, not proof of use)"
+  },
+  "storage_diff": {
+   "key_fields": [
+    "package",
+    "before",
+    "after"
+   ],
+   "meaning": "a comparison of two snapshots"
+  },
+  "storage_item": {
+   "key_fields": [
+    "package",
+    "area",
+    "path"
+   ],
+   "meaning": "a stored file or directory entry (name and metadata only)"
+  },
+  "storage_snapshot": {
+   "key_fields": [
+    "package",
+    "serial",
+    "series",
+    "label"
+   ],
+   "meaning": "one storage snapshot"
+  },
+  "workflow": {
+   "key_fields": [
+    "workflow"
+   ],
+   "meaning": "a recorded workflow (its id)"
+  }
+ },
+ "inputs": [
+  {
+   "input": "run:runs/dev/phase15-live2-20261204/hold-rec/s/me-20261202T042931-e8c75c42",
+   "kind": "run",
+   "path": "runs/dev/phase15-live2-20261204/hold-rec/s/me-20261202T042931-e8c75c42",
+   "seal": {
+    "run_dir": "runs/dev/phase15-live2-20261204/hold-rec/s/me-20261202T042931-e8c75c42",
+    "state": "sealed_verified"
+   },
+   "sha256": "509b4a8b7ae82c424f2051a218447007a1958792c082189f39329671ac62d8dd"
+  },
+  {
+   "input": "platform:runs/dev/phase15-live-20261203/hold/me-20261202T023004-7ffa73aa/device/platform.json",
+   "kind": "platform",
+   "path": "runs/dev/phase15-live-20261203/hold/me-20261202T023004-7ffa73aa/device/platform.json",
+   "seal": {
+    "run_dir": "runs/dev/phase15-live-20261203/hold/me-20261202T023004-7ffa73aa",
+    "state": "sealed_verified"
+   },
+   "sha256": "a2bba38c4a2897ff58ddf5c2675f7583b345b7b3a3834060bc1dac9bdfc55fbe"
+  },
+  {
+   "input": "permissions:runs/dev/phase15-live-20261203/hold/me-20261202T023000-eab5e4c3/device/permissions.json",
+   "kind": "permissions",
+   "path": "runs/dev/phase15-live-20261203/hold/me-20261202T023000-eab5e4c3/device/permissions.json",
+   "seal": {
+    "run_dir": "runs/dev/phase15-live-20261203/hold/me-20261202T023000-eab5e4c3",
+    "state": "sealed_verified"
+   },
+   "sha256": "4c5fe6c304a632a57653abec1a096e9645eb33e99d1d780a55306010ad2f2a43"
+  }
+ ],
+ "label": "holdlab-rec",
+ "limitations": [
+  "The model links what the supplied records say; it adds no observation. An association is never causation: timing and declared references stay marked as such.",
+  "Run-local ids are scoped to their run; builds and devices with missing identity are separate entities with qualified links, not merged.",
+  "Metadata can be sensitive (names, hosts, paths, counts, timestamps); the model is not claimed safe to share and needs privacy review.",
+  "Protected network evidence is referenced by flow id only and was not opened; bodies, headers, values and keys are never copied.",
+  "Evidence status 'resolved' means the referenced record still exists and has the recorded digest; it does not mean the claim is true.",
+  "Absent, not observed, unknown and unsupported are different statements; a missing record is never read as 'absent'.",
+  "Zero consistency errors from `check` means the model is internally consistent; it does not mean identity is verified, coverage is exhaustive, or any association is causation.",
+  "Sealing or hashing a derived model does not retrospectively verify its unsealed inputs; their current digests and stated sources are recorded."
+ ],
+ "privacy": "Identifiers, names, counts and references only; no bodies, headers, credentials, tokens, stored values or keys; protected evidence was not opened. Metadata can still be sensitive: review before sharing; the model is not claimed safe to share.",
+ "relationship_types": {
+  "action_from_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "action_in_run": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "action_timing_overlaps_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "action_to_state": {
+   "cross_scope": false,
+   "from": [
+    "action"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "activity_matches_component": {
+   "cross_scope": true,
+   "from": [
+    "activity"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "component"
+   ]
+  },
+  "app_permission_state": {
+   "cross_scope": false,
+   "from": [
+    "app"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_declares_permission": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "permission"
+   ]
+  },
+  "build_of": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app"
+   ]
+  },
+  "build_on_device": {
+   "cross_scope": false,
+   "from": [
+    "app_build"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "component_of_build": {
+   "cross_scope": false,
+   "from": [
+    "component"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "concerns": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  "diff_compares": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_snapshot"
+   ]
+  },
+  "diff_references_action": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  },
+  "diff_reports_change": {
+   "cross_scope": false,
+   "from": [
+    "storage_diff"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "equivalent_by_fingerprint": {
+   "cross_scope": true,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "state"
+   ]
+  },
+  "possibly_same_as": {
+   "cross_scope": true,
+   "from": [
+    "app_build",
+    "device"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build",
+    "device"
+   ]
+  },
+  "run_observed_endpoint": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "run_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "run_on_device": {
+   "cross_scope": false,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "device"
+   ]
+  },
+  "run_possibly_of_build": {
+   "cross_scope": true,
+   "from": [
+    "run"
+   ],
+   "states": [
+    "unverified"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "snapshot_lists_item": {
+   "cross_scope": false,
+   "from": [
+    "storage_snapshot"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "storage_item"
+   ]
+  },
+  "state_in_activity": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "activity"
+   ]
+  },
+  "state_in_run": {
+   "cross_scope": false,
+   "from": [
+    "state"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "run"
+   ]
+  },
+  "static_reference_in_build": {
+   "cross_scope": false,
+   "from": [
+    "static_reference"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "app_build"
+   ]
+  },
+  "static_reference_matches_endpoint": {
+   "cross_scope": true,
+   "from": [
+    "static_reference"
+   ],
+   "states": [
+    "inferred"
+   ],
+   "to": [
+    "endpoint"
+   ]
+  },
+  "supports": {
+   "cross_scope": true,
+   "from": [
+    "security_observation",
+    "qa_test"
+   ],
+   "states": [
+    "observed",
+    "inferred",
+    "unverified"
+   ],
+   "to": [
+    "evidence"
+   ]
+  },
+  "workflow_has_action": {
+   "cross_scope": false,
+   "from": [
+    "workflow"
+   ],
+   "states": [
+    "observed"
+   ],
+   "to": [
+    "action"
+   ]
+  }
+ },
+ "rules": {
+  "R0": "identity qualification: two records with the same package (builds) or serial (devices) whose known identity fields do not conflict and where at least one has unknown fields are linked `possibly_same_as` (unverified, qualified); conflicting fields are NOT linked and are recorded as a contradiction",
+  "R1": "a runtime activity and a manifest component are linked when the activity's package equals the component build's package and the class names are exactly equal; inferred, qualified because the run's build is not verified equal to the component's build",
+  "R2": "two states of different runs with the same package and the same me.fp family fingerprint are linked `equivalent_by_fingerprint`; inferred, qualified (different runs, devices and builds are not merged; the entities stay separate)",
+  "R3": "a static reference and an observed endpoint are linked when the application package is the same and the text matches by an explicit class: exact (scheme, host, port and path equal), pattern (host and port equal, literal path segments equal, a static placeholder segment matches one segment), path_only (a static path string without host equal to or matching the endpoint path), host_only (host and port equal, path different or absent); inferred; qualified when the observing run is not chained to the static build or the endpoint's attribution to the application is not established; never a statement that code issued the request, and an unmatched static reference is not claimed unused",
+  "R4": "a run is linked to a build when an identity record with the apk hash exists on the same device at or before the run's start, a later record exists at or after its end, every loaded record of that device between them carries the same installation marker (install path token where recorded, and last-update time), and no record contradicts; inferred, with the stated uncertainty (the marker is an Android installation property, not a recorded guarantee, and only the loaded records are considered)"
+ },
+ "schema": "me.model/1",
+ "sensitive_sources": [],
+ "summaries": {
+  "static_reference_matching": {
+   "considered": 0,
+   "heuristic_candidates_not_imported": 0,
+   "inventory_rows_imported": 0,
+   "inventory_rows_seen": 0,
+   "match_relationships": 0,
+   "match_relationships_by_class": {},
+   "matched_unique_references": 0,
+   "matched_unique_references_by_strongest_class": {},
+   "not_matchable": {
+    "pattern_with_placeholder_host": 0
+   },
+   "note": "unique references and match relationships are different counts (one reference can match several endpoints, and several rows can name one reference); a reference without a match was not matched by the supplied runtime evidence, which is not a claim that it is unused; heuristic host and IP candidates are not imported by design",
+   "pairs_excluded_incompatible_build_evidence": 0,
+   "unique_static_references": 0,
+   "unmatched_by_reason": {
+    "no_observed_endpoint_of_the_same_application": 0,
+    "observed_endpoints_of_the_application_but_none_matched": 0
+   },
+   "unmatched_unique_references": 0,
+   "well_known_namespace_rows_excluded": 0
+  }
+ }
+}

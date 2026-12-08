@@ -1,0 +1,87 @@
+{
+ "schema": "me.prompt-inspection/1",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "created_at_epoch": 1796214943.6232448,
+ "created_at": "2026-12-02T07:35:43-0500",
+ "prompt_present": true,
+ "prompt": {
+  "is_permission_dialog": true,
+  "message": "Allow wdiodemoapp to take pictures and record video?",
+  "category": "camera",
+  "page_total": null,
+  "buttons": [
+   {
+    "choice": "allow-while-using",
+    "id": "permission_allow_foreground_only_button",
+    "text": "While using the app",
+    "bounds": [
+     133,
+     1156,
+     947,
+     1303
+    ],
+    "center": [
+     540,
+     1229
+    ],
+    "clickable": true
+   },
+   {
+    "choice": "deny",
+    "id": "permission_deny_button",
+    "text": "Don\u2019t allow",
+    "bounds": [
+     133,
+     1470,
+     947,
+     1617
+    ],
+    "center": [
+     540,
+     1543
+    ],
+    "clickable": true
+   }
+  ],
+  "other_buttons": [
+   {
+    "id": "permission_allow_one_time_button",
+    "text": "Only this time",
+    "bounds": [
+     133,
+     1313,
+     947,
+     1460
+    ],
+    "center": [
+     540,
+     1386
+    ]
+   }
+  ],
+  "message_nodes": 1,
+  "problems": []
+ },
+ "requesting": {
+  "launched_from": [
+   "com.wdiodemoapp"
+  ],
+  "resumed": {
+   "package": "com.google.android.permissioncontroller",
+   "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity"
+  }
+ },
+ "scope_notes": [
+  "The prompt facts come from one UI dump and the dumpsys record of the activity that launched the permission screen; they are not a guarantee about other windows.",
+  "The code is only in the image banner; this file keeps a salted hash of it. Open the image and pass the banner code to `permission-prompt --seen`."
+ ],
+ "evidence": {
+  "hierarchy": "device/prompt/inspect.xml",
+  "screenshot": "device/prompt/inspect.png"
+ },
+ "view": "views/P0001.jpg",
+ "nonce": "c8aab3867ecdcbcc",
+ "code_sha256": "62697f3db636d2ae3dea280c6190626ea70ea957ae8f4abbc9b6d21daa904e2a",
+ "fingerprint": "c211d384cfd4956772876ade0fda38511ff3fbaa2e1571e79107cc3a7177553d"
+}

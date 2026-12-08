@@ -1,0 +1,245 @@
+{
+ "approvals_file": false,
+ "cleanup_notes": [],
+ "counts": {
+  "approval_conditions_open": {
+   "cleanup is unknown": 41,
+   "identity or attribution is qualified": 4,
+   "the expected result is a recorded baseline: it shows consistency with a recorded run, not that the business behaviour is correct": 4
+  },
+  "by_evidence_confidence": {
+   "low": 37,
+   "medium": 4
+  },
+  "by_execution_risk": {
+   "low": 41
+  },
+  "by_expectation_sources": {
+   "observed": 4,
+   "unknown": 37
+  },
+  "by_kind": {
+   "candidate_untested_action": 37,
+   "navigation_transition": 3,
+   "recorded_sequence": 1
+  },
+  "by_package": {
+   "com.wdiodemoapp": 41
+  },
+  "by_package_kind": {
+   "fixture_packages_by_policy_pattern": {
+    "application_or_unclassified": 41
+   },
+   "meaning": "a package is a fixture only when it matches a pattern of the external rules file (fixture_package_patterns); a fixture's cases are not application cases"
+  },
+  "by_priority_tier": {
+   "P3": 41
+  },
+  "by_review_authority": {
+   "none": 37,
+   "regression_baseline": 4
+  },
+  "by_rule": {
+   "Q1": 40,
+   "Q3": 1
+  },
+  "by_status": {
+   "candidate": 37,
+   "ready_for_review": 4
+  },
+  "by_strongest_expectation_source": {
+   "observed": 4,
+   "unknown": 37
+  },
+  "cases": 41,
+  "cases_overlapping_another_rule_or_case": 4,
+  "cases_with_unsealed_evidence": 0,
+  "cleanup_by_class": {
+   "unknown": 41
+  },
+  "cleanup_by_kind": {
+   "unknown": 41
+  },
+  "cleanup_by_source": {
+   "unknown": 41
+  },
+  "cleanup_requests": [
+   {
+    "cases": 37,
+    "missing_information": "the action was never performed: nothing is known about what it stores"
+   },
+   {
+    "cases": 3,
+    "missing_information": "whether the control writes stored state: a source or specification statement about this control (none is recorded). Until then no cleanup requirement can be justified; the only residue on any path is the screen position"
+   },
+   {
+    "cases": 1,
+    "missing_information": "cleanup of each step: see the step cases"
+   }
+  ],
+  "cleanup_unknown": 41,
+  "counts_statement": "the case total is a count of PLAN ENTRIES, not of unique application features: a typed action is both a Q1 transition and a Q2 recorded input, a workflow step is also a Q1 transition, and a candidate is not coverage; cases_overlapping_another_rule_or_case says how many entries share a performed action with another entry",
+  "coverage_gaps": 6,
+  "covered_by_execution": 0,
+  "evidence_files": 13,
+  "executed": 0,
+  "expectation_review_required": 41,
+  "expectation_source_membership": {
+   "counts": {
+    "observed": 4,
+    "unknown": 37
+   },
+   "meaning": "how many cases carry each source; a case with two sources is counted under both, so these do not add up to the case count (by_expectation_sources and by_strongest_expectation_source do)",
+   "overlapping": true
+  },
+  "findings": {
+   "warning": 1
+  },
+  "inferred_candidate_workflows": 0,
+  "journeys": {
+   "recorded_sequence": 1
+  },
+  "ledger": {
+   "controls": {
+    "blocked": 0,
+    "candidate_requiring_information": 37,
+    "discovered": 44,
+    "excluded_with_reason": 4,
+    "linked_to_planned_case": 3,
+    "unaccounted": 0,
+    "unsupported": 0
+   },
+   "recorded_sequences": {
+    "blocked": 0,
+    "candidate_requiring_information": 0,
+    "discovered": 1,
+    "excluded_with_reason": 0,
+    "linked_to_planned_case": 1,
+    "unaccounted": 0,
+    "unsupported": 0
+   },
+   "states": {
+    "blocked": 0,
+    "candidate_requiring_information": 0,
+    "discovered": 4,
+    "excluded_with_reason": 0,
+    "linked_to_planned_case": 4,
+    "unaccounted": 0,
+    "unsupported": 0
+   },
+   "transitions": {
+    "blocked": 0,
+    "candidate_requiring_information": 0,
+    "discovered": 3,
+    "excluded_with_reason": 0,
+    "linked_to_planned_case": 3,
+    "unaccounted": 0,
+    "unsupported": 0
+   }
+  },
+  "ledger_items": 52,
+  "ledger_unaccounted": 0,
+  "occurrences_reconciled": 0,
+  "reviewable_cases": 4,
+  "rule_notes": {},
+  "separate_counts": {
+   "candidates_by_kind": {
+    "candidate_untested_action": 37
+   },
+   "coverage_gaps": 6,
+   "permission_cases": 0,
+   "recorded_input_cases": 0,
+   "recorded_sequence_cases": 1,
+   "state_changing_operation_cases": 0,
+   "transition_cases": 3,
+   "workflow_cases": 0
+  }
+ },
+ "execution": "no execution is authorized by anything here: every case says execution_readiness.authorized false",
+ "expectation_sources": {
+  "inferred": "a documented rule and its premises",
+  "observed": "behaviour recorded in evidence; not automatically correct product behaviour",
+  "specification_supplied": "an explicit owner or specification reference",
+  "unknown": "no supported expectation"
+ },
+ "expectations_file": false,
+ "label": "o1-wdio",
+ "links_file": false,
+ "model": {
+  "counts": {
+   "contradictions": 0,
+   "entities": 45,
+   "entities_by_type": {
+    "action": 3,
+    "activity": 1,
+    "app": 1,
+    "app_build": 1,
+    "component": 14,
+    "device": 2,
+    "permission": 18,
+    "run": 1,
+    "state": 4
+   },
+   "evidence_by_seal": {
+    "sealed_verified": 9
+   },
+   "evidence_files": 9,
+   "inferred_by_rule": {},
+   "observations": 42,
+   "observations_by_value_state": {
+    "present": 26,
+    "unknown": 16
+   },
+   "qualified_relationships": 18,
+   "relationships": 70,
+   "relationships_by_state": {
+    "observed": 68,
+    "unverified": 2
+   },
+   "relationships_by_type": {
+    "action_from_state": 3,
+    "action_in_run": 3,
+    "action_to_state": 3,
+    "app_permission_state": 16,
+    "build_declares_permission": 18,
+    "build_of": 1,
+    "build_on_device": 1,
+    "component_of_build": 14,
+    "possibly_same_as": 1,
+    "run_on_device": 1,
+    "run_possibly_of_build": 1,
+    "state_in_activity": 4,
+    "state_in_run": 4
+   },
+   "unresolved": 1
+  },
+  "label": "o1-wdio",
+  "sha256_model_json": "04c72f66ac9178d3fb81c7982c688c53e24a26696e29ce78304a682f91b4849f"
+ },
+ "rules": {
+  "Q1": "testable screens and transitions (recorded transitions; untested candidate actions)",
+  "Q2": "forms and validation (editable fields; recorded inputs; generic input-category candidates)",
+  "Q3": "authentication and session (recorded workflows)",
+  "Q4": "permission-dependent behaviour (recorded permission states and dialogs; future authorization required)",
+  "Q5": "error, empty and network-failure (wording signals; recorded error responses; network-failure candidates)",
+  "Q6": "priority, evidence confidence and execution risk (applied to every case, with factors)",
+  "Q7": "specification-only proposals from authoritative contract rows that no recorded run exercised (a proposal, not a performed workflow)"
+ },
+ "rules_file": "qa-rules.generic.json",
+ "schema": "me.qa/1",
+ "standing_statements": [
+  "these are plans, not results: no case was executed and none is marked passed, failed or covered",
+  "an observed expectation is not specification-backed and not automatically correct product behaviour",
+  "priority, evidence confidence and execution risk are separate assessments",
+  "no device, host or network was touched; no protected evidence was opened; no credential, typed value or token is copied",
+  "Phase 13 reports are qualified review input only, never proof of a vulnerability",
+  "plans and metadata can be sensitive: review before sharing; not claimed safe to share"
+ ],
+ "statuses": {
+  "approved": "only with an explicit approval record; approves the plan and its expectation, never an execution",
+  "candidate": "no supported expectation, or an untested idea",
+  "planned": "a supported expectation exists but a review blocker is open (for example a precondition conflict)",
+  "ready_for_review": "a supported expectation of any authority (specification, source deduction or recorded regression baseline) is attached and nothing blocks review; the authority is stated and is NOT upgraded; open approval conditions are listed"
+ },
+ "surface_report": null
+}

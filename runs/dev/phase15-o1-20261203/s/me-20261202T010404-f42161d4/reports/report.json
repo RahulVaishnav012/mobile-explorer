@@ -1,0 +1,209 @@
+{
+ "schema": "me.report/1",
+ "generated_at": "2026-12-02T01:06:18-0500",
+ "run_id": "me-20261202T010404-f42161d4",
+ "run_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase15-o1-20261203/s/me-20261202T010404-f42161d4",
+ "is_exploration": true,
+ "kind": "agent-led exploration",
+ "mode": "agent-led",
+ "engine": "appium",
+ "status": "partial",
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "result_class": "incomplete_stopped",
+ "completeness": "partial",
+ "application": {
+  "package": "com.wdiodemoapp",
+  "launch_activity": "com.wdiodemoapp.MainActivity",
+  "version_name": null,
+  "version_code": null,
+  "source": null
+ },
+ "device": {
+  "serial": "emulator-5556",
+  "android_release": "14",
+  "sdk_level": "34",
+  "model": "sdk_gphone64_x86_64",
+  "abi": "x86_64",
+  "kind": null
+ },
+ "times": {
+  "started_at": "2026-12-02T01:04:05-0500",
+  "finished_at": "2026-12-02T01:06:18-0500",
+  "duration_s": 133
+ },
+ "numbers": {
+  "states_discovered": 4,
+  "transitions_attempted": 3,
+  "transitions_completed": 3,
+  "failed": 0,
+  "unknown_delivery": 0,
+  "skipped": 0,
+  "retries": 0,
+  "retries_recorded_on_actions": 0,
+  "scroll_gestures": 0,
+  "containers_scanned": 4
+ },
+ "outcomes": {
+  "new_state": 3
+ },
+ "skipped_by_outcome": {},
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "coverage": {
+  "graph": {
+   "completeness": "partial"
+  },
+  "unresolved": [
+   {
+    "state": "S0001",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0002",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0003",
+    "stop": "not_scanned"
+   },
+   {
+    "state": "S0004",
+    "stop": "not_scanned"
+   }
+  ],
+  "open_frontier": 37,
+  "open_frontier_by_status": {
+   "pending": 37
+  },
+  "blocked": 0,
+  "containers_scanned": 4,
+  "scroll_gestures": 0,
+  "eligible_traversal_finished": false
+ },
+ "states": [
+  {
+   "id": "S0001",
+   "depth": 0,
+   "parent": null,
+   "via_action": null,
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0001.png",
+   "state_file": "states/S0001.json",
+   "hierarchy": "hierarchy/S0001.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  },
+  {
+   "id": "S0002",
+   "depth": 1,
+   "parent": "S0001",
+   "via_action": "A0001",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0002.png",
+   "state_file": "states/S0002.json",
+   "hierarchy": "hierarchy/S0002.xml",
+   "clickable_labels": [
+    "Home",
+    "Webview",
+    "Login",
+    "Forms",
+    "Swipe",
+    "Drag"
+   ]
+  },
+  {
+   "id": "S0003",
+   "depth": 2,
+   "parent": "S0002",
+   "via_action": "A0002",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0003.png",
+   "state_file": "states/S0003.json",
+   "hierarchy": "hierarchy/S0003.xml",
+   "clickable_labels": [
+    "side-menu-item-home",
+    "side-menu-star-webview",
+    "side-menu-item-webview",
+    "side-menu-star-login",
+    "side-menu-item-login"
+   ]
+  },
+  {
+   "id": "S0004",
+   "depth": 3,
+   "parent": "S0003",
+   "via_action": "A0003",
+   "activity": ".MainActivity",
+   "window": "main",
+   "screenshot": "screenshots/S0004.png",
+   "state_file": "states/S0004.json",
+   "hierarchy": "hierarchy/S0004.xml",
+   "clickable_labels": [
+    "permission-switch-camera",
+    "permission-switch-microphone",
+    "permission-switch-location",
+    "permission-switch-photos",
+    "Home",
+    "Webview"
+   ]
+  }
+ ],
+ "failed_actions": [],
+ "unknown_actions": [],
+ "errors": [],
+ "logs": {
+  "device-crash.txt": 8374,
+  "device-logcat.txt": 41275,
+  "events.jsonl": 3419
+ },
+ "limitations": [
+  "Language scope: English is the supported language. Safety wording, dialog judgement and workflow signals are written for English text; the language of the app's text is not verified, and Latin-script text is not assumed to be English.",
+  "A finished run does not mean the whole application was explored: only the controls this explorer could reach and was allowed to use were tried.",
+  "4 scrolling area(s) could not be fully scanned: S0001 (not_scanned), S0002 (not_scanned), S0003 (not_scanned), S0004 (not_scanned).",
+  "37 candidate action(s) were left open: pending.",
+  "No platform inventory is attached (package version, components); run `platform` to collect it."
+ ],
+ "agent": {
+  "decisions": 3,
+  "images_acknowledged": 3,
+  "summary": {
+   "termination": {
+    "reason": "client_end",
+    "detail": "ended by the client"
+   },
+   "result_class": "incomplete_stopped",
+   "exploration_complete": false,
+   "states": 4,
+   "decisions": 3,
+   "refusals": 0,
+   "unsupported_frontiers": 0,
+   "pending_frontier": 37,
+   "unresolved_coverage": 4,
+   "resumable": true,
+   "violations": 0,
+   "note": "an agent-led run is not complete application coverage; the open frontier is reported, never declared exhausted by a timeout"
+  }
+ },
+ "unreadable_evidence": [],
+ "network": null,
+ "platform_attached": false,
+ "integrity": null,
+ "evidence_base": "."
+}

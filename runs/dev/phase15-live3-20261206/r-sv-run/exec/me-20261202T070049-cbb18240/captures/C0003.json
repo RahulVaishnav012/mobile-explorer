@@ -1,0 +1,223 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0003",
+ "ts": "2026-12-02T07:01:07-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.scrolllab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ScrollView",
+    "resource_id": "",
+    "bounds": [
+     42,
+     255,
+     1038,
+     2295
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 7,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "ScrollView list",
+   "desc": "",
+   "bounds": [
+    42,
+    178,
+    1038,
+    255
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "f7cd2641e8"
+  },
+  {
+   "class": "android.widget.ScrollView",
+   "resource_id": "",
+   "text": "",
+   "desc": "scrollview-list",
+   "bounds": [
+    42,
+    255,
+    1038,
+    2295
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "20fe540f5a"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Row 001",
+   "desc": "",
+   "bounds": [
+    42,
+    255,
+    1038,
+    675
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "8c8863bd27"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Row 002",
+   "desc": "",
+   "bounds": [
+    42,
+    675,
+    1038,
+    1095
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "a6eb7e1c12"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Row 003",
+   "desc": "",
+   "bounds": [
+    42,
+    1095,
+    1038,
+    1515
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "842a439ad4"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Row 004",
+   "desc": "",
+   "bounds": [
+    42,
+    1515,
+    1038,
+    1935
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "910c20437a"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Row 005",
+   "desc": "",
+   "bounds": [
+    42,
+    1935,
+    1038,
+    2295
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "d0bb2d8a26"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "5826a4b585bf6d79",
+  "l2": "bb05e74e4078a505",
+  "l3": "c314fc790dbced47",
+  "content_outside": "48948bc6a3ea8558",
+  "viewport": "1cf136ae59267ce0",
+  "order": "242b0eeb0a854cb0",
+  "parts": {
+   "package": "me.fixture.scrolllab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "86444fd8b48faec6",
+   "containers": 1,
+   "viewport_items": 5
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0003.png",
+   "sha256": "755baf286b656a23bfa0cd5210af605e34ff8060de947bb0e161f6f4acb13d37",
+   "bytes": 60595
+  },
+  "hierarchy": {
+   "path": "captures/C0003.xml",
+   "sha256": "b91ca45561896a9204c4b85266dd6a46fb4a72f5bd7dccbb83915e8c15ef19d3",
+   "bytes": 8326
+  }
+ },
+ "note": "before step 2",
+ "ts_epoch": 1796212867.849
+}

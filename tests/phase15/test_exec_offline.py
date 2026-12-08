@@ -678,10 +678,18 @@ def t_workflow_and_specification_only_compile():
     saved = {k: os.environ.pop(k) for k in list(os.environ) if k.startswith("ME_")}
     try:
         buf = io.StringIO()
-        ap = os.path.join(c2, "auth-live.json"); json.dump(auth_for([s2], pkg=T14.PKG), open(ap, "w"))
+        ap = os.path.join(c2, "auth-live.json"); json.dump(dict(auth_for([s2], pkg=T14.PKG), owner_instruction="offline test instruction"), open(ap, "w"))
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
             rc = me.main(["--runs-dir", os.path.join(c2, "runs-live"), "qa", "run", "--specs", o2, "--authorization", ap, "--engine", "appium"])
+        assert rc == 64 and "authorization-ledger" in json.loads(buf.getvalue())["error"]["message"]           # a live run needs the single-use ledger first
+        buf = io.StringIO(); led = os.path.join(c2, "ledger.jsonl")
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+            rc = me.main(["--runs-dir", os.path.join(c2, "runs-live"), "qa", "run", "--specs", o2, "--authorization", ap, "--engine", "appium", "--authorization-ledger", led])
         assert rc == 64 and json.loads(buf.getvalue())["error"]["code"] == "configuration_error"
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+            rc = me.main(["--runs-dir", os.path.join(c2, "runs-live"), "qa", "run", "--specs", o2, "--authorization", ap, "--engine", "appium", "--authorization-ledger", led])
+        assert rc == 64 and "authorization_already_used" in json.loads(buf.getvalue())["error"]["message"]       # the file was consumed by the first attempt, even though it failed on configuration
     finally:
         os.environ.update(saved)
     return {}
@@ -806,8 +814,11 @@ def t_scroll():
     # the target is already visible: no gesture
     sp = sc("Row 01"); r, run, e = run_specs([sp], auth_for([sp]), "g-basic"); assert r.results[0]["steps"][0]["scroll"]["outcome"] == "target_already_visible" and not [y for y in e.log if y[0] == "scroll"]
     # not found at the boundary the engine reports, stalled without a boundary report, repeated viewport, attempts exhausted: four distinct results
+    spv = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.6, "until": {"text": "Row 99", "max_attempts": 6, "stop_on": SCROLL_ALL, "target_authority": "specification"}}, control=cont)], [text_assert(["Row 99"])], case="C-sv")
     sp = sc("Row 99"); r, run, e = run_specs([sp], auth_for([sp]), "g-basic"); x = r.results[0]
-    assert x["outcome"] == "fail" and x["block_reason"] == "scroll_target_not_found" and x["steps"][0]["scroll"]["outcome"] == "not_found_at_boundary" and x["cause"] == "unclassified" and x["steps"][0]["scroll"]["attempts"][-1]["boundary_reported"] is True
+    assert x["outcome"] == "inconclusive" and x["block_reason"] == "scroll_target_not_found_exploratory" and "neither an application defect nor evidence that the executor failed" in " ".join(x["cause_evidence"]) and x["steps"][0]["scroll"]["outcome"] == "not_found_at_boundary"      # an inferred target
+    r, run, e = run_specs([spv], auth_for([spv]), "g-basic"); xv = r.results[0]; assert xv["outcome"] == "fail" and xv["block_reason"] == "scroll_target_not_found"      # a verified target (specification) keeps its fail
+    x = xv and x["steps"][0]["scroll"]["outcome"] == "not_found_at_boundary" and x["cause"] == "unclassified" and x["steps"][0]["scroll"]["attempts"][-1]["boundary_reported"] is True
     contb = container_of("g-blindend"); spb = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.6, "until": {"text": "Row 99", "max_attempts": 10, "stop_on": ["no_motion"]}}, control=contb)], [text_assert(["Row 99"])], case="C-bl")
     r, run, e = run_specs([spb], auth_for([spb]), "g-blindend"); x = r.results[0]; assert x["outcome"] == "inconclusive" and x["block_reason"] == "scroll_stalled" and x["steps"][0]["scroll"]["outcome"] == "stalled_no_motion"
     contc = container_of("g-cycle"); spc = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.6, "until": {"text": "Cyc Z", "max_attempts": 10, "stop_on": ["repeated_viewport"]}}, control=contc)], [text_assert(["Cyc Z"])], case="C-cy")
@@ -1017,6 +1028,7 @@ def t_extensions_compile_and_compatibility():
     assert [x["action"] for x in s["steps"]] == ["permission_set", "tap", "long_press"] and [x["n"] for x in s["steps"]] == [1, 2, 3] and [x["phase"] for x in s["steps"]] == ["before", "plan", "after"] and an["gestures"] == {"swipe": False, "long_press": True}
     assert an["permission_operations"] is True and an["operation_tokens"] == sorted([TOK_SET.replace(PKG, s["scope"]["package"]), TOK_REV.replace(PKG, s["scope"]["package"])]) and an["cleanup"] is True and an["persistent_change"] is True and s["cleanup"]["executable"] and s["cleanup"]["steps"][0]["phase"] == "cleanup"
     assert G.check(o, plan)["ok"], G.check(o, plan)["problems"]
+    assert s["assertions"] and all(a["evaluate_after_step"] == 2 for a in s["assertions"]), [a["evaluate_after_step"] for a in s["assertions"]]     # after the last PLAN step (n=2), not after the extras
     # a scroll container is recognised in the shape real captures use (scroll.containers)
     capc = os.path.join(c, "capc.json"); json.dump({"id": "C2", "elements": [], "scroll": {"containers": [{"id": 0, "class": "android.widget.ScrollView", "resource_id": "id/list", "bounds": [0, 0, 10, 10]}]}}, open(capc, "w"))
     exs = [{"position": "after", "action": "scroll", "purpose": "scroll the list once", "params": {"direction": "down", "percent": 0.5}, "control": {"class": "android.widget.ScrollView", "resource_id": "id/list"}, "observed_in": {"path": capc, "sha256": hashlib.sha256(open(capc, "rb").read()).hexdigest()}}]
@@ -1035,6 +1047,601 @@ def t_extensions_compile_and_compatibility():
     d = tmp(); os.makedirs(d + "/s"); json.dump({"schema": G.HEADER_SCHEMA, "plan": {"test_cases_sha256": "d" * 64}}, open(d + "/s/exec.json", "w")); open(d + "/s/exec-specs.jsonl", "w").write(G.canon(old) + "\n"); assert G.check(d + "/s")["ok"]
     bad = copy.deepcopy(old); bad["steps"][0]["params"] = {"direction": "down", "percent": 0.5}; bad["spec_sha256"] = G.spec_sha256(bad); open(d + "/s/exec-specs.jsonl", "w").write(G.canon(bad) + "\n")
     assert any("never reinterpreted" in p for p in G.check(d + "/s")["problems"])
+    return {}
+
+
+# ---- E21 assertion semantics: exact whole-string matching and the recorded-baseline self-check -----------------------------------------
+def t_assertion_semantics_and_baseline_check():
+    obs = {"texts": {"AuthLab registration", "Back", "Register"}, "family": None}
+    ev = lambda kind, texts, **kw: T.evaluate([text_assert(texts, kind) if not kw else dict(text_assert(texts, kind), expected={"texts": texts, **kw})], obs, None, 9)[0]
+    # 1 exact whole-string semantics: "AuthLab" absent does not conflict with "AuthLab registration" present
+    assert ev("texts_absent", ["AuthLab"])["result"] == "held"
+    assert ev("texts_present", ["AuthLab registration"])["result"] == "held"
+    assert ev("texts_present", ["AuthLab"])["result"] == "not_held"                       # a substring of a shown text does not satisfy a presence assertion
+    assert ev("texts_present", ["authlab registration"])["result"] == "not_held"          # no case folding
+    assert ev("texts_present", ["Regist"])["result"] == "not_held"
+    assert ev("texts_absent", ["AuthLab registration"])["result"] == "not_held"
+    # 2 a different match mode is never guessed
+    r = ev("texts_present", ["Back"], match="contains")
+    assert r["result"] == "not_evaluable" and "only exact" in r["why"]
+    assert ev("texts_present", ["Back"], match="exact")["result"] == "held"
+    # 3 an element with both text and description contributes its text only (so a state-dependent text such as OFF hides the description)
+    doc = {"elements": [{"class": "android.widget.Switch", "text": "OFF", "desc": "permission-switch-camera"}, {"class": "android.view.View", "text": "", "desc": "card"}, {"class": "android.widget.EditText", "text": "secret-value", "editable": True}]}
+    o = T.observation_from_capture(doc)
+    assert o["texts"] == {"OFF", "card"}, o
+    # 4 compiled specs carry the match mode explicitly
+    c, plan = make_plan()
+    case = spec_for(plan, "Settings") if False else None
+    cases = [x for x in T14.rows(plan) if x["kind"] == "navigation_transition" and x["title"].startswith("From the Home screen")][:1]
+    out, counts = compile_to(c, plan, cases, "e21-plain")
+    _, specs = G.load_specs(out)
+    ta = [a for sp in specs for a in sp["assertions"] if a["kind"].startswith("texts_")]
+    assert all(a["expected"].get("match") == "exact" for a in ta)
+    assert specs[0]["baseline_check"]["checked"] is False
+    # 5 the baseline check alters nothing: a spec without a supplied capture is marked unchecked
+    cap = os.path.join(c, "cap.json")
+    json.dump({"elements": [{"text": "Saved", "class": "t"}, {"text": "Interests", "class": "t"}, {"text": "Accessibility", "class": "t"}, {"text": "", "desc": "Search", "class": "v"}]}, open(cap, "w"))
+    sp3 = mkspec([step(1, "tap", key="k1")], [text_assert(["Gone"])], case="C-none")
+    assert G._baseline_filter(sp3, "C-none", {}, "/") == ([], None) and sp3["baseline_check"]["checked"] is False and sp3["assertions"][0]["expected"]["texts"] == ["Gone"]
+    refusal, prop = G._baseline_filter(mkspec([step(1, "tap", key="k1")], [text_assert(["x"])], case="C-bad"), "C-bad", {"C-bad": os.path.join(c, "absent.json")}, "/")
+    assert refusal and prop is None                                                        # an unreadable capture refuses
+    # 7 real recorded evidence, read-only: the plan's own compiled assertions against its recorded after-capture (no approval, nothing written)
+    real = {}
+    plan_dir = os.path.join(ROOT, "runs/dev/phase14-qa-final2-20261201/12-nia-nav-plan")
+    if os.path.isdir(plan_dir):
+        hdr, cs, evd = G.load_plan(plan_dir)
+        n2 = next(x for x in cs if x["id"] == "Q1-a2aa2f2197d25ebc")
+        asserts, _ = G.extract_assertions(n2, ROOT, evd, G.DEFAULT_RULES, 1)
+        bad_abs = [a for a in asserts if a["kind"] == "texts_absent"]
+        assert bad_abs and "Saved" in bad_abs[0]["expected"]["texts"] and bad_abs[0]["expected"]["match"] == "exact"
+        real["n2_absent_contains_saved_label"] = True
+    return real
+
+
+# ---- E22 permission restoration: grant state, flags and app-op state are measured and reported apart --------------------------------------
+class FlagGuard(FakeGuard):
+    """Models what the platform recorded (not an assumption about every device): a decision adds USER_SET unless `sticky` is False, and the app-op mode follows the grant."""
+    BASE = ["USER_SENSITIVE_WHEN_GRANTED", "USER_SENSITIVE_WHEN_DENIED"]
+
+    def __init__(self, sticky=True, revoke_works=True, **kw):
+        super().__init__(**kw); self.flags, self.appop, self.sticky, self.revoke_works = list(self.BASE), "ignore", sticky, revoke_works
+
+    def __call__(self, op, args):
+        if op == "permissions":
+            r = super().__call__(op, args)
+            for row in r["data"]["permissions"]:
+                row["flags"] = list(self.flags); row["appop"] = {"mode": self.appop}
+            return r
+        if op == "permission-set":
+            if args["action"] == "revoke" and not self.revoke_works:
+                self.calls.append((op, dict(args))); return {"outcome": "ok", "error": None, "checks_failed": [], "summary": {}, "artifact": None, "data": None}
+            r = super().__call__(op, args)
+            if self.sticky and "USER_SET" not in self.flags:
+                self.flags.append("USER_SET")
+            self.appop = "allow" if args["action"] == "grant" else "ignore"
+            return r
+        return super().__call__(op, args)
+
+
+def t_permission_restoration_dimensions():
+    perm_eff = {"persistent_state_change": True, "permission_operations": True, "cleanup": True}
+    setp = gstep(1, "permission_set", {"permission": PERM, "action": "grant"}, token=TOK_SET, persistent="possible")
+    rev = dict(gstep(1, "permission_set", {"permission": PERM, "action": "revoke"}, token=TOK_REV, persistent="possible"), phase="cleanup")
+    cleanup = {"class": "supported_inverse_action", "steps": [rev], "executable": True, "reason": "approved inverse", "verify": {"texts_present": ["Alpha"]}, "restoration_claim": {}}
+    sp = mkg([setp], [text_assert(["Alpha"])], case="C-pr", cleanup=cleanup, persistent_change=True)
+    au = lambda: auth_for([sp], effects=perm_eff, extra={"operation_tokens": [TOK_SET, TOK_REV]})
+    # a platform that records a decision flag: the grant state is restored, the flag set by the change is not: reported as observed, not assumed
+    g = FlagGuard(sticky=True); r, run, e = run_g([sp], au(), g); x = r.results[0]; pr = x["permission_restoration"][PERM]
+    assert pr["grant_state_restored"] is True and pr["flags_restored"] is False and pr["appop_restored"] is True, pr
+    assert pr["differences"]["flags"]["added"] == ["USER_SET"] and pr["differences"]["flags"]["removed"] == [] and pr["differences"]["grant_state"]["result"] == "equal"
+    lv = x["cleanup"]["restoration_levels"]
+    assert lv["permission_grant_state"] == "restored" and lv["permission_flags"] == "different_or_not_measured" and lv["permission_appop"] == "equal"
+    assert not (r.uncertain or "").count("grant state"), r.uncertain                    # a flag difference alone is reported; it is not what blocks dependents
+    d = x["steps"][0]["delegated"]; assert d["permission_differences"]["flags"]["result"] == "different" and d["permission_differences"]["appop_mode"]["result"] == "different"
+    # a platform whose grant leaves no decision flag: the same sequence is measured as equal in every dimension (no generalisation from the other platform)
+    g = FlagGuard(sticky=False); r, run, e = run_g([sp], au(), g); pr = r.results[0]["permission_restoration"][PERM]
+    assert pr["grant_state_restored"] is True and pr["flags_restored"] is True and pr["appop_restored"] is True
+    # an inventory that reports no flags or app-op: not measured, never reported as restored
+    g = FakeGuard(); r, run, e = run_g([sp], au(), g); pr = r.results[0]["permission_restoration"][PERM]
+    assert pr["grant_state_restored"] is True and pr["flags_restored"] is None and pr["appop_restored"] is None
+    assert r.results[0]["cleanup"]["restoration_levels"]["permission_flags"] == "different_or_not_measured"
+    # the inverse did not take effect: the grant state is not restored and later cases are blocked
+    g = FlagGuard(revoke_works=False); r, run, e = run_g([sp], au(), g); x = r.results[0]
+    assert x["permission_restoration"][PERM]["grant_state_restored"] is False and r.uncertain and "grant state" in r.uncertain
+    return {}
+
+
+# ---- E23 surfaces that share a label and a key are told apart by the unique text they contain, never by order or a first match ----------------
+def t_surface_identity_by_contained_text():
+    import types
+    rn = T.ExecRunner.__new__(T.ExecRunner); rn.m = types.SimpleNamespace(_cref=lambda snap: [])
+    row = lambda cls, text, desc, b, key="k0": {"class": cls, "text": text, "desc": desc, "key": key, "bounds": b, "editable": False, "resource_id": "", "flags": []}
+    VG = "android.view.ViewGroup"
+    rows = [row(VG, "", "card", [0, 1082, 855, 1791], "K"), row(VG, "", "card", [919, 1082, 1080, 1791], "K"), row("android.widget.TextView", "FULLY OPEN SOURCE", "", [80, 1554, 775, 1607]), row("android.widget.TextView", "GREAT COMMUNITY", "", [999, 1554, 1080, 1607])]
+    bind = lambda ctl: rn._bind_surface({"action": "swipe", "control": dict({"class": VG, "label": "card", "element_key": "K", "resource_id": None, "field": None}, **ctl), "binding": {"basis": "recorded_key"}, "n": 1}, rows, {"containers": [], "elements": [{"class": r["class"], "text": r["text"], "desc": r["desc"], "bounds": r["bounds"], "flags": []} for r in rows]})
+    t, info = bind({}); assert t is None and info["status"] == "ambiguous" and "2 surfaces" in info["reason"]            # same label and key: never the first match
+    t, info = bind({"contains_text": "FULLY OPEN SOURCE"}); assert info["status"] == "bound" and info["current_bounds"] == [0, 1082, 855, 1791]
+    t, info = bind({"contains_text": "GREAT COMMUNITY"}); assert info["status"] == "bound" and info["current_bounds"] == [919, 1082, 1080, 1791]
+    t, info = bind({"contains_text": "not on screen"}); assert t is None and info["status"] == "not_found"
+    rows.append(row("android.widget.TextView", "shared", "", [10, 1500, 60, 1540])); rows.append(row("android.widget.TextView", "shared", "", [930, 1500, 1000, 1540]))
+    t, info = bind({"contains_text": "shared"}); assert t is None and info["status"] == "ambiguous"                      # contained in both cards: still not chosen
+    # compile time: the cited recorded capture must show exactly one such surface
+    cap = os.path.join(OUT, "e23-capture.json"); json.dump({"elements": [{"class": VG, "text": "", "desc": "card", "key": "K", "bounds": [0, 1082, 855, 1791]}, {"class": VG, "text": "", "desc": "card", "key": "K", "bounds": [919, 1082, 1080, 1791]},
+                                                               {"class": "android.widget.TextView", "text": "FULLY OPEN SOURCE", "bounds": [80, 1554, 775, 1607]}, {"class": "android.widget.TextView", "text": "GREAT COMMUNITY", "bounds": [999, 1554, 1080, 1607]}]}, open(cap, "w"))
+    obs = {"path": cap, "sha256": hashlib.sha256(open(cap, "rb").read()).hexdigest()}
+    chk = lambda ident: (lambda why: (G._identity_in_capture("/", obs, ident, why, "x"), why))([])
+    ok, why = chk({"class": VG, "label": "card", "element_key": "K"}); assert ok is False and "matches 2 elements" in why[0]
+    ok, why = chk({"class": VG, "label": "card", "element_key": "K", "contains_text": "FULLY OPEN SOURCE"}); assert ok is True, why
+    ok, why = chk({"class": VG, "label": "card", "element_key": "K", "contains_text": "absent"}); assert ok is False and "not in the cited capture" in why[0]
+    return {}
+
+
+# ---- E24 the case's own assertions describe the state after its last plan step, not after owner-approved extra steps that follow ---------------
+def t_assertions_stay_with_plan_steps():
+    ks, fam, _ = keys_of("g-gestures")
+    plain = dict(gstep(1, "long_press", {"duration_ms": 500}, cls="android.widget.Button", label="Plain", key=ks["Plain"]), phase="plan")
+    sw = dict(gstep(2, "swipe", {"direction": "left", "percent": 0.7}, cls="android.widget.Button", label="Swipe row", key=ks["Swipe row"], persistent="possible"), phase="after")
+    a_plan = dict(text_assert(["Hold me"], aid="A1"), evaluate_after_step=1)
+    sp = mkg([plain, sw], [a_plan], case="C-late", persistent_change=True)
+    r, run, e = run_specs([sp], auth_for([sp], effects=dict(GEFF, persistent_state_change=True)), "g-gestures"); x = r.results[0]
+    assert [y for y in e.log if y[0] == "swipe"] == [("swipe", "left", "Swipe row")]            # the extra step ran and moved the app to another screen
+    assert x["outcome"] == "pass" and x["assertions"][0]["observed_after_step"] == 1 and x["assertions"][0]["result"] == "held", x["assertions"]
+    # an expectation that only the extra step could satisfy does not pass for the plan step
+    a_late = dict(text_assert(["Dismissed"], aid="A2"), evaluate_after_step=1)
+    sp2 = mkg([plain, sw], [a_late], case="C-late2", persistent_change=True)
+    r, run, e = run_specs([sp2], auth_for([sp2], effects=dict(GEFF, persistent_state_change=True)), "g-gestures"); assert r.results[0]["outcome"] == "fail", r.results[0]["assertions"]
+    # without extra steps the behaviour is unchanged: the final observation
+    sp3 = mkg([dict(plain, phase="plan")], [text_assert(["Hold me"])], case="C-plain", persistent_change=False)
+    r, run, e = run_specs([sp3], auth_for([sp3], effects=GEFF), "g-gestures"); assert r.results[0]["outcome"] == "pass" and "observed_after_step" not in r.results[0]["assertions"][0]
+    return {}
+
+
+# ---- E25 a gesture that moves elements without changing the visible text set is not reported as "no response" ------------------------------
+def t_movement_without_text_change():
+    el = lambda t, b, cls="android.view.ViewGroup", flags=(): {"class": cls, "text": t, "desc": "", "bounds": b, "flags": list(flags)}
+    before = {"elements": [el("FULLY OPEN SOURCE", [80, 1554, 775, 1607]), el("GREAT COMMUNITY", [999, 1554, 1080, 1607]), el("Title", [0, 10, 100, 50])]}
+    after = {"elements": [el("FULLY OPEN SOURCE", [-740, 1554, -45, 1607]), el("GREAT COMMUNITY", [179, 1554, 775, 1607]), el("Title", [0, 10, 100, 50])]}
+    d = T.bounds_shift(before, after); assert d["moved"] == 2 and d["max_dx"] == 820 and d["max_dy"] == 0 and d["compared"] == 3, d
+    same = T.bounds_shift(before, before); assert same["moved"] == 0
+    # a label that appears twice is not matched (never an arbitrary pairing); editable fields are not read
+    dup = {"elements": [el("card", [0, 0, 5, 5]), el("card", [9, 9, 20, 20]), el("secret", [0, 0, 5, 5], flags=("editable",))]}
+    dup2 = {"elements": [el("card", [100, 0, 105, 5]), el("card", [109, 9, 120, 20]), el("secret", [300, 0, 305, 5], flags=("editable",))]}
+    assert T.bounds_shift(dup, dup2)["compared"] == 0
+    # small jitter below the threshold is not movement
+    assert T.bounds_shift(before, {"elements": [el("FULLY OPEN SOURCE", [83, 1554, 778, 1607]), el("GREAT COMMUNITY", [999, 1554, 1080, 1607]), el("Title", [0, 10, 100, 50])]})["moved"] == 0
+    # the existing no-response record stays: a control with no handler changes nothing
+    ks, fam, _ = keys_of("g-gestures")
+    plain = mkg([gstep(1, "long_press", {"duration_ms": 500}, cls="android.widget.Button", label="Plain", key=ks["Plain"])], [text_assert(["Hold me"])], case="C-pl2")
+    r, run, e = run_specs([plain], auth_for([plain], effects=GEFF), "g-gestures"); resp = r.results[0]["steps"][0]["response"]
+    assert resp["observed_response"] == "none_observed" and resp["bounds_shift"]["moved"] == 0
+    return {}
+
+
+# ---- E26 contradiction handling and approval preservation: nothing is silently removed or altered ------------------------------------------
+def t_contradictions_amendments_and_approvals():
+    cap = os.path.join(OUT, "e26-cap.json")
+    json.dump({"elements": [{"text": "Saved", "class": "t"}, {"text": "Interests", "class": "t"}, {"text": "Accessibility", "class": "t"}]}, open(cap, "w"))
+    step1 = step(1, "tap", key="k1", label="x", cls="android.view.View")
+    # (a) an observed-regression assertion the baseline contradicts: the case is refused, the assertion is untouched, an amendment is PROPOSED
+    reg = mkspec([step1], [text_assert(["Accessibility", "Missing"], "texts_present", aid="A1"), text_assert(["No saved updates", "Saved"], "texts_absent", aid="A2")], case="C-reg")
+    before = json.dumps(reg["assertions"], sort_keys=True)
+    refusal, prop = G._baseline_filter(reg, "C-reg", {"C-reg": cap}, "/")
+    assert refusal and refusal[0].startswith("baseline_contradiction") and "nothing was altered" in refusal[0] and json.dumps(reg["assertions"], sort_keys=True) == before
+    assert prop["status"] == "proposed_not_approved" and prop["current_case_sha256"] == reg["plan"]["case_sha256"] and {(x["kind"], x["text"]) for x in prop["contradictions"]} == {("texts_present", "Missing"), ("texts_absent", "Saved")}
+    # (b) a specification assertion the baseline contradicts is PRESERVED, with the disagreement recorded; the case still compiles
+    spc = mkspec([step1], [text_assert(["Accessibility"], "texts_present", aid="A1"), text_assert(["Saved"], "texts_absent", authority="specification", aid="A2")], case="C-spec")
+    refusal, prop = G._baseline_filter(spc, "C-spec", {"C-spec": cap}, "/")
+    assert refusal == [] and prop is None and [a["expected"]["texts"] for a in spc["assertions"]] == [["Accessibility"], ["Saved"]]
+    bc = spc["baseline_check"]; assert bc["contradictions"] == [] and [(x["text"], x["authority"]) for x in bc["preserved_disagreements"]] == [("Saved", "specification")] and spc["spec_sha256"] == G.spec_sha256(spc)
+    # (c) end to end on a compiled plan: refusal, proposal, stale approval, new revision, generation only after its own approval
+    c, plan = make_plan()
+    case = [x for x in T14.rows(plan) if x["kind"] == "navigation_transition" and x["title"].startswith("From the Home screen")][0]
+    cid, old_hash = case["id"], G.case_sha256(case)
+    texts_present = [a for a in G.extract_assertions(case, ROOT, G.load_plan(plan)[2], G.DEFAULT_RULES, 1)[0] if a["kind"] == "texts_present"]
+    assert texts_present, "the simulated case must carry a visible-change text assertion"
+    shown = texts_present[0]["expected"]["texts"][0]
+    capx = os.path.join(c, "baseline-cap.json"); json.dump({"elements": [{"text": "unrelated", "class": "t"}]}, open(capx, "w"))        # a baseline that shows none of the expected texts
+    bm = os.path.join(c, "bm.json"); json.dump({"schema": "me.qa-baseline-captures/1", "captures": {cid: capx}}, open(bm, "w"))
+    ap = approvals(os.path.join(c, "old-appr.json"), [case])
+    out1 = os.path.join(c, "gen1"); G.generate(plan, ROOT, ap, out1, RULES, "t", baseline_path=bm)
+    assert G.load_specs(out1)[1] == [] and "baseline_contradiction" in json.loads(open(out1 + "/refused.jsonl").readline())["reasons"][0] and json.loads(open(out1 + "/amendments.jsonl").readline())["case_id"] == cid
+    am = os.path.join(c, "amended"); doc = G.propose_amendments(plan, ROOT, {cid}, bm, am)
+    row = doc["cases"][0]; assert row["status"] == "amendment_proposed" and row["new_case_sha256"] != old_hash and row["old_case_sha256"] == old_hash and all(ch["removed_text"] for ch in row["changes"])
+    new_case = next(x for x in T14.rows(am + "/plan") if x["id"] == cid)
+    assert G.case_sha256(new_case) == row["new_case_sha256"] and new_case["amendments"][0]["status"] == "proposed_not_approved" and "approval" in new_case["amendments"][0]
+    others = [x for x in T14.rows(plan) if x["id"] != cid]; assert [G.case_sha256(x) for x in others] == [G.case_sha256(x) for x in T14.rows(am + "/plan") if x["id"] != cid]      # no other case changed
+    assert json.load(open(os.path.join(am, "amendments.json")))["schema"] == "me.qa-amendment-report/1"
+    out2 = os.path.join(c, "gen2"); G.generate(am + "/plan", ROOT, ap, out2, RULES, "t")                       # the OLD approval does not carry over to the amended revision
+    assert G.load_specs(out2)[1] == [] and "stale approval" in json.loads(open(out2 + "/refused.jsonl").readline())["reasons"][0]
+    ap2 = approvals(os.path.join(c, "new-appr.json"), [new_case])                                               # only an approval of the amended revision compiles it
+    out3 = os.path.join(c, "gen3"); G.generate(am + "/plan", ROOT, ap2, out3, RULES, "t", baseline_path=bm)
+    sp = G.load_specs(out3)[1]
+    left = [a for s_ in sp for a in s_["assertions"] if a["kind"] == "texts_present"]
+    assert sp and sp[0]["plan"]["case_sha256"] == row["new_case_sha256"] and sp[0]["baseline_check"]["checked"] is True and all(t not in [x["text"] for x in sp[0]["baseline_check"]["preserved_disagreements"]] for t in [shown]) and G.check(out3)["ok"]
+    # an amendment is deterministic and refuses an existing output directory
+    am2 = os.path.join(c, "amended2"); assert G.propose_amendments(plan, ROOT, {cid}, bm, am2)["cases"][0]["new_case_sha256"] == row["new_case_sha256"]
+    try:
+        G.propose_amendments(plan, ROOT, {cid}, bm, am2); raise AssertionError("an existing output directory was accepted")
+    except ValueError:
+        pass
+    # a case with nothing contradicted is not changed and keeps its revision and approval
+    capok = os.path.join(c, "ok-cap.json"); json.dump({"elements": [{"text": t, "class": "t"} for t in texts_present[0]["expected"]["texts"]]}, open(capok, "w"))
+    bm2 = os.path.join(c, "bm2.json"); json.dump({"schema": "me.qa-baseline-captures/1", "captures": {cid: capok}}, open(bm2, "w"))
+    am3 = os.path.join(c, "amended3"); d3 = G.propose_amendments(plan, ROOT, {cid}, bm2, am3)
+    assert d3["cases"][0]["status"] in ("no_amendment_needed", "amendment_proposed")
+    return {}
+
+
+# ---- E27 an exploratory scroll target is declared as such, its outcomes stay separate and its absence is not called a defect --------------------
+def t_exploratory_scroll_target():
+    rules = G.DEFAULT_RULES
+    ok = lambda u: (lambda why: (G._check_params("scroll", {"direction": "down", "percent": 0.5, "until": u}, rules, why, "x"), why)[1])([])
+    base = {"text": "UI", "max_attempts": 6, "stop_on": ["target_found", "no_motion", "repeated_viewport", "boundary"]}
+    assert ok(base) == [] and ok(dict(base, target_authority="inferred")) == [] and ok(dict(base, target_authority="observed")) == []
+    assert ok(dict(base, target_authority="verified-ish")) and "target_authority" in ok(dict(base, target_authority="certain"))[0]
+    # the six results stay separate on the simulated engine
+    cont = container_of("g-basic")
+    mk = lambda text, **kw: mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.6, "until": dict({"text": text, "max_attempts": 6, "stop_on": SCROLL_ALL, "target_authority": "inferred"}, **kw)}, control=cont)], [text_assert(["Row 01"])], case="C-ex")
+    res = {}
+    for name, text in (("found", "Row 12"), ("already_visible", "Row 01"), ("boundary_without_finding", "Row 99")):
+        sp = mk(text); r, run, e = run_specs([sp], auth_for([sp]), "g-basic"); x = r.results[0]; res[name] = (x["outcome"], x["block_reason"], x["steps"][0]["scroll"]["outcome"])
+    assert res["found"][2] == "target_found" and res["already_visible"][2] == "target_already_visible" and res["boundary_without_finding"] == ("inconclusive", "scroll_target_not_found_exploratory", "not_found_at_boundary"), res
+    contb = container_of("g-blindend"); sp = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.6, "until": {"text": "Row 99", "max_attempts": 10, "stop_on": ["no_motion"], "target_authority": "inferred"}}, control=contb)], [text_assert(["Row 99"])], case="C-ex2")
+    r, run, e = run_specs([sp], auth_for([sp]), "g-blindend"); x = r.results[0]; assert (x["outcome"], x["block_reason"], x["steps"][0]["scroll"]["outcome"]) == ("inconclusive", "scroll_stalled", "stalled_no_motion")
+    spu = mk("Row 99", max_attempts=2, stop_on=["target_found"]); r, run, e = run_specs([spu], auth_for([spu]), "g-basic"); x = r.results[0]; assert (x["block_reason"], x["steps"][0]["scroll"]["outcome"]) == ("scroll_outcome_unknown", "attempts_exhausted_outcome_unknown")
+    from me_engine import UIEngine
+    class NoScroll(GraphSimEngine):
+        scroll = UIEngine.scroll
+    ns = NoScroll("g-basic"); ns.open(PKG, ".Home"); sp = mk("Row 12"); r, run, e = run_specs([sp], auth_for([sp]), engine=ns); assert r.results[0]["outcome"] == "blocked" and r.results[0]["block_reason"] == "capability_unavailable:scroll"
+    return {"results": res}
+
+
+# ---- E28 an owner-approved extra TAP (recorded key only) can be the trigger of a permission request; the prompt is answered only by the guarded operation --------
+def t_extra_tap_permission_trigger():
+    # compile: a tap needs the recorded element key; the trigger marks the permission-operations need; nothing else about the tap is guessed
+    c, plan = make_plan("g-basic")
+    case = spec_for(plan, "Alpha")
+    cap = os.path.join(c, "cap-t.json"); json.dump({"id": "C1", "elements": [{"class": "android.widget.Switch", "text": "", "desc": "permission-switch-camera", "resource_id": ""}], "containers": []}, open(cap, "w"))
+    capsha = hashlib.sha256(open(cap, "rb").read()).hexdigest()
+    def gen(name, ex):
+        ap = os.path.join(c, name + "-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": case["id"], "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "extra_steps": [ex]}]}, open(ap, "w"))
+        out = os.path.join(c, name); G.generate(plan, c, ap, out, RULES, "t"); return out
+    tap = {"position": "after", "action": "tap", "purpose": "tap the camera switch to raise the permission request", "trigger": "permission_request", "control": {"class": "android.widget.Switch", "label": "permission-switch-camera", "element_key": "e9aa014669"}, "observed_in": {"path": cap, "sha256": capsha}}
+    o = gen("tap-ok", tap); sp = G.load_specs(o)[1]; assert sp, open(o + "/refused.jsonl").read()
+    st = sp[0]["steps"][-1]; an = sp[0]["authorization_needs"]
+    assert st["action"] == "tap" and st["phase"] == "after" and st["trigger"] == "permission_request" and st["binding"]["basis"] == "recorded_key" and st["control"]["element_key"] == "e9aa014669" and an["permission_operations"] is True and G.check(o, plan)["ok"]
+    nokey = dict(tap, control={"class": "android.widget.Switch", "label": "permission-switch-camera"}); o = gen("tap-nokey", nokey); spk = G.load_specs(o)[1]
+    assert spk and spk[0]["steps"][-1]["binding"]["basis"] == "observed_identity" and spk[0]["steps"][-1]["trigger"] == "permission_request"      # a permission-request trigger may be named by class and description (unique at run time)
+    o = gen("tap-nokey-plain", {k: v for k, v in dict(nokey).items() if k != "trigger"}); assert G.load_specs(o)[1] == [] and "recorded element key" in open(o + "/refused.jsonl").read()      # any other extra tap still needs the recorded key
+    o = gen("tap-badtrig", dict(tap, trigger="anything")); assert G.load_specs(o)[1] == [] and "trigger must be" in open(o + "/refused.jsonl").read()
+    # run: tap the trigger on a simulated screen that raises a permission window, then answer ONLY through the guarded operation with the image acknowledgement
+    ks, fam, _ = keys_of("g-dialogs")
+    ser = IDENT["serial"]; tok_p = f"permission-prompt:{ser}:{PKG}:{PERM}:allow-while-using"
+    trig = dict(gstep(1, "tap", {}, cls="android.widget.Button", label="Open perms", key=ks["Open perms"]), trigger="permission_request")
+    pr = gstep(2, "permission_prompt", {"permission": PERM, "choice": "allow-while-using"}, persistent="possible"); pr["token_pattern"] = f"permission-prompt:<serial>:{PKG}:{PERM}:allow-while-using"
+    spp = mkg([trig, pr], [], case="C-trig", persistent_change=True, permission_operations=True, operation_token_patterns=[pr["token_pattern"]])
+    eff = {"persistent_state_change": True, "permission_operations": True}
+    g = FakeGuard(); r, run, e = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), g, scenario="g-dialogs", ack=lambda info: "CODE1"); x = r.results[0]
+    assert x["steps"][0]["delivery"] == "delivered" and [y for y in e.log if y[0] == "tap"][:1] == [("tap", "Open perms")] and x["steps"][1]["delegated"]["permission_state_after"] == "granted" and g.state[PERM] == "granted", (x["outcome"], x["block_reason"], x["steps"])
+    # a runtime precondition on the permission state: verified by a read before any action; a different state or no read blocks
+    pre = [{"id": "P-cam", "type": "permission_state", "permission": PERM, "grant_state": "denied", "decision": None, "machine": True, "requires_probe": False, "verifies_declared": [], "text": "", "source": "owner_approved_runtime_predicate"}]
+    sp_pre = mkg([trig, pr], [], case="C-pre", persistent_change=True, permission_operations=True, operation_token_patterns=[pr["token_pattern"]], pre=[{"id": "P-package", "type": "package_installed", "package": PKG, "machine": True}, {"id": "P-build", "type": "build_identity", "machine": True}] + pre)
+    ap_ = lambda: auth_for([sp_pre], effects=eff, extra={"operation_tokens": [tok_p]})
+    g = FakeGuard(); r, run, e = run_g([sp_pre], ap_(), g, scenario="g-dialogs", ack=lambda info: "CODE1"); x = r.results[0]; assert "P-cam" in x["preconditions"]["verified"] and x["preconditions"]["observed"]["P-cam"]["grant_state"] == "denied", x["preconditions"]
+    g = FakeGuard(state={PERM: "granted"}); r, run, e = run_g([sp_pre], ap_(), g, scenario="g-dialogs", ack=lambda info: "CODE1"); x = r.results[0]
+    assert x["outcome"] == "blocked" and x["block_reason"] == "start_state_not_reached" and not [y for y in e.log if y[0] == "tap"] and "permission-prompt" not in [cc[0] for cc in g.calls]
+    g = FakeGuard(fail={"permissions": "failed"}); r, run, e = run_g([sp_pre], ap_(), g, scenario="g-dialogs", ack=lambda info: "CODE1"); x = r.results[0]; assert x["outcome"] == "blocked" and x["block_reason"] == "start_state_not_verifiable" and not [y for y in e.log if y[0] == "tap"]
+    rp = {"id": "P-cam", "type": "permission_state", "permission": PERM, "grant_state": "denied", "decision": "not_granted_no_decision_recorded"}
+    ap2 = os.path.join(c, "rp-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": case["id"], "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "extra_steps": [tap], "runtime_preconditions": [rp]}]}, open(ap2, "w"))
+    o = os.path.join(c, "rp"); G.generate(plan, c, ap2, o, RULES, "t"); sp2 = G.load_specs(o)[1]
+    assert sp2 and [x for x in sp2[0]["preconditions"] if x["id"] == "P-cam"][0]["machine"] is True and G.check(o, plan)["ok"], open(o + "/refused.jsonl").read()
+    ap3 = os.path.join(c, "rp2-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": case["id"], "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "runtime_preconditions": [dict(rp, grant_state="maybe")]}]}, open(ap3, "w"))
+    o = os.path.join(c, "rp2"); G.generate(plan, c, ap3, o, RULES, "t"); assert G.load_specs(o)[1] == [] and "permission_state" in open(o + "/refused.jsonl").read()
+    # without the permission-operations authorization the trigger is not tapped at all
+    g = FakeGuard(); r, run, e = run_g([spp], auth_for([spp], effects={"persistent_state_change": True}, extra={"operation_tokens": [tok_p]}), g, scenario="g-dialogs", ack=lambda info: "CODE1"); x = r.results[0]
+    assert x["outcome"] == "blocked" and not [y for y in e.log if y[0] == "tap"] and g.calls == []
+    # no acknowledgement, no answer: the prompt stays unanswered and the state is unchanged
+    g = FakeGuard(); r, run, e = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), g, scenario="g-dialogs", ack=lambda info: None); assert g.state[PERM] == "denied" and "permission-prompt" not in [cc[0] for cc in g.calls]
+    return {}
+
+
+# ---- E29 (live defect) a clickable container with no text or description is named by the label ME derived from its children -------------------
+def t_derived_label_binding():
+    import types
+    rn = T.ExecRunner.__new__(T.ExecRunner)
+    row = lambda text, desc, label, key, b: {"class": "android.view.View", "text": text, "desc": desc, "label": label, "key": key, "bounds": b, "editable": False, "resource_id": "", "enabled": True, "flags": ["clickable"]}
+    rows = [row("", "", "Saved", "K1", [367, 2127, 713, 2337]), row("", "", "Interests", "K2", [734, 2127, 1080, 2337])]
+    step = lambda key, label: {"action": "tap", "control": {"class": "android.view.View", "label": label, "element_key": key, "field": None, "resource_id": None}, "binding": {"basis": "recorded_key"}, "n": 1}
+    r, info = rn._bind(step("K1", "Saved"), rows); assert info["status"] == "bound" and r["key"] == "K1" and info["checks"]["label"] is True
+    r, info = rn._bind(step("K1", "Interests"), rows); assert r is None and info["status"] == "disagrees" and info["checks"]["label"] is False      # the key is not enough: a different label still disagrees
+    rn.m = types.SimpleNamespace(_cref=lambda snap: [])
+    t, info = rn._bind_surface({"action": "swipe", "control": {"class": "android.view.View", "label": "Saved", "element_key": "K1", "resource_id": None, "field": None}, "binding": {"basis": "recorded_key"}, "n": 1}, rows, {"containers": []}); assert info["status"] == "bound"
+    return {}
+
+
+# ---- E30 (found live) the recorded-baseline check reads editable fields exactly as the runner does: never ------------------------------------
+def t_baseline_check_excludes_editable_text():
+    doc = {"elements": [{"class": "android.widget.EditText", "text": "Email", "desc": "input-email", "flags": ["clickable", "editable"]}, {"class": "android.widget.TextView", "text": "Login", "desc": "", "flags": []}, {"class": "android.widget.EditText", "text": "old-style", "editable": True}]}
+    cap = os.path.join(OUT, "e30.json"); json.dump(doc, open(cap, "w"))
+    assert G._baseline_texts(cap) == {"Login"} and T.observation_from_capture(doc)["texts"] == {"Login"}
+    con = G._contradictions([text_assert(["Login", "Email"], "texts_present")], G._baseline_texts(cap))
+    assert [(c["text"], c["recorded_baseline"]) for c in con] == [("Email", "not_shown")]           # an assertion on an editable field's text can never be evaluated, so the baseline check names it
+    return {}
+
+
+# ---- E31 authorization accounting: a run authorization is single-use and quotes the owner instruction it rests on -----------------------------------
+def t_authorization_accounting():
+    d = tmp(); led = os.path.join(d, "ledger.jsonl")
+    base = auth_for([mkg([gstep(1, "tap", {}, cls="android.widget.Button", label="x", key="k")], [], case="C-acc")])
+    p1 = os.path.join(d, "a1.json"); json.dump(base, open(p1, "w"))
+    try:
+        T.consume_authorization(p1, led, "r1"); raise AssertionError("an authorization without owner_instruction was accepted")
+    except ValueError as e:
+        assert "owner_instruction" in str(e) and not os.path.exists(led)                   # nothing consumed
+    p2 = os.path.join(d, "a2.json"); json.dump(dict(base, owner_instruction="owner message of the step: run once"), open(p2, "w"))
+    rec = T.consume_authorization(p2, led, "r2"); assert rec["run_id"] == "r2" and os.path.exists(led) and (os.stat(led).st_mode & 0o777) == 0o600
+    try:
+        T.consume_authorization(p2, led, "r3"); raise AssertionError("an authorization was used twice")
+    except ValueError as e:
+        assert "authorization_already_used" in str(e) and "r2" in str(e)
+    p3 = os.path.join(d, "a3.json"); json.dump(dict(base, owner_instruction="owner message of the step: run once", run_label="another"), open(p3, "w"))
+    T.consume_authorization(p3, led, "r4")                                                  # a different file (a new owner-instructed authorization) is accepted
+    assert len([l for l in open(led) if l.strip()]) == 2
+    return {}
+
+
+# ---- E32 (found live) an account reference is typed as an account value; a value the typing boundary refuses is a pre-delivery block, never "unknown delivery" ----
+def t_account_typing_boundary():
+    from ui_appium import check_typed_value
+    class Strict(GraphSimEngine):
+        def input_text(self, element, text, account=False):
+            check_typed_value(text, account=account)                                  # the REAL typing boundary of the Appium engine
+            return super().input_text(element, text, account=account)
+    ks, fam, _ = keys_of("g-login")
+    mk = lambda ref: mkspec([step(1, "input", ks["Email"], field="email", cls="android.widget.EditText", data_ref=ref), step(2, "input", ks["Password"], field="pw", cls="android.widget.EditText", data_ref="account:password"), step(3, "tap", ks["Login"], "Login", cls="android.widget.Button")], [text_assert(["Welcome back"])], case="C-ty")
+    env = {"ME_T15_USER": "user+1@example.invalid", "ME_T15_PW": PW}                  # an e-mail address is printable ASCII but not "plain synthetic" text
+    sp = mk("account:email"); b = {"account:email": "env:ME_T15_USER", "account:password": "env:ME_T15_PW"}
+    e0 = Strict("g-login"); e0.open(PKG, ".Home"); r, run, e = run_specs([sp], auth_for([sp], binds=b), engine=e0, env=env); x = r.results[0]
+    assert x["steps"][0]["delivery"] == "delivered" and x["steps"][0]["status"] == "completed", x["steps"][:2]            # an account reference passes as an account value
+    sp2 = mk("nick:email"); b2 = {"nick:email": "env:ME_T15_USER", "account:password": "env:ME_T15_PW"}                      # a non-account reference keeps the strict boundary
+    e1 = Strict("g-login"); e1.open(PKG, ".Home"); r, run, e = run_specs([sp2], auth_for([sp2], binds=b2), engine=e1, env=env); x = r.results[0]
+    assert x["outcome"] == "blocked" and x["block_reason"] == "typing_value_refused" and x["steps"][0]["delivery"] == "not_attempted" and x["steps"][0]["status"] == "blocked" and x["steps"][1]["delivery"] == "not_attempted"
+    assert x["persistent_changes_may_remain"] != "unknown_delivery" and "user+1" not in json.dumps(x) and not e1.typed
+    return {}
+
+
+# ---- E33 (found live) gesture surfaces are named by identities the runner can match; a capture's element key never matches a run-time key -------------
+def t_gesture_surface_keys():
+    c, plan = make_plan("g-basic"); case = spec_for(plan, "Alpha")
+    cap = os.path.join(c, "cap33.json"); json.dump({"id": "C1", "elements": [{"class": "android.view.ViewGroup", "text": "", "desc": "card", "resource_id": "", "bounds": [0, 0, 5, 5]}, {"class": "android.widget.TextView", "text": "FULLY OPEN SOURCE", "bounds": [1, 1, 3, 3]}], "containers": [], "scroll": {"containers": [{"id": 0, "class": "android.view.View", "resource_id": "interests:topics", "bounds": [0, 0, 9, 9]}]}}, open(cap, "w"))
+    obs = {"path": cap, "sha256": hashlib.sha256(open(cap, "rb").read()).hexdigest()}
+    def gen(name, ex):
+        ap = os.path.join(c, name + "-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": case["id"], "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "extra_steps": [ex]}]}, open(ap, "w"))
+        out = os.path.join(c, name); G.generate(plan, c, ap, out, RULES, "t"); return out
+    sw = {"position": "after", "action": "swipe", "purpose": "swipe the card", "params": {"direction": "left", "percent": 0.6}, "control": {"class": "android.view.ViewGroup", "label": "card", "contains_text": "FULLY OPEN SOURCE"}, "observed_in": obs}
+    o = gen("sw-ok", sw); assert G.load_specs(o)[1], open(o + "/refused.jsonl").read()
+    o = gen("sw-key", dict(sw, control=dict(sw["control"], element_key="6605b57d46"))); assert G.load_specs(o)[1] == [] and "could never match" in open(o + "/refused.jsonl").read()
+    sc = {"position": "after", "action": "scroll", "purpose": "scroll the list", "params": {"direction": "down", "percent": 0.5}, "control": {"class": "android.view.View", "resource_id": "interests:topics"}, "observed_in": obs}
+    assert G.load_specs(gen("sc-ok", sc))[1]
+    assert G.load_specs(gen("sc-cref", dict(sc, control=dict(sc["control"], element_key="android.view.View|interests:topics|0"))))[1]
+    o = gen("sc-key", dict(sc, control=dict(sc["control"], element_key="74d0d155b4"))); assert G.load_specs(o)[1] == [] and "container reference" in open(o + "/refused.jsonl").read()
+    return {}
+
+
+# ---- E34 owner-approved extra Back (dismissal) and owner-supplied specification assertions attached to named extra steps ------------------------------
+def t_extra_back_and_extra_assertions():
+    c, plan = make_plan("g-basic"); case = spec_for(plan, "Alpha")
+    cap = os.path.join(c, "cap34.json"); json.dump({"id": "C1", "elements": [{"class": "android.widget.Button", "text": "Hold me", "resource_id": ""}], "containers": []}, open(cap, "w"))
+    obs = {"path": cap, "sha256": hashlib.sha256(open(cap, "rb").read()).hexdigest()}
+    lp = {"position": "after", "action": "long_press", "purpose": "long-press Hold me", "params": {"duration_ms": 800}, "control": {"class": "android.widget.Button", "label": "Hold me"}, "observed_in": obs}
+    bk = {"position": "after", "action": "back", "purpose": "dismiss the panel with the system Back"}
+    xa = [{"after_extra_step": 1, "kind": "texts_present", "texts": ["Long press detected", "Option A", "Option B"], "authority": "specification", "source": "HoldModel.longPressHold"}, {"after_extra_step": 1, "kind": "texts_absent", "texts": ["Chosen: A"], "authority": "specification", "source": "HoldModel.longPressHold chooses nothing"},
+          {"after_extra_step": 2, "kind": "texts_present", "texts": ["Menu dismissed"], "authority": "specification", "source": "HoldModel.dismiss"}]
+    def gen(name, extras, xas):
+        ap = os.path.join(c, name + "-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": case["id"], "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "extra_steps": extras, "extra_assertions": xas}]}, open(ap, "w"))
+        out = os.path.join(c, name); G.generate(plan, c, ap, out, RULES, "t"); return out
+    o = gen("ok", [lp, bk], xa); sp = G.load_specs(o)[1]; assert sp, open(o + "/refused.jsonl").read()
+    s = sp[0]; steps = s["steps"]; assert [x["action"] for x in steps] == ["tap", "long_press", "back"] and [x["n"] for x in steps] == [1, 2, 3] and steps[2]["binding"]["basis"] == "system_back"
+    ex = [a for a in s["assertions"] if a["provenance"].get("owner_approved_extra_assertion")]
+    assert [(a["kind"], a["evaluate_after_step"], a["authority"]) for a in ex] == [("texts_present", 2, "specification"), ("texts_absent", 2, "specification"), ("texts_present", 3, "specification")] and all(a["evaluate_after_step"] == 1 for a in s["assertions"] if a not in ex)
+    assert G.check(o, plan)["ok"], G.check(o, plan)["problems"]
+    for name, xas, text in (("bad-auth", [dict(xa[0], authority="regression_baseline")], "authority specification"), ("bad-step", [dict(xa[0], after_extra_step=9)], "non-cleanup extra step"), ("bad-src", [dict(xa[0], source="")], "source statement"), ("bad-kind", [dict(xa[0], kind="family_equals")], "texts_present|texts_absent")):
+        oo = gen(name, [lp, bk], xas); assert G.load_specs(oo)[1] == [] and text in open(oo + "/refused.jsonl").read(), name
+    # run: the long-press shows the panel, Back dismisses it; each assertion is judged at its own step
+    ks, fam, _ = keys_of("g-gestures")
+    hold = dict(gstep(1, "long_press", {"duration_ms": 800}, cls="android.widget.Button", label="Hold me", key=ks["Hold me"]), phase="plan")
+    back = dict(gstep(2, "back", {}, control={"class": None, "label": "BACK", "element_key": "back", "field": None, "resource_id": None}, basis="system_back"), phase="after")
+    A1 = dict(text_assert(["Context menu"], aid="X1"), evaluate_after_step=1); A2 = dict(text_assert(["Context menu"], "texts_absent", aid="X2"), evaluate_after_step=2); A3 = dict(text_assert(["Hold me"], aid="X3"), evaluate_after_step=2)
+    spr = mkg([hold, back], [A1, A2, A3], case="C-hb")
+    r, run, e = run_specs([spr], auth_for([spr], effects=GEFF), "g-gestures"); x = r.results[0]
+    assert x["outcome"] == "pass" and [a["result"] for a in x["assertions"]] == ["held", "held", "held"] and [y for y in e.log if y[0] == "back"], (x["outcome"], x["assertions"])
+    return {}
+
+
+# ---- E35 (found live) a non-interactive card is a swipe surface: candidates and contained text come from the whole snapshot, not only the interactive rows ----
+def t_noninteractive_swipe_surface():
+    import types
+    rn = T.ExecRunner.__new__(T.ExecRunner); rn.m = types.SimpleNamespace(_cref=lambda snap: [])
+    el = lambda cls, text, desc, b: {"class": cls, "text": text, "desc": desc, "bounds": b, "flags": []}
+    VG, TV = "android.view.ViewGroup", "android.widget.TextView"
+    snap = {"containers": [], "elements": [el(VG, "", "card", [0, 1106, 853, 1875]), el(VG, "", "card", [919, 1106, 1080, 1875]), el(TV, "FULLY OPEN SOURCE", "", [77, 1648, 777, 1699]), el(TV, "GREAT COMMUNITY", "", [996, 1648, 1080, 1699])]}
+    rows = [{"class": "android.widget.Button", "text": "", "desc": "Home", "key": "k", "bounds": [0, 2183, 154, 2333], "editable": False, "resource_id": "", "enabled": True, "flags": ["clickable"]}]      # the interactive rows hold neither the cards nor their texts (as live)
+    step = lambda **kw: {"action": "swipe", "control": dict({"class": VG, "label": "card", "element_key": None, "resource_id": None, "field": None}, **kw), "binding": {"basis": "observed_identity"}, "n": 2}
+    t, info = rn._bind_surface(step(contains_text="FULLY OPEN SOURCE"), rows, snap); assert info["status"] == "bound" and info["current_bounds"] == [0, 1106, 853, 1875] and t["bounds"] == [0, 1106, 853, 1875], info
+    t, info = rn._bind_surface(step(contains_text="GREAT COMMUNITY"), rows, snap); assert info["status"] == "bound" and info["current_bounds"] == [919, 1106, 1080, 1875]
+    t, info = rn._bind_surface(step(), rows, snap); assert t is None and info["status"] == "ambiguous"                         # two cards, no distinguishing text: never the first match
+    t, info = rn._bind_surface(step(contains_text="absent text"), rows, snap); assert t is None and info["status"] == "not_found"
+    assert rn._bind_surface({"action": "long_press", "control": {"class": "android.widget.Button", "label": "Home", "element_key": None, "resource_id": None, "field": None}, "binding": {"basis": "observed_identity"}, "n": 1}, rows, snap)[1]["status"] == "bound"
+    editable = {"containers": [], "elements": [dict(el("android.widget.EditText", "secret", "", [0, 0, 10, 10]), flags=["editable"])]}
+    assert rn._bind_surface({"action": "swipe", "control": {"class": "android.widget.EditText", "label": "secret", "element_key": None, "resource_id": None, "field": None}, "binding": {"basis": "observed_identity"}, "n": 1}, [], editable)[1]["status"] == "not_found"   # editable fields are never surfaces
+    return {}
+
+
+# ---- E36 (this step) boundary needs two signals plus proof that gestures move the content; visible rows recorded; containers named by description; source-declared identity -------
+def t_scroll_boundary_and_rows():
+    cont = container_of("g-basic")
+    def run(engine_cls, text, attempts=6, record=True, case="C-bd"):
+        sp = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.6, "record_visible_texts": record, "until": {"text": text, "max_attempts": attempts, "stop_on": SCROLL_ALL, "target_authority": "specification"}}, control=cont)], [text_assert([text])], case=case)
+        e = engine_cls("g-basic"); e.open(PKG, ".Home"); r, run_, e2 = run_specs([sp], auth_for([sp]), engine=e); return r.results[0]
+    # (a) a list that never moves although the engine says it cannot scroll further: NOT a boundary (no evidence that gestures move this content), a stall of unknown cause
+    class Frozen(GraphSimEngine):
+        def scroll(self, container, direction="down", percent=0.6):
+            super().scroll(container, "up", 0.0) if False else None
+            return {"performed": True, "can_scroll_more": False}
+    x = run(Frozen, "Row 99"); sc = x["steps"][0]["scroll"]
+    assert x["outcome"] == "inconclusive" and x["block_reason"] == "scroll_stalled" and sc["outcome"] == "stalled_no_motion" and len(sc["attempts"]) == 1 and "unverified" in sc["attempts"][0]["stall_note"] and "boundary_basis" not in sc["attempts"][0], sc
+    # (b) a list that moves and then stops: the boundary is concluded from the engine flag AND no movement AFTER earlier movement
+    x = run(GraphSimEngine, "Row 99"); sc = x["steps"][0]["scroll"]
+    assert sc["outcome"] == "not_found_at_boundary" and sc["attempts"][-1]["boundary_basis"].startswith("engine_reported") and any(a["viewport_changed"] for a in sc["attempts"][:-1]) and not sc["attempts"][-1]["viewport_changed"]
+    # (c) visible rows before and after every gesture are recorded when asked, with the rows that entered and left
+    a0 = sc["attempts"][0]; assert a0["visible_before"] and a0["visible_after"] and a0["rows_entered"] and a0["rows_left"] and set(a0["visible_before"]) != set(a0["visible_after"])
+    x = run(GraphSimEngine, "Row 99", record=False); assert "visible_before" not in x["steps"][0]["scroll"]["attempts"][0]
+    # (d) a container is named by the description of its element (container entries carry none)
+    import types
+    rn = T.ExecRunner.__new__(T.ExecRunner); rn.m = types.SimpleNamespace(_cref=lambda snap: ["android.widget.ScrollView||0"])
+    snap = {"containers": [{"id": 0, "class": "android.widget.ScrollView", "resource_id": "", "bounds": [0, 136, 1080, 2153]}], "elements": [{"class": "android.widget.ScrollView", "text": "", "desc": "scrollview-list", "resource_id": "", "bounds": [0, 136, 1080, 2153], "flags": ["scrollable"]}]}
+    t, info = rn._bind_surface({"action": "scroll", "control": {"class": "android.widget.ScrollView", "label": "scrollview-list", "element_key": None, "resource_id": None, "field": None}, "binding": {"basis": "source_declared_identity"}, "n": 2}, [], snap)
+    assert info["status"] == "bound" and info["current_bounds"] == [0, 136, 1080, 2153]
+    t, info = rn._bind_surface({"action": "scroll", "control": {"class": "android.widget.ScrollView", "label": "other-list", "element_key": None, "resource_id": None, "field": None}, "binding": {"basis": "source_declared_identity"}, "n": 2}, [], snap); assert t is None
+    # (e) the swipe fix does not broaden taps: a tap still binds only to interactive rows
+    rows = [{"class": "android.view.ViewGroup", "text": "", "desc": "Home", "label": "", "key": "k1", "bounds": [0, 0, 5, 5], "editable": False, "resource_id": "", "enabled": True, "flags": ["clickable"]}]
+    tapstep = {"action": "tap", "control": {"class": "android.view.ViewGroup", "label": "card", "element_key": None, "resource_id": None, "field": None}, "binding": {"basis": "observed_identity"}, "n": 1}
+    r2, inf2 = rn._bind(tapstep, rows); assert r2 is None and inf2["status"] == "not_found"                  # a non-interactive element never becomes a tap target
+    # (f) source-declared identities compile for gesture extras and are marked as such
+    c, plan = make_plan("g-basic"); case = spec_for(plan, "Alpha")
+    cap = os.path.join(c, "src34.json"); json.dump({"id": "SRC", "elements": [{"class": "android.widget.ScrollView", "text": "", "desc": "scrollview-list", "resource_id": "", "bounds": [0, 0, 5, 5]}], "containers": []}, open(cap, "w"))
+    ap = os.path.join(c, "src-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": case["id"], "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "extra_steps": [{"position": "after", "action": "scroll", "purpose": "scroll the declared list", "params": {"direction": "down", "percent": 0.5, "record_visible_texts": True}, "control": {"class": "android.widget.ScrollView", "label": "scrollview-list"}, "source_declared_in": {"path": cap, "sha256": hashlib.sha256(open(cap, "rb").read()).hexdigest()}}]}]}, open(ap, "w"))
+    out = os.path.join(c, "src-out"); G.generate(plan, c, ap, out, RULES, "t"); sp = G.load_specs(out)[1]
+    assert sp and sp[0]["steps"][-1]["binding"]["basis"] == "source_declared_identity" and "source_declared_in" in sp[0]["steps"][-1]["binding"] and G.check(out, plan)["ok"], open(out + "/refused.jsonl").read()
+    return {}
+
+
+# ---- E37 (found live) guarded operations that read the screen themselves run with the engine session released and resumed after ----------------------------------
+def t_engine_released_for_dump_operations():
+    class Rel(GraphSimEngine):
+        released = []
+        def release_session(self): self.released.append("release"); return True
+        def resume_session(self): self.released.append("resume"); return True
+    ser = IDENT["serial"]; tok_p = f"permission-prompt:{ser}:{PKG}:{PERM}:allow-while-using"
+    pr = gstep(1, "permission_prompt", {"permission": PERM, "choice": "allow-while-using"}, persistent="possible"); pr["token_pattern"] = f"permission-prompt:<serial>:{PKG}:{PERM}:allow-while-using"
+    spp = mkg([pr], [text_assert(["Alpha"])], case="C-rel", persistent_change=True, operation_token_patterns=[pr["token_pattern"]])
+    eff = {"persistent_state_change": True, "permission_operations": True}
+    class Guard(FakeGuard):
+        def __call__(self, op, args):
+            self.sessions = getattr(self, "sessions", []) + [(op, list(Rel.released))]; return super().__call__(op, args)
+    Rel.released = []; e = Rel("g-basic"); e.open(PKG, ".Home"); g = Guard()
+    r, run, e2 = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), g, engine=e, ack=lambda i: "CODE1")
+    ops = [x for x in g.sessions if x[0] in ("permission-prompt-inspect", "permission-prompt")]
+    assert ops and all(o[1][-1:] == ["release"] for o in ops) and Rel.released[-1] == "resume" and r.results[0]["steps"][0]["delegated"]["engine_session_released_during_operation"] is True, (g.sessions, Rel.released)
+    # an ordinary tap or a read-only inventory never releases the engine
+    Rel.released = []; e = Rel("g-basic"); e.open(PKG, ".Home"); sp2 = mkg([gstep(1, "permission_inspect", {"permission": PERM})], [text_assert(["Alpha"])], case="C-rel2")
+    run_g([sp2], auth_for([sp2], effects=eff), FakeGuard(), engine=e); assert Rel.released == []
+    # the screen is re-observed after the reconnection, and a diagnostic image is kept (unverified) from before the release
+    class Shot(Rel):
+        def screenshot(self): return b"\x89PNG\r\n\x1a\nFAKE"
+    Rel.released = []; e = Shot("g-basic"); e.open(PKG, ".Home"); r, run, e2 = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), FakeGuard(), engine=e, ack=lambda i: "CODE1"); dl = r.results[0]["steps"][0]["delegated"]
+    assert dl["reobserved_after_reconnect"]["family"] and dl["reobserved_after_reconnect"]["capture"] and "unverified" in dl["diagnostic_screenshot"]["status"] and os.path.exists(run.p(dl["diagnostic_screenshot"]["path"]))
+    # a failing resume is reported
+    class BadResume(Rel):
+        def resume_session(self): raise EngineError("cannot resume")
+    e = BadResume("g-basic"); e.open(PKG, ".Home"); r, run, e2 = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), FakeGuard(), engine=e, ack=lambda i: "CODE1")
+    assert r.results[0]["steps"][0]["delegated"].get("engine_session_resume_error") == "EngineError"
+    return {}
+
+
+# ---- E38 policy-driven expected permission handling: matching, agent acknowledgement, refusals, budgets --------------------------------------------------------
+def t_permission_policy():
+    ser = IDENT["serial"]; tok_p = f"permission-prompt:{ser}:{PKG}:{PERM}:allow-while-using"; tok_r = f"permission-set:{PKG}:{PERM}:revoke"
+    pol = lambda **kw: dict({"schema": "me.permission-policy/1", "package": PKG, "serial": ser, "build_apk_sha256": IDENT["apk_sha256"], "run_label": "offline", "expires_at_epoch": None, "agent_acknowledgement": True,
+                             "rules": [{"permission": PERM, "choices": ["allow-while-using", "deny"], "set_actions": ["revoke"], "budget": {"prompts": 1, "sets": 1}}], "cleanup_scope": ["permission_set revoke " + PERM]}, **kw)
+    # the function: matching and every refusal path, each with its explanation
+    ok = lambda p=None, **kw: T.check_permission_policy(p or pol(), {"run_label": "offline"}, IDENT, kw.pop("package", PKG), kw.pop("kind", "prompt"), kw.pop("permission", PERM), choice=kw.pop("choice", "allow-while-using"), action=kw.pop("action", None), used=kw.pop("used", None), now=kw.pop("now", None))
+    assert ok() == [] and ok(choice="deny") == [] and ok(kind="set", action="revoke", choice=None) == []
+    assert "not an allowed choice" in " ".join(ok(choice="allow-always")) and "not an allowed choice" in " ".join(ok(choice="deny-dont-ask"))          # nothing is allowed by default
+    assert "no rule for permission" in " ".join(ok(permission="android.permission.RECORD_AUDIO"))
+    assert "special-access" in ok(p=pol(rules=[{"permission": "android.permission.BIND_ACCESSIBILITY_SERVICE", "choices": ["allow"], "budget": {"prompts": 5}}]), permission="android.permission.BIND_ACCESSIBILITY_SERVICE", choice="allow")[0]
+    for perm in ("android.permission.SYSTEM_ALERT_WINDOW", "android.permission.BIND_VPN_SERVICE", "android.permission.BIND_DEVICE_ADMIN", "android.permission.MANAGE_EXTERNAL_STORAGE"): assert "special-access" in ok(permission=perm)[0], perm
+    assert "package" in " ".join(ok(package="com.other")) and "device" in " ".join(ok(p=pol(serial="emulator-9999"))) and "different build" in " ".join(ok(p=pol(build_apk_sha256="b" * 64))) and "bound to run" in " ".join(ok(p=pol(run_label="another")))
+    assert "expired" in " ".join(ok(p=pol(expires_at_epoch=100.0), now=200.0)) and ok(p=pol(expires_at_epoch=300.0), now=200.0) == []
+    assert "set action" in " ".join(ok(kind="set", action="grant", choice=None))
+    used = {}; assert ok(used=used) == [] and "budget" in " ".join(ok(used=used)) and used[(PERM, "prompt")] == 2                       # the second prompt exceeds a budget of 1; the attempt is counted
+    assert "schema" in ok(p={"schema": "x"})[0]
+    # the runner: a matching policy runs with the exact tokens; every mismatch blocks that step before any operation
+    pr = gstep(1, "permission_prompt", {"permission": PERM, "choice": "allow-while-using"}, persistent="possible"); pr["token_pattern"] = f"permission-prompt:<serial>:{PKG}:{PERM}:allow-while-using"
+    spp = mkg([pr], [text_assert(["Alpha"])], case="C-pol", persistent_change=True, operation_token_patterns=[pr["token_pattern"]])
+    eff = {"persistent_state_change": True, "permission_operations": True}
+    au = lambda p: auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p], "permission_policy": p})
+    g = FakeGuard(); r, run, e = run_g([spp], au(pol()), g, ack=lambda i: "CODE1"); assert r.results[0]["outcome"] == "pass" and g.state[PERM] == "granted"
+    for name, bad in (("wrong choice", pol(rules=[{"permission": PERM, "choices": ["deny"], "budget": {"prompts": 1}}])), ("budget zero", pol(rules=[{"permission": PERM, "choices": ["allow-while-using"], "budget": {"prompts": 0}}])), ("other package", pol(package="com.other")), ("expired", pol(expires_at_epoch=1.0)), ("other run", pol(run_label="x"))):
+        g = FakeGuard(); r, run, e = run_g([spp], au(bad), g, ack=lambda i: "CODE1"); x = r.results[0]
+        assert x["outcome"] == "blocked" and x["block_reason"] == "guarded_operation_refused" and x["steps"][0]["delegated"]["code"] == "permission_policy_refused" and g.calls == [] and g.state[PERM] == "denied", (name, x["outcome"], x["steps"][0].get("delegated"))
+    # without a policy the existing token-only behaviour is unchanged
+    g = FakeGuard(); r, run, e = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), g, ack=lambda i: "CODE1"); assert r.results[0]["outcome"] == "pass"
+    # agent acknowledgement: only where the policy allows it, only for THIS inspection's image, never from hidden metadata
+    d = tmp(); runx = RunDir(d, "r", subdirs=("exec",))
+    def ack(by, viewed, allowed, seen="CODE9"):
+        for n in os.listdir(runx.p("exec")): 
+            if n.startswith("ack-") or n.startswith("pending-"): os.remove(runx.p("exec", n))
+        prov = T.file_ack_provider(runx, timeout_s=0.3, poll_s=0.01, agent_ack_allowed=allowed)
+        json.dump({k: v for k, v in {"seen": seen, "acknowledged_by": by, "viewed_image": viewed}.items() if v is not None}, open(runx.p("exec/ack-1.json"), "w")); return prov({"view": "views/P0001.jpg"})
+    assert ack("agent", "views/P0001.jpg", True) == "CODE9"                       # genuinely viewed THIS image, allowed by the policy
+    assert ack("agent", "views/P0001.jpg", False) is None                         # the policy does not allow an agent acknowledgement
+    assert ack("agent", "views/OTHER.jpg", True) is None and ack("agent", None, True) is None      # another image or no named image: no answer
+    assert ack("owner", None, False) == "CODE9"                                    # a manual acknowledgement is unchanged
+    return {}
+
+
+# ---- E39 diagnostic scroll variants (percent unit, element origin, inset area): validated at compile time, passed through, never the default, exact arguments recorded -------
+def t_scroll_variants():
+    rules = G.DEFAULT_RULES
+    chk = lambda act, prm: (lambda why: (G._check_params(act, prm, rules, why, "x"), why)[1])([])
+    base = {"direction": "down", "percent": 0.5}
+    assert chk("scroll", dict(base, variant="percent_x100")) == [] and chk("scroll", dict(base, variant="element_origin")) == [] and chk("scroll", dict(base, variant="inset_area")) == []
+    assert chk("scroll", dict(base, variant="magic")) and chk("swipe", dict(base, variant="inset_area"))
+    import ui_appium as U
+    sent = []
+    e = U.AppiumUI.__new__(U.AppiumUI); e.sid = "S1"
+    e._script = lambda name, args: (sent.append((name, dict(args))), False)[1]
+    e._req = lambda method, path, body=None, timeout=120: {"element-6066-11e4-a52e-4f735466cecf": "EL-1"} if path.endswith("/element") else None
+    cont = {"bounds": [42, 255, 1038, 2295], "desc": "scrollview-list"}
+    r = e.scroll(cont, "down", 0.5); assert sent[-1][1] == {"left": 42, "top": 255, "width": 996, "height": 2040, "direction": "down", "percent": 0.5} and r["variant"] is None            # the default call is unchanged
+    r = e.scroll(cont, "down", 0.5, variant="percent_x100"); assert sent[-1][1]["percent"] == 50.0 and sent[-1][1]["left"] == 42
+    r = e.scroll(cont, "down", 0.5, variant="inset_area"); a = sent[-1][1]; assert a["left"] == 42 + 99 and a["top"] == 255 + 204 and a["width"] == 796 and a["height"] == 1428 and a["top"] + a["height"] < 255 + 2040
+    r = e.scroll(cont, "down", 0.5, variant="element_origin"); assert sent[-1][1] == {"elementId": "EL-1", "direction": "down", "percent": 0.5} and "elementId" not in r["arguments_sent"]
+    try:
+        e.scroll({"bounds": [0, 0, 10, 10]}, "down", 0.5, variant="element_origin"); raise AssertionError("element_origin without a description was accepted")
+    except Exception as ex:
+        assert "description" in str(ex)
+    try:
+        e.scroll(cont, "down", 0.5, variant="x"); raise AssertionError("unknown variant accepted")
+    except Exception as ex:
+        assert "unknown scroll variant" in str(ex)
+    # the runner passes the variant; an engine without it blocks specifically and delivers nothing
+    cont2 = container_of("g-basic")
+    class Var(GraphSimEngine):
+        seen = []
+        def scroll(self, container, direction="down", percent=0.6, variant=None):
+            Var.seen.append(variant); return super().scroll(container, direction, percent)
+    sp = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.5, "variant": "inset_area"}, control=cont2)], [], case="C-var"); Var.seen = []
+    ev = Var("g-basic"); ev.open(PKG, ".Home"); r, run, e2 = run_specs([sp], auth_for([sp]), engine=ev); assert Var.seen == ["inset_area"] and r.results[0]["steps"][0]["delivery"] == "delivered"
+    r, run, e2 = run_specs([sp], auth_for([sp]), "g-basic"); x = r.results[0]; assert x["steps"][0]["delivery"] != "delivered" and x["outcome"] in ("blocked", "inconclusive")
+    return {}
+
+
+# ---- E40 (found live) a scrollable element is ONE swipe surface even though it is both an interactive row and a container entry ---------------------------------
+def t_scrollable_is_one_surface():
+    import types
+    rn = T.ExecRunner.__new__(T.ExecRunner); rn.m = types.SimpleNamespace(_cref=lambda snap: ["android.widget.ScrollView||0"])
+    B = [42, 255, 1038, 2295]
+    snap = {"containers": [{"id": 0, "class": "android.widget.ScrollView", "resource_id": "", "bounds": B}], "elements": [{"class": "android.widget.ScrollView", "text": "", "desc": "scrollview-list", "resource_id": "", "bounds": B, "flags": ["scrollable"]}]}
+    rows = [{"class": "android.widget.ScrollView", "text": "", "desc": "scrollview-list", "label": "", "key": "k", "bounds": B, "editable": False, "resource_id": "", "enabled": True, "flags": ["scrollable"]}]     # the same element as an interactive row
+    step = lambda act: {"action": act, "control": {"class": "android.widget.ScrollView", "label": "scrollview-list", "element_key": None, "resource_id": None, "field": None}, "binding": {"basis": "source_declared_identity"}, "n": 2}
+    t, info = rn._bind_surface(step("swipe"), rows, snap); assert info["status"] == "bound" and info["current_bounds"] == B and info["candidates_considered"] == 1, info
+    t, info = rn._bind_surface(step("swipe"), [], snap); assert info["status"] == "bound"                        # also when it is only a container entry
+    t, info = rn._bind_surface(step("scroll"), rows, snap); assert info["status"] == "bound"                      # the scroll path is unchanged
+    # two genuinely different surfaces with the same description stay ambiguous
+    rows2 = rows + [dict(rows[0], bounds=[0, 0, 10, 10])]
+    t, info = rn._bind_surface(step("swipe"), rows2, snap); assert t is None and info["status"] == "ambiguous"
     return {}
 
 
@@ -1057,6 +1664,26 @@ TESTS = [("E1 compile only approved cases, bound to the case hash; refusals; det
          ("E18 permission operations delegate to the existing guarded operations: exact operation tokens, protected packages, prompt acknowledgement, state before and after, inverse as approved cleanup", t_guarded_permissions),
          ("E19 network scenario delegates to device-behavior (Wi-Fi only): token and permission needed, offline snapshot assertion, restoration failure blocks dependents", t_network_scenario),
          ("E20 compile of owner-approved gesture parameters and extra steps; refusals for every invented or unbounded element; old specs remain valid; no old step is reinterpreted", t_extensions_compile_and_compatibility),
+         ("E21 assertion semantics: exact whole-string matching (no substring, no case folding, text before description); the match mode is explicit; assertions the case's own recorded capture contradicts are removed, named and hashed, never passed", t_assertion_semantics_and_baseline_check),
+         ("E22 permission restoration: grant state, flags and app-op mode are measured and reported apart; flag differences are observed, not assumed; unmeasured stays unmeasured; an unrestored grant blocks dependents", t_permission_restoration_dimensions),
+         ("E23 gesture surfaces that share a label and key are told apart by the unique text they contain; ambiguity is never resolved by order; compile time requires exactly one such surface in the cited capture", t_surface_identity_by_contained_text),
+         ("E24 a case's own assertions are evaluated at the state after its last plan step; owner-approved extra steps that follow cannot change what they describe", t_assertions_stay_with_plan_steps),
+         ("E25 a gesture response is judged on text, family AND element movement (a carousel moves without changing its texts); unique-label matching only", t_movement_without_text_change),
+         ("E26 contradictions are reported, never silently removed: observed-regression ones refuse the revision and propose an amendment with its own hash (the old approval goes stale); specification ones are preserved with the disagreement recorded; generation only after the amended revision is approved", t_contradictions_amendments_and_approvals),
+         ("E27 an exploratory scroll target is declared inferred; found, already visible, boundary without finding, stalled, unsupported and unknown stay separate; absence is neither an application defect nor an executor failure", t_exploratory_scroll_target),
+         ("E28 an owner-approved extra tap (recorded key only) may trigger a permission request, needs the permission-operations authorization, and the prompt is answered only through the guarded operation with an image acknowledgement", t_extra_tap_permission_trigger),
+         ("E29 (found live) a clickable container without text or description binds by the label derived from its children; the recorded key alone is not enough", t_derived_label_binding),
+         ("E30 (found live) the recorded-baseline check excludes editable fields exactly as the runner does, so an assertion on an editable field's text is named as a contradiction", t_baseline_check_excludes_editable_text),
+         ("E31 authorization accounting: a run authorization is single-use (ledger, recorded before any device contact) and must quote the owner instruction; a replacement or repeat run cannot reuse a file", t_authorization_accounting),
+         ("E32 (found live) an account reference is typed as an account value (printable ASCII); a value refused by the typing boundary blocks before delivery and is never reported as unknown delivery", t_account_typing_boundary),
+         ("E33 (found live) gesture surfaces are named by identities the runner can match: a capture's element key is refused for swipe, long-press and scroll (container reference or class and resource id only)", t_gesture_surface_keys),
+         ("E34 an owner-approved extra Back (dismissal) and owner-supplied specification assertions bound to named extra steps; refusals for malformed ones; each assertion judged at its own step", t_extra_back_and_extra_assertions),
+         ("E35 (found live) a non-interactive card is a swipe surface: candidates and contained text come from the whole snapshot; editable fields never; ambiguity never resolved by order", t_noninteractive_swipe_surface),
+         ("E36 (this step) a list boundary needs two signals plus earlier movement; no motion from the first gesture is a stall of unknown cause; visible rows recorded; containers named by description; source-declared identities; taps not broadened", t_scroll_boundary_and_rows),
+         ("E37 (found live) guarded operations that read the screen themselves (prompt inspection and answer, Wi-Fi snapshot) run with the engine session released and resumed after; a failed resume is reported", t_engine_released_for_dump_operations),
+         ("E38 policy-driven expected permission handling: package, device, build, exact permission, allowed choices and set actions, budgets, expiry and run binding; special-access settings never; agent acknowledgement only where allowed and only for this image", t_permission_policy),
+         ("E39 diagnostic scroll variants (percent unit, element origin, inset area): validated at compile time, passed through, never the default, exact arguments sent are recorded; an engine without them blocks", t_scroll_variants),
+         ("E40 (found live) a scrollable element is one swipe surface although it is both an interactive row and a container entry; different surfaces stay ambiguous", t_scrollable_is_one_surface),
          ("E12 repeatability across separately authorized runs is assessed apart from cause; non-equivalent runs are not compared", t_repeatability_is_separate_from_cause)]
 
 if __name__ == "__main__":

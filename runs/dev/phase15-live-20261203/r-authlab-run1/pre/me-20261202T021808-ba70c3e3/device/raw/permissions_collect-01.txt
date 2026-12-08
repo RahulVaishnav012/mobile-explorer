@@ -1,0 +1,254 @@
+@@props
+ro.build.version.sdk=34
+@@dumpsys_package
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        1c9fca8 me.fixture.authlab/.MainActivity filter febf3c1
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Domain verification status:
+
+Key Set Manager:
+  [me.fixture.authlab]
+      Signing KeySets: 60
+
+Packages:
+  Package [me.fixture.authlab] (a2b03f5):
+    appId=10196
+    pkg=Package{f731a76 me.fixture.authlab}
+    codePath=/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==
+    resourcePath=/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==
+    legacyNativeLibraryDir=/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=24 targetSdk=29
+    minExtensionVersions=[]
+    versionName=1.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    dataDir=/data/user/0/me.fixture.authlab
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesLibraries:
+      android.test.base
+    usesLibraryFiles:
+      /system/framework/android.test.base.jar
+    timeStamp=2026-11-17 15:55:30
+    lastUpdateTime=2026-11-17 15:55:30
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{3566877 version:3, signatures:[342e5e7], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    requested permissions:
+      android.permission.POST_NOTIFICATIONS
+    User 0: ceDataInode=139857 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-11-17 15:55:30
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      runtime permissions:
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.settings.intelligence:
+      me.fixture.authlab
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Dexopt state:
+  [me.fixture.authlab]
+    path: /data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk
+      x86_64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/oat/x86_64/base.odex]
+
+Compiler stats:
+  [me.fixture.authlab]
+    (No recorded stats)
+@@dangerous
+Dangerous Permissions:
+
+group:com.google.android.gms.permission.CAR_INFORMATION
+  permission:com.google.android.gms.permission.CAR_VENDOR_EXTENSION
+  permission:com.google.android.gms.permission.CAR_MILEAGE
+  permission:com.google.android.gms.permission.CAR_FUEL
+
+group:android.permission-group.CONTACTS
+
+group:android.permission-group.PHONE
+
+group:android.permission-group.CALENDAR
+
+group:android.permission-group.CALL_LOG
+
+group:android.permission-group.CAMERA
+
+group:android.permission-group.HEALTH
+  permission:android.permission.health.READ_RESTING_HEART_RATE
+  permission:android.permission.health.WRITE_BASAL_METABOLIC_RATE
+  permission:android.permission.health.WRITE_HEART_RATE
+  permission:android.permission.health.READ_ELEVATION_GAINED
+  permission:android.permission.health.WRITE_POWER
+  permission:android.permission.health.WRITE_SLEEP
+  permission:android.permission.health.WRITE_SPEED
+  permission:android.permission.health.WRITE_STEPS
+  permission:android.permission.health.READ_ACTIVE_CALORIES_BURNED
+  permission:android.permission.health.READ_BASAL_BODY_TEMPERATURE
+  permission:android.permission.health.READ_HEART_RATE_VARIABILITY
+  permission:android.permission.health.READ_LEAN_BODY_MASS
+  permission:android.permission.health.WRITE_INTERMENSTRUAL_BLEEDING
+  permission:android.permission.health.WRITE_OXYGEN_SATURATION
+  permission:android.permission.health.READ_OXYGEN_SATURATION
+  permission:android.permission.health.READ_HYDRATION
+  permission:android.permission.health.WRITE_WHEELCHAIR_PUSHES
+  permission:android.permission.health.READ_WHEELCHAIR_PUSHES
+  permission:android.permission.health.WRITE_CERVICAL_MUCUS
+  permission:android.permission.health.WRITE_DISTANCE
+  permission:android.permission.health.READ_SEXUAL_ACTIVITY
+  permission:android.permission.health.READ_DISTANCE
+  permission:android.permission.health.WRITE_BLOOD_GLUCOSE
+  permission:android.permission.health.WRITE_FLOORS_CLIMBED
+  permission:android.permission.health.WRITE_HEIGHT
+  permission:android.permission.health.READ_TOTAL_CALORIES_BURNED
+  permission:android.permission.health.READ_BODY_WATER_MASS
+  permission:android.permission.health.WRITE_MENSTRUATION
+  permission:android.permission.health.READ_NUTRITION
+  permission:android.permission.health.WRITE_BLOOD_PRESSURE
+  permission:android.permission.health.WRITE_BODY_TEMPERATURE
+  permission:android.permission.health.WRITE_WEIGHT
+  permission:android.permission.health.READ_VO2_MAX
+  permission:android.permission.health.WRITE_LEAN_BODY_MASS
+  permission:android.permission.health.WRITE_SEXUAL_ACTIVITY
+  permission:android.permission.health.WRITE_HYDRATION
+  permission:android.permission.health.WRITE_BODY_WATER_MASS
+  permission:android.permission.health.READ_OVULATION_TEST
+  permission:android.permission.health.WRITE_TOTAL_CALORIES_BURNED
+  permission:android.permission.health.WRITE_RESPIRATORY_RATE
+  permission:android.permission.health.READ_BASAL_METABOLIC_RATE
+  permission:android.permission.health.WRITE_BODY_FAT
+  permission:android.permission.health.WRITE_EXERCISE_ROUTE
+  permission:android.permission.health.WRITE_ELEVATION_GAINED
+  permission:android.permission.health.WRITE_NUTRITION
+  permission:android.permission.health.READ_BONE_MASS
+  permission:android.permission.health.WRITE_ACTIVE_CALORIES_BURNED
+  permission:android.permission.health.WRITE_BASAL_BODY_TEMPERATURE
+  permission:android.permission.health.READ_BODY_FAT
+  permission:android.permission.health.WRITE_HEART_RATE_VARIABILITY
+  permission:android.permission.health.WRITE_RESTING_HEART_RATE
+  permission:android.permission.health.WRITE_EXERCISE
+  permission:android.permission.health.READ_EXERCISE
+  permission:android.permission.health.READ_INTERMENSTRUAL_BLEEDING
+  permission:android.permission.health.READ_POWER
+  permission:android.permission.health.READ_SLEEP
+  permission:android.permission.health.READ_SPEED
+  permission:android.permission.health.READ_STEPS
+  permission:android.permission.health.READ_BODY_TEMPERATURE
+  permission:android.permission.health.READ_HEIGHT
+  permission:android.permission.health.WRITE_VO2_MAX
+  permission:android.permission.health.READ_CERVICAL_MUCUS
+  permission:android.permission.health.READ_BLOOD_GLUCOSE
+  permission:android.permission.health.READ_MENSTRUATION
+  permission:android.permission.health.READ_FLOORS_CLIMBED
+  permission:android.permission.health.READ_WEIGHT
+  permission:android.permission.health.READ_BLOOD_PRESSURE
+  permission:android.permission.health.READ_HEART_RATE
+  permission:android.permission.health.WRITE_BONE_MASS
+  permission:android.permission.health.READ_RESPIRATORY_RATE
+  permission:android.permission.health.WRITE_OVULATION_TEST
+
+group:android.permission-group.READ_MEDIA_VISUAL
+
+group:android.permission-group.READ_MEDIA_AURAL
+
+group:android.permission-group.UNDEFINED
+  permission:android.permission.READ_SMS
+  permission:android.permission.READ_CALENDAR
+  permission:android.permission.POST_NOTIFICATIONS
+  permission:android.permission.READ_CALL_LOG
+  permission:android.permission.ACCESS_FINE_LOCATION
+  permission:android.permission.ANSWER_PHONE_CALLS
+  permission:android.permission.RECEIVE_WAP_PUSH
+  permission:android.permission.BODY_SENSORS
+  permission:android.permission.READ_PHONE_NUMBERS
+  permission:android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+  permission:android.permission.NEARBY_WIFI_DEVICES
+  permission:android.permission.RECEIVE_MMS
+  permission:android.permission.RECEIVE_SMS
+  permission:android.permission.BLUETOOTH_CONNECT
+  permission:android.permission.READ_EXTERNAL_STORAGE
+  permission:android.permission.ACCESS_COARSE_LOCATION
+  permission:android.permission.READ_PHONE_STATE
+  permission:android.permission.SEND_SMS
+  permission:android.permission.CALL_PHONE
+  permission:android.permission.READ_MEDIA_IMAGES
+  permission:android.permission.WRITE_CONTACTS
+  permission:android.permission.BODY_SENSORS_BACKGROUND
+  permission:android.permission.ACCEPT_HANDOVER
+  permission:android.permission.CAMERA
+  permission:android.permission.WRITE_CALENDAR
+  permission:android.permission.WRITE_CALL_LOG
+  permission:android.permission.READ_MEDIA_AUDIO
+  permission:android.permission.READ_MEDIA_VIDEO
+  permission:android.permission.USE_SIP
+  permission:android.permission.PROCESS_OUTGOING_CALLS
+  permission:android.permission.READ_CELL_BROADCASTS
+  permission:android.permission.BLUETOOTH_ADVERTISE
+  permission:android.permission.GET_ACCOUNTS
+  permission:android.permission.WRITE_EXTERNAL_STORAGE
+  permission:android.permission.UWB_RANGING
+  permission:android.permission.ACTIVITY_RECOGNITION
+  permission:android.permission.RECORD_AUDIO
+  permission:android.permission.READ_CONTACTS
+  permission:android.permission.ACCESS_BACKGROUND_LOCATION
+  permission:android.permission.BLUETOOTH_SCAN
+  permission:android.permission.ACCESS_MEDIA_LOCATION
+  permission:com.android.voicemail.permission.ADD_VOICEMAIL
+
+group:android.permission-group.ACTIVITY_RECOGNITION
+
+group:android.permission-group.SENSORS
+
+group:android.permission-group.LOCATION
+  permission:com.google.android.gms.permission.CAR_SPEED
+
+group:android.permission-group.STORAGE
+
+group:android.permission-group.NOTIFICATIONS
+
+group:android.permission-group.MICROPHONE
+
+group:android.permission-group.NEARBY_DEVICES
+
+group:android.permission-group.SMS
+
+ungrouped:
+  permission:com.google.android.providers.talk.permission.WRITE_ONLY
+  permission:com.google.android.gm.permission.READ_CONTENT_PROVIDER
+  permission:com.google.android.providers.talk.permission.READ_ONLY
+@@appops
+Uid mode: POST_NOTIFICATION: ignore
+@@notifications
+@@end

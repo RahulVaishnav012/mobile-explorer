@@ -1,0 +1,59 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "device-state",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "collected_at": "2026-12-02T07:05:25-0500",
+ "state": {
+  "orientation": {
+   "accelerometer_rotation": 1,
+   "user_rotation": 0,
+   "current_rotation_degrees": 0,
+   "app_requested_orientation": "SCREEN_ORIENTATION_NOSENSOR",
+   "user_rotation_mode": "USER_ROTATION_FREE",
+   "window_user_rotation_degrees": 0,
+   "fixed_to_user_rotation": false
+  },
+  "keyboard": {
+   "input_shown": false
+  },
+  "connectivity": {
+   "airplane_mode": 0,
+   "wifi_on": 1,
+   "mobile_data": 0
+  },
+  "foreground": {
+   "package": "com.google.android.apps.nexuslauncher",
+   "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "is_target_app": false
+  },
+  "process": {
+   "pids": [],
+   "running": false
+  },
+  "settings_raw": {
+   "accelerometer_rotation": "1",
+   "user_rotation": "0",
+   "airplane_mode_on": "0",
+   "wifi_on": "1",
+   "mobile_data": "0"
+  },
+  "visible_texts": [
+   "Wed, Dec 2",
+   "Gmail",
+   "Photos",
+   "YouTube",
+   "Phone",
+   "Messages",
+   "Chrome",
+   "ScrollLab fixture"
+  ],
+  "screen_dump_available": true,
+  "sources": {
+   "orientation": "device:settings, dumpsys window",
+   "keyboard": "device:dumpsys input_method",
+   "connectivity": "device:settings",
+   "foreground": "device:dumpsys activity activities",
+   "visible_texts": "device:uiautomator dump"
+  }
+ }
+}

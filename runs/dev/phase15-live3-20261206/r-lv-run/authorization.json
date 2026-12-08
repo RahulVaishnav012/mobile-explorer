@@ -1,0 +1,38 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "lv-run",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (fourth live step, item 2: ScrollLab ListView case: open the demo, verify top position and Row 020 off-screen, one downward scroll, scroll-until Row 020 with at most six search gestures): ONE attempt; consumed even if blocked or interrupted; no replacement run or unknown-delivery retry",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.scrolllab",
+ "build": {
+  "apk_sha256": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "SL-listview-demo",
+   "spec_sha256": "05da29149c1c232f47246d3b6f73fe0f994578d84888431ff97c1cad94acab5f"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

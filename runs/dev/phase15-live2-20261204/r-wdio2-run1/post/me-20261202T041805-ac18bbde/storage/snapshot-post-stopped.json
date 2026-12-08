@@ -1,0 +1,323 @@
+{
+ "schema": "me.storage-snapshot/1",
+ "label": "post-stopped",
+ "series": "live-wdio",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "created": "2026-12-02T04:18:08-0500",
+ "references": [],
+ "access": {
+  "requested": "auto",
+  "internal_and_device_protected": "su -c",
+  "shared_dirs": "shell",
+  "run_as": {
+   "state": "unavailable",
+   "detail": "the application is not debuggable (or run-as does not know it)"
+  },
+  "root": {
+   "state": "ok",
+   "detail": "uid=0 verified through `su -c id`"
+  }
+ },
+ "capabilities": [
+  {
+   "capability": "storage_inspection_run_as",
+   "state": "unavailable",
+   "reason": "run-as: the application is not debuggable (or run-as does not know it)"
+  },
+  {
+   "capability": "storage_inspection_root",
+   "state": "available_authorized",
+   "reason": "root verified (uid=0 verified through `su -c id`)"
+  },
+  {
+   "capability": "storage_inspection_shared_app_dirs",
+   "state": "available_authorized",
+   "reason": "the application's own shared-storage directories are listed with the shell identity"
+  }
+ ],
+ "areas": [
+  {
+   "access": "su -c",
+   "area": "internal",
+   "entries": 12,
+   "reason": null,
+   "state": "ok"
+  },
+  {
+   "access": "su -c",
+   "area": "device_protected",
+   "entries": 3,
+   "reason": null,
+   "state": "ok"
+  },
+  {
+   "access": "shell",
+   "area": "external_app",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  },
+  {
+   "access": "shell",
+   "area": "external_media",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  },
+  {
+   "access": "shell",
+   "area": "external_obb",
+   "entries": 0,
+   "reason": "the directory does not exist",
+   "state": "absent"
+  }
+ ],
+ "entries": [
+  {
+   "area": "internal",
+   "gid": "10193",
+   "mode": "700",
+   "mtime": 1796107705,
+   "path": ".",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20193",
+   "mode": "2771",
+   "mtime": 1796107709,
+   "path": "cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20193",
+   "mac": "b3ec8fc5d77d2f2c8c7f2b32",
+   "magic": "00010000000b00800003003047535542",
+   "mode": "600",
+   "mtime": 1796107705,
+   "path": "cache/ExponentAsset-6e435534bd35da5fef04168860a9b8fa.ttf",
+   "size": 1307660,
+   "type": "regular file",
+   "uid": "10193",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20193",
+   "mode": "2700",
+   "mtime": 1796107709,
+   "path": "cache/oat_primary",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20193",
+   "mode": "2700",
+   "mtime": 1796107709,
+   "path": "cache/oat_primary/x86_64",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "20193",
+   "mac": "0a80fb171dbed798e170e684",
+   "magic": "6172740a313038000070430001000000",
+   "mode": "600",
+   "mtime": 1796107709,
+   "path": "cache/oat_primary/x86_64/base.art",
+   "size": 1392640,
+   "type": "regular file",
+   "uid": "10193",
+   "class": "cache"
+  },
+  {
+   "area": "internal",
+   "gid": "20193",
+   "mode": "2771",
+   "mtime": 1794911128,
+   "path": "code_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10193",
+   "mode": "771",
+   "mtime": 1796107704,
+   "path": "shared_prefs",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10193",
+   "mac": "3ce4aa895b95bc644cc658a1",
+   "mode": "660",
+   "mtime": 1796107704,
+   "path": "shared_prefs/expo.modules.kotlin.PersistentDataManager.xml",
+   "size": 65,
+   "type": "regular file",
+   "uid": "10193",
+   "class": "shared_preferences"
+  },
+  {
+   "area": "internal",
+   "gid": "10193",
+   "mode": "771",
+   "mtime": 1796196787,
+   "path": "files",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "internal",
+   "gid": "10193",
+   "mac": "c9450453bf8b97fe518be5b9",
+   "mode": "600",
+   "mtime": 1796107710,
+   "path": "files/profileinstaller_profileWrittenFor_lastUpdateTime.dat",
+   "size": 8,
+   "type": "regular file",
+   "uid": "10193",
+   "class": "files"
+  },
+  {
+   "area": "internal",
+   "gid": "10193",
+   "mac": "d567f403a2cdc9e1ea127510",
+   "mode": "600",
+   "mtime": 1796196787,
+   "path": "files/profileInstalled",
+   "size": 24,
+   "type": "regular file",
+   "uid": "10193",
+   "class": "files"
+  },
+  {
+   "area": "device_protected",
+   "gid": "10193",
+   "mode": "700",
+   "mtime": 1794911128,
+   "path": ".",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "20193",
+   "mode": "2771",
+   "mtime": 1794911128,
+   "path": "cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  },
+  {
+   "area": "device_protected",
+   "gid": "20193",
+   "mode": "2771",
+   "mtime": 1794911128,
+   "path": "code_cache",
+   "size": 4096,
+   "type": "directory",
+   "uid": "10193",
+   "class": "directory"
+  }
+ ],
+ "databases": [],
+ "preferences": [
+  {
+   "area": "internal",
+   "format": "shared_preferences_xml",
+   "keys": [],
+   "path": "shared_prefs/expo.modules.kotlin.PersistentDataManager.xml",
+   "state": "ok"
+  }
+ ],
+ "evidence_completeness": {
+  "state": "complete",
+  "gaps": [],
+  "areas_collected": [
+   "internal",
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb"
+  ],
+  "areas_not_collected": []
+ },
+ "backup_coverage": {
+  "storage_areas_inspected": [
+   "internal",
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb"
+  ],
+  "areas_a_lifecycle_backup_includes": [
+   "internal"
+  ],
+  "areas_a_lifecycle_backup_does_not_include": [
+   "device_protected",
+   "external_app",
+   "external_media",
+   "external_obb",
+   "(Keystore keys, runtime grants, system-side state)"
+  ],
+  "note": "This snapshot inspects storage; it proves neither that a backup exists, nor that files were restored, nor that the application recovered. `restore` reports file restoration; application-state recovery is unverified unless a functional check is made."
+ },
+ "app_state": {
+  "running_when_read": false,
+  "note": "an application that is running can write while it is read; consistency is recorded per database"
+ },
+ "privacy": "Structural evidence: no application values (no preference or DataStore values, no database rows are retained). Database schemas are read from protected temporary COPIES of the database files on the execution host (owner-only directory, removed afterwards; mode and removal are recorded per database); during that step rows and values exist in those copies and in memory only to derive counts, types and keyed digests. Paths, file names, preference keys, table and column names can themselves be sensitive; review before sharing outside the owner's team. Digests are keyed (HMAC under a series key kept on the execution host).",
+ "limitations": [
+  "Only what the chosen access method can read is listed; an unreadable area is reported as such, never as empty.",
+  "Shared storage means this application's own directories under Android/data, Android/media and Android/obb; files other applications or MediaStore own are not enumerated per application.",
+  "Row counts and sizes are observations at one moment; an application that writes while it is read can make a snapshot differ from the next one (consistency is recorded per database).",
+  "A key, table or column name that is not identifier-like (spaces, very long, unusual characters) is replaced by a stable keyed id ({name:...}): such names can carry data.",
+  "Encrypted stores (SQLCipher, EncryptedSharedPreferences, other encrypted files) are recognised only by their shape; their content is never decrypted.",
+  "Preferences DataStore is parsed for key names and value types only; other protobuf files are classified, not parsed.",
+  "A diff between two snapshots is not a proof of which action changed what; link it to the workflow or state that was exercised."
+ ],
+ "counts": {
+  "entries": 15,
+  "databases": 0,
+  "preference_files": 1,
+  "preference_keys": 0,
+  "by_class": {
+   "cache": 2,
+   "directory": 10,
+   "files": 2,
+   "shared_preferences": 1
+  },
+  "by_area": {
+   "device_protected": 3,
+   "internal": 12
+  }
+ },
+ "series_key_created": false
+}

@@ -1150,7 +1150,7 @@ def cmd_qa(args):
             counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note, args.links, args.spec_only, args.control_effects)
             return emit({"ok": True, "command": "qa build", "out": args.out, "counts": counts, "read_only": True,
                          "meaning": "plans, not results: no case was executed, none is passed, failed or covered; expectations are kept by source; plans can be sensitive and are not claimed safe to share"}, EXIT_OK)
-        if sc in ("generate", "spec-check", "case-hash", "compare", "run"):
+        if sc in ("generate", "spec-check", "case-hash", "amend", "compare", "run"):
             return _qa_exec(args, sc)
         if not args.qa:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
@@ -1187,9 +1187,15 @@ def _qa_exec(args, sc):
         probs = [m for c, m in ((args.qa, "--qa PLAN_DIR"), (args.approvals, "--approvals FILE (me.qa-exec-approvals/1)"), (args.out and not os.path.exists(args.out), "--out must be a NEW directory")) if not c]
         if probs:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
-        counts = G.generate(args.qa, args.root or os.getcwd(), args.approvals, args.out, args.rules, time.strftime("%Y-%m-%dT%H:%M:%S%z"), negatives=tuple(args.negative_control or ()), cleanup_path=args.cleanup_records)
+        counts = G.generate(args.qa, args.root or os.getcwd(), args.approvals, args.out, args.rules, time.strftime("%Y-%m-%dT%H:%M:%S%z"), negatives=tuple(args.negative_control or ()), cleanup_path=args.cleanup_records, baseline_path=args.baseline_captures)
         return emit({"ok": True, "command": "qa generate", "out": args.out, "counts": counts, "read_only": True,
                      "meaning": "executable specifications for approved cases only; nothing was run; a run needs its own authorization bound to the spec hashes"}, EXIT_OK)
+    if sc == "amend":
+        probs = [m for c, m in ((args.qa, "--qa PLAN_DIR"), (args.baseline_captures, "--baseline-captures FILE"), (args.amend_case, "--amend-case ID (repeat)"), (args.out and not os.path.exists(args.out), "--out must be a NEW directory")) if not c]
+        if probs:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=probs)
+        doc = G.propose_amendments(args.qa, args.root or os.getcwd(), set(args.amend_case), args.baseline_captures, args.out)
+        return emit({"ok": True, "command": "qa amend", "out": args.out, "cases": doc["cases"], "read_only": True, "meaning": doc["meaning"]}, EXIT_OK)
     if sc == "spec-check":
         if not args.specs:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--specs DIR is required"])
@@ -1217,6 +1223,13 @@ def _qa_run(args, G, T):
     if not specs:
         raise CliError("usage_error", f"no specification matches --select {sel}", EXIT_USAGE)
     auth = T.load_auth(args.authorization)
+    if args.engine != "simulated":
+        if not args.authorization_ledger:
+            raise CliError("usage_error", "a live run needs --authorization-ledger FILE (single-use accounting of run authorizations)", EXIT_USAGE)
+        try:
+            T.consume_authorization(args.authorization, args.authorization_ledger, "pending")
+        except ValueError as e:
+            raise CliError("authorization_refused", str(e), EXIT_USAGE)
     specs = T.order_specs(specs, auth)                         # run order = the authorization's explicit case order; specs it does not list are not run
     if not specs:
         raise CliError("usage_error", "the authorization lists none of the selected specifications (case id and spec hash)", EXIT_USAGE)
@@ -1290,7 +1303,7 @@ def _qa_run(args, G, T):
                         activity = _activity_for(scope, cfg, serial, args)
                         engine = make_engine(scope, serial, cfg, args.engine)
                         engine.open(pkg, activity)
-                    runner = T.ExecRunner(engine or UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, storage_probe=probe, guarded_exec=guarded, ack_provider=T.file_ack_provider(run, timeout_s=args.ack_timeout))
+                    runner = T.ExecRunner(engine or UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, storage_probe=probe, guarded_exec=guarded, ack_provider=T.file_ack_provider(run, timeout_s=args.ack_timeout, agent_ack_allowed=bool((auth.get("permission_policy") or {}).get("agent_acknowledgement"))))
                     runner.run_all()
                 finally:
                     try:
@@ -2501,10 +2514,13 @@ def build_parser():
     for k_ in ("control-from", "control-to", "action-from", "action-to", "reverse-to"):
         st_.add_argument("--" + k_, help="attribute: snapshot JSON (control window: control-from -> control-to with no action; action window: action-from -> action-to; reverse window: action-to -> reverse-to)")
     qa_ = sub.add_parser("qa", help="offline tool-neutral QA plans over a relationship model (Phase 14): build into a new directory, check, trace to evidence, query; nothing is executed")
-    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "compare", "run"))
+    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "amend", "compare", "run"))
     qa_.add_argument("--specs", help="spec-check, run: a me.qa-exec-set/1 directory made by `qa generate`")
     qa_.add_argument("--authorization", help="run: a per-run authorization (me.qa-run-authorization/1) bound to the device, package, build, case ids and spec hashes")
     qa_.add_argument("--negative-control", action="append", choices=("wrong_expected_text", "wrong_family", "missing_trigger"), help="generate: also compile deliberately faulty twins of the verdict specs (kept apart in results)")
+    qa_.add_argument("--baseline-captures", help="generate: me.qa-baseline-captures/1 mapping case id to the recorded capture the case was derived from (path under --root); text assertions that capture contradicts are removed and named in the spec")
+    qa_.add_argument("--amend-case", action="append", help="amend: a case id whose observed-regression text assertions its recorded capture contradicts (repeat); writes a proposed amended plan with new revision hashes, approves nothing")
+    qa_.add_argument("--authorization-ledger", help="run (live): an append-only ledger file; the authorization file is consumed once (its sha256 is recorded before any device contact) and must carry owner_instruction")
     qa_.add_argument("--cleanup-records", help="generate: owner-approved cleanup steps for named cases (me.qa-exec-cleanup/1); every step names a recorded action whose file hash and action line are verified")
     qa_.add_argument("--run-dir", action="append", help="compare: a qa run directory (repeat; two or more)")
     qa_.add_argument("--engine", choices=("appium", "simulated"), default="appium", help="run: the engine (simulated: no device, for offline checks)")

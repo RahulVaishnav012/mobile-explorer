@@ -1,0 +1,81 @@
+{
+ "approvals_sha256": "0363526c6ca56b11ea38e320eaed9d26425a0c4b6186383996dffe951ac4fe7f",
+ "cleanup_records_sha256": null,
+ "counts": {
+  "approval_records": 3,
+  "by_mode": {
+   "verdict": 3
+  },
+  "compiled": 3,
+  "not_approved_cases_not_compiled": 43,
+  "refused": 0
+ },
+ "meaning": "executable specifications, not results: nothing was run, approved or authorized by this file; a run needs its own authorization bound to these spec hashes",
+ "plan": {
+  "cases_in_plan": 46,
+  "qa_json_sha256": "552732cc6fbfcd89477e31795ebf2127b4c13250ea0c18360ab2c43ed5e3ee63",
+  "test_cases_sha256": "5b72735901b514b6cd6c191b6cc4d541ee2dadc9460b87d56ee18ef4bd47e9ad"
+ },
+ "rules": {
+  "assertion_text_absent_fields": [
+   "postcondition_absent",
+   "expect_absent"
+  ],
+  "assertion_text_present_fields": [
+   "postcondition_visible",
+   "expect_texts"
+  ],
+  "gesture_bounds": {
+   "directions": [
+    "up",
+    "down",
+    "left",
+    "right"
+   ],
+   "long_press_ms": [
+    300,
+    5000
+   ],
+   "scroll_percent": [
+    0.1,
+    0.9
+   ],
+   "scroll_until_max_attempts": 15,
+   "swipe_percent": [
+    0.1,
+    0.9
+   ]
+  },
+  "max_observation_delay_s": 30.0,
+  "max_steps": 20,
+  "network_scenarios": [
+   "network"
+  ],
+  "permission_choices": [
+   "allow",
+   "allow-while-using",
+   "allow-always",
+   "deny",
+   "deny-dont-ask"
+  ],
+  "supported_actions": [
+   "tap",
+   "back",
+   "input",
+   "scroll",
+   "swipe",
+   "long_press",
+   "permission_inspect",
+   "permission_set",
+   "permission_prompt",
+   "network_scenario"
+  ],
+  "supported_kinds": [
+   "navigation_transition",
+   "state_changing_operation",
+   "workflow_replay",
+   "specification_only_proposal"
+  ]
+ },
+ "schema": "me.qa-exec-set/1"
+}

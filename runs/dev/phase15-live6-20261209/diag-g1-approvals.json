@@ -1,0 +1,42 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "SL-scrollview-demo",
+   "case_sha256": "60ae746ae3ad1837fcdff73c975e6172884be2b06cb0319fb6c87d8002032b7c",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 fifth step: at most three diagnostic gestures on ScrollLab: one ordinary swipe in the known list and up to two narrowly selected engine/runner comparisons based on the evidence)",
+   "approved_at": "2026-12-09",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "swipe",
+     "purpose": "DIAGNOSTIC G1: one ordinary swipe up (0.5) inside the known list",
+     "params": {
+      "direction": "up",
+      "percent": 0.5
+     },
+     "control": {
+      "class": "android.widget.ScrollView",
+      "label": "scrollview-list"
+     },
+     "source_declared_in": {
+      "path": "runs/dev/phase15-live3-20261206/scrolllab/source-identities.json",
+      "sha256": "a30be920d9b9cbb1d340dd1537b069bbf35666d187c82f7af47089a069eec870"
+     }
+    }
+   ],
+   "extra_assertions": [
+    {
+     "after_extra_step": 1,
+     "kind": "texts_absent",
+     "texts": [
+      "Row 001"
+     ],
+     "authority": "specification",
+     "source": "ScrollModel/MainActivity: Row 001 is the first row at the top; half a container height is several 420 px rows, so it leaves the screen if the content moves"
+    }
+   ]
+  }
+ ]
+}

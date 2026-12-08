@@ -23,4 +23,4 @@ Running a suite directly (what the runner does): `ME_TEST_OUT=/fresh/absolute/di
 
 Not covered here: the live suites (`tests/phase1/test_skill_online.py`, `tests/phase2/live_*.py`, `tests/phase1/live_safety.py`) need the execution host, the emulator and explicit authorization; they are never started by the runner. Other tools used for format checks (CommunityTools linter, the format audit) are described in the Phase 4 evidence directories.
 
-Phase 15 (offline): `tests/phase15/test_exec_offline.py` (suite `qa-exec`, 14 checks) compiles approved Phase 14 plan cases into declarative executable specifications and interprets them against the SIMULATED engine only (no device, no host); recorded evidence is used read-only and no approval is ever created for a real case.
+Phase 15 (offline): `tests/phase15/test_exec_offline.py` (suite `qa-exec`, 40 checks) compiles approved Phase 14 plan cases into declarative executable specifications and interprets them against the SIMULATED engine only (no device, no host); recorded evidence is used read-only and no approval is ever created for a real case.

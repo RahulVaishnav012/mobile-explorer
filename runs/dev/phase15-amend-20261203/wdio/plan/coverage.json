@@ -1,0 +1,122 @@
+{
+ "gaps": [
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:206bf633d4695986",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:4f1708e947a744da"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'text-input' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:270985afafeea3d8",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:4f1708e947a744da"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText '(unlabelled)' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:2ad7b5f99c7a9c63",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:1fbb83397d62acff"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-email' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 5
+   },
+   "evidence": [],
+   "id": "QG:3dfd5584df90bc5a",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "5 offered actions of com.wdiodemoapp on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 1,
+    "text input is off (no input policy)": 4
+   }
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 26,
+    "unresolved_coverage": 3
+   },
+   "evidence": [
+    {
+     "digest": "c1aec3347dfedff3",
+     "e": "evidence:ccea010884f386e4",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:502bd361a705cc6b",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:b637c358b1eb3bfe"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261201T013305-c4bd54ea: result partial_unresolved_or_blocked; 3 unresolved scroll regions, 0 blocked frontiers, 26 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "permission-dependent",
+   "evidence": [],
+   "id": "QG:76703a4804178dce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a surface report built with the existing --permission-event pathway over the historical permission operation records, or permission inventories with sensitive or dangerous permissions"
+   ],
+   "statement": "the surface report holds no S4 permission facts (it read 0 permission records, 0 of them sensitive or dangerous; permission operation records are not part of the Phase 12 model, so a surface report carries them only when they are supplied with --permission-event): permission-dependent cases were not planned. This is missing input, not evidence that the application has no permission-dependent functionality"
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:7b616edb3bad0a5f",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for com.wdiodemoapp: authentication and session cases were not planned"
+  },
+  {
+   "area": "forms not exercised",
+   "evidence": [],
+   "id": "QG:f044304be91c2cb3",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "state:1fbb83397d62acff"
+   ],
+   "resolving_evidence": [
+    "an authorized run that exercises the field"
+   ],
+   "statement": "the editable field EditText 'input-password' of com.wdiodemoapp was never typed into in the recorded evidence: validation behaviour is unobserved"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "me.fixture.holdlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-fixture-holdlab-20261203/lifecycle/apk",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "apk_set_dir": "/home/kali/.me-runs/me-fixture-holdlab-20261203/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-fixture-holdlab-20261203/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 12713,
+     "sha256": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f",
+     "zip_ok": true,
+     "package": "me.fixture.holdlab",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": null,
+     "launchable_activity": "me.fixture.holdlab.MainActivity",
+     "permissions": [],
+     "implied_permissions_not_declared": [],
+     "target_sdk": 29,
+     "signature_verified": true,
+     "signer_sha256": [
+      "dc4b8fc208ec26e3d8a6a7907d9e8fca48bf461b1416a4fea9de13d5a1baf13d"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "me.fixture.holdlab",
+   "version_code": 1,
+   "version_name": "1.0",
+   "launchable_activity": "me.fixture.holdlab.MainActivity",
+   "signer_sha256": [
+    "dc4b8fc208ec26e3d8a6a7907d9e8fca48bf461b1416a4fea9de13d5a1baf13d"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.62
+  }
+ ],
+ "checks": [
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.holdlab",
+   "observed": "me.fixture.holdlab",
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

@@ -1,0 +1,155 @@
+{
+ "schema": "me.permissions/1",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "collected_at": "2026-12-02T07:07:17-0500",
+ "sources": {
+  "runtime_state": "device:dumpsys package",
+  "protection": "device:pm list permissions -d -g",
+  "appops": "device:cmd appops get",
+  "declared": null,
+  "notifications": "device:dumpsys notification"
+ },
+ "limitations": [
+  "no platform inventory was given: which permissions the manifest declares is not recorded"
+ ],
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the permission inventory is complete.",
+  "Granted and denied are the device's recorded state at collection time. \"No decision recorded\" is inferred from the flags: it does not prove that a prompt was never shown.",
+  "A permission group, category or appop is the device's own classification or a keyword map; a category says nothing about which screens use the permission.",
+  "App-op output that is empty, or has no record for a permission, is not evidence that the permission was never used: the device lists only the operations it has recorded for the app.",
+  "Nothing here proves how the app behaves with or without a permission; that needs the observed states of an exploration or the behavior snapshots of a matrix run."
+ ],
+ "target_sdk": 36,
+ "android_sdk": 34,
+ "permissions": [
+  {
+   "name": "android.permission.ACCESS_NETWORK_STATE",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.FOREGROUND_SERVICE",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.INTERNET",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.POST_NOTIFICATIONS",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "dangerous",
+   "group": null,
+   "category": "notifications",
+   "state": "granted",
+   "flags": [
+    "USER_SET",
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SENSITIVE_WHEN_DENIED"
+   ],
+   "decision": "granted_by_user",
+   "kind": "runtime"
+  },
+  {
+   "name": "android.permission.RECEIVE_BOOT_COMPLETED",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "android.permission.WAKE_LOCK",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  },
+  {
+   "name": "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "not_granted_or_unreported",
+   "flags": [],
+   "decision": "not_listed_as_granted",
+   "kind": "other"
+  },
+  {
+   "name": "com.google.samples.apps.nowinandroid.demo.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+   "declared_in_manifest": null,
+   "requested_on_device": true,
+   "protection": "not_dangerous_or_unknown",
+   "group": null,
+   "category": "other",
+   "state": "granted",
+   "flags": [],
+   "decision": "granted_at_install",
+   "kind": "install_time"
+  }
+ ],
+ "summary": {
+  "total": 8,
+  "by_state": {
+   "granted": 7,
+   "not_granted_or_unreported": 1
+  },
+  "dangerous": 1,
+  "relevant_access": {
+   "camera": [],
+   "microphone": [],
+   "location": [],
+   "media_storage": [],
+   "notifications": [
+    {
+     "name": "android.permission.POST_NOTIFICATIONS",
+     "state": "granted",
+     "decision": "granted_by_user",
+     "appop_reported": false,
+     "last_access": null
+    }
+   ]
+  }
+ },
+ "notifications": {
+  "active_records": 0,
+  "ids": [],
+  "notes": []
+ }
+}

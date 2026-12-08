@@ -1,0 +1,371 @@
+@@props
+ro.build.version.sdk=34
+@@dumpsys_package
+Activity Resolver Table:
+  Schemes:
+      exp+wdiodemoapp:
+        8920bad com.wdiodemoapp/.MainActivity filter 42f273
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "wdio"
+          Scheme: "exp+wdiodemoapp"
+      wdio:
+        8920bad com.wdiodemoapp/.MainActivity filter 42f273
+          Action: "android.intent.action.VIEW"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.BROWSABLE"
+          Scheme: "wdio"
+          Scheme: "exp+wdiodemoapp"
+
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        8920bad com.wdiodemoapp/.MainActivity filter a8bdee2
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        a527530 com.wdiodemoapp/androidx.profileinstaller.ProfileInstallReceiver filter 9d042cf
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        a527530 com.wdiodemoapp/androidx.profileinstaller.ProfileInstallReceiver filter 7f0b5a9
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        a527530 com.wdiodemoapp/androidx.profileinstaller.ProfileInstallReceiver filter 28d072e
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        a527530 com.wdiodemoapp/androidx.profileinstaller.ProfileInstallReceiver filter d21b45c
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (8584f80):
+    sourcePackage=com.wdiodemoapp
+    uid=10193 gids=[] type=0 prot=signature
+    perm=PermissionInfo{47ae86 com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.wdiodemoapp/com.google.mlkit.common.internal.MlKitInitProvider:
+    Provider{7565347 com.wdiodemoapp/com.google.mlkit.common.internal.MlKitInitProvider}
+  com.wdiodemoapp/expo.modules.filesystem.FileSystemFileProvider:
+    Provider{d0b4774 com.wdiodemoapp/expo.modules.filesystem.FileSystemFileProvider}
+  com.wdiodemoapp/androidx.startup.InitializationProvider:
+    Provider{54af49d com.wdiodemoapp/androidx.startup.InitializationProvider}
+  com.wdiodemoapp/com.reactnativecommunity.webview.RNCWebViewFileProvider:
+    Provider{5e02d12 com.wdiodemoapp/com.reactnativecommunity.webview.RNCWebViewFileProvider}
+
+ContentProvider Authorities:
+  [com.wdiodemoapp.FileSystemFileProvider]:
+    Provider{d0b4774 com.wdiodemoapp/expo.modules.filesystem.FileSystemFileProvider}
+      applicationInfo=ApplicationInfo{2d309b9 com.wdiodemoapp}
+  [com.wdiodemoapp.mlkitinitprovider]:
+    Provider{7565347 com.wdiodemoapp/com.google.mlkit.common.internal.MlKitInitProvider}
+      applicationInfo=ApplicationInfo{ee7b1fe com.wdiodemoapp}
+  [com.wdiodemoapp.androidx-startup]:
+    Provider{54af49d com.wdiodemoapp/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{9565d5f com.wdiodemoapp}
+  [com.wdiodemoapp.fileprovider]:
+    Provider{5e02d12 com.wdiodemoapp/com.reactnativecommunity.webview.RNCWebViewFileProvider}
+      applicationInfo=ApplicationInfo{b2e3ac com.wdiodemoapp}
+
+Key Set Manager:
+  [com.wdiodemoapp]
+      Signing KeySets: 57
+
+Packages:
+  Package [com.wdiodemoapp] (189c806):
+    appId=10193
+    pkg=Package{9f4110c com.wdiodemoapp}
+    codePath=/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==
+    resourcePath=/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==
+    legacyNativeLibraryDir=/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=x86_64
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=21 minSdk=24 targetSdk=36
+    minExtensionVersions=[]
+    versionName=2.2.0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=android.intent.action.VIEW cat=[android.intent.category.BROWSABLE] dat=https:/... }, Intent { act=org.chromium.intent.action.PAY }, Intent { act=org.chromium.intent.action.IS_READY_TO_PAY }, Intent { act=org.chromium.intent.action.UPDATE_PAYMENT_DETAILS }, Intent { act=android.intent.action.OPEN_DOCUMENT_TREE }, Intent { act=androidx.camera.extensions.action.VENDOR_ACTION }]
+    dataDir=/data/user/0/com.wdiodemoapp
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.camera.extensions.impl
+    timeStamp=2026-11-17 15:55:27
+    lastUpdateTime=2026-11-17 15:55:28
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{5651a55 version:2, signatures:[51ed3f60], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.ACCESS_MEDIA_LOCATION
+      android.permission.CAMERA
+      android.permission.INTERNET
+      android.permission.READ_MEDIA_AUDIO
+      android.permission.READ_MEDIA_IMAGES
+      android.permission.READ_MEDIA_VIDEO
+      android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+      android.permission.RECORD_AUDIO
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.USE_BIOMETRIC
+      android.permission.USE_FINGERPRINT
+      android.permission.VIBRATE
+      android.permission.ACCESS_NETWORK_STATE
+      com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      android.permission.SYSTEM_ALERT_WINDOW: granted=false
+      android.permission.INTERNET: granted=true
+      android.permission.ACCESS_NETWORK_STATE: granted=true
+      com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+      android.permission.USE_FINGERPRINT: granted=true
+      android.permission.VIBRATE: granted=true
+      android.permission.USE_BIOMETRIC: granted=true
+    User 0: ceDataInode=139847 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-11-17 15:55:28
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/EmulationPixel7/EmulationPixel7Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      gids=[3003]
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VISUAL_USER_SELECTED: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_COARSE_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_IMAGES: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.READ_MEDIA_VIDEO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.ACCESS_MEDIA_LOCATION: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.settings.intelligence:
+      com.wdiodemoapp
+    com.google.android.apps.messaging:
+      com.wdiodemoapp
+    com.wdiodemoapp:
+      com.google.android.documentsui
+      com.google.android.googlequicksearchbox
+      com.android.chrome
+      com.google.android.apps.docs
+      b3nac.injuredandroid
+  queryable via interaction:
+    User 0:
+      [com.android.keychain,com.android.wallpaperbackup,com.android.inputdevices,com.android.server.telecom,com.android.dynsystem,com.android.location.fused,com.android.emulator.multidisplay,android,com.android.localtransport,com.android.providers.settings,com.android.settings]:
+        com.wdiodemoapp
+      [com.google.android.gsf,com.google.android.gms]:
+        com.wdiodemoapp
+      com.google.android.inputmethod.latin:
+        com.wdiodemoapp
+  queryable via uses-library:
+
+Dexopt state:
+  [com.wdiodemoapp]
+    path: /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk
+      x86_64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/oat/x86_64/base.odex]
+
+Compiler stats:
+  [com.wdiodemoapp]
+    (No recorded stats)
+@@dangerous
+Dangerous Permissions:
+
+group:com.google.android.gms.permission.CAR_INFORMATION
+  permission:com.google.android.gms.permission.CAR_VENDOR_EXTENSION
+  permission:com.google.android.gms.permission.CAR_MILEAGE
+  permission:com.google.android.gms.permission.CAR_FUEL
+
+group:android.permission-group.CONTACTS
+
+group:android.permission-group.PHONE
+
+group:android.permission-group.CALENDAR
+
+group:android.permission-group.CALL_LOG
+
+group:android.permission-group.CAMERA
+
+group:android.permission-group.HEALTH
+  permission:android.permission.health.READ_RESTING_HEART_RATE
+  permission:android.permission.health.WRITE_BASAL_METABOLIC_RATE
+  permission:android.permission.health.WRITE_HEART_RATE
+  permission:android.permission.health.READ_ELEVATION_GAINED
+  permission:android.permission.health.WRITE_POWER
+  permission:android.permission.health.WRITE_SLEEP
+  permission:android.permission.health.WRITE_SPEED
+  permission:android.permission.health.WRITE_STEPS
+  permission:android.permission.health.READ_ACTIVE_CALORIES_BURNED
+  permission:android.permission.health.READ_BASAL_BODY_TEMPERATURE
+  permission:android.permission.health.READ_HEART_RATE_VARIABILITY
+  permission:android.permission.health.READ_LEAN_BODY_MASS
+  permission:android.permission.health.WRITE_INTERMENSTRUAL_BLEEDING
+  permission:android.permission.health.WRITE_OXYGEN_SATURATION
+  permission:android.permission.health.READ_OXYGEN_SATURATION
+  permission:android.permission.health.READ_HYDRATION
+  permission:android.permission.health.WRITE_WHEELCHAIR_PUSHES
+  permission:android.permission.health.READ_WHEELCHAIR_PUSHES
+  permission:android.permission.health.WRITE_CERVICAL_MUCUS
+  permission:android.permission.health.WRITE_DISTANCE
+  permission:android.permission.health.READ_SEXUAL_ACTIVITY
+  permission:android.permission.health.READ_DISTANCE
+  permission:android.permission.health.WRITE_BLOOD_GLUCOSE
+  permission:android.permission.health.WRITE_FLOORS_CLIMBED
+  permission:android.permission.health.WRITE_HEIGHT
+  permission:android.permission.health.READ_TOTAL_CALORIES_BURNED
+  permission:android.permission.health.READ_BODY_WATER_MASS
+  permission:android.permission.health.WRITE_MENSTRUATION
+  permission:android.permission.health.READ_NUTRITION
+  permission:android.permission.health.WRITE_BLOOD_PRESSURE
+  permission:android.permission.health.WRITE_BODY_TEMPERATURE
+  permission:android.permission.health.WRITE_WEIGHT
+  permission:android.permission.health.READ_VO2_MAX
+  permission:android.permission.health.WRITE_LEAN_BODY_MASS
+  permission:android.permission.health.WRITE_SEXUAL_ACTIVITY
+  permission:android.permission.health.WRITE_HYDRATION
+  permission:android.permission.health.WRITE_BODY_WATER_MASS
+  permission:android.permission.health.READ_OVULATION_TEST
+  permission:android.permission.health.WRITE_TOTAL_CALORIES_BURNED
+  permission:android.permission.health.WRITE_RESPIRATORY_RATE
+  permission:android.permission.health.READ_BASAL_METABOLIC_RATE
+  permission:android.permission.health.WRITE_BODY_FAT
+  permission:android.permission.health.WRITE_EXERCISE_ROUTE
+  permission:android.permission.health.WRITE_ELEVATION_GAINED
+  permission:android.permission.health.WRITE_NUTRITION
+  permission:android.permission.health.READ_BONE_MASS
+  permission:android.permission.health.WRITE_ACTIVE_CALORIES_BURNED
+  permission:android.permission.health.WRITE_BASAL_BODY_TEMPERATURE
+  permission:android.permission.health.READ_BODY_FAT
+  permission:android.permission.health.WRITE_HEART_RATE_VARIABILITY
+  permission:android.permission.health.WRITE_RESTING_HEART_RATE
+  permission:android.permission.health.WRITE_EXERCISE
+  permission:android.permission.health.READ_EXERCISE
+  permission:android.permission.health.READ_INTERMENSTRUAL_BLEEDING
+  permission:android.permission.health.READ_POWER
+  permission:android.permission.health.READ_SLEEP
+  permission:android.permission.health.READ_SPEED
+  permission:android.permission.health.READ_STEPS
+  permission:android.permission.health.READ_BODY_TEMPERATURE
+  permission:android.permission.health.READ_HEIGHT
+  permission:android.permission.health.WRITE_VO2_MAX
+  permission:android.permission.health.READ_CERVICAL_MUCUS
+  permission:android.permission.health.READ_BLOOD_GLUCOSE
+  permission:android.permission.health.READ_MENSTRUATION
+  permission:android.permission.health.READ_FLOORS_CLIMBED
+  permission:android.permission.health.READ_WEIGHT
+  permission:android.permission.health.READ_BLOOD_PRESSURE
+  permission:android.permission.health.READ_HEART_RATE
+  permission:android.permission.health.WRITE_BONE_MASS
+  permission:android.permission.health.READ_RESPIRATORY_RATE
+  permission:android.permission.health.WRITE_OVULATION_TEST
+
+group:android.permission-group.READ_MEDIA_VISUAL
+
+group:android.permission-group.READ_MEDIA_AURAL
+
+group:android.permission-group.UNDEFINED
+  permission:android.permission.READ_SMS
+  permission:android.permission.READ_CALENDAR
+  permission:android.permission.POST_NOTIFICATIONS
+  permission:android.permission.READ_CALL_LOG
+  permission:android.permission.ACCESS_FINE_LOCATION
+  permission:android.permission.ANSWER_PHONE_CALLS
+  permission:android.permission.RECEIVE_WAP_PUSH
+  permission:android.permission.BODY_SENSORS
+  permission:android.permission.READ_PHONE_NUMBERS
+  permission:android.permission.READ_MEDIA_VISUAL_USER_SELECTED
+  permission:android.permission.NEARBY_WIFI_DEVICES
+  permission:android.permission.RECEIVE_MMS
+  permission:android.permission.RECEIVE_SMS
+  permission:android.permission.BLUETOOTH_CONNECT
+  permission:android.permission.READ_EXTERNAL_STORAGE
+  permission:android.permission.ACCESS_COARSE_LOCATION
+  permission:android.permission.READ_PHONE_STATE
+  permission:android.permission.SEND_SMS
+  permission:android.permission.CALL_PHONE
+  permission:android.permission.READ_MEDIA_IMAGES
+  permission:android.permission.WRITE_CONTACTS
+  permission:android.permission.BODY_SENSORS_BACKGROUND
+  permission:android.permission.ACCEPT_HANDOVER
+  permission:android.permission.CAMERA
+  permission:android.permission.WRITE_CALENDAR
+  permission:android.permission.WRITE_CALL_LOG
+  permission:android.permission.READ_MEDIA_AUDIO
+  permission:android.permission.READ_MEDIA_VIDEO
+  permission:android.permission.USE_SIP
+  permission:android.permission.PROCESS_OUTGOING_CALLS
+  permission:android.permission.READ_CELL_BROADCASTS
+  permission:android.permission.BLUETOOTH_ADVERTISE
+  permission:android.permission.GET_ACCOUNTS
+  permission:android.permission.WRITE_EXTERNAL_STORAGE
+  permission:android.permission.UWB_RANGING
+  permission:android.permission.ACTIVITY_RECOGNITION
+  permission:android.permission.RECORD_AUDIO
+  permission:android.permission.READ_CONTACTS
+  permission:android.permission.ACCESS_BACKGROUND_LOCATION
+  permission:android.permission.BLUETOOTH_SCAN
+  permission:android.permission.ACCESS_MEDIA_LOCATION
+  permission:com.android.voicemail.permission.ADD_VOICEMAIL
+
+group:android.permission-group.ACTIVITY_RECOGNITION
+
+group:android.permission-group.SENSORS
+
+group:android.permission-group.LOCATION
+  permission:com.google.android.gms.permission.CAR_SPEED
+
+group:android.permission-group.STORAGE
+
+group:android.permission-group.NOTIFICATIONS
+
+group:android.permission-group.MICROPHONE
+
+group:android.permission-group.NEARBY_DEVICES
+
+group:android.permission-group.SMS
+
+ungrouped:
+  permission:com.google.android.providers.talk.permission.WRITE_ONLY
+  permission:com.google.android.gm.permission.READ_CONTENT_PROVIDER
+  permission:com.google.android.providers.talk.permission.READ_ONLY
+@@appops
+Uid mode: COARSE_LOCATION: ignore
+FINE_LOCATION: ignore
+CAMERA: ignore
+RECORD_AUDIO: ignore
+READ_MEDIA_AUDIO: ignore
+READ_MEDIA_VIDEO: ignore
+READ_MEDIA_IMAGES: ignore
+ACCESS_MEDIA_LOCATION: ignore
+READ_MEDIA_VISUAL_USER_SELECTED: ignore
+@@notifications
+@@end

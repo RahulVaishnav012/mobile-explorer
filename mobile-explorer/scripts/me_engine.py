@@ -49,6 +49,13 @@ class UIEngine:
     def long_press(self, element, duration_ms=1000):             # press and hold the element for duration_ms; never selects what appears
         raise EngineError(f"{self.name} engine does not support long-press")
 
+    def release_session(self):
+        """Release the engine's own device session around a guarded operation that needs the screen dump. Default: nothing to release (simulated engines)."""
+        return False
+
+    def resume_session(self):
+        return False
+
     def supports(self, action):                 # capability discovery: True when the adapter implements the action (a base-class stub does not count)
         m = {"tap": "tap", "back": "back", "input": "input_text", "scroll": "scroll", "swipe": "swipe", "long_press": "long_press"}.get(action)
         if m is None:

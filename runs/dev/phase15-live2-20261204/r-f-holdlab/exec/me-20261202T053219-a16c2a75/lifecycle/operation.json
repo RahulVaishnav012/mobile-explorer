@@ -1,0 +1,174 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "launch",
+ "package": "me.fixture.holdlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~Gmsav3bfMyNQ7YVs0J_xNw==/me.fixture.holdlab-g6sVg7U0FxPFTSOe8FuzHg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10205,
+  "first_install": "2026-12-02 13:18:16",
+  "last_update": "2026-12-02 13:18:16",
+  "signatures": "signatures:[a2223ed]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "component": "me.fixture.holdlab/.MainActivity",
+  "state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~Gmsav3bfMyNQ7YVs0J_xNw==/me.fixture.holdlab-g6sVg7U0FxPFTSOe8FuzHg==/base.apk"
+   ],
+   "version_code": 1,
+   "version_name": "1.0",
+   "uid": 10205,
+   "first_install": "2026-12-02 13:18:16",
+   "last_update": "2026-12-02 13:18:16",
+   "signatures": "signatures:[a2223ed]",
+   "system": false,
+   "stopped": false,
+   "granted_permissions": [],
+   "foreground": "me.fixture.holdlab/.MainActivity",
+   "pids": [
+    13644
+   ],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "launch_outcome": "launched_foreground",
+  "launch_detail": {
+   "foreground": "me.fixture.holdlab/.MainActivity"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~Gmsav3bfMyNQ7YVs0J_xNw==/me.fixture.holdlab-g6sVg7U0FxPFTSOe8FuzHg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10205,
+  "first_install": "2026-12-02 13:18:16",
+  "last_update": "2026-12-02 13:18:16",
+  "signatures": "signatures:[a2223ed]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "me.fixture.holdlab/.MainActivity",
+  "pids": [
+   13644
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.34
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.39
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.16
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.7
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.84
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.36
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.74
+  }
+ ],
+ "checks": [
+  {
+   "check": "foreground_is_package",
+   "expected": "me.fixture.holdlab",
+   "observed": "me.fixture.holdlab",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok",
+ "launch_outcome": "launched_foreground"
+}

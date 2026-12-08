@@ -25,7 +25,7 @@ Loading manifest for this skill: which files to read for which task. `SKILL.md` 
 | Link existing runs, platform, permission, storage, workflow, network and static records into one traceable model; check it; trace a claim to its evidence; query it | [relationship-model.md](relationship-model.md) | 45 |
 | Attack surface inventory and labelled concern hypotheses over a model (exported components, deep links, auth boundaries, permissions, API, storage, coverage gaps); nothing classed as a vulnerability | [attack-surface.md](attack-surface.md) | 40 |
 | Tool-neutral QA plans from existing evidence (expectation sources kept apart, statuses, priority/confidence/risk separate, nothing executed) | [qa-planning.md](qa-planning.md) | 35 |
-| Executable specifications of approved QA cases, per-run authorization, interpreter, outcomes and causes, cleanup, negative controls, repeatability | [qa-execution.md](qa-execution.md) | 85 |
+| Executable specifications of approved QA cases, per-run authorization, interpreter, outcomes and causes, cleanup, negative controls, repeatability | [qa-execution.md](qa-execution.md) | 95 |
 | Understand output files or recovery rules | [evidence-and-recovery.md](evidence-and-recovery.md) | 45 |
 
 ## One-line summaries

@@ -1,0 +1,206 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "platform",
+ "package": "me.fixture.holdlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~Gmsav3bfMyNQ7YVs0J_xNw==/me.fixture.holdlab-g6sVg7U0FxPFTSOe8FuzHg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10205,
+  "first_install": "2026-12-02 13:18:16",
+  "last_update": "2026-12-02 13:18:16",
+  "signatures": "signatures:[a2223ed]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "summary": {
+   "package": "me.fixture.holdlab",
+   "version": "1.0 (1)",
+   "sdk": {
+    "min": 24,
+    "target": 29
+   },
+   "components": {
+    "activity": 1
+   },
+   "exported": [
+    "me.fixture.holdlab.MainActivity"
+   ],
+   "launcher": [
+    "me.fixture.holdlab.MainActivity"
+   ],
+   "limitations": []
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261202T053205-f9104e62/lifecycle/apk"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~Gmsav3bfMyNQ7YVs0J_xNw==/me.fixture.holdlab-g6sVg7U0FxPFTSOe8FuzHg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10205,
+  "first_install": "2026-12-02 13:18:16",
+  "last_update": "2026-12-02 13:18:16",
+  "signatures": "signatures:[a2223ed]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.72
+  },
+  {
+   "step": "platform_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.31
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.33
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.61
+  },
+  {
+   "step": "manifest",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.41
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.63
+  }
+ ],
+ "checks": [
+  {
+   "check": "platform_collect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+   },
+   "observed": {
+    "base.apk": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.holdlab",
+   "observed": "me.fixture.holdlab",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "authlab-c",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (second live step, item 4): one execution of Group C, case Q3-a5bdb816a148696e rev 03666240..4855 with the approved cleanup record and runtime no-account precondition; no reset, reinstall or deletion of an existing account",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.authlab",
+ "build": {
+  "apk_sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q3-a5bdb816a148696e",
+   "spec_sha256": "e72acbf7d64d16a8a9bd336fa206b82c2d58d1e53bf109f26cad006af6f2c58c"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": true,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {
+  "account:reg-email": "env:ME_FIX_EMAIL",
+  "account:reg-password": "env:ME_FIX_PW"
+ },
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

@@ -1,0 +1,243 @@
+{
+ "nia run2 vs run1r": {
+  "runs": [
+   "me-20261202T021105-f0fea897",
+   "me-20261202T022204-59347e40"
+  ],
+  "cases": {
+   "X-Q1-1733ca355ac07578": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   },
+   "X-Q1-4a9e26dc650b8fd9": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   },
+   "X-Q1-a2aa2f2197d25ebc": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ },
+ "nia run1(incomplete) vs run2": {
+  "runs": [
+   "me-20261202T020702-8c17e061",
+   "me-20261202T021105-f0fea897"
+  ],
+  "cases": {
+   "X-Q1-1733ca355ac07578": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   },
+   "X-Q1-4a9e26dc650b8fd9": {
+    "outcomes": [
+     "blocked",
+     "pass"
+    ],
+    "causes": [
+     "infrastructure",
+     null
+    ],
+    "assessment": "inconsistent across runs: flaky candidate (the cause category of each run is kept)"
+   },
+   "X-Q1-a2aa2f2197d25ebc": {
+    "outcomes": [
+     "inconclusive",
+     "pass"
+    ],
+    "causes": [
+     "infrastructure",
+     null
+    ],
+    "assessment": "inconsistent across runs: flaky candidate (the cause category of each run is kept)"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ },
+ "wdio": {
+  "runs": [
+   "me-20261202T021457-be6c4def",
+   "me-20261202T021655-0ecc9e77"
+  ],
+  "cases": {
+   "X-Q1-37df9e7121d247df": {
+    "outcomes": [
+     "fail",
+     "fail"
+    ],
+    "causes": [
+     "unclassified",
+     "unclassified"
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   },
+   "X-Q1-ad3b52fea9f021a1": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   },
+   "X-Q1-e70c417ca75d434a": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ },
+ "authlab": {
+  "runs": [
+   "me-20261202T021822-66400545",
+   "me-20261202T021925-1fd59e86"
+  ],
+  "cases": {
+   "X-Q1-e44d627e091599fe": {
+    "outcomes": [
+     "pass",
+     "pass"
+    ],
+    "causes": [
+     null,
+     null
+    ],
+    "assessment": "consistent in 2 runs: not proof of absence of flakiness"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ },
+ "nc nc-nia": {
+  "runs": [
+   "me-20261202T022204-59347e40",
+   "me-20261202T022353-603427b6"
+  ],
+  "cases": {
+   "X-Q1-1733ca355ac07578": {
+    "assessment": "not_comparable: missing from a run"
+   },
+   "X-Q1-4a9e26dc650b8fd9": {
+    "assessment": "not_comparable: missing from a run"
+   },
+   "X-Q1-a2aa2f2197d25ebc": {
+    "assessment": "not_comparable: missing from a run"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [
+   {
+    "run": "me-20261202T022353-603427b6",
+    "spec_id": "NC-wrong_expected_text-X-Q1-1733ca355ac07578",
+    "of": "X-Q1-1733ca355ac07578",
+    "perturbation": "wrong_expected_text",
+    "expected": "fail",
+    "outcome": "fail",
+    "base_outcome": "pass",
+    "sensitivity": "demonstrated"
+   }
+  ],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ },
+ "nc nc-wdio": {
+  "runs": [
+   "me-20261202T021457-be6c4def",
+   "me-20261202T022524-01ae0834"
+  ],
+  "cases": {
+   "X-Q1-37df9e7121d247df": {
+    "assessment": "not_comparable: missing from a run"
+   },
+   "X-Q1-ad3b52fea9f021a1": {
+    "assessment": "not_comparable: missing from a run"
+   },
+   "X-Q1-e70c417ca75d434a": {
+    "assessment": "not_comparable: missing from a run"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [
+   {
+    "run": "me-20261202T022524-01ae0834",
+    "spec_id": "NC-wrong_expected_text-X-Q1-ad3b52fea9f021a1",
+    "of": "X-Q1-ad3b52fea9f021a1",
+    "perturbation": "wrong_expected_text",
+    "expected": "fail",
+    "outcome": "fail",
+    "base_outcome": "pass",
+    "sensitivity": "demonstrated"
+   }
+  ],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ },
+ "nc nc-authlab": {
+  "runs": [
+   "me-20261202T021822-66400545",
+   "me-20261202T022658-13a2ff9a"
+  ],
+  "cases": {
+   "X-Q1-e44d627e091599fe": {
+    "assessment": "not_comparable: missing from a run"
+   }
+  },
+  "equivalent_identity": true,
+  "negative_control_pairs": [
+   {
+    "run": "me-20261202T022658-13a2ff9a",
+    "spec_id": "NC-wrong_expected_text-X-Q1-e44d627e091599fe",
+    "of": "X-Q1-e44d627e091599fe",
+    "perturbation": "wrong_expected_text",
+    "expected": "fail",
+    "outcome": "fail",
+    "base_outcome": "pass",
+    "sensitivity": "demonstrated"
+   }
+  ],
+  "meaning": "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
+ }
+}

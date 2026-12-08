@@ -1,0 +1,37 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "nc-wdio",
+ "authorized_by": "owner (Phase 15 live-step authorization message: navigation only, regression-consistency; no typing, submission, toggles, account changes, permission answers, network changes, reset, reinstall or other gestures) [NEGATIVE CONTROL: deliberately faulty twin, expected result fail]",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-ad3b52fea9f021a1",
+   "spec_sha256": "ef1754e7aa0b4750d3538872186e4621319651c6619679ead522f9cc0859d6f9"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

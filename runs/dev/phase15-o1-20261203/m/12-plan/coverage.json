@@ -1,0 +1,93 @@
+{
+ "gaps": [
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 37,
+    "unresolved_coverage": 4
+   },
+   "evidence": [
+    {
+     "digest": "e69cb372d95b7e11",
+     "e": "evidence:ea3ca24bb2659043",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:10e0720aa425ce5a",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:af4e380208561a48"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261202T010404-f42161d4: result incomplete_stopped; 4 unresolved scroll regions, 0 blocked frontiers, 37 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "excluded actions",
+   "counts": {
+    "skipped": 4
+   },
+   "evidence": [],
+   "id": "QG:2c877313260898ec",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a policy that permits them, or an owner decision"
+   ],
+   "statement": "4 offered actions of com.wdiodemoapp on emulator-5556 were skipped (excluded by policy or safety, or unsupported); they are not planned as cases",
+   "top_reasons": {
+    "switch/checkbox/toggle (or a row holding one) changes a setting; never changed": 4
+   }
+  },
+  {
+   "area": "permission-dependent",
+   "evidence": [],
+   "id": "QG:3e63fa267af74d80",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a Phase 13 surface report with S4 facts (qualified review input)"
+   ],
+   "statement": "no surface report was supplied: permission-dependent cases were not planned"
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:7b616edb3bad0a5f",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for com.wdiodemoapp: authentication and session cases were not planned"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:bedfe1dba139536d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:af4e380208561a48"
+   ],
+   "resolving_evidence": [
+    "an identity record with the apk hash before the run and a later record of the same installation marker (or the build identity recorded in the run itself)"
+   ],
+   "statement": "a run's build is not established (run_build_chain): no installation-marker chain: no later identity record on this device"
+  },
+  {
+   "area": "surface report",
+   "evidence": [],
+   "id": "QG:d8c77b08e3e3e4ce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a Phase 13 surface report (qualified review input only)"
+   ],
+   "statement": "no Phase 13 surface report was supplied: no case has linked review inputs and permission-dependent cases were not planned"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

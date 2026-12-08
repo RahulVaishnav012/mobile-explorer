@@ -1,0 +1,403 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "stop",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.samples.apps.nowinandroid.demo.debug/com.google.samples.apps.nowinandroid.MainActivity",
+  "pids": [
+   23151
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "pids_before": [
+   23151
+  ],
+  "state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+   ],
+   "version_code": 8,
+   "version_name": "0.1.2",
+   "uid": 10194,
+   "first_install": "2026-11-17 15:55:29",
+   "last_update": "2026-11-17 15:55:29",
+   "signatures": "signatures:[5d391f78]",
+   "system": false,
+   "stopped": false,
+   "granted_permissions": [
+    "android.permission.POST_NOTIFICATIONS"
+   ],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [
+    23762
+   ],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "poll_history": [
+   {
+    "t_s": 1.44,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 3.43,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 5.46,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 7.54,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 9.22,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 11.04,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 12.79,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 14.57,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   },
+   {
+    "t_s": 16.28,
+    "pids": [
+     23762
+    ],
+    "stopped_flag": false,
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity"
+   }
+  ],
+  "residual_process": {
+   "pids": [
+    23762
+   ],
+   "processes": [
+    {
+     "pid": 23762,
+     "user": "u0_a194",
+     "ppid": 408,
+     "stat": "S",
+     "etime": "00:17",
+     "name": "com.google.samples.apps.nowinandroid.demo.debug"
+    }
+   ],
+   "target_uid": 10194,
+   "classification": "target_uid_process_present_after_force_stop",
+   "pids_before_force_stop": [
+    23151
+   ],
+   "new_pid_after_force_stop": true,
+   "meaning": "a process whose name equals the package, observed after the force-stop; its owner is checked against the package uid; it does not say why it started"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [
+   23762
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.65
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  },
+  {
+   "step": "force_stop",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.28
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.04
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.46
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.53
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.66
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.68
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.24
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.34
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.47
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.27
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.48
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.29
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.27
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "process_identity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.24
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.27
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  }
+ ],
+ "checks": [
+  {
+   "check": "no_process",
+   "expected": [],
+   "observed": [
+    23762
+   ],
+   "ok": false
+  },
+  {
+   "check": "not_foreground",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "verification_failed"
+}

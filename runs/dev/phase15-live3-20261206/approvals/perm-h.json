@@ -1,0 +1,71 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "Q1-f7579282d45dcf9c",
+   "case_sha256": "99985f5bac8985d7161303f12c18480f5601d0c97b5cc58d2f1e412bec958784",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 fourth live step)",
+   "approved_at": "2026-12-06"
+  },
+  {
+   "case_id": "Q1-e3546457c7ea80b4",
+   "case_sha256": "7c21ced43f39901435ebce53703783690e80285f3a016ad0a5011ba4fb024265",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 fourth live step)",
+   "approved_at": "2026-12-06"
+  },
+  {
+   "case_id": "Q1-de0b7369568d6952",
+   "case_sha256": "01983fb42365738d0396dc8c0cf4402c7e91470215870aea67b106cd6237d5b2",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 fourth live step)",
+   "approved_at": "2026-12-06",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "tap",
+     "purpose": "tap the camera switch once to raise the CAMERA permission request",
+     "trigger": "permission_request",
+     "control": {
+      "class": "android.widget.Switch",
+      "label": "permission-switch-camera"
+     },
+     "observed_in": {
+      "path": "runs/dev/phase15-o1-20261203/s/me-20261202T010404-f42161d4/captures/C0005.json",
+      "sha256": "23d210cbfc018cdb4544c4c05045b7ce83fdf15625d02e0349daa26533ec6204"
+     }
+    },
+    {
+     "position": "after",
+     "action": "permission_prompt",
+     "purpose": "answer the inspected CAMERA prompt with allow-while-using only if exactly that choice is offered, after the owner's image acknowledgement",
+     "params": {
+      "permission": "android.permission.CAMERA",
+      "choice": "allow-while-using"
+     }
+    },
+    {
+     "position": "cleanup",
+     "action": "permission_set",
+     "purpose": "revoke CAMERA again (approved cleanup)",
+     "params": {
+      "permission": "android.permission.CAMERA",
+      "action": "revoke"
+     }
+    }
+   ],
+   "cleanup_approved_by": "owner (instruction message of the Phase 15 fourth live step)",
+   "runtime_preconditions": [
+    {
+     "id": "R-cam-denied",
+     "type": "permission_state",
+     "permission": "android.permission.CAMERA",
+     "grant_state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "text": "CAMERA denied with no recorded decision before the case"
+    }
+   ]
+  }
+ ]
+}

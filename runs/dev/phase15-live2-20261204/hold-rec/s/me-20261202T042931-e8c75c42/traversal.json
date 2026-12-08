@@ -1,0 +1,163 @@
+{
+ "schema": "me.traversal/2",
+ "strategy": "dfs-family",
+ "root": "S0001",
+ "visit_order": [
+  "S0001"
+ ],
+ "edges": [],
+ "trace": [
+  {
+   "event": "discover",
+   "state": "S0001",
+   "depth": 0,
+   "family": "13edc2812e5aeb74"
+  },
+  {
+   "event": "transition",
+   "id": "T0001",
+   "action": "A0001"
+  }
+ ],
+ "backtracks": 0,
+ "restores": 0,
+ "max_depth_seen": 0,
+ "skipped": [],
+ "counts": {
+  "states": 1,
+  "actions_attempted": 1,
+  "actions_skipped": 0,
+  "actions_in_flight_at_interruption": 0,
+  "outcomes": {
+   "no_change": 1
+  },
+  "backtracks": 0,
+  "restores": 0,
+  "max_depth_seen": 0,
+  "termination": {
+   "reason": "client_end",
+   "detail": "ended by the client"
+  },
+  "strategy": "family",
+  "families": 1,
+  "scroll_gestures": 0,
+  "containers_scanned": 0,
+  "unresolved_coverage": 0,
+  "coverage_complete": true,
+  "blocked_frontiers": 0,
+  "qualified_merges": 0,
+  "uncertain_families": 0,
+  "content_variants": 2,
+  "retries": 0,
+  "dead_ends": 0,
+  "ineffective_actions": 0,
+  "repeated_transitions": 0,
+  "inputs_typed": 0,
+  "pending_frontier": 1,
+  "frontier_needs_review": 0,
+  "exploration_complete": false,
+  "result_class": "incomplete_stopped",
+  "eligible_traversal_finished": false,
+  "recovery": {
+   "restores": 0,
+   "back_presses": 0,
+   "replays": 0,
+   "app_exits": 0,
+   "activations": 0
+  }
+ },
+ "termination": {
+  "reason": "client_end",
+  "detail": "ended by the client"
+ },
+ "budget": {
+  "max_depth": null,
+  "max_actions": null,
+  "max_states": null,
+  "max_seconds": null
+ },
+ "families": {
+  "13edc2812e5aeb74": {
+   "state": "S0001",
+   "labels": [
+    "android.widget.Button||Hold me",
+    "android.widget.Button||Plain"
+   ],
+   "variants": {
+    "distinct_content_variants": 2,
+    "observations": 4,
+    "changed_observations": 1,
+    "first": {
+     "t": "2026-12-02T04:30:05-0500",
+     "values": {
+      "TextView#1": "Tap detected: not a long press"
+     }
+    },
+    "last": {
+     "t": "2026-12-02T04:30:05-0500",
+     "values": {
+      "TextView#1": "Tap detected: not a long press"
+     }
+    },
+    "sample": [
+     {
+      "t": "2026-12-02T04:30:05-0500",
+      "values": {
+       "TextView#1": "Tap detected: not a long press"
+      }
+     }
+    ],
+    "sample_limit": 20,
+    "discarded_samples": 0,
+    "counts_exact": true
+   },
+   "uncertain_with": []
+  }
+ },
+ "coverage": [],
+ "unresolved_coverage": [],
+ "blocked_frontiers": [],
+ "qualified_merges": [],
+ "uncertain_families": [],
+ "dead_ends": [],
+ "ineffective_actions": [],
+ "repeated_transitions": [],
+ "retries": 0,
+ "parallel_actions": {},
+ "inputs": [],
+ "frontier": [
+  {
+   "state": "S0001",
+   "action": "1fc7744e8d463619",
+   "type": "tap",
+   "label": "Plain",
+   "status": "pending",
+   "reason": null
+  }
+ ],
+ "resume": null,
+ "settings": {
+  "scroll": false,
+  "scroll_stall_k": 3,
+  "variant_sample": 20,
+  "variant_digest_limit": 1000,
+  "scroll_gesture_limit": null,
+  "max_retries": 1,
+  "back_actions": true,
+  "input_policy": null,
+  "dialog_exceptions": []
+ },
+ "completeness": "partial",
+ "result_class": "incomplete_stopped",
+ "eligible_traversal_finished": false,
+ "recovery": {
+  "restores": 0,
+  "back_presses": 0,
+  "replays": 0,
+  "app_exits": 0,
+  "activations": 0
+ },
+ "recovery_log": [],
+ "engine_capabilities": null,
+ "note": "an exhausted graph is not complete application coverage"
+}

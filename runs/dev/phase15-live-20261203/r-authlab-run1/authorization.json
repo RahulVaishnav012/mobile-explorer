@@ -1,0 +1,37 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "authlab-run1",
+ "authorized_by": "owner (Phase 15 live-step authorization message: navigation only, regression-consistency; no typing, submission, toggles, account changes, permission answers, network changes, reset, reinstall or other gestures)",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.authlab",
+ "build": {
+  "apk_sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-e44d627e091599fe",
+   "spec_sha256": "5229016cc78f93f40b8315d8db3b5708bbe76c049ec4a75743ef17249c835f3d"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

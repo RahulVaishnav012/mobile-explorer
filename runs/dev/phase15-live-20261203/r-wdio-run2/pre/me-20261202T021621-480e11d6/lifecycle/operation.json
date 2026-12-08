@@ -1,0 +1,168 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "from_installed": true,
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "installed_state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk"
+   ],
+   "version_code": 21,
+   "version_name": "2.2.0",
+   "uid": 10193,
+   "first_install": "2026-11-17 15:55:28",
+   "last_update": "2026-11-17 15:55:28",
+   "signatures": "signatures:[51ed3f60]",
+   "system": false,
+   "stopped": true,
+   "granted_permissions": [],
+   "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+   "pids": [],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261202T021621-480e11d6/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-20261202T021621-480e11d6/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 123595826,
+     "sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+     "zip_ok": true,
+     "package": "com.wdiodemoapp",
+     "version_code": 21,
+     "version_name": "2.2.0",
+     "split": null,
+     "launchable_activity": "com.wdiodemoapp.MainActivity",
+     "permissions": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.ACCESS_MEDIA_LOCATION",
+      "android.permission.CAMERA",
+      "android.permission.INTERNET",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.READ_MEDIA_AUDIO",
+      "android.permission.READ_MEDIA_IMAGES",
+      "android.permission.READ_MEDIA_VIDEO",
+      "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.SYSTEM_ALERT_WINDOW",
+      "android.permission.USE_BIOMETRIC",
+      "android.permission.USE_FINGERPRINT",
+      "android.permission.VIBRATE",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "com.wdiodemoapp.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+     ],
+     "implied_permissions_not_declared": [],
+     "target_sdk": 36,
+     "signature_verified": true,
+     "signer_sha256": [
+      "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "com.wdiodemoapp",
+   "version_code": 21,
+   "version_name": "2.2.0",
+   "launchable_activity": "com.wdiodemoapp.MainActivity",
+   "signer_sha256": [
+    "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.2
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.65
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.3
+  }
+ ],
+ "checks": [
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+   },
+   "observed": {
+    "base.apk": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "com.wdiodemoapp",
+   "observed": "com.wdiodemoapp",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 21,
+   "observed": 21,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

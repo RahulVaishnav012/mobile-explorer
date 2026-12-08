@@ -1,0 +1,146 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "status",
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "capabilities": [
+   {
+    "capability": "data_operations",
+    "state": "available_awaiting_authorization",
+    "reason": "root shell on user 0 present; each operation needs its own authorization token and recovery acknowledgement",
+    "requires": [
+     "root shell on user 0 (verified `su -c` or `su 0`)",
+     "per-operation authorization",
+     "recovery-limit acknowledgement for destructive operations"
+    ],
+    "additional_coverage": "backup, restore, reset and clean reinstall of the app's data; does not make exploration complete"
+   },
+   {
+    "capability": "keystore_inspection",
+    "state": "unverified",
+    "reason": "keystore status: unknown",
+    "requires": [
+     "root shell (verified `su -c` or `su 0`)"
+    ],
+    "additional_coverage": "keystore entry counts only where the legacy directory exists (Android < 12)"
+   },
+   {
+    "capability": "basic_exploration",
+    "state": "available_awaiting_authorization",
+    "reason": "does not depend on the optional capabilities above",
+    "requires": [
+     "an authorized package and device"
+    ],
+    "additional_coverage": "reachable screens and actions only; not a claim of complete app coverage"
+   }
+  ],
+  "data_inventory_files": 68,
+  "data_access": "available (root shell, user 0)",
+  "keystore": {
+   "entries_for_uid": null,
+   "status": "unknown",
+   "note": "counts legacy keystore file names for the app uid only; a present entry does not prove it is the key that encrypted the data, and an unknown or zero count does not prove that no keys exist"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~GAJM6xXPiRjv6dWZOuMT5g==/com.google.samples.apps.nowinandroid.demo.debug-ogW3mzbHPPcXi-JvfURvgQ==/base.apk"
+  ],
+  "version_code": 8,
+  "version_name": "0.1.2",
+  "uid": 10194,
+  "first_install": "2026-11-17 15:55:29",
+  "last_update": "2026-11-17 15:55:29",
+  "signatures": "signatures:[5d391f78]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.5
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.64
+  },
+  {
+   "step": "status_inventory",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.55
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.35
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.67
+  }
+ ],
+ "checks": [],
+ "outcome": "ok"
+}

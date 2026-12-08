@@ -1,0 +1,46 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "wdio2-run2",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (second live step, item 2): run the corrected W1->W2->W3 suite twice, navigation-only scope; this is run 2 of 2",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-ad3b52fea9f021a1",
+   "spec_sha256": "9b834db80fbcccb68c7dc0396d5e5f6b5fa2d08e14dd7e14b6e5b05015bd5e28"
+  },
+  {
+   "case_id": "Q1-37df9e7121d247df",
+   "spec_sha256": "3308167d5765a00caef4f9f6abe163f7d4d7818b79a7c226c2b7c83c822ec2b5"
+  },
+  {
+   "case_id": "Q1-e70c417ca75d434a",
+   "spec_sha256": "b0274bd8ab51d8f3eb60fc0520650ab2ae7d7b4cbe5f58a538231aae732064a3"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

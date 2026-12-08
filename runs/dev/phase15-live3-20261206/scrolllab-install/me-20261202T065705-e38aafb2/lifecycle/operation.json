@@ -1,0 +1,73 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "me.fixture.scrolllab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-fixture-scrolllab-20261206/lifecycle/apk",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": {
+  "apk_set_dir": "/home/kali/.me-runs/me-fixture-scrolllab-20261206/lifecycle/apk",
+  "apk_set": {
+   "dir": "/home/kali/.me-runs/me-fixture-scrolllab-20261206/lifecycle/apk",
+   "files": [
+    {
+     "name": "base.apk",
+     "bytes": 12715,
+     "sha256": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b",
+     "zip_ok": true,
+     "package": "me.fixture.scrolllab",
+     "version_code": 1,
+     "version_name": "1.0",
+     "split": null,
+     "launchable_activity": "me.fixture.scrolllab.MainActivity",
+     "permissions": [],
+     "implied_permissions_not_declared": [],
+     "target_sdk": 29,
+     "signature_verified": true,
+     "signer_sha256": [
+      "15a87945bf37581b40490cfdb8ece772b7e6e95b4aa3dc4d8200c4ca46bf7940"
+     ]
+    }
+   ],
+   "problems": [],
+   "package": "me.fixture.scrolllab",
+   "version_code": 1,
+   "version_name": "1.0",
+   "launchable_activity": "me.fixture.scrolllab.MainActivity",
+   "signer_sha256": [
+    "15a87945bf37581b40490cfdb8ece772b7e6e95b4aa3dc4d8200c4ca46bf7940"
+   ],
+   "ok": true
+  }
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  }
+ ],
+ "checks": [
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.scrolllab",
+   "observed": "me.fixture.scrolllab",
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

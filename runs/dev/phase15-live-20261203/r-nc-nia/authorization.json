@@ -1,0 +1,37 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "nc-nia",
+ "authorized_by": "owner (Phase 15 live-step authorization message: navigation only, regression-consistency; no typing, submission, toggles, account changes, permission answers, network changes, reset, reinstall or other gestures) [NEGATIVE CONTROL: deliberately faulty twin, expected result fail]",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "build": {
+  "apk_sha256": "5a3ac7e9f65050e747ca84d9fcb5455731ec948a5891ad8724bdaba2e7803004"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-1733ca355ac07578",
+   "spec_sha256": "6858010f593a08c25928ae2290befb154c412246b9d4e2c2e9f52e68329ad5f5"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

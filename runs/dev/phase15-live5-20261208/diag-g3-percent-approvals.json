@@ -1,0 +1,44 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "SL-scrollview-demo",
+   "case_sha256": "60ae746ae3ad1837fcdff73c975e6172884be2b06cb0319fb6c87d8002032b7c",
+   "mode": "verdict",
+   "approved_by": "PREPARED ONLY (diagnostic specification; no owner approval of execution for this step is assumed: execution needs the device and a fresh allowance)",
+   "approved_at": "2026-12-08",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "scroll",
+     "purpose": "DIAGNOSTIC G3 (chosen after G1 and G2): either percent_x100 (percent unit) or inset_area (edge region)",
+     "params": {
+      "direction": "down",
+      "percent": 0.5,
+      "variant": "percent_x100",
+      "record_visible_texts": true
+     },
+     "control": {
+      "class": "android.widget.ScrollView",
+      "label": "scrollview-list"
+     },
+     "source_declared_in": {
+      "path": "runs/dev/phase15-live3-20261206/scrolllab/source-identities.json",
+      "sha256": "a30be920d9b9cbb1d340dd1537b069bbf35666d187c82f7af47089a069eec870"
+     }
+    }
+   ],
+   "extra_assertions": [
+    {
+     "after_extra_step": 1,
+     "kind": "texts_absent",
+     "texts": [
+      "Row 001"
+     ],
+     "authority": "specification",
+     "source": "ScrollModel/MainActivity: Row 001 is the first row at the top; half a container height is several 420 px rows, so it leaves the screen if the content moves"
+    }
+   ]
+  }
+ ]
+}

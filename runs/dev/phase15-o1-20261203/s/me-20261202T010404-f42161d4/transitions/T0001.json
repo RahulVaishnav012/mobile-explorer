@@ -1,0 +1,49 @@
+{
+ "schema": "me.transition/1",
+ "id": "T0001",
+ "ts": "2026-12-02T01:04:46-0500",
+ "action": {
+  "action_id": "A0001",
+  "type": "tap",
+  "element": {
+   "key": "18e10371e09f4b6a",
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "",
+   "label": "Swipe",
+   "desc": "Swipe",
+   "bounds": [
+    617,
+    2183,
+    771,
+    2333
+   ]
+  },
+  "from_state": "S0001",
+  "to_state": "S0002"
+ },
+ "from_capture": "C0002",
+ "to_capture": "C0003",
+ "outcome": "new_state",
+ "kind": [
+  "content-only"
+ ],
+ "comparison": {
+  "class": "content-only",
+  "qualified": false,
+  "missing": [],
+  "levels_equal": {
+   "l1": true,
+   "l2": false,
+   "l3": false
+  },
+  "reasons": [
+   "same structure; content outside scroll containers differs"
+  ],
+  "differs_in": [
+   "outside_content",
+   "viewport_items",
+   "viewport_order"
+  ]
+ }
+}

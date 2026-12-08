@@ -1,0 +1,87 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "install",
+ "package": "me.fixture.holdlab",
+ "serial": "emulator-5556",
+ "dry_run": true,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-fixture-holdlab-20261203/lifecycle/apk",
+  "mode": "fresh",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": false,
+  "apk_paths": [],
+  "version_code": null,
+  "version_name": null,
+  "uid": null,
+  "first_install": null,
+  "last_update": null,
+  "signatures": null,
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": false,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "dry_run": true,
+  "mode": "fresh"
+ },
+ "post_state": null,
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.49
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.82
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.79
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.44
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.65
+  },
+  {
+   "step": "install",
+   "mutating": true,
+   "dry_run": true,
+   "status": "skipped"
+  }
+ ],
+ "checks": [],
+ "outcome": "dry_run"
+}

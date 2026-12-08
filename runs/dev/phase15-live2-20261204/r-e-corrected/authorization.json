@@ -1,0 +1,38 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "e-corrected",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (third live step, item 4, Group E): ONE run of corrected spec 029bd780..ec41: approved Swipe navigation plus one left swipe 0.6 on the card containing FULLY OPEN SOURCE; no additional gestures",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-f7579282d45dcf9c",
+   "spec_sha256": "029bd78061a739ad415eac79bc1c6781d483b32946431cdea93668a3b8d5ec41"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": true,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

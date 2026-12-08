@@ -1,0 +1,24 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "Q3-a5bdb816a148696e",
+   "case_sha256": "03666240b6565d2cf8edcb30455742935e2f254d518e8383ec5e7da9a87c4855",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 second live step)",
+   "approved_at": "2026-12-04",
+   "cleanup_approved_by": "owner (instruction message of the Phase 15 second live step)",
+   "runtime_preconditions": [
+    {
+     "id": "R-no-account",
+     "type": "storage_file_has_no_keys",
+     "file": "shared_prefs/authlab.xml",
+     "verifies_declared": [
+      "D1"
+     ],
+     "text": "no account exists: the AuthLab preferences file holds no keys in a complete storage snapshot taken before the case"
+    }
+   ]
+  }
+ ]
+}

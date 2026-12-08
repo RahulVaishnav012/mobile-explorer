@@ -1,0 +1,49 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "preview-H",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (fourth live step, item 5: one CAMERA prompt demonstration first: Permissions navigation, one tap on the camera switch, inspect, owner image acknowledgement, allow-while-using only if uniquely offered, revoke as cleanup, stop): ONE attempt; consumed even if blocked or interrupted; no replacement run or unknown-delivery retry",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-f7579282d45dcf9c",
+   "spec_sha256": "f7d96cc526522b9f20348b8e36fe65a687f12dbc4351ae8c43069fc44a8d5771"
+  },
+  {
+   "case_id": "Q1-e3546457c7ea80b4",
+   "spec_sha256": "8cd8a57ddb0c53303a9815d8f9987824a87809875b37e9e7c2d8db9ba6829d11"
+  },
+  {
+   "case_id": "Q1-de0b7369568d6952",
+   "spec_sha256": "a3470b5c28cd12518b88f0a68f523417343e9bf2bfa0a596bd415056c1b7e1bd"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": true,
+  "permission_operations": true,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": [
+  "permission-prompt:emulator-5556:com.wdiodemoapp:android.permission.CAMERA:allow-while-using",
+  "permission-set:com.wdiodemoapp:android.permission.CAMERA:revoke"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "i-wifi2",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (fifth step, item 5): ONE new Wi-Fi-only QA scenario on NIA after the session-conflict fix: original settings verified, recovery persisted before mutation, Wi-Fi disabled, configuration plus screenshot and hierarchy captured while offline, original Wi-Fi restored and verified; mobile data, airplane mode, proxy and host networking unchanged; no invented banner; no replacement run",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "build": {
+  "apk_sha256": "5a3ac7e9f65050e747ca84d9fcb5455731ec948a5891ad8724bdaba2e7803004"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-1733ca355ac07578",
+   "spec_sha256": "76ae10823b9c7294d6edebc789e293192a91c8f2b15e736cdf16df11ae6bd89d"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": true,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": [
+  "device-behavior:network:com.google.samples.apps.nowinandroid.demo.debug"
+ ]
+}

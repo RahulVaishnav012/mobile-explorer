@@ -1,0 +1,42 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "nia-d",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (second live step, item 5, group D): one execution of N1 then N2 with one Interests-container scroll and one scroll-until-UI sequence of at most six gestures; UI is an inferred exploratory target",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "build": {
+  "apk_sha256": "5a3ac7e9f65050e747ca84d9fcb5455731ec948a5891ad8724bdaba2e7803004"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-1733ca355ac07578",
+   "spec_sha256": "25c47f2e051d6b1ba53ca40e484166b15e6bef2ac6e1188dccf6cbe372c35a96"
+  },
+  {
+   "case_id": "Q1-a2aa2f2197d25ebc",
+   "spec_sha256": "4572e5664ed52310e4f9d3334939a180bd5152f9af29b9dd8758501b1af324f9"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

@@ -63,6 +63,7 @@ class AppiumUI(AppiumAdapter, UIEngine):
 
     def open(self, package, activity):
         self.package = package
+        self._activity = activity
         self._call(self.start_server)
         self._call(self.create_session, package, activity)
         self.activate(package)                                    # foreground without restarting or clearing
@@ -108,12 +109,31 @@ class AppiumUI(AppiumAdapter, UIEngine):
             pass
         return out
 
-    def scroll(self, container, direction="down", percent=0.6):
-        """One scrollGesture inside the container's bounds. Returns what the engine reported (can_scroll_more)."""
+    SCROLL_VARIANTS = ("percent_x100", "element_origin", "inset_area")
+
+    def scroll(self, container, direction="down", percent=0.6, variant=None):
+        """One scrollGesture inside the container's bounds. Returns what the engine reported (can_scroll_more) and the exact arguments sent.
+        `variant` is a DIAGNOSTIC comparison form (never the default): percent_x100 (the percent as a number of hundredths: the installed driver's own comment says 0-100 while its documentation says 1.0 is 100 percent), element_origin (the scrollable found by its description and used as the gesture origin instead of an area), inset_area (an area inset from the container's edges)."""
+        if variant not in (None,) + self.SCROLL_VARIANTS:
+            raise EngineError(f"unknown scroll variant {variant!r}")
         l, t, r, b = container["bounds"]
-        v = self._script("mobile: scrollGesture", {"left": l, "top": t, "width": r - l, "height": b - t,
-                                                   "direction": direction, "percent": percent})
-        return {"performed": True, "can_scroll_more": v if isinstance(v, bool) else None}
+        args = {"left": l, "top": t, "width": r - l, "height": b - t, "direction": direction, "percent": percent}
+        if variant == "percent_x100":
+            args["percent"] = percent * 100
+        elif variant == "inset_area":
+            w, h = r - l, b - t
+            args.update({"left": l + int(0.10 * w), "top": t + int(0.10 * h), "width": int(0.80 * w), "height": int(0.70 * h)})
+        elif variant == "element_origin":
+            desc = (container.get("desc") or "").strip()
+            if not desc:
+                raise EngineError("element_origin needs the container's description (none was observed)")
+            el = self._req("POST", f"/session/{self.sid}/element", {"using": "accessibility id", "value": desc})
+            eid = (el or {}).get("element-6066-11e4-a52e-4f735466cecf") or (el or {}).get("ELEMENT")
+            if not eid:
+                raise EngineError("element_origin: the container element was not found by its description")
+            args = {"elementId": eid, "direction": direction, "percent": percent}
+        v = self._script("mobile: scrollGesture", args)
+        return {"performed": True, "can_scroll_more": v if isinstance(v, bool) else None, "arguments_sent": {k: x for k, x in args.items() if k != "elementId"}, "variant": variant}
 
     def swipe(self, surface, direction, percent=0.6):
         """One swipeGesture inside the bound surface's current bounds (a swipe interaction, not a container scroll). Returns the gesture geometry."""
@@ -164,6 +184,25 @@ class AppiumUI(AppiumAdapter, UIEngine):
             return False
         self._call(self.scope.local_tunnel, self.lp, self.rp)
         return True
+
+    def release_session(self):
+        """End the UiAutomator2 session (the server stays up) so that a guarded device operation that needs its own UI dump can read the screen; `resume_session` opens a new one. Nothing is stopped or cleared by this layer."""
+        try:
+            self.delete_session()
+        except RunnerError:
+            pass
+        return True
+
+    def resume_session(self, attempts=2):
+        """Open a new UiAutomator2 session on the same package, at most `attempts` times (bounded); the app is not restarted or cleared (noReset)."""
+        last = None
+        for _ in range(max(1, int(attempts))):
+            try:
+                self._call(self.create_session, self.package, getattr(self, "_activity", None))
+                return True
+            except Exception as e:
+                last = e
+        raise EngineError(f"the engine session could not be resumed after {attempts} attempts: {last.__class__.__name__}")
 
     def close(self):
         try:

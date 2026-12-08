@@ -661,6 +661,16 @@ def op_device_behavior(ops, scenario):
         else:
             ops._exec("network_wifi_off", ops._fill(L.DEV + 'D "svc wifi disable"\n'), 30, mutating=True)
             ok, off = ops._poll(lambda: (lambda s: (s["connectivity"]["wifi_on"] == 0, s))(_snapshot(ops, "device_state_offline")), 25, 1.5)
+            try:                                                    # the screen WHILE offline (the app's visible response); a failure here never delays the restoration in the finally block
+                png = _png(ops, "device_png_offline")
+                if png and getattr(ops, "sink", None) is not None:
+                    os.makedirs(ops.sink.p("device", "behavior"), exist_ok=True)
+                    ops.sink.write_bytes("device/behavior/offline-screenshot.png", png)
+                    off["screenshot_file"] = "device/behavior/offline-screenshot.png"
+                else:
+                    off["screenshot_file"] = None
+            except Exception:
+                off["screenshot_file"] = None
             rec["steps"].append({"step": "offline", "snapshot": off})
             ops._check("wifi_off", 0, off["connectivity"]["wifi_on"])
             rec["difference_online_vs_offline"] = state_difference(before, off)
@@ -847,6 +857,14 @@ def op_permission_prompt_inspect(ops):
                "The code is only in the image banner; this file keeps a salted hash of it. Open the image and pass the banner code to `permission-prompt --seen`."]}
     summary = {"prompt_present": pr["is_permission_dialog"], "message": pr["message"], "category": pr["category"], "page_total": pr["page_total"], "launched_from": snap["grant"]["launched_from"],
                "offered": [{"choice": b["choice"], "text": b["text"]} for b in pr["buttons"]] + [{"choice": None, "text": b["text"]} for b in pr["other_buttons"]], "problems": pr["problems"]}
+    if not pr["is_permission_dialog"] and snap["grant"]["launched_from"]:
+        try:                                                        # hierarchy collection failed but the permission screen is up: keep an independent DIAGNOSTIC image (never an answer authorization)
+            dpng = _png(ops, "prompt_png_diagnostic")
+        except Exception:
+            dpng = None
+        if dpng:
+            summary["diagnostic_screenshot"] = _prompt_files(ops, "diagnostic", None, dpng)["screenshot"]
+            summary["diagnostic_note"] = "UNVERIFIED image: the hierarchy could not be collected, so requester options are not established and nothing can be answered from it"
     if pr["is_permission_dialog"]:
         png = _png(ops, "prompt_png_inspect")
         rec["evidence"] = _prompt_files(ops, "inspect", snap, png)

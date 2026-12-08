@@ -1,0 +1,197 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "permissions",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10193,
+  "first_install": "2026-11-17 15:55:28",
+  "last_update": "2026-11-17 15:55:28",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "package": "com.wdiodemoapp",
+  "total": 16,
+  "by_state": {
+   "denied": 9,
+   "granted": 7
+  },
+  "dangerous": 9,
+  "relevant_access": {
+   "camera": [
+    {
+     "name": "android.permission.CAMERA",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    }
+   ],
+   "microphone": [
+    {
+     "name": "android.permission.RECORD_AUDIO",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    }
+   ],
+   "location": [
+    {
+     "name": "android.permission.ACCESS_COARSE_LOCATION",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    },
+    {
+     "name": "android.permission.ACCESS_FINE_LOCATION",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    }
+   ],
+   "media_storage": [
+    {
+     "name": "android.permission.ACCESS_MEDIA_LOCATION",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_AUDIO",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_IMAGES",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_VIDEO",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    },
+    {
+     "name": "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+     "state": "denied",
+     "decision": "not_granted_no_decision_recorded",
+     "appop_reported": true,
+     "last_access": null
+    }
+   ],
+   "notifications": []
+  },
+  "limitations": [
+   "no platform inventory was given: which permissions the manifest declares is not recorded"
+  ],
+  "notifications_active": 0,
+  "artifact_file": "device/permissions.json"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~WezrYC8olONAvUF5jrvsIQ==/com.wdiodemoapp-0iWLFbwI6DlAItt5w0K82g==/base.apk"
+  ],
+  "version_code": 21,
+  "version_name": "2.2.0",
+  "uid": 10193,
+  "first_install": "2026-11-17 15:55:28",
+  "last_update": "2026-11-17 15:55:28",
+  "signatures": "signatures:[51ed3f60]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.04
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.45
+  },
+  {
+   "step": "permissions_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.37
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.24
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.58
+  }
+ ],
+ "checks": [
+  {
+   "check": "permissions_collect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

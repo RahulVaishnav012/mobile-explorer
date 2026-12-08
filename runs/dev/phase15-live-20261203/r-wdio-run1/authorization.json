@@ -1,0 +1,45 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "wdio-run1",
+ "authorized_by": "owner (Phase 15 live-step authorization message: navigation only, regression-consistency; no typing, submission, toggles, account changes, permission answers, network changes, reset, reinstall or other gestures)",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-ad3b52fea9f021a1",
+   "spec_sha256": "627a7bad610a20153b78e2b6538be4e874839b2ea8f6d0835bf8fdcc4c87d0c1"
+  },
+  {
+   "case_id": "Q1-37df9e7121d247df",
+   "spec_sha256": "a7ce99119326f826ac6f81146bcf6461545982bf51e8ab2a7e1d353cbfaef693"
+  },
+  {
+   "case_id": "Q1-e70c417ca75d434a",
+   "spec_sha256": "899e96be60bfd57bb25d6bf4361ddc5b2b35446b08adb189900a9753e7312446"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

@@ -1,0 +1,54 @@
+{
+ "dispositions": [
+  "linked_to_planned_case",
+  "candidate_requiring_information",
+  "blocked",
+  "excluded_with_reason",
+  "unsupported",
+  "unaccounted"
+ ],
+ "meaning": "planning dispositions only: nothing here is tested or passed; `linked_to_planned_case` means a plan entry exists",
+ "population_sizes": {
+  "network_endpoints": 0,
+  "states": 1,
+  "transitions": 1,
+  "workflows": 0
+ },
+ "schema": "me.qa/1-ledger",
+ "summary": {
+  "controls": {
+   "blocked": 0,
+   "candidate_requiring_information": 1,
+   "discovered": 2,
+   "excluded_with_reason": 0,
+   "linked_to_planned_case": 1,
+   "unaccounted": 0,
+   "unsupported": 0
+  },
+  "states": {
+   "blocked": 0,
+   "candidate_requiring_information": 0,
+   "discovered": 1,
+   "excluded_with_reason": 0,
+   "linked_to_planned_case": 1,
+   "unaccounted": 0,
+   "unsupported": 0
+  },
+  "transitions": {
+   "blocked": 0,
+   "candidate_requiring_information": 0,
+   "discovered": 1,
+   "excluded_with_reason": 0,
+   "linked_to_planned_case": 1,
+   "unaccounted": 0,
+   "unsupported": 0
+  }
+ },
+ "unaccounted": [],
+ "unavailable_populations": {
+  "forms_fields": "no input of this population was supplied or discovered: nothing can be planned or accounted for it",
+  "network_endpoints": "no input of this population was supplied or discovered: nothing can be planned or accounted for it",
+  "permission_scenarios": "no input of this population was supplied or discovered: nothing can be planned or accounted for it",
+  "workflows": "no input of this population was supplied or discovered: nothing can be planned or accounted for it"
+ }
+}

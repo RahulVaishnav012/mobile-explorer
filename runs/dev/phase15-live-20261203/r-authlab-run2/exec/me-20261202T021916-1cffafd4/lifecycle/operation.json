@@ -1,0 +1,174 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "launch",
+ "package": "me.fixture.authlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "component": "me.fixture.authlab/.MainActivity",
+  "state": {
+   "installed": true,
+   "apk_paths": [
+    "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+   ],
+   "version_code": 1,
+   "version_name": "1.0",
+   "uid": 10196,
+   "first_install": "2026-11-17 15:55:30",
+   "last_update": "2026-11-17 15:55:30",
+   "signatures": "signatures:[342e5e7]",
+   "system": false,
+   "stopped": false,
+   "granted_permissions": [],
+   "foreground": "me.fixture.authlab/.MainActivity",
+   "pids": [
+    19563
+   ],
+   "data_dir_present": true,
+   "root_available": true,
+   "sdk": 34,
+   "current_user": 0,
+   "keystore_entries_for_uid": null,
+   "keystore_status": "unknown",
+   "root_state": "ok",
+   "root_form": "su -c",
+   "root_detail": "uid=0 verified through `su -c id`"
+  },
+  "launch_outcome": "launched_foreground",
+  "launch_detail": {
+   "foreground": "me.fixture.authlab/.MainActivity"
+  }
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~MNs3W6YKx5KMoT34xDkonw==/me.fixture.authlab-hWQERS8xvLpkoVeBGgdLbA==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10196,
+  "first_install": "2026-11-17 15:55:30",
+  "last_update": "2026-11-17 15:55:30",
+  "signatures": "signatures:[342e5e7]",
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "me.fixture.authlab/.MainActivity",
+  "pids": [
+   19563
+  ],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.32
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.56
+  },
+  {
+   "step": "resolve_activity",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.3
+  },
+  {
+   "step": "am_start",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.13
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.38
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.34
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.61
+  }
+ ],
+ "checks": [
+  {
+   "check": "foreground_is_package",
+   "expected": "me.fixture.authlab",
+   "observed": "me.fixture.authlab",
+   "ok": true
+  },
+  {
+   "check": "process_running",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "outcome": "ok",
+ "launch_outcome": "launched_foreground"
+}

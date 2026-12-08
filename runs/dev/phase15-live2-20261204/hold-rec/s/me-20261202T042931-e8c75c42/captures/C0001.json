@@ -1,0 +1,163 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0001",
+ "ts": "2026-12-02T04:29:44-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.holdlab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 4,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "HoldLab",
+   "desc": "",
+   "bounds": [
+    52,
+    188,
+    1028,
+    280
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "cb55e78105"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Status: idle",
+   "desc": "status",
+   "bounds": [
+    52,
+    280,
+    1028,
+    343
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "d245588315"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Hold me",
+   "desc": "",
+   "bounds": [
+    52,
+    343,
+    1028,
+    469
+   ],
+   "flags": [
+    "clickable",
+    "long-clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "6b458a7b15"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "Plain",
+   "desc": "",
+   "bounds": [
+    52,
+    469,
+    1028,
+    595
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "998d487f88"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "2b7c2775e07c6ab3",
+  "l2": "ac500b5b88643dbf",
+  "l3": "d7e01ebd74587ca2",
+  "content_outside": "01689626620c72cf",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.holdlab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "0ba14c0945d258be",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0001.png",
+   "sha256": "9e1e6bc0c5c0832cf44fa81e2d2b02f2ed01bb2ace1b60baca4e0c4cb291e09b",
+   "bytes": 40337
+  },
+  "hierarchy": {
+   "path": "captures/C0001.xml",
+   "sha256": "77d0dd3be448110f871d935ea0ae9b63c3957868355ef72e8f5fa00b4f9eecb1",
+   "bytes": 5757
+  }
+ },
+ "note": "start",
+ "ts_epoch": 1796203784.391
+}

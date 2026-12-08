@@ -1,0 +1,24 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "apk-info",
+ "package": "me.fixture.holdlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "runs/dev/phase15-holdlab-20261203/apkset",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": null,
+ "result": null,
+ "post_state": null,
+ "steps": [],
+ "checks": [],
+ "outcome": "refused",
+ "error": {
+  "code": "usage_error",
+  "message": "--apk-set must be an absolute run-owned host path under .me-runs/me-*/",
+  "extra": {}
+ },
+ "exit_code": 64
+}

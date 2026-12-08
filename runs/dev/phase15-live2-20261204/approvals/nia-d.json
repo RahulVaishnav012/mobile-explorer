@@ -1,0 +1,68 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "Q1-1733ca355ac07578",
+   "case_sha256": "ccd464744a95997384dda1458035c354e7420080e45f7c62adb4ff8837f47ca7",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 second live step)",
+   "approved_at": "2026-12-04"
+  },
+  {
+   "case_id": "Q1-a2aa2f2197d25ebc",
+   "case_sha256": "47e8a98efe2a0556eda591334307c30d4fab3fad210c6eff942bad52688ab68e",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 second live step)",
+   "approved_at": "2026-12-04",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "scroll",
+     "purpose": "one scroll of the Interests topic container (observation only)",
+     "params": {
+      "direction": "down",
+      "percent": 0.5
+     },
+     "control": {
+      "class": "android.view.View",
+      "resource_id": "interests:topics",
+      "element_key": "74d0d155b4"
+     },
+     "observed_in": {
+      "path": "runs/dev/phase14-qa-nav-20261201/nia/me-20261201T012928-e600c2e6/captures/C0004.json",
+      "sha256": "da4071cf52ac9dba5a5f627d2137229a8bf4bd60281cd799b810312ebbbcbd9a"
+     }
+    },
+    {
+     "position": "after",
+     "action": "scroll",
+     "purpose": "scroll until the inferred exploratory target UI (at most six gestures)",
+     "params": {
+      "direction": "down",
+      "percent": 0.5,
+      "until": {
+       "text": "UI",
+       "max_attempts": 6,
+       "stop_on": [
+        "target_found",
+        "no_motion",
+        "repeated_viewport",
+        "boundary"
+       ],
+       "target_authority": "inferred"
+      }
+     },
+     "control": {
+      "class": "android.view.View",
+      "resource_id": "interests:topics",
+      "element_key": "74d0d155b4"
+     },
+     "observed_in": {
+      "path": "runs/dev/phase14-qa-nav-20261201/nia/me-20261201T012928-e600c2e6/captures/C0004.json",
+      "sha256": "da4071cf52ac9dba5a5f627d2137229a8bf4bd60281cd799b810312ebbbcbd9a"
+     }
+    }
+   ]
+  }
+ ]
+}

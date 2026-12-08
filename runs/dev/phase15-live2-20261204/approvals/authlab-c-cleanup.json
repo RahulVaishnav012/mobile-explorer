@@ -1,0 +1,63 @@
+{
+ "schema": "me.qa-exec-cleanup/1",
+ "records": [
+  {
+   "case_id": "Q3-a5bdb816a148696e",
+   "case_sha256": "03666240b6565d2cf8edcb30455742935e2f254d518e8383ec5e7da9a87c4855",
+   "approved_by": "owner (instruction message of the Phase 15 second live step)",
+   "basis": "documented cleanup of the recorded run me-20261201T002226-1e292a0d (actions A0005, A0006, A0007)",
+   "steps": [
+    {
+     "action": "back",
+     "control": {
+      "label": "BACK"
+     },
+     "source": {
+      "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/actions/actions.jsonl",
+      "sha256": "797a85ec03faf0c151e18e872358813f1e1e31bc070f3c31ce2015085c5b9fb9",
+      "action_id": "A0005"
+     }
+    },
+    {
+     "action": "tap",
+     "control": {
+      "class": "android.widget.Button",
+      "label": "Settings",
+      "element_key": "18e10371e09f4b6a"
+     },
+     "source": {
+      "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/actions/actions.jsonl",
+      "sha256": "797a85ec03faf0c151e18e872358813f1e1e31bc070f3c31ce2015085c5b9fb9",
+      "action_id": "A0006"
+     }
+    },
+    {
+     "action": "tap",
+     "control": {
+      "class": "android.widget.Button",
+      "label": "Forget test account",
+      "element_key": "18e10371e09f4b6a"
+     },
+     "source": {
+      "path": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d/actions/actions.jsonl",
+      "sha256": "797a85ec03faf0c151e18e872358813f1e1e31bc070f3c31ce2015085c5b9fb9",
+      "action_id": "A0007"
+     }
+    }
+   ],
+   "verify": {
+    "texts_present": [
+     "Test account forgotten"
+    ],
+    "storage": {
+     "created_state_removed": true,
+     "baseline_state_preserved": true,
+     "declared_residue": [
+      "shared_prefs",
+      "shared_prefs/authlab.xml"
+     ]
+    }
+   }
+  }
+ ]
+}

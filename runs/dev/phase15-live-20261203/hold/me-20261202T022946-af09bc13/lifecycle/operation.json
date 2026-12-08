@@ -1,0 +1,182 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "install",
+ "package": "me.fixture.holdlab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "apk_set": "/home/kali/.me-runs/me-fixture-holdlab-20261203/lifecycle/apk",
+  "mode": "fresh",
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": false,
+  "apk_paths": [],
+  "version_code": null,
+  "version_name": null,
+  "uid": null,
+  "first_install": null,
+  "last_update": null,
+  "signatures": null,
+  "system": false,
+  "stopped": false,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": false,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "mode_requested": "fresh",
+  "mode_performed": "fresh",
+  "installer_output": "Success",
+  "version": 1,
+  "uid": 10205,
+  "first_install": "2026-12-02 13:18:16",
+  "last_update": "2026-12-02 13:18:16"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~Gmsav3bfMyNQ7YVs0J_xNw==/me.fixture.holdlab-g6sVg7U0FxPFTSOe8FuzHg==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10205,
+  "first_install": "2026-12-02 13:18:16",
+  "last_update": "2026-12-02 13:18:16",
+  "signatures": "signatures:[a2223ed]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.38
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.73
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.76
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.59
+  },
+  {
+   "step": "install",
+   "mutating": true,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.74
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.84
+  },
+  {
+   "step": "installed_apk_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.51
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.43
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.64
+  }
+ ],
+ "checks": [
+  {
+   "check": "install_command_reported_success",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "installed_after",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "version_code_equals_apk",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "installed_apk_sha256_equals_apk_set",
+   "expected": {
+    "base.apk": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+   },
+   "observed": {
+    "base.apk": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+   },
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

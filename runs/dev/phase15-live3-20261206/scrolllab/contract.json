@@ -1,0 +1,31 @@
+{
+ "schema": "me.fixture-contract/1",
+ "fixture": "me.fixture.scrolllab 1.0 (1)",
+ "derived_from": "runs/dev/phase15-scrolllab-20261205/source (ScrollModel.java, MainActivity.java); model test 10 of 10",
+ "rows": [
+  {
+   "id": "SV-open",
+   "source": "ScrollModel.java / MainActivity.java: opening the ScrollView demonstration shows its title and the top of the list",
+   "expect_texts": [
+    "ScrollView list",
+    "Row 001"
+   ],
+   "expect_absent": [
+    "Row 020",
+    "Choose a list"
+   ]
+  },
+  {
+   "id": "LV-open",
+   "source": "ScrollModel.java / MainActivity.java: opening the ListView demonstration shows its title and the top of the list",
+   "expect_texts": [
+    "ListView list",
+    "Row 001"
+   ],
+   "expect_absent": [
+    "Row 020",
+    "Choose a list"
+   ]
+  }
+ ]
+}

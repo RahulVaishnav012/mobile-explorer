@@ -1,0 +1,45 @@
+{
+ "suite": {
+  "cases": 0,
+  "by_outcome": {},
+  "by_cause_of_non_pass": {},
+  "observation_only": 0
+ },
+ "negative_controls": {
+  "count": 1,
+  "results": [
+   {
+    "spec_id": "NC-wrong_expected_text-X-Q1-e44d627e091599fe",
+    "of": "X-Q1-e44d627e091599fe",
+    "perturbation": "wrong_expected_text",
+    "expected": "fail",
+    "outcome": "fail",
+    "base_outcome": "not_in_this_run",
+    "sensitivity": "not_demonstrated"
+   }
+  ],
+  "note": "deliberate failures of faulty twins; they are not application failures and are not part of the suite pass rate"
+ },
+ "privacy": {
+  "derived_files_with_private_values": {},
+  "scan": "heuristic over derived files; raw captures, hierarchy and screenshots are sensitive source evidence and are not scanned or shared"
+ },
+ "identity": {
+  "serial": "emulator-5556",
+  "package": "me.fixture.authlab",
+  "apk_sha256": "6f354650cf185de9c6dfd606c86832d62a29cb53e91def2b30b3d8f2f93fc996",
+  "version_name": "1.0",
+  "version_code": 1
+ },
+ "authorization": {
+  "authorized_by": "owner (Phase 15 live-step authorization message: navigation only, regression-consistency; no typing, submission, toggles, account changes, permission answers, network changes, reset, reinstall or other gestures) [NEGATIVE CONTROL: deliberately faulty twin, expected result fail]",
+  "run_label": "nc-authlab",
+  "spec_hashes": [
+   "c9c2316938dd17458b72085a9b5304b4eeb23c77a74f603a40dddf3723b9d788"
+  ],
+  "data_binding_names": []
+ },
+ "interrupted": false,
+ "chain": [],
+ "uncertain_state_at_end": "NC-wrong_expected_text-X-Q1-e44d627e091599fe: not_performed_no_executable_cleanup"
+}

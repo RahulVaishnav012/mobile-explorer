@@ -1,0 +1,76 @@
+{
+ "gaps": [
+  {
+   "area": "permission-dependent",
+   "evidence": [],
+   "id": "QG:3e63fa267af74d80",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a Phase 13 surface report with S4 facts (qualified review input)"
+   ],
+   "statement": "no surface report was supplied: permission-dependent cases were not planned"
+  },
+  {
+   "area": "authentication and session",
+   "evidence": [],
+   "id": "QG:6278d5efe4d4234d",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "recorded workflows across the application's login and gated screens"
+   ],
+   "statement": "no workflow evidence was supplied for me.fixture.holdlab: authentication and session cases were not planned"
+  },
+  {
+   "area": "build identity",
+   "evidence": [],
+   "id": "QG:76ad564f3370aa73",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2101381b89ed1ddb"
+   ],
+   "resolving_evidence": [
+    "an identity record with the apk hash before the run and a later record of the same installation marker (or the build identity recorded in the run itself)"
+   ],
+   "statement": "a run's build is not established (run_build_chain): no installation-marker chain: no later identity record on this device"
+  },
+  {
+   "area": "unexplored areas",
+   "counts": {
+    "blocked_frontiers": 0,
+    "pending_frontier": 1,
+    "unresolved_coverage": 0
+   },
+   "evidence": [
+    {
+     "digest": "0d21372025306cb7",
+     "e": "evidence:d503727a25d2730b",
+     "loc": "json:/"
+    }
+   ],
+   "id": "QG:c88efdd94ea424e3",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [
+    "run:2101381b89ed1ddb"
+   ],
+   "resolving_evidence": [
+    "a further authorized exploration"
+   ],
+   "statement": "run me-20261202T042931-e8c75c42: result incomplete_stopped; 0 unresolved scroll regions, 0 blocked frontiers, 1 pending frontier actions: parts of the application were not explored and no case describes their behaviour"
+  },
+  {
+   "area": "surface report",
+   "evidence": [],
+   "id": "QG:d8c77b08e3e3e4ce",
+   "meaning": "not planned or not supported here; absence of evidence is not evidence of absence and not a statement that the area is covered",
+   "model_refs": [],
+   "resolving_evidence": [
+    "a Phase 13 surface report (qualified review input only)"
+   ],
+   "statement": "no Phase 13 surface report was supplied: no case has linked review inputs and permission-dependent cases were not planned"
+  }
+ ],
+ "meaning": "unexplored, unsupported, excluded and unused areas; nothing here is a statement that an area is covered",
+ "schema": "me.qa/1-coverage"
+}

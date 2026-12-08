@@ -1,0 +1,81 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "SL-listview-demo",
+   "case_sha256": "4764b8f9152d76cdbd7baeb44dc807facbaed40d83bacd43b2c66c87df86b460",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 fourth live step: ScrollLab source-backed cases restricted to opening the demonstration, verifying top position and off-screen Row 020, one downward scroll, a bounded scroll-until Row 020 of at most six search gestures, stop and end)",
+   "approved_at": "2026-12-06",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "scroll",
+     "purpose": "one downward scroll of the list container (half of its height); visible rows recorded before and after",
+     "params": {
+      "direction": "down",
+      "percent": 0.5,
+      "record_visible_texts": true
+     },
+     "control": {
+      "class": "android.widget.ListView",
+      "label": "listview-list"
+     },
+     "source_declared_in": {
+      "path": "runs/dev/phase15-live3-20261206/scrolllab/source-identities.json",
+      "sha256": "a30be920d9b9cbb1d340dd1537b069bbf35666d187c82f7af47089a069eec870"
+     }
+    },
+    {
+     "position": "after",
+     "action": "scroll",
+     "purpose": "scroll down until Row 020 (known by source to exist) with at most six search gestures; visible rows recorded",
+     "params": {
+      "direction": "down",
+      "percent": 0.8,
+      "record_visible_texts": true,
+      "until": {
+       "text": "Row 020",
+       "max_attempts": 6,
+       "stop_on": [
+        "target_found",
+        "no_motion",
+        "repeated_viewport",
+        "boundary"
+       ],
+       "target_authority": "specification"
+      }
+     },
+     "control": {
+      "class": "android.widget.ListView",
+      "label": "listview-list"
+     },
+     "source_declared_in": {
+      "path": "runs/dev/phase15-live3-20261206/scrolllab/source-identities.json",
+      "sha256": "a30be920d9b9cbb1d340dd1537b069bbf35666d187c82f7af47089a069eec870"
+     }
+    }
+   ],
+   "extra_assertions": [
+    {
+     "after_extra_step": 1,
+     "kind": "texts_absent",
+     "texts": [
+      "Row 001"
+     ],
+     "authority": "specification",
+     "source": "ScrollModel/MainActivity: Row 001 is the first row at the top; rows are 160 dp tall, so a downward scroll of half the container height (several rows) moves it out of view: content movement, not gesture delivery"
+    },
+    {
+     "after_extra_step": 2,
+     "kind": "texts_present",
+     "texts": [
+      "Row 020"
+     ],
+     "authority": "specification",
+     "source": "ScrollModel.label(20) = 'Row 020' exists in the list; the sequence stops when it is visible"
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ A spec is data, interpreted by me_testrun.py; there is no generated code. Only c
 Nothing is invented: a case whose step has no control identity, whose kind or action is unsupported, or whose verdict approval has no executable expectation is REFUSED with the reason.
 Specs carry data-reference NAMES only, never values. Output goes to a NEW owner-only directory.
 """
-import collections, hashlib, json, os, re, time
+import collections, copy, hashlib, json, os, re, shutil, time
 import me_model as M
 import me_privacy as PV
 import me_redact as R
@@ -173,6 +173,8 @@ def extract_assertions(case, root, ev, rules, nsteps):
     authority = (case.get("review") or {}).get("authority") or "none"
 
     def add(kind, expected, scope, source, auth, provenance, limits):
+        if kind in ("texts_present", "texts_absent"):
+            expected = dict(expected, match="exact")                         # whole visible string, no substring or case folding (reference/qa-execution.md)
         out.append({"id": f"{case['id']}-X{len(out) + 1}", "kind": kind, "expected": expected, "scope": scope, "source": source, "authority": auth, "evaluate_after_step": nsteps, "provenance": provenance, "limits": limits})
     if case["kind"] in ("navigation_transition", "state_changing_operation"):
         sem = case.get("outcome_semantics") or {}
@@ -265,6 +267,10 @@ def _check_params(action, params, rules, why, where):
         lo, hi = gb[f"{action}_percent"]
         if not isinstance(params.get("percent"), (int, float)) or isinstance(params.get("percent"), bool) or not (lo <= params["percent"] <= hi):
             why.append(f"{where}: {action} needs a percent in [{lo}, {hi}]")
+        if "variant" in params and (action != "scroll" or params["variant"] not in ("percent_x100", "element_origin", "inset_area")):
+            why.append(f"{where}: variant is a diagnostic form accepted only for a scroll (percent_x100, element_origin or inset_area)")
+        if "record_visible_texts" in params and not isinstance(params["record_visible_texts"], bool):
+            why.append(f"{where}: record_visible_texts must be true or false")
         u = params.get("until")
         if u is not None:
             if action != "scroll":
@@ -272,6 +278,8 @@ def _check_params(action, params, rules, why, where):
             elif not (isinstance(u, dict) and isinstance(u.get("text"), str) and u["text"].strip() and isinstance(u.get("max_attempts"), int) and not isinstance(u.get("max_attempts"), bool) and 1 <= u["max_attempts"] <= gb["scroll_until_max_attempts"]
                       and set(u.get("stop_on") or []) <= {"target_found", "no_motion", "repeated_viewport", "boundary"} and u.get("stop_on")):
                 why.append(f"{where}: scroll-until needs an explicit target text, a bounded max_attempts (1-{gb['scroll_until_max_attempts']}) and stop_on conditions")
+            elif u.get("target_authority", "inferred") not in ("inferred", "observed", "specification"):
+                why.append(f"{where}: target_authority must be inferred, observed or specification (default inferred: an exploratory target whose presence was never verified)")
     elif action == "long_press":
         lo, hi = gb["long_press_ms"]
         if not isinstance(params.get("duration_ms"), int) or isinstance(params.get("duration_ms"), bool) or not (lo <= params["duration_ms"] <= hi):
@@ -297,9 +305,15 @@ def _identity_in_capture(root, obs, ident, why, where):
     doc = M.read_json(p)
     pool = list(doc.get("elements") or []) + list(doc.get("containers") or []) + list((doc.get("scroll") or {}).get("containers") or [])
     tail = lambda r: (r or "").split("/")[-1]
-    hit = [e for e in pool if (not ident.get("class") or e.get("class") == ident["class"]) and ((ident.get("label") and (e.get("text") == ident["label"] or e.get("desc") == ident["label"])) or (ident.get("resource_id") and tail(e.get("resource_id")) == tail(ident["resource_id"])))]
+    inside = lambda a, b: a and b and len(a) == 4 and len(b) == 4 and b[0] <= a[0] and b[1] <= a[1] and b[2] >= a[2] and b[3] >= a[3]
+    ct = ident.get("contains_text")
+    hit = [e for e in pool if (not ct or sum(1 for d in doc.get("elements") or [] if (d.get("text") or d.get("desc") or "").strip() == ct and inside(d.get("bounds"), e.get("bounds"))) == 1) and (not ident.get("class") or e.get("class") == ident["class"]) and ((ident.get("label") and (e.get("text") == ident["label"] or e.get("desc") == ident["label"])) or (ident.get("resource_id") and tail(e.get("resource_id")) == tail(ident["resource_id"])))]
     if not hit:
         why.append(f"{where}: the control identity is not in the cited capture; none is invented"); return False
+    uniq = {(e.get("class"), tail(e.get("resource_id")), tuple(e.get("bounds") or ()), e.get("text") or "", e.get("desc") or "") for e in hit if e.get("bounds") or True}
+    uniq = {u for u in uniq if not (u[3] == "" and u[4] == "" and any(v[:3] == u[:3] and (v[3] or v[4]) for v in uniq))}
+    if len(uniq) > 1:
+        why.append(f"{where}: the control identity matches {len(uniq)} elements in the cited capture; none is chosen (name the one wanted with contains_text, a resource id or another recorded identity)"); return False
     return True
 
 
@@ -321,21 +335,41 @@ def _apply_extensions(spec, rec, case, root, rules):
         if not any(str(st["n"]) == k for st in spec["steps"]):
             why.append(f"step_parameters names a step {k} that does not exist")
     before, after, cleanup = [], [], []
+    created = {}
     for j, ex in enumerate(rec.get("extra_steps") or [], 1):
         a, pos = ex.get("action"), ex.get("position")
         where = f"extra step {j}"
-        if a not in ("scroll", "swipe", "long_press") + _GUARDED or pos not in ("before", "after", "cleanup") or not str(ex.get("purpose") or "").strip():
-            why.append(f"{where}: an action, a position (before|after|cleanup) and a purpose are required (supported: scroll, swipe, long_press and guarded operations)"); continue
+        if a not in ("scroll", "swipe", "long_press", "tap", "back") + _GUARDED or pos not in ("before", "after", "cleanup") or not str(ex.get("purpose") or "").strip():
+            why.append(f"{where}: an action, a position (before|after|cleanup) and a purpose are required (supported: tap with a recorded key, back, scroll, swipe, long_press and guarded operations)"); continue
         _check_params(a, ex.get("params"), rules, why, where)
         step = {"n": 0, "action": a, "role": "owner_approved_extra", "intent": str(ex["purpose"])[:200], "params": ex.get("params") or {}, "phase": pos if pos != "cleanup" else "cleanup", "binding": {"basis": "observed_identity"},
                 "effects": {"persistent_change": "possible" if a in ("swipe", "permission_set", "permission_prompt", "network_scenario") else "unknown", "basis": "owner_approved_extra"}, "provenance": {"source": "owner_approved_extra", "record": "approval"}}
-        if a in ("scroll", "swipe", "long_press"):
+        if a == "back":
+            step["control"] = {"class": None, "label": "BACK", "element_key": "back", "field": None, "resource_id": None}
+            step["binding"] = {"basis": "system_back"}
+            step["effects"] = {"persistent_change": "unknown", "basis": "owner_approved_extra"}
+        elif a in ("scroll", "swipe", "long_press", "tap"):
             ident = ex.get("control") or {}
             if not (ident.get("class") and (ident.get("label") or ident.get("resource_id"))):
                 why.append(f"{where}: a gesture needs a control identity (class and label or resource id)"); continue
-            if _identity_in_capture(root, ex.get("observed_in"), ident, why, where):
+            if a in ("swipe", "long_press") and ident.get("element_key"):
+                why.append(f"{where}: a {a} surface is bound among the current rows by class, label, resource id and contains_text; a capture's element key is not a run-time key and could never match (name the surface without element_key)"); continue
+            if a == "scroll" and ident.get("element_key") and "|" not in str(ident["element_key"]):
+                why.append(f"{where}: a scroll container is named by its container reference (class|resource id|index, as in a recorded scroll gesture) or by class and resource id; a capture's element key is not a run-time key"); continue
+            if a == "tap":
+                if not ident.get("element_key") and not (ex.get("trigger") == "permission_request" and ident.get("class") and ident.get("label")):
+                    why.append(f"{where}: an extra tap needs the recorded element key of its control (a label alone is never enough to tap); only a permission-request trigger may be named by class and description, and it must then be unique on the screen at run time"); continue
+                if ex.get("trigger") not in (None, "permission_request"):
+                    why.append(f"{where}: trigger must be permission_request when given"); continue
+                if ex.get("trigger"):
+                    step["trigger"] = ex["trigger"]
+            _src = ex.get("source_declared_in") if not ex.get("observed_in") else None
+            if _identity_in_capture(root, ex.get("observed_in") or _src, ident, why, where):
                 step["control"] = {"class": ident.get("class"), "label": ident.get("label"), "element_key": ident.get("element_key"), "field": None, "resource_id": ident.get("resource_id")}
-                step["binding"] = {"basis": "recorded_key" if ident.get("element_key") else "observed_identity", "observed_in": {"path": ex["observed_in"]["path"], "sha256": ex["observed_in"]["sha256"]}}
+                if ident.get("contains_text"):
+                    step["control"]["contains_text"] = ident["contains_text"]
+                _ref = ex.get("observed_in") or _src
+                step["binding"] = {"basis": "recorded_key" if ident.get("element_key") else ("source_declared_identity" if _src else "observed_identity"), ("source_declared_in" if _src else "observed_in"): {"path": _ref["path"], "sha256": _ref["sha256"]}}
         else:
             step["control"] = {"class": None, "label": None, "element_key": None, "field": None, "resource_id": None}
             step["binding"] = {"basis": "guarded_operation"}
@@ -344,6 +378,8 @@ def _apply_extensions(spec, rec, case, root, rules):
                 tok = None                                   # bound to the device serial: the authorization supplies the exact token; the serial is checked at run time
                 step["token_pattern"] = f"permission-prompt:<serial>:{spec['scope']['package']}:{ex['params']['permission']}:{ex['params']['choice']}" if not why else None
             step["required_token"] = tok
+        step["_xj"] = j
+        created[j] = step
         (before if pos == "before" else after if pos == "after" else cleanup).append(step)
     if why:
         return why
@@ -352,6 +388,25 @@ def _apply_extensions(spec, rec, case, root, rules):
     for n, s in enumerate(allsteps, 1):
         s["n"] = n
     spec["steps"] = allsteps
+    nmap = {x["_xj"]: x["n"] for x in allsteps if "_xj" in x}
+    for k, xa in enumerate(rec.get("extra_assertions") or [], 1):
+        j = xa.get("after_extra_step")
+        if spec["mode"] != "verdict":
+            why.append("extra_assertions need a verdict approval"); break
+        if j not in created or created[j]["phase"] == "cleanup" or xa.get("kind") not in ("texts_present", "texts_absent") or not (isinstance(xa.get("texts"), list) and xa["texts"] and all(isinstance(t, str) and t.strip() for t in xa["texts"])) \
+                or xa.get("authority") != "specification" or not str(xa.get("source") or "").strip():
+            why.append(f"extra assertion {k}: needs after_extra_step naming a non-cleanup extra step, kind texts_present|texts_absent, a non-empty text list, authority specification and a source statement"); continue
+        spec["assertions"].append({"id": f"{case['id']}-E{k}", "kind": xa["kind"], "expected": {"texts": xa["texts"], "match": "exact"}, "scope": f"the screen after owner-approved extra step {j} ({created[j]['action']})", "source": "specification_supplied", "authority": "specification",
+                                   "evaluate_after_step": nmap[j], "provenance": {"owner_approved_extra_assertion": True, "source": str(xa["source"])[:300]}, "limits": ["an expectation supplied with the approval record; it is not derived from any recorded run"]})
+    for x in allsteps + cleanup:
+        x.pop("_xj", None)
+    if why:
+        return why
+    last_plan = max((s["n"] for s in allsteps if s["phase"] == "plan"), default=None)
+    if last_plan:
+        for a in spec["assertions"]:
+            if a.get("observed_during") is None and not (a.get("provenance") or {}).get("owner_approved_extra_assertion"):
+                a["evaluate_after_step"] = last_plan                 # the case's own assertions belong to the state after its last plan step, whatever extra steps follow
     if len(allsteps) > rules["max_steps"]:
         return [f"{len(allsteps)} steps exceed the supported {rules['max_steps']}"]
     if cleanup:
@@ -366,8 +421,14 @@ def _apply_extensions(spec, rec, case, root, rules):
     # runtime preconditions: verified at run time from a storage snapshot, never attested
     for r in rec.get("runtime_preconditions") or []:
         ks = r.get("keys") or []
+        if r.get("type") == "permission_state":
+            if not r.get("id") or not _PERM_RE.match(str(r.get("permission") or "")) or r.get("grant_state") not in ("granted", "denied") or r.get("decision") not in (None, "not_granted_no_decision_recorded", "denied_by_user", "granted_by_user", "granted_without_recorded_user_decision"):
+                return ["a permission_state runtime precondition needs an id, a permission name, grant_state granted|denied and optionally a recorded decision"]
+            spec["preconditions"].append({"id": r["id"], "type": "permission_state", "permission": r["permission"], "grant_state": r["grant_state"], "decision": r.get("decision"), "machine": True, "requires_probe": False, "verifies_declared": list(r.get("verifies_declared") or []),
+                                          "text": str(r.get("text") or "")[:200], "source": "owner_approved_runtime_predicate"})
+            continue
         if not r.get("id") or r.get("type") not in ("storage_keys_absent", "storage_file_has_no_keys"):
-            return ["a runtime precondition needs an id and a type: storage_keys_absent (keys: file and name or keyed digest) or storage_file_has_no_keys (file)"]
+            return ["a runtime precondition needs an id and a type: storage_keys_absent (keys: file and name or keyed digest), storage_file_has_no_keys (file) or permission_state (permission, grant_state)"]
         if r["type"] == "storage_keys_absent" and (not ks or not all(isinstance(k, dict) and k.get("file") and (k.get("name") or k.get("mac")) for k in ks)):
             return ["storage_keys_absent needs keys (file and name or mac)"]
         if r["type"] == "storage_file_has_no_keys" and not r.get("file"):
@@ -376,7 +437,7 @@ def _apply_extensions(spec, rec, case, root, rules):
                                       "source": "owner_approved_runtime_predicate"})
     n = spec["authorization_needs"]; acts = {s["action"] for s in allsteps} | {s["action"] for s in cleanup}
     n["gestures"] = {"swipe": "swipe" in acts, "long_press": "long_press" in acts}
-    n["permission_operations"] = bool(acts & {"permission_set", "permission_prompt"})
+    n["permission_operations"] = bool(acts & {"permission_set", "permission_prompt"}) or any(s.get("trigger") == "permission_request" for s in allsteps)
     n["network_changes"] = "network_scenario" in acts
     n["operation_tokens"] = sorted({s["required_token"] for s in allsteps + cleanup if s.get("required_token")})
     n["operation_token_patterns"] = sorted({s["token_pattern"] for s in allsteps + cleanup if s.get("token_pattern")})
@@ -491,7 +552,104 @@ def _apply_cleanup(spec, cr, case, root):
     return []
 
 
-def generate(plan_dir, root, approvals_path, out_dir, rules_path=None, time_stamp=None, negatives=(), cleanup_path=None):
+def _baseline_texts(path):
+    """The visible whole strings of one RECORDED capture (editable fields never read): text, else description, stripped."""
+    doc = M.read_json(path)
+    return {(e.get("text") or e.get("desc") or "").strip() for e in doc.get("elements") or [] if not (e.get("editable") or "editable" in (e.get("flags") or []))} - {""}
+
+
+def _contradictions(assertions, texts):
+    out = []
+    for a in assertions:
+        if a["kind"] not in ("texts_present", "texts_absent"):
+            continue
+        want = a["kind"] == "texts_present"
+        for t in a["expected"]["texts"]:
+            if (t in texts) != want:
+                out.append({"assertion_id": a["id"], "kind": a["kind"], "authority": a["authority"], "text": t, "recorded_baseline": "shown" if t in texts else "not_shown"})
+    return out
+
+
+def _baseline_filter(spec, cid, bmap, root):
+    """Compare a verdict spec's text assertions with the case's OWN recorded capture. NOTHING IS REMOVED OR ALTERED.
+    - observed-regression assertions (authority regression_baseline) the baseline contradicts: the case is REFUSED and a proposed amendment is returned; the approval stays bound to the unamended revision, so only an amended and newly approved revision can compile.
+    - specification (or any other) authority the baseline contradicts: the disagreement is PRESERVED in the spec and evaluated at run time; the baseline may be the incorrect side.
+    Returns (refusal reasons, amendment proposal or None)."""
+    if not bmap or cid not in bmap:
+        spec["baseline_check"] = {"checked": False, "why": "no recorded capture was supplied for this case: its text assertions were not compared with the baseline"}
+        spec["spec_sha256"] = spec_sha256(spec)
+        return [], None
+    path = os.path.join(root, bmap[cid])
+    try:
+        texts = _baseline_texts(path)
+    except (OSError, ValueError) as e:
+        return [f"the baseline capture could not be read: {e.__class__.__name__}"], None
+    con = _contradictions(spec["assertions"], texts)
+    reg = [c for c in con if c["authority"] == "regression_baseline"]
+    kept = [c for c in con if c["authority"] != "regression_baseline"]
+    if reg and spec["mode"] == "verdict":
+        prop = {"case_id": cid, "current_case_sha256": spec["plan"]["case_sha256"], "baseline_capture": bmap[cid], "baseline_capture_sha256": M.sha256_file(path), "contradictions": reg,
+                "status": "proposed_not_approved", "how": "`me.py qa amend` writes an amended plan revision with its own hash; the owner approves that revision; only then does `qa generate` compile it"}
+        return [f"baseline_contradiction: {len(reg)} observed-regression text assertion(s) contradict the case's own recorded capture ({', '.join(repr(c['text']) for c in reg)}); the approved revision is not compiled and nothing was altered; an amendment is proposed (amendments.jsonl) and needs its own approval"], prop
+    spec["baseline_check"] = {"checked": True, "capture_file": bmap[cid], "capture_sha256": M.sha256_file(path), "match": "exact", "contradictions": [], "preserved_disagreements": kept,
+                              "meaning": "no assertion was removed or changed; a specification-authority disagreement with the recorded baseline is preserved because the baseline may show incorrect application behaviour"}
+    spec["spec_sha256"] = spec_sha256(spec)
+    return [], None
+
+
+def propose_amendments(plan_dir, root, case_ids, baseline_path, out_dir):
+    """Write an AMENDED copy of the plan for named cases whose observed-regression text assertions their own recorded capture contradicts. The amended case gets a new revision hash (so any approval of the old revision is stale); each change is listed with its basis; nothing is approved. Specification-authority assertions are never amended. -> report."""
+    if os.path.exists(out_dir):
+        raise ValueError("the output directory must be new")
+    bdoc = M.read_json(baseline_path)
+    if bdoc.get("schema") != "me.qa-baseline-captures/1":
+        raise ValueError("the baseline file must have schema me.qa-baseline-captures/1")
+    bmap = bdoc.get("captures") or {}
+    hdr, cases, ev = load_plan(plan_dir)
+    rules = DEFAULT_RULES
+    report, new_lines = [], []
+    for c in cases:
+        if c["id"] not in case_ids:
+            new_lines.append(c); continue
+        row = {"case_id": c["id"], "old_case_sha256": case_sha256(c), "status": "no_amendment_needed", "changes": [], "not_amended": []}
+        if c["id"] not in bmap:
+            row["status"] = "no_baseline_capture_given"; report.append(row); new_lines.append(c); continue
+        path = os.path.join(root, bmap[c["id"]]); texts = _baseline_texts(path)
+        steps = extract_steps(c, [], rules); asserts, _ = extract_assertions(c, root, ev, rules, len(steps))
+        con = _contradictions(asserts, texts)
+        amended = copy.deepcopy(c); changes = []
+        for x in con:
+            if x["authority"] != "regression_baseline":
+                row["not_amended"].append(dict(x, why="specification-authority assertions are preserved, never weakened to match a baseline")); continue
+            hit = False
+            for i, v in enumerate((amended.get("outcome_semantics") or {}).get("visible_change") or []):
+                if not isinstance(v, dict) or v.get("link_basis") != "recorded_capture_ids":
+                    continue
+                key = "added_short_labels" if x["kind"] == "texts_present" else "removed_short_labels"
+                if x["text"] in (v.get(key) or []):
+                    v[key] = [t for t in v[key] if t != x["text"]]
+                    changes.append({"path": f"outcome_semantics.visible_change[{i}].{key}", "removed_text": x["text"], "assertion_kind": x["kind"], "recorded_baseline": x["recorded_baseline"]}); hit = True
+            if not hit:
+                row["not_amended"].append(dict(x, why="the assertion does not come from the case's own visible-change list (for example an external workflow file), so it cannot be amended here"))
+        if changes:
+            amended["amendments"] = list(amended.get("amendments") or []) + [{"schema": "me.qa-amendment/1", "status": "proposed_not_approved", "amended_from_case_sha256": row["old_case_sha256"], "baseline_capture": bmap[c["id"]], "baseline_capture_sha256": M.sha256_file(path),
+                                                                              "changes": changes, "reason": "observed-regression text assertions contradicted by the case's own recorded capture", "approval": "none: this revision needs its own owner approval"}]
+            row.update({"status": "amendment_proposed", "changes": changes, "new_case_sha256": case_sha256(amended)})
+        report.append(row); new_lines.append(amended)
+    os.makedirs(out_dir)
+    dst = os.path.join(out_dir, "plan")
+    shutil.copytree(plan_dir, dst)
+    with open(os.path.join(dst, "test-cases.jsonl"), "w", encoding="utf-8") as fh:
+        fh.write("".join(canon(x) + "\n" for x in new_lines))
+    doc = {"schema": "me.qa-amendment-report/1", "source_plan": plan_dir, "source_test_cases_sha256": M.sha256_file(os.path.join(plan_dir, "test-cases.jsonl")), "amended_plan": dst, "amended_test_cases_sha256": M.sha256_file(os.path.join(dst, "test-cases.jsonl")), "cases": report,
+           "meaning": "a PROPOSAL: the amended plan is a derived copy (its plan-level files are the source's and are not re-sealed); an old approval no longer matches an amended revision; nothing is approved"}
+    with open(os.path.join(out_dir, "amendments.json"), "w") as fh:
+        json.dump(doc, fh, indent=1, sort_keys=True)
+    PV.restrict(out_dir)
+    return doc
+
+
+def generate(plan_dir, root, approvals_path, out_dir, rules_path=None, time_stamp=None, negatives=(), cleanup_path=None, baseline_path=None):
     if os.path.exists(out_dir):
         raise ValueError("the output directory must be new")
     rules = load_rules(rules_path)
@@ -503,7 +661,11 @@ def generate(plan_dir, root, approvals_path, out_dir, rules_path=None, time_stam
     if cdoc is not None and cdoc.get("schema") != CLEANUP_SCHEMA:
         raise ValueError(f"the cleanup file must have schema {CLEANUP_SCHEMA}")
     cmap = {r.get("case_id"): r for r in (cdoc or {}).get("records") or []}
-    specs, refused, seen = [], [], set()
+    bdoc = M.read_json(baseline_path) if baseline_path else None
+    if bdoc is not None and bdoc.get("schema") != "me.qa-baseline-captures/1":
+        raise ValueError("the baseline file must have schema me.qa-baseline-captures/1")
+    bmap = (bdoc or {}).get("captures") or {}
+    specs, refused, seen, amendments = [], [], set(), []
     for rec in recs:
         cid = rec.get("case_id")
         if cid in seen:
@@ -518,6 +680,10 @@ def generate(plan_dir, root, approvals_path, out_dir, rules_path=None, time_stam
             why = _apply_extensions(spec, rec, case, root, rules)
         if not why and cid in cmap:
             why = _apply_cleanup(spec, cmap[cid], case, root)
+        if not why:
+            why, prop = _baseline_filter(spec, cid, bmap, root)
+            if prop:
+                amendments.append(prop)
         if why:
             refused.append({"case_id": cid, "reasons": why})
         else:
@@ -533,7 +699,7 @@ def generate(plan_dir, root, approvals_path, out_dir, rules_path=None, time_stam
               "rules": {k: rules[k] for k in sorted(rules)}, "counts": {"approval_records": len(recs), "compiled": len(specs), "refused": len(refused), "not_approved_cases_not_compiled": len(cases) - len(seen & set(by_id)),
                                                                            "by_mode": dict(collections.Counter(s["mode"] for s in specs))},
               "meaning": "executable specifications, not results: nothing was run, approved or authorized by this file; a run needs its own authorization bound to these spec hashes"}
-    files = {"exec-specs.jsonl": "".join(canon(s) + "\n" for s in specs), "refused.jsonl": "".join(canon(r) + "\n" for r in refused), "exec.json": json.dumps(header, indent=1, sort_keys=True) + "\n"}
+    files = {"exec-specs.jsonl": "".join(canon(s) + "\n" for s in specs), "refused.jsonl": "".join(canon(r) + "\n" for r in refused), "amendments.jsonl": "".join(canon(r) + "\n" for r in amendments), "exec.json": json.dumps(header, indent=1, sort_keys=True) + "\n"}
     blob = "\n".join(files.values())
     for kind, rx in R.TOKEN_PATTERNS:
         if kind not in ("long_hex", "masked_password", "long_b64") and rx.search(blob):
@@ -622,7 +788,7 @@ def check(spec_dir, plan_dir=None, root=None):
         an = s["authorization_needs"]
         acts_ = {x["action"] for x in s["steps"]} | {x["action"] for x in s["cleanup"].get("steps") or []}
         gs_ = an.get("gestures") or {}                                    # specs made before gestures existed carry no gestures block: read as none
-        if bool(an.get("permission_operations")) != bool(acts_ & {"permission_set", "permission_prompt"}) or bool(an.get("network_changes")) != ("network_scenario" in acts_) or bool(gs_.get("swipe")) != ("swipe" in acts_) or bool(gs_.get("long_press")) != ("long_press" in acts_):
+        if bool(an.get("permission_operations")) != (bool(acts_ & {"permission_set", "permission_prompt"}) or any(x.get("trigger") == "permission_request" for x in s["steps"])) or bool(an.get("network_changes")) != ("network_scenario" in acts_) or bool(gs_.get("swipe")) != ("swipe" in acts_) or bool(gs_.get("long_press")) != ("long_press" in acts_):
             problems.append(f"{i}: the authorization needs disagree with the steps")
         if cases:
             c = cases.get(s["plan"]["case_id"])

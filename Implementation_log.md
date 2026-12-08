@@ -3127,3 +3127,30 @@ Added `me_testgen.py`, `me_testrun.py`, `reference/qa-execution.md`, policies (e
 
 ## IMP-141 / EV-147 (2026-12-01): Phase 15 corrections and extension
 `me_testgen.py`: gesture/guarded vocabulary, owner-approved parameters and extra steps, runtime preconditions, structured cleanup verification, expected tokens; `me_testrun.py`: precondition classes, predicate cleanup verification, dependent safety, order and chain, gestures, guarded operations, acknowledgement protocol, storage summaries; `me_engine.py`/`ui_appium.py`/`me_sim.py`: `swipe`, `long_press`, `supports`, g-gestures scenario; `me.py`: order, probe, guarded wrapper. Tests E1-E20 (20 of 20); regression engines 9, dfs 15, agent 35, requirements 13, state 15, skill 30, Phase 14 40, follow-up 5 (documented environment). No device contact.
+
+## IMP-142 / EV-148 (2026-12-02): Phase 15 target resolution and assertion semantics
+`me_testgen.py`: explicit `match` mode, `--baseline-captures` self-check (`_baseline_filter`), `contains_text`, unique-identity compile check, assertion timing after the last plan step; `me_testrun.py`: exact-match enforcement, `bounds_shift`, permission rows with grant state, flags and app-op, per-case `permission_restoration`, assertion observation by step; `me.py`: `--baseline-captures`; reference `qa-execution.md` and INDEX updated. Tests E21-E25 added: 25 of 25 pass; skill offline suite 30 of 30. Read-only evidence checks in `runs/dev/phase15-assert-20261202/` (owner-only). No device contact.
+
+## IMP-143 / EV-149 (2026-12-02): amendment rule, O1, HoldLab, permission trigger
+`me_testgen.py`: baseline contradictions refuse and propose (`amendments.jsonl`, `propose_amendments`, `qa amend`), specification disagreements preserved, extra tap with recorded key and permission-request trigger, `permission_state` runtime precondition, `target_authority` for scroll-until; `me_testrun.py`: exploratory not-found result, permission-state precondition, trigger handling; reference updated. Tests E26-E28 (28 of 28), skill suite 30 of 30. O1 live session (navigation taps only) `me-20261202T010404-f42161d4`: verified, audited, app stopped. HoldLab APK sha256 2c515216…b57f built, signature verified, model 12 of 12, not installed.
+
+## IMP-144 / EV-150 (2026-12-03): live groups A and B, HoldLab install
+Ten qa runs plus one defect attempt under per-run authorizations bound to spec hashes (`runs/dev/phase15-live-20261203/`); all runs verified by `verify-run`; start-state comparison, `qa compare` pairs and negative-control pairs recorded. Code: `me_testrun.py` derived-label binding and editable-aware baseline observation, `me_testgen.py` editable-aware baseline texts; tests E29 and E30 (30 of 30), skill suite 30 of 30. HoldLab: host staging, hash and signature verification, dry run, fresh install token `install:me.fixture.holdlab`.
+
+## IMP-145 / EV-151 (2026-12-04): second live step and its defects
+Runs: wdio corrected suite x2 (pass), Group C, D, E (each blocked by a defect before its capability), HoldLab recording (`runs/dev/phase15-live2-20261204/`). Code: single-use authorization ledger (`consume_authorization`, `--authorization-ledger`), account-reference typing as account values and pre-delivery typing refusal as a block, compile-time refusal of capture element keys for gesture surfaces, extra `back` and `extra_assertions`. Tests E31-E34 added (34 of 34 pass), skill suite passes.
+
+## IMP-146 / EV-152 (2026-12-05): Groups C, D, E, F and ScrollLab
+Runs under single-use ledger authorizations aligned to the owner's message (`runs/dev/phase15-live2-20261204/`). Code: `me_testrun.py` `_bind_surface` uses the whole snapshot for non-interactive swipe surfaces and contained text; test E35; E23 adjusted. ScrollLab built offline (model 10 of 10, signature verified, hash recorded). Tests 35 of 35 pass.
+
+## IMP-147 / EV-153 (2026-12-06): fourth live step
+Runs: ScrollLab SV and LV, corrected swipe, H, I (`runs/dev/phase15-live3-20261206/`); ScrollLab installed (hash and signature verified). Code: scroll boundary needs two signals plus earlier movement, `record_visible_texts`, container description enrichment, `source_declared_in`, permission-request trigger tap by class and description, swipe final-position evidence, `release_session`/`resume_session` around dump-needing guarded operations. Tests E36 and E37; 37 of 37 pass.
+
+## IMP-148 / EV-154 (2026-12-07): fifth step
+Read-only inspection of the pending prompt (`runs/dev/phase15-live4-20261207/prompt/`), image viewed, answer blocked by the harness. Code: permission policy check and agent-acknowledgement rule in `me_testrun.py`, bounded `resume_session`, diagnostic screenshot and re-observation around dump-needing guarded operations, diagnostic image in the standalone prompt inspection (`me_permissions.py`). Tests: phase15 38 of 38, permissions suite 28 of 28, skill suite passes.
+
+## IMP-149 / EV-155 (2026-12-03): sixth step
+No device available. Code: scroll variants in `ui_appium.py`/`me_testgen.py`/`me_testrun.py` (E39), offline screenshot in the Wi-Fi scenario (`me_permissions.py`), attempt records with arguments sent and variant. Allowance reconciliation in `runs/dev/phase15-live5-20261208/`. Tests: phase 15 39 of 39, permissions 28 of 28.
+
+## IMP-150 / EV-156 (2026-12-03): seventh step
+Read-only state checks, Wi-Fi visible-response run (pass), G1 diagnostic run (blocked before delivery) in `runs/dev/phase15-live6-20261209/`. Code: swipe surface dedupe of a scrollable that is both an interactive row and a container entry (`me_testrun.py`, E40). Tests: phase 15 40 of 40.
