@@ -2,6 +2,18 @@
 
 Newest first. Only record validation that was actually performed.
 
+## 2026-12-10 (2) — Phase 15 ninth step: scroll cause found (area-only scrollGesture form); H attempt blocked by the host link
+- **Change:** the Appium scroll defaults to the element-origin form of `mobile: scrollGesture` (flagged area fallback, form recorded).
+- **Validation:** one diagnostic gesture delivered and moved the ScrollLab list (rows 001-002 left, 006-008 entered); five earlier area-form attempts moved nothing; 42 offline checks pass; the fix is not yet verified by a QA run.
+- **Limitations:** two diagnostic runs and the H attempt lost to link resets; the control gesture, the prompt flow and G not run.
+- **Related:** DEC-155, IMP-152, EV-158.
+
+## 2026-12-10 — Phase 15 eighth step: offline verification (emulator not running)
+- **Change:** attribute-aware surface deduplication; policy support in the authorization builder.
+- **Validation:** 41 phase 15 checks pass, including the deduplication on the actual saved ScrollLab hierarchy; prepared diagnostic specs and the H authorization checked against code and captures; no device contact.
+- **Limitations:** diagnostic runs and the fresh prompt attempt not run; nothing consumed.
+- **Related:** DEC-154, IMP-151, EV-157.
+
 ## 2026-12-03 (2) — Phase 15 seventh step: Wi-Fi visible-response validated; G1 blocked before any gesture
 - **Change:** swipe surface dedupe (one scrollable = one surface).
 - **Validation:** Wi-Fi scenario passed with hierarchy and screenshot captured offline and a verified restoration; session-conflict fix live-validated for that operation; 40 phase 15 checks pass.
@@ -515,3 +527,29 @@ setup/PHASE14_PROPOSAL.md: roadmap mapping, reuse, files and interfaces, authori
 - Phase 14 expanded AuthLab inputs (IN_PROGRESS): eight workflow plans, dependency/cleanup-effect/execution-blocker support, label withholding fix, sensitive outputs restricted, final gap review (DEC-134, IMP-131).
                                                                                                                                                                                                                                                                             
 - Phase 14 gap resolution (IN_PROGRESS): privacy at the source, recording links and seals, specification-only proposals, cleanup classes, read-only AuthLab inspection and a compact recording plan awaiting approval (DEC-135, IMP-132).
+
+
+## 2026-12-10 (Phase 15, tenth step)
+Added bounded read-only retry, accounting counters, element-origin scroll default, assertion-timing fix and inspection-directory fix. Offline suite 45 of 45. Phase 15 IN_PROGRESS.
+
+
+## 2026-12-10 (Phase 15, eleventh step)
+One named-step assertion rule; pre-answer recheck with changed-state classification; inspection artifact contract fix; Q14 test corrected. qa-exec 48 of 48. Live: ScrollView and ListView passed; H blocked at the answer; G unexecuted. Phase 15 IN_PROGRESS.
+
+## 2026-12-11 (Phase 15, twelfth step)
+One canonical inspection record contract and an end-to-end permission integration test; cleanup is skipped as not needed when the run granted nothing. Live: H demonstrated; G attempted, not demonstrated. Phase 15 IN_PROGRESS.
+
+## 2026-12-11 (Phase 15, thirteenth step)
+New `operation_contract` case kind (operation-only, no UI session) with `permission_state` assertions; E50; live: grant/revoke contract demonstrated once; reset assessment and final assessment recorded in `setup/PHASE15_SCOPE.md` section 22. Phase 15 IN_PROGRESS.
+
+## 2026-12-11 (Phase 15, fourteenth step)
+Permission cleanup is reported per dimension; qa manifests record the execution provenance (configured engine, mode, engines opened); `qa rederive` writes a corrected derived report of a sealed run into a new directory. E51. Phase 15 IN_PROGRESS.
+
+## 2026-12-11 (Phase 15, fifteenth step)
+Acceptance summary corrected: per-app repetition status (NIA has one completed authorized navigation run) and the Wi-Fi evidence split (restoration, capture, visible banner, feature functionality not established). Documentation only. Phase 15 IN_PROGRESS.
+
+## 2026-12-11 (Phase 15, sixteenth step)
+One owner-authorized additional NIA navigation-suite attempt: 3 pass, compared with the earlier authorized run; NIA repetition demonstrated. Documentation and evidence only. Phase 15 IN_PROGRESS.
+
+## 2026-12-11 (Phase 15 closed)
+Phase 15 COMPLETE within the demonstrated scope, thirteen qualifications recorded (DEC-163, `setup/PHASE15_SCOPE.md` section 26); gesture wording corrected; Phase 16 proposal written, not started.

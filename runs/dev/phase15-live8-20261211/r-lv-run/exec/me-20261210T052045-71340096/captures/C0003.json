@@ -1,0 +1,233 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0003",
+ "ts": "2026-12-10T05:21:31-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.scrolllab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [
+   {
+    "id": 0,
+    "class": "android.widget.ListView",
+    "resource_id": "",
+    "bounds": [
+     42,
+     255,
+     1038,
+     2295
+    ]
+   }
+  ],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 7,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "ListView list",
+   "desc": "",
+   "bounds": [
+    42,
+    178,
+    1038,
+    255
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "ba2fd42998"
+  },
+  {
+   "class": "android.widget.ListView",
+   "resource_id": "",
+   "text": "",
+   "desc": "listview-list",
+   "bounds": [
+    42,
+    255,
+    1038,
+    2295
+   ],
+   "flags": [
+    "scrollable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "d944657e3b"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/text1",
+   "text": "Row 001",
+   "desc": "",
+   "bounds": [
+    42,
+    255,
+    1038,
+    675
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "bafcbc678c"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/text1",
+   "text": "Row 002",
+   "desc": "",
+   "bounds": [
+    42,
+    678,
+    1038,
+    1098
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "925d3ee486"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/text1",
+   "text": "Row 003",
+   "desc": "",
+   "bounds": [
+    42,
+    1101,
+    1038,
+    1521
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "f2d56e2a54"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/text1",
+   "text": "Row 004",
+   "desc": "",
+   "bounds": [
+    42,
+    1524,
+    1038,
+    1944
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "da9cbff6dd"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "android:id/text1",
+   "text": "Row 005",
+   "desc": "",
+   "bounds": [
+    42,
+    1947,
+    1038,
+    2295
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": 0,
+   "key": "b3fb32e988"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "d37d9773640e2879",
+  "l2": "776f3af21d428068",
+  "l3": "3d2dae21a2ffc42d",
+  "content_outside": "42a86388add46545",
+  "viewport": "8719e8cab42eb94d",
+  "order": "313858057fcec3f5",
+  "parts": {
+   "package": "me.fixture.scrolllab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "baf259767e491cf2",
+   "containers": 1,
+   "viewport_items": 5
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0003.png",
+   "sha256": "6e0ccad84c4f52e99954bf1778138a9c9f7c67adfa4347368f6554fd38b38318",
+   "bytes": 58844
+  },
+  "hierarchy": {
+   "path": "captures/C0003.xml",
+   "sha256": "a5aafadff411a667ab57f7b76453cc52a08f388a1168f26ca4e224f7f503a2e9",
+   "bytes": 7944
+  }
+ },
+ "note": "before step 2",
+ "ts_epoch": 1796898091.274
+}

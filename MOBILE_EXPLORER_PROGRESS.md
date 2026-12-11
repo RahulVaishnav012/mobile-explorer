@@ -10,12 +10,12 @@
 | Field | Value |
 |---|---|
 | Project | Mobile Explorer (ME) — RedOps Android exploration, runtime intelligence, attack-surface analysis, QA automation |
-| Status | Phases 0-14 COMPLETE (Phase 14 closed 2026-12-01 by the owner within the demonstrated scope with twelve retained qualifications, DEC-142; `setup/PHASE14_SCOPE.md` section 20) (Phase 13 closed 2026-11-27 by the owner within the demonstrated offline scope with nine retained qualifications, DEC-128; `setup/PHASE13_SCOPE.md` section 8) (Phase 12 closed 2026-11-27 by the owner within the demonstrated scope with eight retained qualifications, DEC-125; `setup/PHASE12_SCOPE.md` section 8) (Sections L, M, N, O, P, Q, R, S, T, U, V; Phase 11 in `setup/PHASE11_SCOPE.md` section 11). Phase 10 closed 2026-11-24 by the owner within the demonstrated scope with seven retained qualifications (DEC-114; Section V). Phase 11 closed 2026-11-26 by the owner within the demonstrated scope with seven retained qualifications (DEC-121). Phase 9 closed 2026-11-23 (DEC-109). Test target: Now in Android demo build (`setup/TEST_TARGET.md`) |
+| Status | Phases 0-15 COMPLETE (Phase 15 closed 2026-12-11 by the owner within the demonstrated scope with thirteen retained qualifications, DEC-163; `setup/PHASE15_SCOPE.md` section 26) (Phase 14 closed 2026-12-01 by the owner within the demonstrated scope with twelve retained qualifications, DEC-142; `setup/PHASE14_SCOPE.md` section 20) (Phase 13 closed 2026-11-27 by the owner within the demonstrated offline scope with nine retained qualifications, DEC-128; `setup/PHASE13_SCOPE.md` section 8) (Phase 12 closed 2026-11-27 by the owner within the demonstrated scope with eight retained qualifications, DEC-125; `setup/PHASE12_SCOPE.md` section 8) (Sections L, M, N, O, P, Q, R, S, T, U, V; Phase 11 in `setup/PHASE11_SCOPE.md` section 11). Phase 10 closed 2026-11-24 by the owner within the demonstrated scope with seven retained qualifications (DEC-114; Section V). Phase 11 closed 2026-11-26 by the owner within the demonstrated scope with seven retained qualifications (DEC-121). Phase 9 closed 2026-11-23 (DEC-109). Test target: Now in Android demo build (`setup/TEST_TARGET.md`) |
 | Canonical project root | `/home/kali/Desktop/Mobile Exploration` (working directory of the initializing session; see Note 1) |
 | Canonical tracker path | `/home/kali/Desktop/Mobile Exploration/MOBILE_EXPLORER_PROGRESS.md` |
-| Current phase | Phase 15 (QA Test Generation + Execution) `IN_PROGRESS` since 2026-12-01 (DEC-143): offline implementation done and verified (`setup/PHASE15_SCOPE.md`); live validation proposed, not authorized; not COMPLETE. Phases 0-14 `COMPLETE`. Phase 16 not started. |
-| Last updated | 2026-12-01 (DEC-143: Phase 15 offline implementation, IN_PROGRESS) |
-| Overall completion | Phases COMPLETE: 15 of 20 (Phases 0 to 14). No numeric percentage is reported (no defined, verified formula) |
+| Current phase | None in progress. Phase 15 `COMPLETE` (2026-12-11, DEC-163). Phase 16 (Retry + Recovery + Locator Intelligence): proposal `setup/PHASE16_PROPOSAL.md` awaiting owner decisions; no code. |
+| Last updated | 2026-12-11 (DEC-163: Phase 15 closed COMPLETE; Phase 16 proposal presented) |
+| Overall completion | Phases COMPLETE: 16 of 20 (Phases 0 to 15). No numeric percentage is reported (no defined, verified formula) |
 | Current blockers | None open |
 | Immediate next action | Owner review of the Phase 15 offline implementation and live validation proposal (`setup/PHASE15_SCOPE.md` section 5); no device execution without approvals and per-run authorization. Backlog B1-B7 (`setup/PHASE12_SCOPE.md` section 8.2, `setup/PHASE13_SCOPE.md` section 8.2) is proposed, not implemented and not scheduled. |
 
@@ -89,7 +89,7 @@ Status wording for tasks: `Not yet attempted`, `Implemented; not yet validated`,
 | 12 | Unified Relationship Model | NOT_STARTED | 3–11 | — | — |
 | 13 | Attack Surface Intelligence | NOT_STARTED | 6, 7, 8, 9, 10, 11 (12 recommended) | — | — |
 | 14 | QA Test Planning | COMPLETE (2026-12-01, DEC-142) | 3, 8 | setup/PHASE14_SCOPE.md | `qa/` plans (derived, offline) |
-| 15 | QA Test Generation + Execution | IN_PROGRESS (offline implementation, DEC-143) | 14, reliable execution, 0 (engine) | setup/PHASE15_SCOPE.md | `qa/` specs, run results (live: not yet) |
+| 15 | QA Test Generation + Execution | COMPLETE (2026-12-11, DEC-163) | 14, reliable execution, 0 (engine) | setup/PHASE15_SCOPE.md (section 26) | `qa/` specs, run results (live runs under `runs/dev/phase15-*`) |
 | 16 | Retry + Recovery + Locator Intelligence | NOT_STARTED | 4, 15 (and earlier) | — | — |
 | 17 | Advanced Runtime Intelligence | NOT_STARTED | 3–10 | — | — |
 | 18 | Coverage + Advanced Reporting | NOT_STARTED | multiple (4, 5, 9, 14, 15, …) | — | — |
@@ -358,7 +358,7 @@ Conventions: every phase's "Actual implementation status" and "Actual validation
 8–9. Not yet attempted / Not yet validated. 10–12. None. 13. After Phases 3, 8.
 
 ### PHASE 15 — QA Test Generation + Execution
-**Status: `IN_PROGRESS` (offline implementation done 2026-12-01, DEC-143; authorized live evidence pending; not COMPLETE)**
+**Status: `COMPLETE` (closed 2026-12-11 by the owner within the demonstrated scope, thirteen retained qualifications, DEC-163; `setup/PHASE15_SCOPE.md` section 26)**
 1. **Objective:** Generate and execute automated QA tests; report outcomes.
 2. **Scope:** Tests using selected engine; stable selectors; setup/teardown/assertions; execute on designated device; pass/fail/blocked/inconclusive; failure screenshots/logs; flaky/environment failure identification; link to plans/states; controlled data and cleanup.
 3. **Dependencies:** Phase 14; reliable execution; Phase 0 engine selection.
@@ -1064,3 +1064,31 @@ Retained qualifications: (1) data-clear and file-restore validation fixture-only
 - EV-154 (2026-12-07): DEC-151: pending prompt fully inspected, my acknowledged answer blocked by the harness, prompt still pending; policy-driven permission handling offline. Phase 15 IN_PROGRESS.
 - EV-155 (2026-12-03): DEC-152: emulator shut down by the owner, no device checks possible; allowances reconciled; scroll variants and offline Wi-Fi screenshot ready; Phase 15 IN_PROGRESS.
 - EV-156 (2026-12-03): DEC-153: Wi-Fi visible-response validated live; G1 blocked before any gesture (E40 fix); fresh H attempt awaits authorization. Phase 15 IN_PROGRESS.
+- EV-157 (2026-12-10): DEC-154: emulator not reachable; counters runs 0 / gestures 0 / H 0 consumed; dedup verified on saved hierarchy (E41); H package aligned. Phase 15 IN_PROGRESS.
+- EV-158 (2026-12-10): DEC-155: scroll cause confirmed (area-only scrollGesture form), element-origin fix + E42; H attempt blocked by link reset, nothing triggered; runs 3/3, gestures 1/3. Phase 15 IN_PROGRESS.
+
+
+### Phase 15, tenth step (2026-12-10)
+Retry/accounting/scroll fixes implemented, offline 45 of 45. Live: ListView and NIA Interests scrolling demonstrated; ScrollView not verified; H blocked at the guarded answer (unexplained touch/grant before the acknowledgement); G blocked. IN_PROGRESS; Phase 16 not started.
+
+
+### Phase 15, eleventh step (2026-12-10)
+Assertion timing unified; ScrollView and ListView verified live; H inspection and acknowledgement worked but the answer was refused by an artifact-name contract (fixed offline, not live-validated); one Back used; G unexecuted. IN_PROGRESS; Phase 16 not started.
+
+### Phase 15, twelfth step (2026-12-11)
+Permission integration fixed with one contract and tested end to end; H demonstrated live (ME delivered the answer, baseline restored); G attempted once, lost to a connection reset and a blocked precondition, not demonstrated. All allowances consumed. IN_PROGRESS; Phase 16 not started.
+
+### Phase 15, thirteenth step (2026-12-11)
+Operation-only CAMERA contract case approved by the owner and run once: pass (grant verified, revoke after it, independent final state equal to the baseline). Connection-reset assessment from existing records; final assessment and closure recommendation in `setup/PHASE15_SCOPE.md` section 22. Not marked COMPLETE; Phase 16 not started; all allowances consumed.
+
+### Phase 15, fourteenth step (2026-12-11)
+Reporting and provenance defects fixed and tested offline (E51, qa-exec 50 of 50); the sealed operation-only run is unchanged and a corrected derived report exists in a new directory; final review with the qualifications in `setup/PHASE15_SCOPE.md` section 23. Not COMPLETE; Phase 16 not started; no device contact.
+
+### Phase 15, fifteenth step (2026-12-11)
+Two acceptance-summary discrepancies resolved from existing evidence; closure package in `setup/PHASE15_SCOPE.md` section 24. One acceptance blocker remains for the owner: NIA lacks a second completed authorized navigation repetition. Not COMPLETE; Phase 16 not started; no device contact.
+
+### Phase 15, sixteenth step (2026-12-11)
+One authorized additional NIA navigation-suite attempt: 3 pass, stop verified; per-app repetition table now shows two authorized complete runs for each app. See `setup/PHASE15_SCOPE.md` section 25. Not COMPLETE; Phase 16 not started; allowance consumed.
+
+### Phase 15 closure (2026-12-11)
+Closed COMPLETE by the owner (DEC-163) within the demonstrated scope; qualifications in `setup/PHASE15_SCOPE.md` section 26. Phase 16 proposal written (`setup/PHASE16_PROPOSAL.md`), not started.

@@ -475,7 +475,13 @@ def t_appium_adapter_shapes():
             return {"mobile: isKeyboardShown": True, "mobile: scrollGesture": False}.get(name)
     s = Stub()
     assert s.window_info() == {"keyboard": True, "keyboard_check": None}
-    r = s.scroll({"bounds": [0, 220, 1080, 2028]}, "down", 0.6)
+    from me_engine import EngineError as _EE
+    n0 = len(calls)
+    try:                                                   # the default is the element-origin form; without a unique scrollable element it is unavailable, and the area-only form is NOT used silently
+        s.scroll({"bounds": [0, 220, 1080, 2028]}, "down", 0.6); raise AssertionError("expected capability_unavailable")
+    except _EE as ex:
+        assert "capability_unavailable" in str(ex) and not [c for c in calls[n0:] if c[0] == "mobile: scrollGesture"], str(ex)
+    r = s.scroll({"bounds": [0, 220, 1080, 2028]}, "down", 0.6, area_fallback=True)       # the area form only when explicitly requested
     assert calls[-1] == ("mobile: scrollGesture", {"left": 0, "top": 220, "width": 1080, "height": 1808, "direction": "down", "percent": 0.6}) and r["can_scroll_more"] is False
     assert s.device_info() == {"model": "M", "android_release": "14", "sdk": "34", "abi": "x86_64"}
     class Bad(Stub):

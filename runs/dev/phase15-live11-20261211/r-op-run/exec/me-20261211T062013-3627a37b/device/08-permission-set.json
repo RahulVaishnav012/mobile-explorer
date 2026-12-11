@@ -1,0 +1,29 @@
+{
+ "schema": "me.device-behavior/1",
+ "kind": "permission-set",
+ "package": "com.wdiodemoapp",
+ "permission": "android.permission.CAMERA",
+ "action": "revoke",
+ "before": {
+  "state": "granted",
+  "decision": "granted_by_user",
+  "flags": [
+   "USER_SET",
+   "USER_SENSITIVE_WHEN_GRANTED",
+   "USER_SENSITIVE_WHEN_DENIED"
+  ],
+  "appop_mode": "foreground"
+ },
+ "changed": true,
+ "after": {
+  "state": "denied",
+  "decision": "denied_by_user",
+  "flags": [
+   "USER_SET",
+   "USER_SENSITIVE_WHEN_GRANTED",
+   "USER_SENSITIVE_WHEN_DENIED"
+  ],
+  "appop_mode": "ignore"
+ },
+ "meaning": "The permission state changed; nothing here shows how the app behaves. This operation does not undo itself: the recovery plan lists the inverse command."
+}

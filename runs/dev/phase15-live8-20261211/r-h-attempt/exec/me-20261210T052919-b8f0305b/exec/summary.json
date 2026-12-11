@@ -1,0 +1,63 @@
+{
+ "suite": {
+  "cases": 3,
+  "by_outcome": {
+   "pass": 2,
+   "blocked": 1
+  },
+  "by_cause_of_non_pass": {
+   "none": 1
+  },
+  "observation_only": 0
+ },
+ "negative_controls": {
+  "count": 0,
+  "results": [],
+  "note": "deliberate failures of faulty twins; they are not application failures and are not part of the suite pass rate"
+ },
+ "privacy": {
+  "derived_files_with_private_values": {},
+  "scan": "heuristic over derived files; raw captures, hierarchy and screenshots are sensitive source evidence and are not scanned or shared"
+ },
+ "identity": {
+  "serial": "emulator-5556",
+  "package": "com.wdiodemoapp",
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+  "version_name": "2.2.0",
+  "version_code": 21
+ },
+ "authorization": {
+  "authorized_by": "owner",
+  "run_label": "h-attempt",
+  "spec_hashes": [
+   "8cd8a57ddb0c53303a9815d8f9987824a87809875b37e9e7c2d8db9ba6829d11",
+   "a3470b5c28cd12518b88f0a68f523417343e9bf2bfa0a596bd415056c1b7e1bd",
+   "f7d96cc526522b9f20348b8e36fe65a687f12dbc4351ae8c43069fc44a8d5771"
+  ],
+  "data_binding_names": []
+ },
+ "interrupted": false,
+ "observation_retries": [],
+ "delivery_counts": {
+  "actions_delivered": 4,
+  "gestures_delivered": 0,
+  "note": "delivered actions and gestures are counted apart from run attempts and from preparation checks"
+ },
+ "chain": [
+  {
+   "from": "X-Q1-f7579282d45dcf9c",
+   "to": "X-Q1-e3546457c7ea80b4",
+   "end_family_expected": "9e60e2bde90cda26",
+   "start_family_required": "9e60e2bde90cda26",
+   "status": "verified"
+  },
+  {
+   "from": "X-Q1-e3546457c7ea80b4",
+   "to": "X-Q1-de0b7369568d6952",
+   "end_family_expected": "5bc55d792cdfe4d9",
+   "start_family_required": "5bc55d792cdfe4d9",
+   "status": "verified"
+  }
+ ],
+ "uncertain_state_at_end": "X-Q1-de0b7369568d6952: the grant state of android.permission.CAMERA was not verified as restored; X-Q1-de0b7369568d6952: performed_uncertain"
+}

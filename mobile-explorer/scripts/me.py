@@ -1150,7 +1150,7 @@ def cmd_qa(args):
             counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note, args.links, args.spec_only, args.control_effects)
             return emit({"ok": True, "command": "qa build", "out": args.out, "counts": counts, "read_only": True,
                          "meaning": "plans, not results: no case was executed, none is passed, failed or covered; expectations are kept by source; plans can be sensitive and are not claimed safe to share"}, EXIT_OK)
-        if sc in ("generate", "spec-check", "case-hash", "amend", "compare", "run"):
+        if sc in ("generate", "spec-check", "case-hash", "amend", "compare", "rederive", "run"):
             return _qa_exec(args, sc)
         if not args.qa:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
@@ -1201,6 +1201,14 @@ def _qa_exec(args, sc):
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--specs DIR is required"])
         r = G.check(args.specs, args.qa)
         return emit(dict(r, command="qa spec-check"), EXIT_OK if r["ok"] else EXIT_FAILURE)
+    if sc == "rederive":
+        if not args.run_dir or len(args.run_dir) != 1 or not args.out or os.path.exists(args.out):
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["exactly one --run-dir DIR (a sealed qa run) and a NEW --out DIR are required"])
+        try:
+            r = T.rederive_run(args.run_dir[0], args.out)
+        except ValueError as e:
+            raise CliError("usage_error", str(e), EXIT_USAGE)
+        return emit(dict(r, ok=True, command="qa rederive", read_only=True, meaning="corrected derived reports in a new directory; the sealed original run is only read and is unchanged"), EXIT_OK)
     if sc == "compare":
         if not args.run_dir or len(args.run_dir) < 2:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["two or more --run-dir DIR are required"])
@@ -1240,7 +1248,9 @@ def _qa_run(args, G, T):
     scope = None if simulated else scope_for(cfg)
     run_id = scope.run_id if scope else me_runner.new_run_id()
     run = RunDir(cfg["runs_dir"], run_id, subdirs=("device", "logs", "errors", "actions", "exec"))
-    run.update_manifest(engine=args.engine, command="qa run", mode="qa_execution", authorized=True, target={"package": pkg}, config=cfg.redacted(), device=None, counts={},
+    needs_ui = any(not s_.get("ui_free") for s_ in specs)
+    opened, runner_ref = [], []                                                     # engines actually opened (provenance), and the runner for the final record
+    run.update_manifest(engine=args.engine if needs_ui else "none", execution=T.execution_provenance(args.engine, specs, []), command="qa run", mode="qa_execution", authorized=True, target={"package": pkg}, config=cfg.redacted(), device=None, counts={},
                         qa_execution={"spec_set": hdr["plan"]["test_cases_sha256"], "authorized_by": auth.get("authorized_by"), "run_label": auth.get("run_label"),
                                       "note": "every step comes from an approved spec under an explicit authorization; the interpreter chooses nothing"})
     log(f"run {run_id} -> {run.path} (qa run, {len(specs)} specs)")
@@ -1249,15 +1259,17 @@ def _qa_run(args, G, T):
         if simulated:
             from me_sim import GraphSimEngine
             engine = GraphSimEngine(args.scenario)
-            engine.open(pkg, ".Home")
+            if needs_ui:
+                engine.open(pkg, ".Home"); opened.append("simulated")
             ident = {"serial": args.serial or (auth.get("device") or {}).get("serial"), "package": pkg, "installed": True, "apk_sha256": (auth.get("build") or {}).get("apk_sha256"),
                      "version_name": (auth.get("build") or {}).get("version_name"), "version_code": (auth.get("build") or {}).get("version_code"), "simulated": True}
             runner = T.ExecRunner(engine, run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds)
+            runner_ref.append(runner)
             runner.run_all()
         else:
             import me_lifecycle as L
             serial = choose_device(list_devices(scope, cfg), args.serial or cfg.get("device_serial"))["serial"]
-            with scope.session(serial, args.engine):
+            with scope.session(serial, args.engine if needs_ui else "operation_only"):
                 run.write_json("device/device.json", scope.device)
                 run.update_manifest(device=scope.device)
                 ops = L.Ops(scope, serial, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=False)       # read-only identity steps under the session's lock
@@ -1280,30 +1292,19 @@ def _qa_run(args, G, T):
                     run.write_json(res_["artifact"]["path"], res_["artifact"]["data"])
                     return res_["artifact"]["data"]
                 probe = lambda label: T.snapshot_probe(collector, label)
-                guard_n = [0]
 
-                def guarded(op, gargs, _serial=serial):
-                    """The EXISTING guarded operations (permissions, permission-set, permission-prompt(-inspect), device-behavior) run through lifecycle.execute under the session's lock. Their own tokens were already validated by the runner."""
-                    o3 = L.Ops(scope, _serial, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=True)
-                    o3.sink = run
-                    rec_ = L.execute(op, o3, dict(gargs))
-                    res_ = rec_.get("result") if isinstance(rec_.get("result"), dict) else {}
-                    data, art = None, None
-                    if res_.get("artifact"):
-                        a_ = res_.pop("artifact"); guard_n[0] += 1
-                        art = f"{os.path.dirname(a_['path'])}/{guard_n[0]:02d}-{os.path.basename(a_['path'])}"
-                        run.write_json(art, a_["data"]); data = a_["data"]
-                    return {"outcome": rec_["outcome"], "error": rec_.get("error"), "checks_failed": [c["check"] for c in rec_.get("checks", []) if not c["ok"]], "summary": res_.get("summary"), "artifact": art, "data": data}
+                guarded = T.make_guarded(L.execute, lambda _s=serial: L.Ops(scope, _s, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=True), run)   # the EXISTING guarded operations run through lifecycle.execute under the session's lock; their own tokens were already validated by the runner
                 bad = T.identity_problems(auth, ident)
                 args.package, args.activity = pkg, None
                 from me_engine import UIEngine
                 engine = None
                 try:
-                    if not bad:
+                    if not bad and needs_ui:                                           # an operation-only run opens no UI-automation session at all
                         activity = _activity_for(scope, cfg, serial, args)
                         engine = make_engine(scope, serial, cfg, args.engine)
-                        engine.open(pkg, activity)
+                        engine.open(pkg, activity); opened.append(args.engine)
                     runner = T.ExecRunner(engine or UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, storage_probe=probe, guarded_exec=guarded, ack_provider=T.file_ack_provider(run, timeout_s=args.ack_timeout, agent_ack_allowed=bool((auth.get("permission_policy") or {}).get("agent_acknowledgement"))))
+                    runner_ref.append(runner)
                     runner.run_all()
                 finally:
                     try:
@@ -1323,6 +1324,7 @@ def _qa_run(args, G, T):
     finally:
         try:
             import me_report
+            run.update_manifest(execution=T.execution_provenance(args.engine, specs, opened, runner_ref[0].results if runner_ref else []))
             run.finish(status, status, counts={"specs": len(specs)})
             run.update_manifest(integrity="integrity.json")
             me_report.build_integrity(run.path)
@@ -2514,7 +2516,7 @@ def build_parser():
     for k_ in ("control-from", "control-to", "action-from", "action-to", "reverse-to"):
         st_.add_argument("--" + k_, help="attribute: snapshot JSON (control window: control-from -> control-to with no action; action window: action-from -> action-to; reverse window: action-to -> reverse-to)")
     qa_ = sub.add_parser("qa", help="offline tool-neutral QA plans over a relationship model (Phase 14): build into a new directory, check, trace to evidence, query; nothing is executed")
-    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "amend", "compare", "run"))
+    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "amend", "compare", "rederive", "run"))
     qa_.add_argument("--specs", help="spec-check, run: a me.qa-exec-set/1 directory made by `qa generate`")
     qa_.add_argument("--authorization", help="run: a per-run authorization (me.qa-run-authorization/1) bound to the device, package, build, case ids and spec hashes")
     qa_.add_argument("--negative-control", action="append", choices=("wrong_expected_text", "wrong_family", "missing_trigger"), help="generate: also compile deliberately faulty twins of the verdict specs (kept apart in results)")

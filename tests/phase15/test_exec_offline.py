@@ -6,7 +6,7 @@ Real recorded evidence is used read-only (compile refusals on real plans, evalua
 """
 import sys
 sys.dont_write_bytecode = True
-import contextlib, copy, glob, hashlib, io, json, os, shutil, stat, tempfile, traceback
+import time, contextlib, copy, glob, hashlib, io, json, os, shutil, stat, tempfile, traceback
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPTS = os.path.join(ROOT, "mobile-explorer", "scripts")
@@ -334,7 +334,7 @@ def t_typing_by_reference_and_privacy():
     ks, fam, _ = keys_of("g-login")
     steps = [step(1, "input", ks["Email"], field="email", cls="android.widget.EditText", data_ref="account:email"), step(2, "input", ks["Password"], field="pw", cls="android.widget.EditText", data_ref="account:password"),
              step(3, "tap", ks["Login"], "Login", cls="android.widget.Button")]
-    sp = mkspec(steps, [text_assert(["Welcome back"]), text_assert(["Invalid email or password"], "texts_absent", aid="A3")], case="C-login")
+    sp = mkspec(steps, [dict(text_assert(["Welcome back"]), evaluate_after_step=3), dict(text_assert(["Invalid email or password"], "texts_absent", aid="A3"), evaluate_after_step=3)], case="C-login")   # the assertions name the step whose result they describe (the login tap)
     binds = {"account:email": "env:ME_T15_USER", "account:password": "env:ME_T15_PW"}
     r, run, e = run_specs([sp], auth_for([sp], binds=binds), "g-login"); x = r.results[0]
     assert x["outcome"] == "pass" and x["steps_completed"] == 3 and [t[2] for t in e.typed] == [USER_CANARY, PW], "the runtime resolved and entered the values"
@@ -898,7 +898,7 @@ class FakeGuard:
         if op == "permission-set":
             self.state[args["permission"]] = "granted" if args["action"] == "grant" else "denied"; return ok()
         if op == "permission-prompt-inspect":
-            return ok(summary={"inspection": "/run/insp.json", "view": "v.jpg"})
+            return ok(summary={"inspection": "/run/insp.json", "view": "v.jpg", "prompt_present": True, "launched_from": [PKG], "category": "camera", "offered": [{"choice": "allow-while-using", "text": "While using the app"}, {"choice": "deny", "text": "Don't allow"}, {"choice": None, "text": "Only this time"}]})
         if op == "permission-prompt":
             if args["seen"] != self.code:
                 return {"outcome": "refused", "error": {"code": "view_not_confirmed", "message": "the code does not match the inspected image"}, "checks_failed": [], "summary": None, "artifact": None, "data": None}
@@ -1135,7 +1135,7 @@ def t_permission_restoration_dimensions():
     assert pr["grant_state_restored"] is True and pr["flags_restored"] is False and pr["appop_restored"] is True, pr
     assert pr["differences"]["flags"]["added"] == ["USER_SET"] and pr["differences"]["flags"]["removed"] == [] and pr["differences"]["grant_state"]["result"] == "equal"
     lv = x["cleanup"]["restoration_levels"]
-    assert lv["permission_grant_state"] == "restored" and lv["permission_flags"] == "different_or_not_measured" and lv["permission_appop"] == "equal"
+    assert lv["permission_grant_state"] == "restored" and lv["permission_flags"] == "not_restored" and lv["permission_appop"] == "restored" and lv["permission_decision"] in ("not_measured", "restored")
     assert not (r.uncertain or "").count("grant state"), r.uncertain                    # a flag difference alone is reported; it is not what blocks dependents
     d = x["steps"][0]["delegated"]; assert d["permission_differences"]["flags"]["result"] == "different" and d["permission_differences"]["appop_mode"]["result"] == "different"
     # a platform whose grant leaves no decision flag: the same sequence is measured as equal in every dimension (no generalisation from the other platform)
@@ -1144,7 +1144,7 @@ def t_permission_restoration_dimensions():
     # an inventory that reports no flags or app-op: not measured, never reported as restored
     g = FakeGuard(); r, run, e = run_g([sp], au(), g); pr = r.results[0]["permission_restoration"][PERM]
     assert pr["grant_state_restored"] is True and pr["flags_restored"] is None and pr["appop_restored"] is None
-    assert r.results[0]["cleanup"]["restoration_levels"]["permission_flags"] == "different_or_not_measured"
+    assert r.results[0]["cleanup"]["restoration_levels"]["permission_flags"] == "not_measured" and r.results[0]["cleanup"]["restoration_levels"]["permission_appop"] == "not_measured"
     # the inverse did not take effect: the grant state is not restored and later cases are blocked
     g = FlagGuard(revoke_works=False); r, run, e = run_g([sp], au(), g); x = r.results[0]
     assert x["permission_restoration"][PERM]["grant_state_restored"] is False and r.uncertain and "grant state" in r.uncertain
@@ -1190,9 +1190,9 @@ def t_assertions_stay_with_plan_steps():
     a_late = dict(text_assert(["Dismissed"], aid="A2"), evaluate_after_step=1)
     sp2 = mkg([plain, sw], [a_late], case="C-late2", persistent_change=True)
     r, run, e = run_specs([sp2], auth_for([sp2], effects=dict(GEFF, persistent_state_change=True)), "g-gestures"); assert r.results[0]["outcome"] == "fail", r.results[0]["assertions"]
-    # without extra steps the behaviour is unchanged: the final observation
+    # without extra steps the named step is the last step, and the assertion still reports the step it was evaluated at
     sp3 = mkg([dict(plain, phase="plan")], [text_assert(["Hold me"])], case="C-plain", persistent_change=False)
-    r, run, e = run_specs([sp3], auth_for([sp3], effects=GEFF), "g-gestures"); assert r.results[0]["outcome"] == "pass" and "observed_after_step" not in r.results[0]["assertions"][0]
+    r, run, e = run_specs([sp3], auth_for([sp3], effects=GEFF), "g-gestures"); assert r.results[0]["outcome"] == "pass" and r.results[0]["assertions"][0]["observed_after_step"] == 1
     return {}
 
 
@@ -1582,8 +1582,11 @@ def t_permission_policy():
     def ack(by, viewed, allowed, seen="CODE9"):
         for n in os.listdir(runx.p("exec")): 
             if n.startswith("ack-") or n.startswith("pending-"): os.remove(runx.p("exec", n))
-        prov = T.file_ack_provider(runx, timeout_s=0.3, poll_s=0.01, agent_ack_allowed=allowed)
-        json.dump({k: v for k, v in {"seen": seen, "acknowledged_by": by, "viewed_image": viewed}.items() if v is not None}, open(runx.p("exec/ack-1.json"), "w")); return prov({"view": "views/P0001.jpg"})
+        def write_after_request(_s):                                              # the acknowledgement is written AFTER the request exists, as a real one is (an older file is never reused: E48)
+            if not os.path.exists(runx.p("exec/ack-1.json")):
+                time.sleep(0.05); json.dump({k: v for k, v in {"seen": seen, "acknowledged_by": by, "viewed_image": viewed}.items() if v is not None}, open(runx.p("exec/ack-1.json"), "w"))
+        prov = T.file_ack_provider(runx, timeout_s=0.5, poll_s=0.01, sleep=write_after_request, agent_ack_allowed=allowed)
+        return prov({"view": "views/P0001.jpg"})
     assert ack("agent", "views/P0001.jpg", True) == "CODE9"                       # genuinely viewed THIS image, allowed by the policy
     assert ack("agent", "views/P0001.jpg", False) is None                         # the policy does not allow an agent acknowledgement
     assert ack("agent", "views/OTHER.jpg", True) is None and ack("agent", None, True) is None      # another image or no named image: no answer
@@ -1604,7 +1607,14 @@ def t_scroll_variants():
     e._script = lambda name, args: (sent.append((name, dict(args))), False)[1]
     e._req = lambda method, path, body=None, timeout=120: {"element-6066-11e4-a52e-4f735466cecf": "EL-1"} if path.endswith("/element") else None
     cont = {"bounds": [42, 255, 1038, 2295], "desc": "scrollview-list"}
-    r = e.scroll(cont, "down", 0.5); assert sent[-1][1] == {"left": 42, "top": 255, "width": 996, "height": 2040, "direction": "down", "percent": 0.5} and r["variant"] is None            # the default call is unchanged
+    r = e.scroll(cont, "down", 0.5); assert sent[-1][1] == {"elementId": "EL-1", "direction": "down", "percent": 0.5} and r["variant"] is None and r["form"].startswith("element_origin")            # the default is now the element-origin form (E42)
+    e._req = lambda method, path, body=None, timeout=120: None
+    try:
+        e.scroll(dict(cont, desc="", **{"class": "android.widget.ScrollView"}), "down", 0.5); raise AssertionError("the area form was used without an approved fallback")
+    except Exception as ex:
+        assert "capability_unavailable" in str(ex)                                                                  # no element found: the area form is NOT used silently
+    r = e.scroll(dict(cont, desc="", **{"class": "android.widget.ScrollView"}), "down", 0.5, area_fallback=True); assert sent[-1][1] == {"left": 42, "top": 255, "width": 996, "height": 2040, "direction": "down", "percent": 0.5} and r["form"] == "area_fallback"      # only an explicit approved fallback
+    e._req = lambda method, path, body=None, timeout=120: {"element-6066-11e4-a52e-4f735466cecf": "EL-1"} if path.endswith("/element") else None
     r = e.scroll(cont, "down", 0.5, variant="percent_x100"); assert sent[-1][1]["percent"] == 50.0 and sent[-1][1]["left"] == 42
     r = e.scroll(cont, "down", 0.5, variant="inset_area"); a = sent[-1][1]; assert a["left"] == 42 + 99 and a["top"] == 255 + 204 and a["width"] == 796 and a["height"] == 1428 and a["top"] + a["height"] < 255 + 2040
     r = e.scroll(cont, "down", 0.5, variant="element_origin"); assert sent[-1][1] == {"elementId": "EL-1", "direction": "down", "percent": 0.5} and "elementId" not in r["arguments_sent"]
@@ -1642,6 +1652,534 @@ def t_scrollable_is_one_surface():
     # two genuinely different surfaces with the same description stay ambiguous
     rows2 = rows + [dict(rows[0], bounds=[0, 0, 10, 10])]
     t, info = rn._bind_surface(step("swipe"), rows2, snap); assert t is None and info["status"] == "ambiguous"
+    return {}
+
+
+# ---- E41 the corrected surface deduplication, against the ACTUAL saved ScrollLab hierarchy: duplicates of one surface count once, conflicts and different surfaces stay ambiguous ---
+def t_dedup_on_saved_hierarchy():
+    import types
+    cap = os.path.join(ROOT, "runs/dev/phase15-live3-20261206/r-sv-run/exec/me-20261202T070049-cbb18240/captures/C0002.json")
+    doc = json.load(open(cap)) if os.path.exists(cap) else {"elements": [{"class": "android.widget.ScrollView", "text": "", "desc": "scrollview-list", "resource_id": "", "bounds": [42, 255, 1038, 2295], "flags": ["scrollable"], "key": "k"}], "scroll": {"containers": [{"id": 0, "class": "android.widget.ScrollView", "resource_id": "", "bounds": [42, 255, 1038, 2295]}]}}
+    els = doc["elements"]; conts = [{"id": c["id"], "class": c["class"], "resource_id": c.get("resource_id", ""), "bounds": c["bounds"]} for c in doc["scroll"]["containers"]]
+    snap = {"containers": conts, "elements": els}
+    mkrow = lambda e: {"class": e["class"], "text": e.get("text") or "", "desc": e.get("desc") or "", "label": "", "key": e.get("key"), "bounds": e["bounds"], "editable": "editable" in (e.get("flags") or []), "resource_id": e.get("resource_id") or "", "enabled": True, "flags": e.get("flags") or []}
+    rows = [mkrow(e) for e in els if "scrollable" in (e.get("flags") or []) or "clickable" in (e.get("flags") or [])]
+    rn = T.ExecRunner.__new__(T.ExecRunner); rn.m = types.SimpleNamespace(_cref=lambda sn: [f"{c['class']}|{c['resource_id']}|{i}" for i, c in enumerate(sn["containers"])])
+    ctl = lambda act, **kw: {"action": act, "control": dict({"class": "android.widget.ScrollView", "label": "scrollview-list", "element_key": None, "resource_id": None, "field": None}, **kw), "binding": {"basis": "source_declared_identity"}, "n": 2}
+    sv = next(e for e in els if e["class"] == "android.widget.ScrollView")
+    for variant_rows in (rows, []):                                                                     # as an interactive row and a container entry, or as a container entry alone
+        t, info = rn._bind_surface(ctl("swipe"), variant_rows, snap)
+        assert info["status"] == "bound" and info["current_bounds"] == list(sv["bounds"]) and t["bounds"] == sv["bounds"], info                  # one surface, the intended one, with its current bounds
+        t, info = rn._bind_surface(ctl("scroll"), variant_rows, snap); assert info["status"] == "bound" and info["current_bounds"] == list(sv["bounds"])
+    t, info = rn._bind_surface(ctl("swipe"), rows, snap); assert info.get("duplicate_representations_merged") == 1                                  # the merge is reported, not silent
+    # a CONFLICTING duplicate (same class and bounds, a different non-empty description) is not merged away: both stay candidates and the intended one is no longer unique
+    conflict = [dict(rows[0], desc="other-list")] if rows else []
+    snap2 = {"containers": conts, "elements": els}
+    t, info = rn._bind_surface(ctl("swipe", label=None, resource_id=None), conflict + [dict(rows[0])], snap2); assert t is None and info["status"] == "ambiguous", info
+    t, info = rn._bind_surface(ctl("swipe"), conflict, snap2); assert info["status"] in ("bound", "ambiguous") and (info["status"] == "ambiguous" or info["current_bounds"] == list(sv["bounds"]))
+    # a genuinely different surface with the same description is ambiguous; one with another description is not matched
+    other = dict(rows[0], bounds=[0, 0, 50, 50]); t, info = rn._bind_surface(ctl("swipe"), [dict(rows[0]), other], snap); assert t is None and info["status"] == "ambiguous"
+    t, info = rn._bind_surface(ctl("swipe", label="no-such-list"), rows, snap); assert t is None and info["status"] == "not_found"
+    # the prepared diagnostic controls (G1 swipe, G2 and G3 scroll) bind uniquely on the saved screen
+    for spec_dir, act in (("specs-diag-g1", "swipe"), ("specs-diag-g2", "scroll"), ("specs-diag-g3", "scroll")):
+        d = os.path.join(ROOT, "runs/dev/phase15-live6-20261209", spec_dir)
+        if not os.path.isdir(d): continue
+        sp = G.load_specs(d)[1][0]; st = sp["steps"][1]; assert st["action"] == act, (spec_dir, st["action"])
+        t, info = rn._bind_surface(st, rows, snap); assert info["status"] == "bound" and info["current_bounds"] == list(sv["bounds"]), (spec_dir, info)
+    return {}
+
+
+# ---- E42 (the diagnosed defect) the area-only scrollGesture form moved nothing on plain lists; the element-origin form is now the default and the area form a flagged fallback --------------------
+def t_scroll_default_uses_element_origin():
+    import ui_appium as U
+    sent = []
+    class Server:
+        """Models what the diagnosis observed on the installed engine: the area-only form does nothing and reports false; the element form moves the content and reports true."""
+        def script(self, name, args):
+            sent.append((name, dict(args))); return True if "elementId" in args else False
+    srv = Server()
+    e = U.AppiumUI.__new__(U.AppiumUI); e.sid = "S1"; e._script = srv.script
+    cont = {"bounds": [42, 255, 1038, 2295], "desc": "scrollview-list", "class": "android.widget.ScrollView"}
+    e._req = lambda method, path, body=None, timeout=120: {"element-6066-11e4-a52e-4f735466cecf": "EL-1"} if path.endswith("/element") else None
+    r = e.scroll(cont, "down", 0.5)
+    assert sent[-1][1] == {"elementId": "EL-1", "direction": "down", "percent": 0.5} and r["form"] == "element_origin(accessibility id)" and r["can_scroll_more"] is True        # the DEFAULT call no longer sends the area-only form (the old code did)
+    # no description: the element is found by class and an exact bounds match; several matches are never guessed among
+    rects = {"A": {"x": 42, "y": 255, "width": 996, "height": 2040}, "B": {"x": 0, "y": 0, "width": 10, "height": 10}}
+    def req(method, path, body=None, timeout=120):
+        if path.endswith("/elements"): return [{"ELEMENT": "A"}, {"ELEMENT": "B"}]
+        if "/rect" in path: return rects[path.split("/element/")[1].split("/")[0]]
+        return None
+    e._req = req; nod = {"bounds": [42, 255, 1038, 2295], "class": "android.widget.ScrollView"}
+    r = e.scroll(nod, "down", 0.5); assert sent[-1][1]["elementId"] == "A" and r["form"] == "element_origin(class and bounds)"
+    rects["B"] = dict(rects["A"]); n0 = len(sent)
+    try:
+        e.scroll(nod, "down", 0.5); raise AssertionError("two exact matches were guessed among or the area form used silently")
+    except Exception as ex:
+        assert "capability_unavailable" in str(ex) and len(sent) == n0                                              # two exact matches: no guess, nothing sent
+    r = e.scroll(nod, "down", 0.5, area_fallback=True); assert "elementId" not in sent[-1][1] and r["form"] == "area_fallback" and r["can_scroll_more"] is False          # the fallback exists only when explicitly approved, flagged
+    e._req = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("link"))
+    try:
+        e.scroll(nod, "down", 0.5); raise AssertionError("a failed lookup fell back silently")
+    except Exception as ex:
+        assert "capability_unavailable" in str(ex)
+    # a container with a resource id (Compose test tag) is found by its resource id
+    rects["B"] = {"x": 0, "y": 0, "width": 10, "height": 10}
+    def req2(method, path, body=None, timeout=120):
+        if body and body.get("using") == "-android uiautomator": return [{"ELEMENT": "R1"}] if 'resourceId("interests:topics")' in body["value"] else []
+        return None
+    e._req = req2; r = e.scroll({"bounds": [63, 304, 1017, 2127], "class": "android.view.View", "resource_id": "interests:topics"}, "down", 0.5); assert sent[-1][1]["elementId"] == "R1" and r["form"] == "element_origin(resource id)"
+    # the runner records which form was sent
+    cont2 = container_of("g-basic"); sp = mkg([gstep(1, "scroll", {"direction": "down", "percent": 0.5}, control=cont2)], [], case="C-form")
+    class Form(GraphSimEngine):
+        def scroll(self, container, direction="down", percent=0.6, variant=None):
+            r = super().scroll(container, direction, percent); return dict(r or {}, form="element_origin(accessibility id)")
+    ev = Form("g-basic"); ev.open(PKG, ".Home"); r, run, e2 = run_specs([sp], auth_for([sp]), engine=ev); assert r.results[0]["steps"][0]["scroll"]["attempts"][0]["form"] == "element_origin(accessibility id)"
+    return {}
+
+
+# ---- E43 bounded recovery of READ-ONLY requests: whitelist, one retry per request, two per run, verification after reconnect, no action replay ---------------------------------
+def t_readonly_retry():
+    class Obs(GraphSimEngine):
+        def __init__(self, *a, fails=0, serial=None, pkg_after=None, **k):
+            super().__init__(*a, **k); self.fails, self.serial, self.pkg_after, self.reconnects, self.taps, self.n_obs = fails, serial, pkg_after, 0, 0, 0
+        def observe(self):
+            self.n_obs += 1
+            if self.fails > 0 and self.n_obs > 1:
+                self.fails -= 1; raise EngineError("appium unreachable: [Errno 104] Connection reset by peer")
+            o = super().observe()
+            if self.pkg_after and self.reconnects: o = dict(o, package=self.pkg_after)
+            return o
+        def reconnect_session(self): self.reconnects += 1; return True
+        def tap(self, element): self.taps += 1; return super().tap(element)
+    ks, fam, _ = keys_of("g-basic")
+    sp = mkg([gstep(1, "tap", {}, cls="android.widget.Button", label="Alpha", key=ks["Alpha"])], [text_assert(["Beta"])], case="C-ro")
+    def run1(**kw):
+        e = Obs("g-basic", **kw); e.open(PKG, ".Home"); r, run, e2 = run_specs([sp], auth_for([sp]), engine=e); return r, e
+    # (a) one transient failure of the read-only observation: one retry after reconnection and verification, the case continues, the action is delivered once
+    r, e = run1(fails=1); x = r.results[0]; ev = r.retry_events
+    assert len(ev) == 1 and ev[0]["result"] == "retried_once" and ev[0]["operation"] == "engine_observe" and ev[0]["verified"]["device"] and e.reconnects == 1 and e.taps <= 1 and x["outcome"] in ("pass", "fail"), (ev, x["outcome"], x["block_reason"])
+    # (b) exhausted: the retry also fails -> the case is blocked as infrastructure and nothing is retried again for that request
+    r, e = run1(fails=2); x = r.results[0]; assert x["outcome"] in ("blocked", "inconclusive") and x["cause"] == "infrastructure" and e.reconnects == 1 and len(r.retry_events) == 1 and e.taps == 1 and x["steps"][0]["delivery"] == "delivered"          # the tap was delivered ONCE and is never replayed to recover the observation
+    # (c) device mismatch: the engine is bound to another serial -> refused, not retried, never continues
+    r, e = run1(fails=1, serial="emulator-9999"); x = r.results[0]; assert x["outcome"] in ("blocked", "inconclusive") and r.retry_events and r.retry_events[0]["result"] == "verification_failed" and "device_mismatch" in r.retry_events[0]["detail"] and e.taps == 1
+    # (d) state mismatch: another foreground package after the reconnection -> refused
+    r, e = run1(fails=1, pkg_after="com.other.app"); x = r.results[0]; assert x["outcome"] in ("blocked", "inconclusive") and r.retry_events and r.retry_events[0]["result"] == "verification_failed" and "state_mismatch" in r.retry_events[0]["detail"] and e.taps == 1
+    # (e) at most two retry events per run
+    r, e = run1(fails=0); r.retry_events = [{"n": 1}, {"n": 2}]; assert r._retry_eligible("engine_observe", EngineError("appium unreachable")) is False
+    # (f) the whitelist: no action, answer, grant, revoke, launch, stop or network change is eligible, whatever the error says
+    r.retry_events = []
+    for op in ("tap", "permission-prompt", "permission-set", "launch", "stop", "device-behavior", "scroll", "swipe", "long_press", "input"): assert r._retry_eligible(op, EngineError("connection reset by peer")) is False, op
+    assert r._retry_eligible("engine_observe", EngineError("some other failure")) is False and r._retry_eligible("engine_observe", EngineError("Connection reset by peer")) is True            # only a transport failure
+    # (g) an action whose delivery is unknown stays unknown and is NOT replayed to recover its observation
+    class TapFail(Obs):
+        def tap(self, element): self.taps += 1; raise EngineError("appium unreachable: connection reset by peer")
+    e = TapFail("g-basic"); e.open(PKG, ".Home"); r, run, e2 = run_specs([sp], auth_for([sp]), engine=e); x = r.results[0]
+    assert x["steps"][0]["delivery"] == "unknown_delivery" and e.taps == 1 and e.reconnects == 0 and not r.retry_events
+    # (h) the read-only permission inventory: one retry on the same device; a second failure is reported
+    ser = IDENT["serial"]
+    class OnceFail(FakeGuard):
+        def __init__(self, n, **kw): super().__init__(**kw); self.n = n
+        def __call__(self, op, args):
+            if op == "permissions" and self.n > 0:
+                self.n -= 1; self.calls.append((op, dict(args))); return {"outcome": "failed", "error": {"code": "x", "message": "host connection reset by peer"}, "checks_failed": [], "summary": None, "artifact": None, "data": None}
+            return super().__call__(op, args)
+    g = OnceFail(1); r, run, e = run_g([mkg([gstep(1, "permission_inspect", {"permission": PERM})], [text_assert(["Alpha"])], case="C-inv")], auth_for([mkg([gstep(1, "permission_inspect", {"permission": PERM})], [text_assert(["Alpha"])], case="C-inv")], effects={"persistent_state_change": True, "permission_operations": True}), g)
+    assert [c[0] for c in g.calls].count("permissions") >= 1 and r.retry_events and r.retry_events[-1]["operation"] == "guarded_permissions_inventory" and r.retry_events[-1]["result"] == "retried_once", (g.calls, r.retry_events)
+    return {}
+
+
+# ---- E44 (found live) assertions after a SCROLL step are judged on the observation after that step and timed from its last gesture, not from an earlier action -------------------
+def t_assertions_after_scroll_steps():
+    cont = container_of("g-basic")
+    import time as _t
+    class Slow(GraphSimEngine):
+        def scroll(self, container, direction="down", percent=0.6, variant=None):
+            _t.sleep(0.25); return super().scroll(container, direction, percent)
+    s1 = dict(gstep(1, "scroll", {"direction": "down", "percent": 0.5, "record_visible_texts": True}, control=cont), phase="plan")
+    s2 = dict(gstep(2, "scroll", {"direction": "down", "percent": 0.6, "until": {"text": "Row 12", "max_attempts": 6, "stop_on": SCROLL_ALL, "target_authority": "specification"}}, control=cont), phase="after")
+    a_mid = dict(text_assert(["Row 01"], "texts_absent", aid="E1"), evaluate_after_step=1); a_end = dict(text_assert(["Row 12"], "texts_present", aid="E2"), evaluate_after_step=2)
+    sp = mkg([s1, s2], [a_mid, a_end], case="C-sa")
+    rules = dict(G.DEFAULT_RULES, max_observation_delay_s=0.6)                       # the sequence takes longer than this in total; an observation right after its own gesture is well inside it
+    e = Slow("g-basic"); e.open(PKG, ".Home"); r, run, e2 = run_specs([sp], auth_for([sp]), engine=e, rules=rules); x = r.results[0]
+    assert [a["result"] for a in x["assertions"]] == ["held", "held"], [(a["id"][-2:], a["result"], a.get("why")) for a in x["assertions"]]
+    assert [a.get("observed_after_step") for a in x["assertions"]] == [1, 2]
+    return {}
+
+
+# ---- E46 one assertion-timing rule: an assertion is judged at the observation of the step it NAMES; no default, no later capture ----------------------------------------
+def t_assertion_named_step_rule():
+    ks, fam, _ = keys_of("g-gestures")
+    hold = dict(gstep(1, "long_press", {"duration_ms": 800}, cls="android.widget.Button", label="Hold me", key=ks["Hold me"]), phase="plan")
+    back = dict(gstep(2, "back", {}, control={"class": None, "label": "BACK", "element_key": "back", "field": None, "resource_id": None}, basis="system_back"), phase="after")
+    def run1(assertions, case, steps=None):
+        sp = mkg(steps or [hold, back], assertions, case=case); r, run, e = run_specs([sp], auth_for([sp], effects=GEFF), "g-gestures"); return r.results[0]
+    # (a) after long-press (step 1) the menu is shown; after Back (step 2) it is gone: each assertion is judged at its own step
+    x = run1([dict(text_assert(["Context menu"], aid="N1"), evaluate_after_step=1), dict(text_assert(["Context menu"], "texts_absent", aid="N2"), evaluate_after_step=2)], "C-n1")
+    assert x["outcome"] == "pass" and [a["observed_after_step"] for a in x["assertions"]] == [1, 2], x["assertions"]
+    # (b) an EARLIER assertion is not judged against the LATER capture
+    x = run1([dict(text_assert(["Context menu"], aid="N3"), evaluate_after_step=2)], "C-n2"); assert x["assertions"][0]["result"] == "not_held" and x["outcome"] == "fail", x["assertions"]
+    x = run1([dict(text_assert(["Context menu"], "texts_absent", aid="N4"), evaluate_after_step=1)], "C-n3"); assert x["assertions"][0]["result"] == "not_held", x["assertions"]
+    # (c) missing, non-integer, unknown and ambiguous step references are not evaluable; nothing is re-pointed to the final capture
+    no_ref = {k: v for k, v in text_assert(["Hold me"], aid="N5").items() if k != "evaluate_after_step"}
+    for name, a in (("missing", no_ref), ("text", dict(text_assert(["Hold me"], aid="N6"), evaluate_after_step="2")), ("unknown", dict(text_assert(["Hold me"], aid="N7"), evaluate_after_step=9)), ("bool", dict(text_assert(["Hold me"], aid="N8"), evaluate_after_step=True))):
+        x = run1([a], "C-n-" + name); y = x["assertions"][0]
+        assert y["result"] == "not_evaluable" and x["outcome"] == "inconclusive" and x["block_reason"] == "assertion_not_evaluable", (name, y.get("why"), x["outcome"])
+    dup = dict(back, n=1)
+    sp = mkg([hold, dup], [dict(text_assert(["Context menu"], aid="N9"), evaluate_after_step=1)], case="C-n-dup"); r, run, e = run_specs([sp], auth_for([sp], effects=GEFF), "g-gestures")
+    y = r.results[0]["assertions"][0] if r.results[0].get("assertions") else None
+    assert y is None or y["result"] == "not_evaluable", y
+    return {}
+
+
+# ---- E47 interference: an external touch/change resolves the prompt first; the answer is not attempted, the change is not credited to ME, and nothing is sent to a changed or missing screen -------
+def t_prompt_answer_interference():
+    ser = IDENT["serial"]; tok_p = f"permission-prompt:{ser}:{PKG}:{PERM}:allow-while-using"
+    pr = gstep(1, "permission_prompt", {"permission": PERM, "choice": "allow-while-using"}, persistent="possible"); pr["token_pattern"] = f"permission-prompt:<serial>:{PKG}:{PERM}:allow-while-using"
+    spp = mkg([pr], [text_assert(["Alpha"])], case="C-intf", persistent_change=True, operation_token_patterns=[pr["token_pattern"]])
+    eff = {"persistent_state_change": True, "permission_operations": True}
+    def go(guard):
+        r, run, e = run_g([spp], auth_for([spp], effects=eff, extra={"operation_tokens": [tok_p]}), guard, ack=lambda i: "CODE1"); return r.results[0], guard, run
+    answers = lambda g: [c for c in g.calls if c[0] == "permission-prompt"]
+    # (1) the permission was granted by someone else between the inspection and the answer (the live case): no answer is sent, it is classified as changed state, attribution unknown
+    g1 = FakeGuard(state={PERM: "granted"}); x, g1, run = go(g1); st = x["steps"][0]
+    assert answers(g1) == [] and x["outcome"] == "blocked" and x["block_reason"] == "guarded_operation_refused", (x["outcome"], x["block_reason"])
+    g = x["guarded"][0] if x.get("guarded") else None
+    blob = json.dumps(x); assert "permission_state_changed_before_answer" in blob and "not_attempted" in blob and '"unknown"' in blob and "blocked_by_changed_state" in blob, blob[:600]
+    assert st["delivery"] == "not_attempted", st["delivery"]
+    # (2) the inspected prompt was not the required one (another requester / permission category / no unique button): nothing is answered
+    for name, patch in (("requester", {"launched_from": ["com.other.app"]}), ("category", {"category": "location"}), ("choice", {"offered": [{"choice": "deny", "text": "Don't allow"}]}), ("absent", {"prompt_present": False})):
+        class G2(FakeGuard):
+            def __call__(self, op, args):
+                r = super().__call__(op, args)
+                if op == "permission-prompt-inspect": r["summary"] = dict(r["summary"], **patch)
+                return r
+        x, g2, _ = go(G2()); assert answers(g2) == [] and x["outcome"] == "blocked" and x["steps"][0]["delivery"] == "not_attempted", (name, x["outcome"], answers(g2))
+    # (3) the screen changed after the inspection although the permission is still denied: the guarded operation refuses before any tap; that is classified as changed state, not as a delivered answer
+    class G3(FakeGuard):
+        def __call__(self, op, args):
+            if op == "permission-prompt":
+                self.calls.append((op, dict(args))); return {"outcome": "refused", "error": {"code": "stale_prompt", "message": "the prompt changed"}, "checks_failed": [], "summary": None, "artifact": None, "data": None}
+            return super().__call__(op, args)
+    x, g3, _ = go(G3()); blob = json.dumps(x)
+    assert x["outcome"] == "blocked" and "blocked_by_changed_state" in blob and g3.state[PERM] == "denied" and x["steps"][0]["delivery"] == "not_attempted", x["steps"][0]
+    # (4) an unchanged prompt in the required state is answered exactly once, with the inspection run directory (E45)
+    g4 = FakeGuard(); x, g4, run = go(g4); assert len(answers(g4)) == 1 and x["outcome"] == "pass", x["outcome"]
+    return {}
+
+# ---- E48 permission integration: the REAL writer, loader, operations, runner, policy and acknowledgement; only the device is simulated (the Phase 7 fake host, at the tap boundary) ----------------------
+PK = "com.wdiodemoapp"                                      # the fake host serves a real dumpsys capture of this package
+_P7 = []
+def _phase7():
+    """The Phase 7 harness module (fake execution host and device). Loaded once by path; its own output directory is a fresh sub-directory."""
+    if not _P7:
+        import importlib.util
+        sub = os.path.join(OUT, "p7-harness"); old = os.environ.get("ME_TEST_OUT"); os.environ["ME_TEST_OUT"] = sub
+        try:
+            spec = importlib.util.spec_from_file_location("p7_harness", os.path.join(ROOT, "tests", "phase7", "test_permissions_offline.py")); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        finally:
+            if old is None: os.environ.pop("ME_TEST_OUT", None)
+            else: os.environ["ME_TEST_OUT"] = old
+        _P7.append(m)
+    return _P7[0]
+
+
+class _Clock:
+    """A controlled clock for the inspection age and the policy expiry; everything else of `time` is the real module."""
+    def __init__(self, t=1.8e9): self.t = t
+    def time(self): return self.t
+    def __getattr__(self, n): return getattr(__import__("time"), n)
+
+
+def _perm_integration(mutate=None, advance=0.0, ack_code="KKKKK", pre_ack=None, steps=1, policy_kw=None, noack=False):
+    """One run of the full chain: trigger-free prompt step -> REAL inspect (real artifact writer) -> acknowledgement (file protocol, agent acknowledgement allowed by the policy) -> runner recheck -> REAL answer operation
+    (real loader) -> fake device tap. `mutate(host, run)` runs between the inspection and the answer (an external change); `advance` moves the controlled clock there too. Returns (result, host, run, clock)."""
+    import me_permissions as MP, me_lifecycle as LC
+    P7 = _phase7(); clk = _Clock(); host = P7.FakeDevice(perms={PERM: False})
+    host.prompt = P7.make_prompt(launched_from=PK, choices=(("allow-while-using", "While using the app"), ("deny", "Don't allow")))
+    ser = IDENT["serial"]; tok_p = f"permission-prompt:{ser}:{PK}:{PERM}:allow-while-using"
+    prs = []
+    for n in range(1, steps + 1):
+        pr = gstep(n, "permission_prompt", {"permission": PERM, "choice": "allow-while-using"}, persistent="possible"); pr["token_pattern"] = f"permission-prompt:<serial>:{PK}:{PERM}:allow-while-using"; prs.append(pr)
+    spp = mkg(prs, [text_assert(["Alpha"])], case="C-int", persistent_change=True, operation_token_patterns=[prs[0]["token_pattern"]])
+    spp["scope"]["package"] = PK; spp["preconditions"][0]["package"] = PK; spp["spec_sha256"] = G.spec_sha256(spp)           # the spec is for the package the fake host serves
+    pol = dict({"schema": "me.permission-policy/1", "package": PK, "serial": ser, "build_apk_sha256": IDENT["apk_sha256"], "run_label": "offline", "expires_at_epoch": None, "agent_acknowledgement": True,
+                "rules": [{"permission": PERM, "choices": ["allow-while-using"], "set_actions": ["revoke"], "budget": {"prompts": 1, "sets": 1}}], "cleanup_scope": []}, **(policy_kw or {}))
+    auth = auth_for([spp], pkg=PK, effects={"persistent_state_change": True, "permission_operations": True}, extra={"operation_tokens": [tok_p], "permission_policy": pol})
+    d = tmp(); run = RunDir(d, "r", subdirs=("device", "logs", "errors", "actions", "exec"))
+    if pre_ack: pre_ack(run)
+    guard = T.make_guarded(LC.execute, lambda: P7.ops_for(host, sink=False, package=PK), run)
+    fired = []
+    def sleep(_s):                                                                    # runs while the runner waits for the acknowledgement: the moment between the inspection and the answer
+        if fired:
+            clk.t += 1; return                                                         # the controlled clock moves while the runner waits (a missing acknowledgement times out)
+        fired.append(1)
+        if mutate: mutate(host, run)
+        clk.t += advance
+        if not noack:
+            view = json.load(open(run.p("exec/pending-ack-1.json")))["inspection"]["view"]
+            json.dump({"seen": ack_code, "acknowledged_by": "agent", "viewed_image": view}, open(run.p("exec/ack-1.json"), "w"))
+    ackp = T.file_ack_provider(run, timeout_s=advance + 30, poll_s=1, sleep=sleep, clock=clk.time, agent_ack_allowed=True)
+    e = GraphSimEngine("g-basic"); e.open(PK, ".Home")
+    oc, ot, osec = T.time, MP.time, MP.secrets.choice
+    T.time = MP.time = clk; MP.secrets.choice = lambda alphabet: "K"
+    try:
+        r = T.ExecRunner(e, run, PK, [spp], auth, dict(IDENT, package=PK), ENV, G.DEFAULT_RULES, settle_s=0, guarded_exec=guard, ack_provider=ackp); r.run_all()
+    finally:
+        T.time, MP.time, MP.secrets.choice = oc, ot, osec
+    return r.results[0], host, run, clk
+
+
+def t_permission_integration():
+    import me_permissions as MP, me_lifecycle as LC
+    # (1) fresh, valid: the answer reaches the device-action boundary exactly once; the answer operation read the exact record the writer stored; the acknowledgement was used once
+    x, host, run, _ = _perm_integration()
+    assert x["outcome"] == "pass" and host.mutations == ["prompt_tap"] and host.perms[PERM] is True, (x["outcome"], x["block_reason"], host.mutations)
+    answers = sorted(f for f in os.listdir(run.p("device")) if f.endswith("permission-prompt.json")); assert len(answers) == 1
+    rec = json.load(open(run.p("device", answers[0]))); stored = [f for f in os.listdir(run.p("device")) if f.endswith("prompt-inspection.json")]
+    assert stored == ["01-prompt-inspection.json"] or len(stored) == 1, stored                                      # one stored record, no alias, no second copy
+    assert rec["inspection"]["dir"] == run.p("device", stored[0]) and rec["inspection"]["code_verified"] is True and os.path.exists(run.p("exec/pending-ack-1.json")) and not os.path.exists(run.p("exec/pending-ack-2.json"))
+    # (2) the inspection artifact: missing, wrong package, wrong device are refused by the real loader; nothing reaches the device
+    def rewrite(**kw):
+        def f(host, run):
+            path = run.p("device", [n for n in os.listdir(run.p("device")) if n.endswith("prompt-inspection.json")][0]); d = json.load(open(path)); d.update(kw); json.dump(d, open(path, "w"))
+        return f
+    def missing(host, run): os.remove(run.p("device", [n for n in os.listdir(run.p("device")) if n.endswith("prompt-inspection.json")][0]))
+    for name, mut, code in (("missing", missing, "inspection_missing"), ("wrong package", rewrite(package="com.other"), "inspection_mismatch"), ("wrong device", rewrite(serial="emulator-9999"), "inspection_mismatch"),
+                            ("no prompt recorded", rewrite(prompt_present=False), "inspection_mismatch")):
+        x, host, run, _ = _perm_integration(mutate=mut); st = x["steps"][0]
+        assert x["outcome"] == "blocked" and host.mutations == [] and st["delivery"] == "not_attempted" and (st.get("delegated") or {}).get("code") == code, (name, x["outcome"], host.mutations, (st.get("delegated") or {}).get("code"))
+    # (3) the controlled clock: just inside the limit answers; past it is refused (runner recheck and, independently, the real loader); the old record is never made fresh
+    x, host, run, _ = _perm_integration(advance=MP.INSPECTION_MAX_AGE_S - 20); assert x["outcome"] == "pass" and host.mutations == ["prompt_tap"], (x["outcome"], x["block_reason"])
+    x, host, run, _ = _perm_integration(advance=MP.INSPECTION_MAX_AGE_S + 20); st = x["steps"][0]
+    assert x["outcome"] == "blocked" and host.mutations == [] and (st.get("delegated") or {}).get("code") in ("stale_inspection",) and st["delivery"] == "not_attempted", (x["outcome"], (st.get("delegated") or {}).get("code"))
+    P7 = _phase7(); clk = _Clock(); h2 = P7.FakeDevice(perms={PERM: False}); h2.prompt = P7.make_prompt(launched_from=PK, choices=(("allow-while-using", "While using the app"), ("deny", "Don't allow")))
+    d = tmp(); run2 = RunDir(d, "r", subdirs=("device", "logs", "errors", "actions", "exec")); g2 = T.make_guarded(LC.execute, lambda: P7.ops_for(h2, sink=False, package=PK), run2)
+    oc, osec = MP.time, MP.secrets.choice; MP.time = clk; MP.secrets.choice = lambda a: "K"
+    try:
+        ins = g2("permission-prompt-inspect", {}); rec_path = os.path.join(run2.path, ins["artifact"]); before = open(rec_path, "rb").read()
+        clk.t += MP.INSPECTION_MAX_AGE_S + 1
+        old = g2("permission-prompt", {"permission": PERM, "choice": "allow-while-using", "seen": "KKKKK", "inspection": rec_path})
+        assert old["outcome"] == "refused" and old["error"]["code"] == "stale_inspection" and h2.mutations == [] and open(rec_path, "rb").read() == before, old      # refused; the old record is untouched (never re-timestamped)
+        clk.t = json.loads(before)["created_at_epoch"] + 10
+        fresh = g2("permission-prompt", {"permission": PERM, "choice": "allow-while-using", "seen": "KKKKK", "inspection": rec_path}); assert fresh["outcome"] == "ok" and h2.mutations == ["prompt_tap"], fresh
+    finally:
+        MP.time, MP.secrets.choice = oc, osec
+    # (4) a changed requester, permission, choice, prompt or grant state is refused; the device is not touched; an external grant is not counted as an answer by this tool
+    def requester(host, run): host.prompt["launched_from"] = "com.other.app"
+    def perm(host, run): host.prompt["message"] = "Allow wdiodemoapp to access this device's location?"
+    def choice(host, run): host.prompt["buttons"] = [b for b in host.prompt["buttons"] if b[0] != "allow-while-using"]
+    def gone(host, run): host.prompt = None
+    def granted(host, run): host.perms[PERM] = True
+    for name, mut, code in (("requester", requester, "requesting_package_mismatch"), ("permission", perm, "prompt_permission_mismatch"), ("choice", choice, "choice_not_offered"), ("prompt gone", gone, "no_permission_prompt"),
+                            ("granted by someone else", granted, "permission_state_changed_before_answer")):
+        x, host, run, _ = _perm_integration(mutate=mut); st = x["steps"][0]; dl = st.get("delegated") or {}
+        assert x["outcome"] == "blocked" and host.mutations == [] and st["delivery"] == "not_attempted" and dl.get("code") == code and dl.get("classification") == "blocked_by_changed_state", (name, x["outcome"], host.mutations, dl.get("code"), dl.get("classification"))
+        if name.startswith("granted"): assert dl.get("attribution_of_change") == "unknown" and host.perms[PERM] is True and "prompt_tap" not in host.mutations
+    # (5) no old image or acknowledgement is reused: an acknowledgement written before this inspection, or for another image or code, is not an answer
+    def stale_ack(run):
+        json.dump({"seen": "KKKKK", "acknowledged_by": "agent", "viewed_image": "views/P0001.jpg"}, open(run.p("exec/ack-1.json"), "w")); os.utime(run.p("exec/ack-1.json"), (1.0, 1.0))
+    x, host, run, _ = _perm_integration(pre_ack=stale_ack, noack=True); assert x["outcome"] == "blocked" and host.mutations == [] and (x["steps"][0].get("delegated") or {}).get("code") == "acknowledgement_not_received", (x["outcome"], x["steps"][0].get("delegated"))
+    x, host, run, _ = _perm_integration(ack_code="ZZZZZ"); assert x["outcome"] == "blocked" and host.mutations == [] and (x["steps"][0].get("delegated") or {}).get("code") == "view_not_confirmed"
+    x, host, run, _ = _perm_integration(noack=True); assert x["outcome"] == "blocked" and host.mutations == [] and (x["steps"][0].get("delegated") or {}).get("code") == "acknowledgement_not_received"
+    # (6) single-use budgets: a second prompt step in the same run is refused by the policy budget before any inspection; one acknowledgement, one tap
+    x, host, run, _ = _perm_integration(steps=2); s2 = x["steps"][1]
+    assert host.mutations == ["prompt_tap"] and not os.path.exists(run.p("exec/pending-ack-2.json")) and (s2.get("delegated") or {}).get("code") == "permission_policy_refused" and s2["delivery"] == "not_attempted", (host.mutations, s2.get("status"), (s2.get("delegated") or {}).get("code"))
+    # (7) policy refusals before any device contact: another package/serial/build, expired policy, a choice the policy does not allow
+    for name, kw in (("expired", {"expires_at_epoch": 1.0}), ("other package", {"package": "com.other"}), ("other build", {"build_apk_sha256": "b" * 64}), ("choice not allowed", {"rules": [{"permission": PERM, "choices": ["deny"], "budget": {"prompts": 1}}]})):
+        x, host, run, _ = _perm_integration(policy_kw=kw); assert x["outcome"] == "blocked" and host.mutations == [] and not os.path.exists(run.p("exec/pending-ack-1.json")), (name, x["outcome"], host.mutations)
+    return {}
+
+# ---- E49 cleanup honesty: a revoke is run (and called a restoration) only after a grant by THIS run; otherwise it is skipped as not needed, and an external grant is reported, not undone ---------------
+def t_cleanup_honesty():
+    ser = IDENT["serial"]; tok_p = f"permission-prompt:{ser}:{PKG}:{PERM}:allow-while-using"
+    ks, fam, _ = keys_of("g-gestures")
+    lp = dict(gstep(1, "long_press", {"duration_ms": 500}, cls="android.widget.Button", label="Plain", key=ks["Plain"]), phase="plan")      # a delivered gesture before the prompt step, as in the live H chain
+    pr = gstep(2, "permission_prompt", {"permission": PERM, "choice": "allow-while-using"}, persistent="possible"); pr["token_pattern"] = f"permission-prompt:<serial>:{PKG}:{PERM}:allow-while-using"
+    rev = dict(gstep(3, "permission_set", {"permission": PERM, "action": "revoke"}, token=TOK_REV, persistent="possible"), phase="cleanup")
+    cleanup = {"class": "supported_inverse_action", "steps": [rev], "executable": True, "reason": "approved inverse", "verify": {}, "restoration_claim": {}}
+    sp = mkg([lp, pr], [text_assert(["Hold me"])], case="C-ch", cleanup=cleanup, persistent_change=True, operation_token_patterns=[pr["token_pattern"]])
+    au = lambda: auth_for([sp], effects=dict(GEFF, persistent_state_change=True, permission_operations=True, cleanup=True), extra={"operation_tokens": [tok_p, TOK_REV]})
+    sets = lambda g: [c for c in g.calls if c[0] == "permission-set"]
+    go = lambda g, ack: run_g([sp], au(), g, scenario="g-gestures", ack=ack)
+    # (a) the answer was delivered and the grant verified: the revoke runs once and is recorded as a restoration of the grant state
+    g = FakeGuard(); r, run, e = go(g, lambda i: "CODE1"); x = r.results[0]
+    assert len(sets(g)) == 1 and g.state[PERM] == "denied" and x["cleanup"]["performed"][0]["status"] == "delivered" and x["cleanup"]["restoration_levels"]["permission_grant_state"] == "restored", (x["outcome"], x["cleanup"])
+    # (b) the answer was refused (no acknowledgement) after an earlier gesture was delivered: nothing was granted, so no revoke is sent and cleanup is recorded as skipped, not as a restoration
+    g = FakeGuard(); r, run, e = go(g, lambda i: None); x = r.results[0]; cl = x["cleanup"]
+    assert len(sets(g)) == 0 and cl["outcome"] == "skipped_not_needed_nothing_granted_by_this_run" and cl["performed"][0]["status"] == "skipped_not_needed" and cl["performed"][0]["delivery"] == "not_attempted" and cl["state_uncertain"] is False, cl
+    assert cl["restoration_levels"].get("permission_grant_state") != "restored", cl["restoration_levels"]                # refused before the state was read: no restoration level is claimed
+    # (c) someone else granted it before the answer (the answer is not attempted): the run neither answers nor revokes; the state is reported as found
+    g = FakeGuard(state={PERM: "granted"}); r, run, e = go(g, lambda i: "CODE1"); x = r.results[0]
+    assert len(sets(g)) == 0 and g.state[PERM] == "granted" and "permission-prompt" not in [c[0] for c in g.calls] and x["cleanup"]["performed"][0]["status"] == "skipped_not_needed", x["cleanup"]
+    assert x["cleanup"]["restoration_levels"]["permission_grant_state"] == "unchanged_by_this_run"
+    return {}
+
+
+class _NoUI:
+    """An engine that fails the test if ANY UI-automation call is made: an operation-only run must not touch it."""
+    name = "no-ui"
+    def __getattr__(self, k):
+        def boom(*a, **kw):
+            raise AssertionError(f"an operation-only run touched the UI engine: {k}")
+        return boom
+    def supports(self, a): return False
+
+
+def _op_setup():
+    c, plan = make_plan("g-basic")
+    pl = os.path.join(c, "qa-op"); os.makedirs(pl)
+    case = {"id": "OP-cam", "kind": "operation_contract", "status": "candidate", "title": "Operation contract: grant then revoke CAMERA (no UI)", "rule": "owner-defined",
+            "scope": {"package": PKG, "device": "sim-1", "build_links": ["owner_specified"], "build_identity": []}, "cleanup": {"class": "unknown"}, "expectation_sources": ["specification_supplied"], "review": {"authority": "specification"},
+            "evidence": [], "qualifications": ["an operation-contract test: it demonstrates the guarded permission operations, not the application's camera feature"], "execution_blockers": [], "dependencies": [], "preconditions": []}
+    json.dump({"note": "synthetic one-case plan"}, open(pl + "/qa.json", "w")); open(pl + "/test-cases.jsonl", "w").write(G.canon(case) + "\n")
+    ex = [{"position": "after", "action": "permission_inspect", "purpose": "read the starting grant state, flags and app-op", "params": {"permission": PERM}},
+          {"position": "after", "action": "permission_set", "purpose": "grant CAMERA once", "params": {"permission": PERM, "action": "grant"}},
+          {"position": "cleanup", "action": "permission_set", "purpose": "revoke CAMERA again", "params": {"permission": PERM, "action": "revoke"}}]
+    xas = [{"after_extra_step": 1, "kind": "permission_state", "permission": PERM, "grant_state": "denied", "authority": "specification", "source": "owner: CAMERA starts denied"},
+           {"after_extra_step": 2, "kind": "permission_state", "permission": PERM, "grant_state": "granted", "authority": "specification", "source": "owner: the grant must be verified"}]
+    pre = [{"id": "RP-denied", "type": "permission_state", "permission": PERM, "grant_state": "denied"}]
+    def gen(name, **kw):
+        rec = {"case_id": "OP-cam", "case_sha256": G.case_sha256(case), "mode": "verdict", "approved_by": "owner-test", "extra_steps": ex, "extra_assertions": xas, "runtime_preconditions": pre, "cleanup_approved_by": "owner-test"}; rec.update(kw)
+        rec = {k: v for k, v in rec.items() if v is not None}
+        ap = os.path.join(c, name + "-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [rec]}, open(ap, "w")); out = os.path.join(c, name); G.generate(pl, c, ap, out, RULES, "t"); return out
+    reasons = lambda o: " ".join(" ".join(json.loads(l)["reasons"]) for l in open(o + "/refused.jsonl") if l.strip())
+    return c, plan, pl, case, ex, xas, pre, gen, reasons
+
+
+def t_operation_contract():
+    c, plan, pl, case, ex, xas, pre, gen, reasons = _op_setup()
+    o = gen("ok"); s = G.load_specs(o)[1]; assert len(s) == 1, reasons(o); sp = s[0]
+    assert sp["ui_free"] is True and [x["action"] for x in sp["steps"]] == ["permission_inspect", "permission_set"] and sp["cleanup"]["steps"][0]["action"] == "permission_set" and G.check(o, pl)["ok"], G.check(o, pl)["problems"]
+    assert sp["authorization_needs"]["operation_tokens"] == sorted([TOK_SET, TOK_REV]) and sp["authorization_needs"]["permission_operations"] and sp["capabilities"] == ["permission_inspect", "permission_set"] and [a["kind"] for a in sp["assertions"]] == ["permission_state"] * 2
+    # refusals: nothing is invented, and no screen step may hide in an operation-only case
+    assert "takes its steps and its expectations" in reasons(gen("noex", extra_steps=None, extra_assertions=None)), "needs steps and expectations from the approval"
+    assert "supports only permission_inspect and permission_set" in reasons(gen("tap", extra_steps=ex + [{"position": "after", "action": "back", "purpose": "x"}]))
+    assert "needs at least one permission_set" in reasons(gen("noset", extra_steps=[ex[0], ex[2]], extra_assertions=xas[:1]))
+    assert "permission_state assertion" in reasons(gen("badas", extra_assertions=[dict(xas[0], grant_state="maybe")])) and "permission_state assertion" in reasons(gen("badas2", extra_assertions=[dict(xas[0], permission="android.permission.OTHER")]))
+    assert "stale approval" in reasons(gen("stale", case_sha256="0" * 64))
+    other = [x for x in T14.rows(plan) if x["kind"] == "navigation_transition"][0]                      # a permission_state assertion belongs to an operation-only case
+    ap = os.path.join(c, "oth-ap.json"); json.dump({"schema": G.APPROVAL_SCHEMA, "records": [{"case_id": other["id"], "case_sha256": G.case_sha256(other), "mode": "verdict", "approved_by": "o", "extra_steps": [ex[1]], "extra_assertions": [dict(xas[1], after_extra_step=1)]}]}, open(ap, "w"))
+    G.generate(plan, ROOT, ap, os.path.join(c, "oth"), RULES, "t"); assert "permission_state assertion" in reasons(os.path.join(c, "oth"))
+    ID = dict(IDENT)
+    def run(guard, specs=None, extra=None, effects=None):
+        specs = specs or [sp]
+        au = auth_for(specs, effects=effects or {"persistent_state_change": True, "permission_operations": True, "cleanup": True}, extra=dict({"operation_tokens": [TOK_SET, TOK_REV]}, **(extra or {})))
+        d = tmp(); rd = RunDir(d, "r", subdirs=("device", "logs", "errors", "actions", "exec"))
+        r = T.ExecRunner(_NoUI(), rd, PKG, specs, au, ID, ENV, G.DEFAULT_RULES, settle_s=0, guarded_exec=guard); r.run_all(); return r.results[0], rd
+    sets = lambda g: [x[1]["action"] for x in g.calls if x[0] == "permission-set"]
+    # (a) pass: baseline denied, inspect (three dimensions), one grant verified, one revoke after the verified grant; the UI engine is never touched
+    g = FlagGuard(); x, rd = run(g)
+    assert x["outcome"] == "pass" and sets(g) == ["grant", "revoke"] and g.state[PERM] == "denied" and [a["result"] for a in x["assertions"]] == ["held", "held"], (x["outcome"], x["block_reason"], x["assertions"])
+    ins = x["steps"][0]["delegated"]; assert ins["permission_row"]["grant_state"] == "denied" and ins["permission_row"]["flags"] == sorted(FlagGuard.BASE) and ins["permission_row"]["appop_mode"] == "ignore" and x["steps"][0]["delivery"] == "not_attempted"
+    assert x["steps"][1]["delivery"] == "delivered" and x["steps"][1]["delegated"]["permission_state_after"] == "granted" and x["cleanup"]["performed"][0]["status"] == "delivered" and x["final_state"]["verified"] is False
+    pr = x["permission_restoration"][PERM]; assert pr["grant_state_restored"] is True and pr["appop_restored"] is True and pr["flags_restored"] is False and x["cleanup"]["restoration_levels"]["permission_grant_state"] == "restored" and x["cleanup"]["restoration_levels"]["permission_flags"] == "not_restored"
+    assert not [n for n in os.listdir(rd.p("exec")) if n.startswith("diag-")] and not os.path.isdir(rd.p("captures")) or not os.listdir(rd.p("captures"))
+    # (b) the baseline is not denied: blocked before any change, no grant, no revoke
+    g = FlagGuard(state={PERM: "granted"}); x, _ = run(g); assert x["outcome"] == "blocked" and sets(g) == [] and x["block_reason"] == "start_state_not_reached" and x["cleanup"]["outcome"] == "not_needed_no_action_delivered"
+    # (c) the state changes between the verified start and the grant (someone else granted it): NO grant is sent, attribution unknown, cleanup skipped as not needed
+    class Flip(FlagGuard):
+        def __call__(self, op, args):
+            r = super().__call__(op, args)
+            if op == "permissions" and sum(1 for k in self.calls if k[0] == "permissions") == 2: self.state[PERM] = "granted"            # after the inspect step's read
+            return r
+    g = Flip(); x, _ = run(g); assert x["outcome"] == "blocked" and x["block_reason"] == "permission_state_changed_before_grant" and sets(g) == [] and x["cleanup"]["outcome"] == "not_needed_no_action_delivered" and "attribution unknown" in " ".join(x["cause_evidence"]), (x["outcome"], x["block_reason"], sets(g))
+    # (d) the grant does not take effect: the assertion fails (not claimed as an application defect) and the revoke still runs because a change was delivered
+    class NoGrant(FlagGuard):
+        def __call__(self, op, args):
+            if op == "permission-set" and args["action"] == "grant":
+                self.calls.append((op, dict(args))); return {"outcome": "ok", "error": None, "checks_failed": [], "summary": {}, "artifact": None, "data": None}
+            return super().__call__(op, args)
+    g = NoGrant(); x, _ = run(g); assert x["outcome"] == "fail" and x["cause"] == "unclassified" and x["assertions"][1]["result"] == "not_held" and sets(g) == ["grant", "revoke"]
+    # (e) the revoke has no effect: the pass is real but the restoration is NOT claimed and the state stays uncertain
+    g = FlagGuard(revoke_works=False); x, _ = run(g); pr = x["permission_restoration"][PERM]
+    assert x["outcome"] == "pass" and g.state[PERM] == "granted" and pr["grant_state_restored"] is False and x["cleanup"]["restoration_levels"]["permission_grant_state"] == "not_restored" and x["cleanup"]["state_uncertain"] is True
+    # (f) authorization: a missing exact token blocks before any device call; the grant token alone does not cover the revoke
+    g = FlagGuard(); x, _ = run(g, extra={"operation_tokens": [TOK_SET]}); assert x["outcome"] == "blocked" and g.calls == [], x["block_reason"]
+    # (g) the policy budget still applies: one set allowed means the revoke cleanup is refused by the policy and is reported, not hidden
+    pol = {"schema": "me.permission-policy/1", "package": PKG, "serial": ID["serial"], "build_apk_sha256": ID["apk_sha256"], "run_label": "offline", "expires_at_epoch": None, "agent_acknowledgement": False,
+           "rules": [{"permission": PERM, "choices": [], "set_actions": ["grant", "revoke"], "budget": {"prompts": 0, "sets": 1}}]}
+    g = FlagGuard(); x, _ = run(g, extra={"permission_policy": pol}); assert sets(g) == ["grant"] and x["cleanup"]["performed"][0]["status"] in ("refused", "failed") and x["cleanup"]["state_uncertain"] is True, x["cleanup"]
+    return {}
+
+
+class DecGuard(FlagGuard):
+    """FlagGuard that also reports the platform's recorded decision (granted_by_user / denied_by_user), so all four permission dimensions are measured."""
+    def __call__(self, op, args):
+        r = super().__call__(op, args)
+        if op == "permissions":
+            for row in r["data"]["permissions"]:
+                row["decision"] = "granted_by_user" if row["state"] == "granted" else "denied_by_user"
+        return r
+
+
+def t_cleanup_dimensions_and_provenance():
+    c, plan, pl, case, ex, xas, pre, gen, reasons = _op_setup()
+    o = gen("p51"); sp = G.load_specs(o)[1][0]
+    def run(guard, extra=None):
+        au = auth_for([sp], effects={"persistent_state_change": True, "permission_operations": True, "cleanup": True}, extra=dict({"operation_tokens": [TOK_SET, TOK_REV]}, **(extra or {})))
+        d = tmp(); rd = RunDir(d, "r", subdirs=("device", "logs", "errors", "actions", "exec"))
+        r = T.ExecRunner(_NoUI(), rd, PKG, [sp], au, dict(IDENT), ENV, G.DEFAULT_RULES, settle_s=0, guarded_exec=guard); r.run_all(); return r, rd
+    dm = lambda x: {k: v["state"] for k, v in x["cleanup"]["permission_dimensions"]["dimensions"].items()}
+    # (1) every dimension measured and equal to the start: reported per dimension, not as a blanket uncertainty; still no full-restoration claim
+    r, rd = run(DecGuard(sticky=False)); x = r.results[0]; cl = x["cleanup"]
+    assert dm(x) == {"grant_state": "restored", "flags": "unchanged_by_this_run", "appop_mode": "restored", "decision": "restored"}, dm(x)
+    assert cl["outcome"] == "performed_permission_dimensions_equal_to_start" and cl["state_uncertain"] is False and cl["blocks_dependents"] is False and "full restoration is not established" in cl["restoration_scope"]
+    assert "application data and storage" in cl["permission_dimensions"]["not_established"] and cl["restoration_levels"]["account"] == "not_measured" and cl["restoration_levels"]["system"] == "not_measured"
+    # (2) one differing dimension (the platform added USER_SET): that dimension is not_restored and listed; the others stay verified; the grant state is restored so the state is a KNOWN residue
+    r, rd = run(DecGuard(sticky=True)); x = r.results[0]; cl = x["cleanup"]
+    assert dm(x)["flags"] == "not_restored" and dm(x)["grant_state"] == "restored" and dm(x)["appop_mode"] == "restored" and dm(x)["decision"] == "restored", dm(x)
+    assert cl["outcome"] == "performed_permission_dimensions_partial" and cl["permission_dimensions"]["residual_differences"] == ["flags"] and cl["permission_dimensions"]["unmeasured_dimensions"] == [] and cl["state_uncertain"] is False
+    # (3) missing measurements: an inventory with no flags, app-op or decision is not_measured, never equal; the case is partial and uncertain
+    r, rd = run(FakeGuard()); x = r.results[0]; cl = x["cleanup"]
+    assert dm(x) == {"grant_state": "restored", "flags": "not_measured", "appop_mode": "not_measured", "decision": "not_measured"} and cl["outcome"] == "performed_permission_dimensions_partial" and cl["state_uncertain"] is True and cl["blocks_dependents"] is True
+    assert cl["permission_dimensions"]["unmeasured_dimensions"] == ["flags", "appop_mode", "decision"]
+    # (4) failed revoke (no effect): the grant state is not restored and nothing is called restored; failed grant: no restoration is claimed and cleanup is not run on an unknown state
+    r, rd = run(DecGuard(revoke_works=False)); x = r.results[0]; assert dm(x)["grant_state"] == "not_restored" and x["cleanup"]["state_uncertain"] is True and x["cleanup"]["restoration_levels"]["permission_grant_state"] == "not_restored"
+    g = FakeGuard(fail={"permission-set": "failed"}); r, rd = run(g); x = r.results[0]
+    assert x["outcome"] == "inconclusive" and "restored" not in json.dumps(x["cleanup"].get("restoration_levels")) and x["cleanup"]["outcome"] != "performed_permission_dimensions_equal_to_start", x["cleanup"]
+    # (5) conflicting measurements across permissions stay explicit
+    rowv = lambda gs, fl: {"grant_state": gs, "flags": fl, "appop_mode": "ignore", "decision": "denied_by_user"}
+    res = {"steps": [], "cleanup": {"performed": []}, "permission_restoration": {"p.A": {"at_case_start": rowv("denied", ["F"]), "at_case_end": rowv("denied", ["F"])}, "p.B": {"at_case_start": rowv("denied", ["F"]), "at_case_end": rowv("denied", ["F", "G"])}, "p.C": {"at_case_start": rowv("denied", None), "at_case_end": rowv("denied", None)}}}
+    st = T.permission_cleanup_report(res)["dimensions"]; assert st["flags"]["state"] == "mixed" and st["grant_state"]["state"] == "equal_to_start", st
+    res["permission_restoration"].pop("p.B"); assert T.permission_cleanup_report(res)["dimensions"]["flags"]["state"] == "partially_measured"
+    # (6) provenance: operation-only has no engine; UI has the actual one; mixed says mixed; the configured name is kept apart
+    pv = T.execution_provenance("appium", [sp], [], [x]); assert pv["execution_mode"] == "operation_only" and pv["engines_opened"] == [] and pv["ui_session_opened"] is False and pv["configured_engine"] == "appium" and "no UI session" in pv["screen_evidence"] and "permission-set" in pv["operations_used"]
+    pu = T.execution_provenance("appium", [{"id": "u"}], ["appium"]); assert pu["execution_mode"] == "ui" and pu["engines_opened"] == ["appium"] and pu["ui_session_opened"] is True
+    assert T.execution_provenance("appium", [sp, {"id": "u"}], ["appium"])["execution_mode"] == "mixed"
+    # (7) the CLI records it: an operation-only run opens no engine and says engine none; an ordinary UI run keeps engine and opens one
+    def cli(argv):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+            rc = me.main(argv)
+        return rc, json.loads(buf.getvalue())
+    rd_ = os.path.join(c, "runs51"); os.makedirs(rd_)
+    ap_ = os.path.join(c, "auth51.json"); json.dump(auth_for([sp], effects={"persistent_state_change": True, "permission_operations": True, "cleanup": True}, extra={"operation_tokens": [TOK_SET, TOK_REV]}), open(ap_, "w"))
+    rc, j = cli(["--runs-dir", rd_, "qa", "run", "--specs", o, "--authorization", ap_, "--engine", "simulated", "--scenario", "g-basic", "--serial", "sim-1", "--settle-seconds", "0"])
+    man = json.load(open(os.path.join(j["run_dir"], "manifest.json"))); ex_ = man["execution"]
+    assert man["engine"] == "none" and ex_["execution_mode"] == "operation_only" and ex_["engines_opened"] == [] and ex_["ui_session_opened"] is False and ex_["configured_engine"] == "simulated", man
+    assert not os.path.isdir(os.path.join(j["run_dir"], "captures")) or os.listdir(os.path.join(j["run_dir"], "captures")) == []
+    alpha = spec_for(plan, "Alpha"); ap2 = approvals(os.path.join(c, "appr-ui.json"), [alpha]); out2 = os.path.join(c, "ui-specs"); G.generate(plan, ROOT, ap2, out2, RULES, "t")
+    h2, s2 = G.load_specs(out2); au2 = os.path.join(c, "auth-ui.json"); json.dump(auth_for(s2, effects={"persistent_state_change": True}), open(au2, "w"))
+    rc, j2 = cli(["--runs-dir", rd_, "qa", "run", "--specs", out2, "--authorization", au2, "--engine", "simulated", "--scenario", "g-basic", "--serial", "sim-1", "--settle-seconds", "0"])
+    m2 = json.load(open(os.path.join(j2["run_dir"], "manifest.json"))); assert rc == 0 and m2["engine"] == "simulated" and m2["execution"]["execution_mode"] == "ui" and m2["execution"]["engines_opened"] == ["simulated"] and m2["execution"]["ui_session_opened"] is True
+    assert os.listdir(os.path.join(j2["run_dir"], "captures")), "a UI run still records its captures"
+    # (8) re-derivation: a sealed operation-only run is only READ; the corrected derived files go to a NEW directory; UI evidence is never invented; a run with captures keeps its original claim
+    ro = os.path.join(c, "sealed-op"); rdir = RunDir(ro, "r", subdirs=("device", "logs", "errors", "actions", "exec")); rdir.update_manifest(engine="appium", run_id="r")
+    au = auth_for([sp], effects={"persistent_state_change": True, "permission_operations": True, "cleanup": True}, extra={"operation_tokens": [TOK_SET, TOK_REV]})
+    rr = T.ExecRunner(_NoUI(), rdir, PKG, [sp], au, dict(IDENT), ENV, G.DEFAULT_RULES, settle_s=0, guarded_exec=DecGuard(sticky=False)); rr.run_all()
+    T.finish_run(rr, rdir, au, {"plan": {"test_cases_sha256": "0" * 64}})
+    import me_report as RP
+    RP.build_integrity(rdir.path)
+    out = os.path.join(c, "derived51"); r_ = T.rederive_run(rdir.path, out)
+    assert r_["source_unchanged"] is True and r_["provenance"]["execution_mode"] == "operation_only" and r_["provenance"]["engines_opened"] == [] and r_["provenance"]["original_manifest_engine_field"] == "appium"
+    assert sorted(os.listdir(out)) == ["CORRECTION-NOTE.md", "provenance.corrected.json", "report.corrected.md", "results.corrected.jsonl", "summary.corrected.json"] and not [f for f in os.listdir(out) if f.endswith((".png", ".jpg"))]
+    assert "unchanged" in open(os.path.join(out, "CORRECTION-NOTE.md")).read() and "CHANGED" not in open(os.path.join(out, "CORRECTION-NOTE.md")).read()
+    try:
+        T.rederive_run(rdir.path, out); raise AssertionError("an existing output directory must be refused")
+    except ValueError:
+        pass
+    os.makedirs(os.path.join(rdir.path, "captures"), exist_ok=True); open(os.path.join(rdir.path, "captures", "C0001.json"), "w").write("{}"); RP.build_integrity(rdir.path)
+    p2 = T.rederive_run(rdir.path, os.path.join(c, "derived51b"))["provenance"]; assert p2["execution_mode"] != "operation_only" or p2["engines_opened"], p2
     return {}
 
 
@@ -1684,6 +2222,16 @@ TESTS = [("E1 compile only approved cases, bound to the case hash; refusals; det
          ("E38 policy-driven expected permission handling: package, device, build, exact permission, allowed choices and set actions, budgets, expiry and run binding; special-access settings never; agent acknowledgement only where allowed and only for this image", t_permission_policy),
          ("E39 diagnostic scroll variants (percent unit, element origin, inset area): validated at compile time, passed through, never the default, exact arguments sent are recorded; an engine without them blocks", t_scroll_variants),
          ("E40 (found live) a scrollable element is one swipe surface although it is both an interactive row and a container entry; different surfaces stay ambiguous", t_scrollable_is_one_surface),
+         ("E41 surface deduplication on the actual saved ScrollLab hierarchy: duplicates of one surface count once (and the merge is reported), conflicting attributes and different surfaces stay ambiguous, the intended surface and current bounds are preserved; the prepared diagnostic controls bind uniquely", t_dedup_on_saved_hierarchy),
+         ("E42 (diagnosed defect) the area-only scrollGesture form moved nothing; the element-origin form is the default, found by description or by class and exact bounds, never guessed, with a flagged area fallback and the form recorded", t_scroll_default_uses_element_origin),
+         ("E43 bounded recovery of read-only requests: whitelist, one retry per request and two per run, device and state verified after reconnection, mismatch and exhaustion refused, no action is ever replayed", t_readonly_retry),
+         ("E44 (found live) assertions after a scroll step are judged on that step's observation and timed from its last gesture; a long sequence no longer makes them not evaluable", t_assertions_after_scroll_steps),
+         ("E46 one assertion-timing rule: judged at the observation of the step it names; missing, unknown, ambiguous or unobserved references are not evaluable; no later capture is substituted", t_assertion_named_step_rule),
+         ("E47 interference: an external change resolves the prompt first; the answer is not attempted, the change is not credited to ME, no answer reaches a changed or missing screen", t_prompt_answer_interference),
+         ("E48 permission integration: the real artifact writer, loader, operations, runner, policy and acknowledgement end to end with a controlled clock; the device is simulated only at the tap boundary", t_permission_integration),
+         ("E49 cleanup honesty: a revoke runs and counts as restoration only after a grant by this run; otherwise it is skipped as not needed; an external grant is reported, not undone", t_cleanup_honesty),
+         ("E50 operation-only case (operation_contract): steps and expectations come only from the approval; no UI engine is touched; baseline, inspect, one grant, one revoke are verified apart; a changed state before the grant sends nothing; a failed grant or revoke is reported, never claimed", t_operation_contract),
+         ("E51 measured permission cleanup per dimension (equal, one differing, missing, conflicting, failed grant or revoke; never full restoration); execution provenance apart from the configured engine (operation-only: no engine; UI: the actual one); re-derivation of a sealed run into a new directory", t_cleanup_dimensions_and_provenance),
          ("E12 repeatability across separately authorized runs is assessed apart from cause; non-equivalent runs are not compared", t_repeatability_is_separate_from_cause)]
 
 if __name__ == "__main__":

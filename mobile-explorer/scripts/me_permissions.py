@@ -879,15 +879,25 @@ def op_permission_prompt_inspect(ops):
         nonce = secrets.token_hex(8)
         rec.update(view="views/P0001.jpg", nonce=nonce, code_sha256=hashlib.sha256(f"{nonce}:{code}".encode()).hexdigest(), fingerprint=prompt_fingerprint(pr, snap["grant"]["launched_from"]))
         summary.update(view="views/P0001.jpg", next="open the view with the image-reading tool, check the prompt and pass its banner code to permission-prompt --seen")
-    return {"artifact": {"path": "device/prompt-inspection.json", "data": rec}, "summary": summary}
+    return {"artifact": {"path": INSPECTION_ARTIFACT, "data": rec}, "summary": summary}
+
+
+INSPECTION_ARTIFACT = "device/prompt-inspection.json"                   # the path the inspection operation declares for its record (standalone runs store it exactly here)
+
+
+def inspection_record_path(ref):
+    """THE single reader-side contract. `ref` is the inspection record itself (a file: how a QA run stores it, under whatever audit name its writer chose and reports back) or the directory of a standalone
+    inspection run (the record at INSPECTION_ARTIFACT). No other name is ever searched for."""
+    ref = ref or ""
+    return ref if os.path.isfile(ref) else os.path.join(ref, *INSPECTION_ARTIFACT.split("/"))
 
 
 def _load_inspection(path, package, serial):
-    f = os.path.join(path or "", "device", "prompt-inspection.json")
+    f = inspection_record_path(path)
     try:
         rec = json.load(open(f))
     except (OSError, ValueError):
-        raise L.LifecycleError("inspection_missing", f"--inspection must be a permission-prompt-inspect run directory (no readable {f})", 64)
+        raise L.LifecycleError("inspection_missing", f"--inspection must be the inspection record or a permission-prompt-inspect run directory (no readable {f})", 64)
     if rec.get("schema") != PROMPT_SCHEMA or rec.get("package") != package or rec.get("serial") != serial or not rec.get("prompt_present") or not rec.get("code_sha256"):
         raise L.LifecycleError("inspection_mismatch", "the inspection is not for this device and package, or it recorded no prompt", 64)
     age = time.time() - float(rec.get("created_at_epoch", 0))

@@ -1,0 +1,67 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "op-run",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (thirteenth step, item 2): ONE live attempt of the approved operation-only case OP-CAMERA-CONTRACT-001 on verified ME_Android14_API34 / wdiodemoapp: CAMERA denied baseline, one grant, one revoke after a verified grant, independent final-state checks; exact permission-set tokens; no camera activation, prompt trigger, UI navigation, reset, flag clearing or additional permission; no replacement run or uncertain-action replay",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "OP-CAMERA-CONTRACT-001",
+   "spec_sha256": "b14446e815c31c3b31ff575620216a54a1003190f5387994bca62e873baba3d4"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": true,
+  "permission_operations": true,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": [
+  "permission-set:com.wdiodemoapp:android.permission.CAMERA:grant",
+  "permission-set:com.wdiodemoapp:android.permission.CAMERA:revoke"
+ ],
+ "permission_policy": {
+  "schema": "me.permission-policy/1",
+  "package": "com.wdiodemoapp",
+  "serial": "emulator-5556",
+  "build_apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+  "run_label": "op-run",
+  "expires_at_epoch": 1797002361.6975744,
+  "agent_acknowledgement": false,
+  "rules": [
+   {
+    "permission": "android.permission.CAMERA",
+    "choices": [],
+    "set_actions": [
+     "grant",
+     "revoke"
+    ],
+    "budget": {
+     "prompts": 0,
+     "sets": 2
+    }
+   }
+  ],
+  "cleanup_scope": [
+   "permission_set revoke android.permission.CAMERA"
+  ]
+ }
+}

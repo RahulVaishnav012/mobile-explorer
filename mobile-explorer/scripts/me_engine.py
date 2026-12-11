@@ -49,6 +49,10 @@ class UIEngine:
     def long_press(self, element, duration_ms=1000):             # press and hold the element for duration_ms; never selects what appears
         raise EngineError(f"{self.name} engine does not support long-press")
 
+    def reconnect_session(self):
+        """Re-establish this engine's own device session after a transport failure (default: not supported, so no retry is possible)."""
+        return False
+
     def release_session(self):
         """Release the engine's own device session around a guarded operation that needs the screen dump. Default: nothing to release (simulated engines)."""
         return False

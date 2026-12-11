@@ -111,11 +111,20 @@ class AppiumUI(AppiumAdapter, UIEngine):
 
     SCROLL_VARIANTS = ("percent_x100", "element_origin", "inset_area")
 
-    def scroll(self, container, direction="down", percent=0.6, variant=None):
+    def scroll(self, container, direction="down", percent=0.6, variant=None, area_fallback=False):
         """One scrollGesture inside the container's bounds. Returns what the engine reported (can_scroll_more) and the exact arguments sent.
         `variant` is a DIAGNOSTIC comparison form (never the default): percent_x100 (the percent as a number of hundredths: the installed driver's own comment says 0-100 while its documentation says 1.0 is 100 percent), element_origin (the scrollable found by its description and used as the gesture origin instead of an area), inset_area (an area inset from the container's edges)."""
         if variant not in (None,) + self.SCROLL_VARIANTS:
             raise EngineError(f"unknown scroll variant {variant!r}")
+        if variant is None:
+            # FOUND BY THE DIAGNOSIS (ScrollLab runs, 2026-12-10): the area-only form of `mobile: scrollGesture` (left/top/width/height) moved nothing on a plain ScrollView and ListView and returned false, while the same gesture with the
+            # scrollable ELEMENT as its origin moved the content (rows left and entered, canScrollMore true). The element form is therefore the default; the area form is only a flagged fallback when no unique element can be found.
+            eid, how = self._find_scrollable(container)
+            if eid:
+                v = self._script("mobile: scrollGesture", {"elementId": eid, "direction": direction, "percent": percent})
+                return {"performed": True, "can_scroll_more": v if isinstance(v, bool) else None, "arguments_sent": {"direction": direction, "percent": percent}, "variant": None, "form": f"element_origin({how})"}
+            if not area_fallback:
+                raise EngineError("capability_unavailable: no unique scrollable element was found for the element-origin form; the area-only form (known to move nothing here) is NOT used without an explicit approved fallback")
         l, t, r, b = container["bounds"]
         args = {"left": l, "top": t, "width": r - l, "height": b - t, "direction": direction, "percent": percent}
         if variant == "percent_x100":
@@ -133,7 +142,34 @@ class AppiumUI(AppiumAdapter, UIEngine):
                 raise EngineError("element_origin: the container element was not found by its description")
             args = {"elementId": eid, "direction": direction, "percent": percent}
         v = self._script("mobile: scrollGesture", args)
-        return {"performed": True, "can_scroll_more": v if isinstance(v, bool) else None, "arguments_sent": {k: x for k, x in args.items() if k != "elementId"}, "variant": variant}
+        return {"performed": True, "can_scroll_more": v if isinstance(v, bool) else None, "arguments_sent": {k: x for k, x in args.items() if k != "elementId"}, "variant": variant, "form": "element_origin(variant)" if "elementId" in args else ("area_fallback" if variant is None else f"area({variant})")}
+
+    def _find_scrollable(self, container):
+        """The scrollable element of a bound container: by its content description (accessibility id) when it has one, else by class and an exact bounds match. -> (element id, how) or (None, None); never a guess among several."""
+        def eid_of(el):
+            return (el or {}).get("element-6066-11e4-a52e-4f735466cecf") or (el or {}).get("ELEMENT")
+        desc = (container.get("desc") or "").strip()
+        try:
+            if desc:
+                e = eid_of(self._req("POST", f"/session/{self.sid}/element", {"using": "accessibility id", "value": desc}))
+                if e:
+                    return e, "accessibility id"
+            rid = (container.get("resource_id") or "").strip()
+            if rid:
+                byrid = self._req("POST", f"/session/{self.sid}/elements", {"using": "-android uiautomator", "value": f'new UiSelector().resourceId("{rid}")'}) or []
+                ids = [eid_of(x) for x in byrid if eid_of(x)]
+                if len(ids) == 1:
+                    return ids[0], "resource id"
+            found = self._req("POST", f"/session/{self.sid}/elements", {"using": "class name", "value": container["class"]}) or []
+            l, t, r, b = container["bounds"]; hits = []
+            for el in found[:80]:
+                e = eid_of(el)
+                rc = self._req("GET", f"/session/{self.sid}/element/{e}/rect") if e else None
+                if rc and (rc["x"], rc["y"], rc["x"] + rc["width"], rc["y"] + rc["height"]) == (l, t, r, b):
+                    hits.append(e)
+            return (hits[0], "class and bounds") if len(hits) == 1 else (None, None)
+        except Exception:
+            return None, None
 
     def swipe(self, surface, direction, percent=0.6):
         """One swipeGesture inside the bound surface's current bounds (a swipe interaction, not a container scroll). Returns the gesture geometry."""
@@ -191,6 +227,16 @@ class AppiumUI(AppiumAdapter, UIEngine):
             self.delete_session()
         except RunnerError:
             pass
+        return True
+
+    def reconnect_session(self):
+        """After a transport failure on a READ-ONLY request: make sure the already-configured Appium server and forward are up (the existing start routine, no configuration change), drop the dead session and open a new one on the same package. Nothing is stopped, cleared or restarted on the device."""
+        self._call(self.start_server)
+        try:
+            self.delete_session()
+        except Exception:
+            self.sid = None
+        self._call(self.create_session, self.package, getattr(self, "_activity", None))
         return True
 
     def resume_session(self, attempts=2):

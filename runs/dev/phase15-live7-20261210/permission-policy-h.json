@@ -1,0 +1,28 @@
+{
+ "schema": "me.permission-policy/1",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "build_apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+ "run_label": "h-fresh",
+ "expires_at_epoch": null,
+ "agent_acknowledgement": true,
+ "rules": [
+  {
+   "permission": "android.permission.CAMERA",
+   "choices": [
+    "allow-while-using"
+   ],
+   "set_actions": [
+    "revoke"
+   ],
+   "budget": {
+    "prompts": 1,
+    "sets": 1
+   }
+  }
+ ],
+ "cleanup_scope": [
+  "permission_set revoke android.permission.CAMERA"
+ ],
+ "note": "expiry is set at run time to four hours after the run authorization is written"
+}

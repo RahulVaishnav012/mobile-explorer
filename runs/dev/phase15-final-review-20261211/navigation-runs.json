@@ -1,0 +1,494 @@
+{
+ "rows": [
+  {
+   "app": "NIA",
+   "run": "nia-attempt0-binding-defect",
+   "run_id": "me-20261202T020228-52df78f1",
+   "authorization_basis": "owner message of the first live step (backfilled ledger entry; same authorization file as nia-run1)",
+   "case_outcomes": [
+    [
+     "c07578",
+     "blocked:control_binding_disagrees"
+    ],
+    [
+     "d25ebc",
+     "blocked:start_state_not_reached"
+    ],
+    [
+     "0b8fd9",
+     "blocked:start_state_not_reached"
+    ]
+   ],
+   "eligibility": "no: blocked by runner binding defect D1 before any action; kept as a defect attempt",
+   "start": {
+    "unavailable": "FileNotFoundError: a pre-run record is missing in the preserved evidence"
+   }
+  },
+  {
+   "app": "NIA",
+   "run": "nia-run1",
+   "run_id": "me-20261202T020702-8c17e061",
+   "authorization_basis": "owner message of the first live step ('each navigation suite twice'); backfilled ledger entry",
+   "case_outcomes": [
+    [
+     "c07578",
+     "pass"
+    ],
+    [
+     "d25ebc",
+     "inconclusive:unknown_delivery"
+    ],
+    [
+     "0b8fd9",
+     "blocked:observation_failed_before_any_action"
+    ]
+   ],
+   "eligibility": "no as a successful repetition: authorized but incomplete (infrastructure); kept as evidence",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "5a3ac7e9f650",
+    "version": [
+     "0.1.2",
+     8
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "cea8d72be127",
+    "storage_counts": {
+     "entries": 73,
+     "databases": 3,
+     "preference_files": 5,
+     "preference_keys": 13
+    },
+    "storage_keys_digest": "024f5668da29",
+    "storage_entries_digest": "552d0036c6e8",
+    "first_observation": {
+     "l1": "ce4101ef38a08e4d",
+     "l2": "6b011760160b054d",
+     "l3": "caf2767f9beff4f4"
+    }
+   }
+  },
+  {
+   "app": "NIA",
+   "run": "nia-run1r (replacement)",
+   "run_id": "me-20261202T022204-59347e40",
+   "authorization_basis": "NONE: assistant's own decision; ledger deviation entry; the file's 'authorized_by: owner' wording was misleading (DEC-148)",
+   "case_outcomes": [
+    [
+     "c07578",
+     "pass"
+    ],
+    [
+     "d25ebc",
+     "pass"
+    ],
+    [
+     "0b8fd9",
+     "pass"
+    ]
+   ],
+   "eligibility": "EXCLUDED from authorized validation evidence (not relabelled, not backfilled)",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "5a3ac7e9f650",
+    "version": [
+     "0.1.2",
+     8
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "cea8d72be127",
+    "storage_counts": {
+     "entries": 73,
+     "databases": 3,
+     "preference_files": 5,
+     "preference_keys": 13
+    },
+    "storage_keys_digest": "42d456fd632e",
+    "storage_entries_digest": "211650fb2e71",
+    "first_observation": {
+     "l1": "ce4101ef38a08e4d",
+     "l2": "6b011760160b054d",
+     "l3": "caf2767f9beff4f4"
+    }
+   }
+  },
+  {
+   "app": "NIA",
+   "run": "nia-run2",
+   "run_id": "me-20261202T021105-f0fea897",
+   "authorization_basis": "owner message of the first live step; backfilled ledger entry",
+   "case_outcomes": [
+    [
+     "c07578",
+     "pass"
+    ],
+    [
+     "d25ebc",
+     "pass"
+    ],
+    [
+     "0b8fd9",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes: authorized, complete, 3 pass",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "5a3ac7e9f650",
+    "version": [
+     "0.1.2",
+     8
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "cea8d72be127",
+    "storage_counts": {
+     "entries": 73,
+     "databases": 3,
+     "preference_files": 5,
+     "preference_keys": 13
+    },
+    "storage_keys_digest": "02e111931891",
+    "storage_entries_digest": "abe9ff713f42",
+    "first_observation": {
+     "l1": "ce4101ef38a08e4d",
+     "l2": "6b011760160b054d",
+     "l3": "caf2767f9beff4f4"
+    }
+   }
+  },
+  {
+   "app": "wdiodemoapp",
+   "run": "wdio-run1 (original W2)",
+   "run_id": "me-20261202T021457-be6c4def",
+   "authorization_basis": "owner message of the first live step; backfilled ledger entry",
+   "case_outcomes": [
+    [
+     "f021a1",
+     "pass"
+    ],
+    [
+     "d247df",
+     "fail:assertion_not_held"
+    ],
+    [
+     "5d434a",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes for outcome reproducibility (same W2 failure, a test defect); superseded as a success by the corrected pair",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "fe1d605ce099",
+    "version": [
+     "2.2.0",
+     21
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "85487dfb6e95",
+    "storage_counts": {
+     "entries": 15,
+     "databases": 0,
+     "preference_files": 1,
+     "preference_keys": 0
+    },
+    "storage_keys_digest": "4f53cda18c2b",
+    "storage_entries_digest": "bffa1b1142a0",
+    "first_observation": {
+     "l1": "a8c557a540bd074a",
+     "l2": "6cf4b9e8e86e6d04",
+     "l3": "39f7996a2e28faec"
+    }
+   }
+  },
+  {
+   "app": "wdiodemoapp",
+   "run": "wdio-run2 (original W2)",
+   "run_id": "me-20261202T021655-0ecc9e77",
+   "authorization_basis": "owner message of the first live step; backfilled ledger entry",
+   "case_outcomes": [
+    [
+     "f021a1",
+     "pass"
+    ],
+    [
+     "d247df",
+     "fail:assertion_not_held"
+    ],
+    [
+     "5d434a",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes for outcome reproducibility (identical to run 1)",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "fe1d605ce099",
+    "version": [
+     "2.2.0",
+     21
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "85487dfb6e95",
+    "storage_counts": {
+     "entries": 15,
+     "databases": 0,
+     "preference_files": 1,
+     "preference_keys": 0
+    },
+    "storage_keys_digest": "4f53cda18c2b",
+    "storage_entries_digest": "bffa1b1142a0",
+    "first_observation": {
+     "l1": "a8c557a540bd074a",
+     "l2": "6cf4b9e8e86e6d04",
+     "l3": "39f7996a2e28faec"
+    }
+   }
+  },
+  {
+   "app": "wdiodemoapp",
+   "run": "wdio2-run1 (corrected W2)",
+   "run_id": "me-20261202T041650-765bb665",
+   "authorization_basis": "owner instruction, second live step item 2: corrected suite twice, run 1 of 2 (quoted in the file and ledger)",
+   "case_outcomes": [
+    [
+     "f021a1",
+     "pass"
+    ],
+    [
+     "d247df",
+     "pass"
+    ],
+    [
+     "5d434a",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes: authorized, complete, 3 pass",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "fe1d605ce099",
+    "version": [
+     "2.2.0",
+     21
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "85487dfb6e95",
+    "storage_counts": {
+     "entries": 15,
+     "databases": 0,
+     "preference_files": 1,
+     "preference_keys": 0
+    },
+    "storage_keys_digest": "4f53cda18c2b",
+    "storage_entries_digest": "bffa1b1142a0",
+    "first_observation": {
+     "l1": "a8c557a540bd074a",
+     "l2": "6cf4b9e8e86e6d04",
+     "l3": "39f7996a2e28faec"
+    }
+   }
+  },
+  {
+   "app": "wdiodemoapp",
+   "run": "wdio2-run2 (corrected W2)",
+   "run_id": "me-20261202T041842-907f5637",
+   "authorization_basis": "owner instruction, second live step item 2: run 2 of 2",
+   "case_outcomes": [
+    [
+     "f021a1",
+     "pass"
+    ],
+    [
+     "d247df",
+     "pass"
+    ],
+    [
+     "5d434a",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes: authorized, complete, 3 pass",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "fe1d605ce099",
+    "version": [
+     "2.2.0",
+     21
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "85487dfb6e95",
+    "storage_counts": {
+     "entries": 15,
+     "databases": 0,
+     "preference_files": 1,
+     "preference_keys": 0
+    },
+    "storage_keys_digest": "4f53cda18c2b",
+    "storage_entries_digest": "bffa1b1142a0",
+    "first_observation": {
+     "l1": "a8c557a540bd074a",
+     "l2": "6cf4b9e8e86e6d04",
+     "l3": "39f7996a2e28faec"
+    }
+   }
+  },
+  {
+   "app": "AuthLab",
+   "run": "authlab-run1",
+   "run_id": "me-20261202T021822-66400545",
+   "authorization_basis": "owner message of the first live step; backfilled ledger entry",
+   "case_outcomes": [
+    [
+     "1599fe",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes: authorized, complete, 1 pass",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "6f354650cf18",
+    "version": [
+     "1.0",
+     1
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "c89586c07a3b",
+    "storage_counts": {
+     "entries": 11,
+     "databases": 0,
+     "preference_files": 1,
+     "preference_keys": 0
+    },
+    "storage_keys_digest": "4f53cda18c2b",
+    "storage_entries_digest": "c8523cb50c08",
+    "first_observation": {
+     "l1": "360748d1e690085b",
+     "l2": "6c280ec97484962f",
+     "l3": "9a5e231ab8085e4b"
+    }
+   }
+  },
+  {
+   "app": "AuthLab",
+   "run": "authlab-run2",
+   "run_id": "me-20261202T021925-1fd59e86",
+   "authorization_basis": "owner message of the first live step; backfilled ledger entry",
+   "case_outcomes": [
+    [
+     "1599fe",
+     "pass"
+    ]
+   ],
+   "eligibility": "yes: authorized, complete, 1 pass",
+   "start": {
+    "avd": "ME_Android14_API34",
+    "apk": "6f354650cf18",
+    "version": [
+     "1.0",
+     1
+    ],
+    "stopped": true,
+    "pids": [],
+    "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+    "permissions_digest": "c89586c07a3b",
+    "storage_counts": {
+     "entries": 11,
+     "databases": 0,
+     "preference_files": 1,
+     "preference_keys": 0
+    },
+    "storage_keys_digest": "4f53cda18c2b",
+    "storage_entries_digest": "c8523cb50c08",
+    "first_observation": {
+     "l1": "360748d1e690085b",
+     "l2": "6c280ec97484962f",
+     "l3": "9a5e231ab8085e4b"
+    }
+   }
+  }
+ ],
+ "start_condition_equality": {
+  "NIA run1 vs run2": {
+   "avd": true,
+   "apk": true,
+   "version": true,
+   "stopped": true,
+   "pids": true,
+   "foreground": true,
+   "permissions_digest": true,
+   "storage_counts": true,
+   "storage_keys_digest": false,
+   "storage_entries_digest": false,
+   "first_observation": true
+  },
+  "NIA run1r vs run2 (run1r excluded)": {
+   "avd": true,
+   "apk": true,
+   "version": true,
+   "stopped": true,
+   "pids": true,
+   "foreground": true,
+   "permissions_digest": true,
+   "storage_counts": true,
+   "storage_keys_digest": false,
+   "storage_entries_digest": false,
+   "first_observation": true
+  },
+  "wdio original run1 vs run2": {
+   "avd": true,
+   "apk": true,
+   "version": true,
+   "stopped": true,
+   "pids": true,
+   "foreground": true,
+   "permissions_digest": true,
+   "storage_counts": true,
+   "storage_keys_digest": true,
+   "storage_entries_digest": true,
+   "first_observation": true
+  },
+  "wdio corrected run1 vs run2": {
+   "avd": true,
+   "apk": true,
+   "version": true,
+   "stopped": true,
+   "pids": true,
+   "foreground": true,
+   "permissions_digest": true,
+   "storage_counts": true,
+   "storage_keys_digest": true,
+   "storage_entries_digest": true,
+   "first_observation": true
+  },
+  "AuthLab run1 vs run2": {
+   "avd": true,
+   "apk": true,
+   "version": true,
+   "stopped": true,
+   "pids": true,
+   "foreground": true,
+   "permissions_digest": true,
+   "storage_counts": true,
+   "storage_keys_digest": true,
+   "storage_entries_digest": true,
+   "first_observation": true
+  }
+ },
+ "note": "derived read-only from existing run records; no device contact; digests are structural and value-free"
+}

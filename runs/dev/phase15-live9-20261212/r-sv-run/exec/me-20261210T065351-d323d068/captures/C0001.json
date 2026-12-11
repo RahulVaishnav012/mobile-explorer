@@ -1,0 +1,162 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0001",
+ "ts": "2026-12-10T06:54:11-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "me.fixture.scrolllab",
+ "activity": ".MainActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "main",
+  "marking": "inferred",
+  "confidence": "moderate",
+  "basis": "window covers the display",
+  "bounds": [
+   0,
+   0,
+   1080,
+   2400
+  ],
+  "signals": [
+   "full_size_window"
+  ]
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 4,
+ "elements": [
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "ScrollLab",
+   "desc": "",
+   "bounds": [
+    42,
+    178,
+    1038,
+    270
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "3f10d1c980"
+  },
+  {
+   "class": "android.widget.TextView",
+   "resource_id": "",
+   "text": "Choose a list",
+   "desc": "",
+   "bounds": [
+    42,
+    270,
+    1038,
+    333
+   ],
+   "flags": [],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "82d991ae5a"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "ScrollView list",
+   "desc": "",
+   "bounds": [
+    42,
+    333,
+    1038,
+    459
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "e9a36a2694"
+  },
+  {
+   "class": "android.widget.Button",
+   "resource_id": "",
+   "text": "ListView list",
+   "desc": "",
+   "bounds": [
+    42,
+    459,
+    1038,
+    585
+   ],
+   "flags": [
+    "clickable"
+   ],
+   "checked": false,
+   "enabled": true,
+   "container": null,
+   "key": "7336892e04"
+  }
+ ],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "ee6ba6b1f536f732",
+  "l2": "4f4c5e12528c1531",
+  "l3": "3e1c925b32bd3713",
+  "content_outside": "b67d14f627cac74d",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "me.fixture.scrolllab",
+   "activity": ".MainActivity",
+   "window": "main",
+   "keyboard": "hidden",
+   "structure": "be5427cb795f9ad7",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0001.png",
+   "sha256": "f2289455774999836ee2da492c2e2c05fd62dbc51688aac3adff187a9f8fbf45",
+   "bytes": 46962
+  },
+  "hierarchy": {
+   "path": "captures/C0001.xml",
+   "sha256": "03cf2068f371e9a15f191dc583e5336061e4683b73bcb411199c8d4a54025e8b",
+   "bytes": 5773
+  }
+ },
+ "note": "precondition observation",
+ "ts_epoch": 1796903651.839
+}

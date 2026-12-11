@@ -1,0 +1,7 @@
+#!/bin/bash
+cd "$(dirname "$0")/../../.." || exit 1
+L=runs/dev/phase15-live11-20261211
+POL=$(python3 -c "import json,time;print(json.dumps({'schema':'me.permission-policy/1','package':'com.wdiodemoapp','serial':'emulator-5556','build_apk_sha256':'fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d','run_label':'op-run','expires_at_epoch':time.time()+14400,'agent_acknowledgement':False,'rules':[{'permission':'android.permission.CAMERA','choices':[],'set_actions':['grant','revoke'],'budget':{'prompts':0,'sets':2}}],'cleanup_scope':['permission_set revoke android.permission.CAMERA']}))")
+INS="Owner instruction (thirteenth step, item 2): ONE live attempt of the approved operation-only case OP-CAMERA-CONTRACT-001 on verified ME_Android14_API34 / wdiodemoapp: CAMERA denied baseline, one grant, one revoke after a verified grant, independent final-state checks; exact permission-set tokens; no camera activation, prompt trigger, UI navigation, reset, flag clearing or additional permission; no replacement run or uncertain-action replay"
+$L/full_run_op.sh op-run $L/specs-op OP-CAMERA-CONTRACT-001 '{"permission_operations": true, "persistent_state_change": true, "cleanup": true}' op-contract "$INS" '["permission-set:com.wdiodemoapp:android.permission.CAMERA:grant", "permission-set:com.wdiodemoapp:android.permission.CAMERA:revoke"]' "$POL" </dev/null > $L/out-op-run.txt 2>&1
+echo done > $L/op.done

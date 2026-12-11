@@ -1,0 +1,42 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "preview-nia",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (tenth step, item 3): ONE corrected QA run, Now in Android Interests: N1 then N2, element-origin scroll, single scroll then scroll-until the INFERRED target UI (at most six search gestures); not finding it is not an application failure; no fallback to the area form without a reported approval; no resets, installs, typing, accounts or permissions",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.google.samples.apps.nowinandroid.demo.debug",
+ "build": {
+  "apk_sha256": "5a3ac7e9f65050e747ca84d9fcb5455731ec948a5891ad8724bdaba2e7803004"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-1733ca355ac07578",
+   "spec_sha256": "54ed285311fbde069ad19d9147eb00fe946a94c6f17060d47689b4afc4d809ac"
+  },
+  {
+   "case_id": "Q1-a2aa2f2197d25ebc",
+   "spec_sha256": "ae35b32bd37e188365243f7334eb1dd927ecc3b211156468fcc6484cef82d789"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

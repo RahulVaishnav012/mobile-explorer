@@ -1,0 +1,87 @@
+{
+ "schema": "me.prompt-inspection/1",
+ "package": "com.wdiodemoapp",
+ "serial": "emulator-5556",
+ "created_at_epoch": 1796983377.7588186,
+ "created_at": "2026-12-11T05:02:57-0500",
+ "prompt_present": true,
+ "prompt": {
+  "is_permission_dialog": true,
+  "message": "Allow wdiodemoapp to take pictures and record video?",
+  "category": "camera",
+  "page_total": null,
+  "buttons": [
+   {
+    "choice": "allow-while-using",
+    "id": "permission_allow_foreground_only_button",
+    "text": "While using the app",
+    "bounds": [
+     133,
+     1156,
+     947,
+     1303
+    ],
+    "center": [
+     540,
+     1229
+    ],
+    "clickable": true
+   },
+   {
+    "choice": "deny-dont-ask",
+    "id": "permission_deny_and_dont_ask_again_button",
+    "text": "Don\u2019t allow",
+    "bounds": [
+     133,
+     1470,
+     947,
+     1617
+    ],
+    "center": [
+     540,
+     1543
+    ],
+    "clickable": true
+   }
+  ],
+  "other_buttons": [
+   {
+    "id": "permission_allow_one_time_button",
+    "text": "Only this time",
+    "bounds": [
+     133,
+     1313,
+     947,
+     1460
+    ],
+    "center": [
+     540,
+     1386
+    ]
+   }
+  ],
+  "message_nodes": 1,
+  "problems": []
+ },
+ "requesting": {
+  "launched_from": [
+   "com.wdiodemoapp"
+  ],
+  "resumed": {
+   "package": "com.google.android.permissioncontroller",
+   "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity"
+  }
+ },
+ "scope_notes": [
+  "The prompt facts come from one UI dump and the dumpsys record of the activity that launched the permission screen; they are not a guarantee about other windows.",
+  "The code is only in the image banner; this file keeps a salted hash of it. Open the image and pass the banner code to `permission-prompt --seen`."
+ ],
+ "evidence": {
+  "hierarchy": "device/prompt/inspect.xml",
+  "screenshot": "device/prompt/inspect.png"
+ },
+ "view": "views/P0001.jpg",
+ "nonce": "bbf21fba9c34c4b5",
+ "code_sha256": "1135d23330624436b9f24325135f312f4e4cb02c9d286a0084d66eb1f514d063",
+ "fingerprint": "a8af8665741d704067ab01245acf9f33dcba74a6386e212f7fae05f2618f6f15"
+}

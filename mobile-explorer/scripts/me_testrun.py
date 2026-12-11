@@ -217,11 +217,108 @@ def permission_differences(before, after):
             return {"before": b, "after": a, "result": "not_measured"}
         return {"before": b, "after": a, "result": "equal" if b == a else "different"}
     if before is None or after is None:
-        return {"grant_state": dim(None, None), "flags": {"result": "not_measured"}, "appop_mode": dim(None, None)}
+        return {"grant_state": dim(None, None), "flags": {"result": "not_measured"}, "appop_mode": dim(None, None), "decision": dim(None, None)}
     fb, fa = before.get("flags"), after.get("flags")
     fl = {"result": "not_measured"} if fb is None or fa is None else {"result": "equal" if fb == fa else "different", "added": sorted(set(fa) - set(fb)), "removed": sorted(set(fb) - set(fa))}
-    return {"grant_state": dim(before.get("grant_state"), after.get("grant_state")), "flags": fl, "appop_mode": dim(before.get("appop_mode"), after.get("appop_mode")),
+    return {"grant_state": dim(before.get("grant_state"), after.get("grant_state")), "flags": fl, "appop_mode": dim(before.get("appop_mode"), after.get("appop_mode")), "decision": dim(before.get("decision"), after.get("decision")),
             "meaning": "flags and the app-op mode are recorded by the platform when a decision is made; this tool sets the grant state only and cannot clear flags, so a difference is reported as observed, never assumed away"}
+
+
+PERM_DIMENSIONS = ("grant_state", "flags", "appop_mode", "decision")
+
+
+def _dim_values(b, a, key):
+    vb, va = (b or {}).get(key), (a or {}).get(key)
+    if vb is None or va is None:
+        return "not_measured", vb, va
+    return ("equal_to_start" if vb == va else "different_from_start"), vb, va
+
+
+def _changed_dims(res, perm):
+    """Dimensions this run's own permission operations moved (from the recorded before/after of each delivered set or prompt answer), so 'restored' is only said of something the run changed."""
+    moved = set()
+    recs = [s.get("delegated") or {} for s in res.get("steps") or []] + [(p.get("delegated") or {}) for p in ((res.get("cleanup") or {}).get("performed") or [])]
+    for d in recs:
+        if (d.get("requested") or {}).get("permission") != perm and not (d.get("permission_before") or d.get("permission_after")):
+            continue
+        b, a = d.get("permission_before"), d.get("permission_after")
+        if b is None or a is None:
+            continue
+        for k in PERM_DIMENSIONS:
+            if b.get(k) is not None and a.get(k) is not None and b.get(k) != a.get(k):
+                moved.add(k)
+    return moved
+
+
+def permission_cleanup_report(res):
+    """The measured permission restoration, derived ONLY from the recorded case-start and case-end rows (`permission_restoration`) and from what the run's own operations moved. Pure: the live runner and the re-derivation of an old run use this one function.
+    Each dimension is `restored` (equal to the start and moved by this run), `unchanged_by_this_run` (equal, never moved), `equal_to_start` (equal; whether it moved is not recorded), `not_restored`, or `not_measured`; several permissions that disagree read `mixed` or `partially_measured`. Nothing here speaks for application data or system state."""
+    pr = res.get("permission_restoration") or {}
+    dims = {}
+    for k in PERM_DIMENSIONS:
+        per, items = {}, []
+        for perm, v in sorted(pr.items()):
+            st, vb, va = _dim_values(v.get("at_case_start"), v.get("at_case_end"), k)
+            moved = k in _changed_dims(res, perm)
+            eq = "restored" if moved else ("unchanged_by_this_run" if _moved_known(res) else "equal_to_start")
+            state = {"equal_to_start": eq, "different_from_start": "not_restored", "not_measured": "not_measured"}[st]
+            per[perm] = {"state": state, "at_case_start": vb, "at_case_end": va, "moved_by_this_run": moved}
+            items.append(state)
+        uniq = set(items)
+        agg = "not_measured" if not items else (items[0] if len(uniq) == 1 else ("mixed" if ("not_restored" in uniq and uniq & {"restored", "unchanged_by_this_run", "equal_to_start"}) else "partially_measured"))
+        dims[k] = {"state": agg, "per_permission": per}
+    bad = [k for k, v in dims.items() if v["state"] in ("not_restored", "mixed")]
+    unmeasured = [k for k, v in dims.items() if v["state"] in ("not_measured", "partially_measured")]
+    return {"dimensions": dims, "residual_differences": bad, "unmeasured_dimensions": unmeasured,
+            "not_established": ["application data and storage", "system state beyond the measured permission dimensions"],
+            "meaning": "permission grant state, flags, app-op mode and decision measured at case start and case end; equality of these is not restoration of the application or the system"}
+
+
+def _moved_known(res):
+    return any((s.get("delegated") or {}).get("permission_before") is not None for s in res.get("steps") or []) or any(((p.get("delegated") or {}).get("permission_before") is not None) for p in ((res.get("cleanup") or {}).get("performed") or []))
+
+
+def apply_permission_cleanup(res):
+    """Add the measured per-dimension report to a result and, for a permission-only cleanup that ran, replace the blanket `performed_uncertain` with what was measured. -> the result (mutated)."""
+    cl = res.get("cleanup")
+    if not cl or not res.get("permission_restoration"):
+        return res
+    rep = permission_cleanup_report(res)
+    cl["permission_dimensions"] = rep
+    lv = cl.setdefault("restoration_levels", {})
+    names = {"grant_state": "permission_grant_state", "flags": "permission_flags", "appop_mode": "permission_appop", "decision": "permission_decision"}
+    for k, v in rep["dimensions"].items():
+        lv[names[k]] = v["state"]
+    perf = cl.get("performed") or []
+    only_perm = bool(perf) and all(p.get("action") == "permission_set" and p.get("status") == "delivered" for p in perf) and cl.get("visible", "not_checked") == "not_checked" and not cl.get("storage")
+    if cl.get("outcome") == "performed_uncertain" and only_perm:
+        g = rep["dimensions"]["grant_state"]["state"]
+        allm = not rep["residual_differences"] and not rep["unmeasured_dimensions"]
+        cl["outcome"] = "performed_permission_dimensions_equal_to_start" if allm else "performed_permission_dimensions_partial"
+        cl["state_uncertain"] = (g not in ("restored", "unchanged_by_this_run", "equal_to_start")) or bool(rep["unmeasured_dimensions"])
+        cl["blocks_dependents"] = bool(cl["state_uncertain"])
+        cl["restoration_scope"] = ("permission dimensions measured at case start and case end: " + ", ".join(f"{k} {v['state']}" for k, v in rep["dimensions"].items())
+                                   + "; application data, storage and system state are not established; full restoration is not established")
+    return res
+
+
+def execution_provenance(configured_engine, specs, engines_opened, results=None, ui_session_expected=None):
+    """What actually ran, apart from what was configured: the configured engine name, the execution mode, the engines actually opened and the guarded operations used. A run with no UI session has no screen evidence and says so."""
+    ui = [not s_.get("ui_free") for s_ in specs]
+    mode = "operation_only" if ui and not any(ui) else ("ui" if all(ui) else "mixed")
+    ops = set()
+    for r in results or []:
+        for st in r.get("steps") or []:
+            if (st.get("delegated") or {}).get("operation"):
+                ops.add(st["delegated"]["operation"])
+        for p in ((r.get("cleanup") or {}).get("performed") or []):
+            if (p.get("delegated") or {}).get("operation"):
+                ops.add(p["delegated"]["operation"])
+        if r.get("permission_restoration") or (r.get("preconditions") or {}).get("observed"):
+            ops.add("permissions")
+    return {"schema": "me.execution-provenance/1", "configured_engine": configured_engine, "execution_mode": mode, "engines_opened": list(engines_opened), "ui_session_opened": bool(engines_opened),
+            "operations_used": sorted(ops), "screen_evidence": "none: no UI session was opened" if not engines_opened else "captures come from the opened engine session",
+            "meaning": "configured_engine is the name given on the command line; engines_opened lists only sessions that were actually opened"}
 
 
 def summarize_storage(data):
@@ -320,6 +417,31 @@ class _AfterObservationFailed(Exception):
         super().__init__(str(err)); self.rec, self.err = rec, err
 
 
+def store_guarded_artifact(run, counter, artifact):
+    """The ONE writer of a guarded operation's artifact inside a QA run: a numbered audit name (several calls of the same operation, e.g. two permission-set, keep every record). Returns (path relative to the run, data).
+    The reader of the prompt inspection is given exactly this returned path (`me_permissions.inspection_record_path`); there is no second copy and no alternative file name."""
+    counter[0] += 1
+    path = artifact["path"]; art = f"{os.path.dirname(path)}/{counter[0]:02d}-{os.path.basename(path)}"
+    run.write_json(art, artifact["data"])
+    return art, artifact["data"]
+
+
+def make_guarded(execute, make_ops, run):
+    """The guarded-operation callable the runner uses: runs ONE existing lifecycle operation, stores its artifact with `store_guarded_artifact` and returns the normalised record
+    {outcome, error, checks_failed, summary, artifact (relative path), data}. `execute` is lifecycle.execute and `make_ops` builds its Ops bound to this run's sink."""
+    counter = [0]
+
+    def guarded(op, gargs):
+        o3 = make_ops(); o3.sink = run
+        rec_ = execute(op, o3, dict(gargs))
+        res_ = rec_.get("result") if isinstance(rec_.get("result"), dict) else {}
+        data, art = None, None
+        if res_.get("artifact"):
+            art, data = store_guarded_artifact(run, counter, res_.pop("artifact"))
+        return {"outcome": rec_["outcome"], "error": rec_.get("error"), "checks_failed": [c["check"] for c in rec_.get("checks", []) if not c["ok"]], "summary": res_.get("summary"), "artifact": art, "data": data}
+    return guarded
+
+
 def file_ack_provider(run, timeout_s=300, poll_s=2.0, sleep=time.sleep, clock=time.time, agent_ack_allowed=False):
     """Acknowledgement of a permission-prompt image: the runner writes exec/pending-ack-N.json (where the image is) and waits for exec/ack-N.json {"seen": CODE} written by whoever READ the image. No file in time = no answer."""
     n = [0]
@@ -330,6 +452,8 @@ def file_ack_provider(run, timeout_s=300, poll_s=2.0, sleep=time.sleep, clock=ti
         t0 = clock()
         while clock() - t0 < timeout_s:
             p = run.p(f"exec/ack-{n[0]}.json")
+            if os.path.exists(p) and os.path.getmtime(p) < os.path.getmtime(run.p(f"exec/pending-ack-{n[0]}.json")) - 0.001:
+                return None                                                # an acknowledgement older than this request cannot be for this image: never reused
             if os.path.exists(p):
                 try:
                     ack = json.load(open(p))
@@ -353,7 +477,8 @@ class ExecRunner:
         self.recorder = me_capture.Recorder(run, engine, package, "simulated" if getattr(engine, "name", "") == "simulated" or engine.__class__.__name__ == "GraphSimEngine" else "device")
         self.m = me_agent.AgentMechanics(engine, run, package, None, False, None, settle_s, log=lambda *_: None, recorder=self.recorder, scroll=False, sleep=sleep)
         self.results, self.n_actions, self.uncertain, self.used_secrets, self.interrupted = [], 0, None, set(), False
-        self._perm_start = {}
+        self._perm_start = {}; self._perm_changed = set()
+        self.retry_events = []; self._known_package = None
         self.sensitive_inputs, self.chain = False, []
         for d in ("actions", "exec"):
             os.makedirs(run.p(d), exist_ok=True)
@@ -427,9 +552,17 @@ class ExecRunner:
             pool = conts
         else:
             base = [r for r in rows if not r["editable"]] + ([] if act == "long_press" and not c.get("contains_text") else extra)
-            seen = {(x["class"], tuple(x["bounds"])) for x in base}
-            # a scrollable element is both an interactive row and a container entry with the same class and bounds: ONE surface, never two (found live: "2 surfaces match" for the list)
-            pool = base + ([] if act == "long_press" else [x for x in conts if (x["class"], tuple(x["bounds"])) not in seen])
+            # a scrollable element is both an interactive row and a container entry with the same class and bounds: ONE surface (found live: "2 surfaces match" for the list). Two entries are the same surface only
+            # when no attribute CONFLICTS (a non-empty description, text, resource id or label that differs): a conflict is never merged away, both stay candidates and the match is ambiguous.
+            def same(a, b):
+                return a["class"] == b["class"] and list(a["bounds"]) == list(b["bounds"]) and not any(a.get(k) and b.get(k) and a[k] != b[k] for k in ("desc", "text", "resource_id", "label"))
+            pool, merged = list(base), 0
+            if act != "long_press":
+                for x in conts:
+                    if any(same(x, b) for b in base):
+                        merged += 1
+                    else:
+                        pool.append(x)
         cand = [x for x in pool if ok(x)]
         if len(cand) != 1:
             alt = [x for x in pool if c.get("label") and lab(x) == c["label"]]
@@ -438,10 +571,58 @@ class ExecRunner:
         t = cand[0]; l, tp, r, b = t["bounds"]
         if r <= l or b <= tp:
             return None, {"status": "disagrees", "basis": step["binding"]["basis"], "reason": "the surface's current bounds are empty", "cause_hint": "unclassified"}
-        return t, {"status": "bound", "basis": step["binding"]["basis"], "current_bounds": [l, tp, r, b], "candidates_considered": len(pool)}
+        return t, {"status": "bound", "basis": step["binding"]["basis"], "current_bounds": [l, tp, r, b], "candidates_considered": len(pool), **({"duplicate_representations_merged": merged} if act in ("swipe",) else {})}
+
+    # -- bounded recovery of READ-ONLY requests ------------------------------------------------------------------------------------
+    RETRY_WHITELIST = ("engine_observe", "guarded_permissions_inventory")        # explicitly read-only requests; nothing else is ever retried (no action, answer, grant, revoke, launch, stop or network change)
+    RETRY_PER_REQUEST, RETRY_PER_RUN = 1, 2
+    LINK_ERRORS = ("unreachable", "connection refused", "connection reset", "reset by peer", "timed out", "broken pipe", "remote end closed")
+
+    def _retry_eligible(self, op, err):
+        evs = getattr(self, "retry_events", None)
+        if evs is None:
+            evs = self.retry_events = []
+        return op in self.RETRY_WHITELIST and len(evs) < self.RETRY_PER_RUN and any(x in str(err).lower() for x in self.LINK_ERRORS)
+
+    def _retry_event(self, op, err, **kw):
+        ev = dict({"operation": op, "error_class": err.__class__.__name__, "n": len(self.retry_events) + 1}, **kw)
+        self.retry_events.append(ev); return ev
+
+    def _verify_after_reconnect(self):
+        """Same device, same run ownership, same relevant state: otherwise the request is NOT retried. Returns a dict of what was verified."""
+        want = (self.identity or {}).get("serial"); have = getattr(self.engine, "serial", None)
+        if have is not None and want is not None and have != want:
+            raise EngineError(f"reconnect_device_mismatch: the engine is bound to {have!r}, the run to {want!r}")
+        ro = self.engine.observe()                                                     # one fresh read-only observation
+        pkg_now = (ro or {}).get("package")
+        known = getattr(self, "_known_package", None)
+        if known and pkg_now and pkg_now != known and not str(pkg_now).startswith("com.android.permissioncontroller"):
+            raise EngineError(f"reconnect_state_mismatch: the foreground package is {pkg_now!r}, the run last saw {known!r}")
+        return {"device": have or want, "run": getattr(self.run, "run_id", None) or "same process and run directory", "package_before": known, "package_after": pkg_now}
 
     def _look(self, note):
-        return self.m._look(capture=True, note=note)
+        try:
+            res = self.m._look(capture=True, note=note)
+        except EngineError as e:
+            if not self._retry_eligible("engine_observe", e) or not hasattr(self.engine, "reconnect_session"):
+                raise
+            try:
+                ok = self.engine.reconnect_session()
+            except Exception as e2:
+                self._retry_event("engine_observe", e, result="reconnect_failed", detail=e2.__class__.__name__); raise e
+            if not ok:
+                raise e
+            try:
+                ver = self._verify_after_reconnect()
+            except EngineError as ev:
+                self._retry_event("engine_observe", e, result="verification_failed", detail=str(ev)[:160]); raise ev
+            self._retry_event("engine_observe", e, result="retried_once", verified=ver)
+            res = self.m._look(capture=True, note=note + " (the one retry of this read-only observation, after reconnection and verification)")     # a second failure propagates: nothing more is retried
+        try:
+            self._known_package = (res[1]["fingerprints"].get("parts") or {}).get("package") or self._known_package
+        except Exception:
+            pass
+        return res
 
     def _gesture(self, step, target, value):
         m = self.m
@@ -468,7 +649,9 @@ class ExecRunner:
             elif act == "swipe":
                 ret = self.engine.swipe(target, prm["direction"], prm["percent"])
             elif act == "scroll":
-                if prm.get("variant"):
+                if prm.get("area_fallback") and not prm.get("variant"):
+                    ret = self.engine.scroll(target, prm["direction"], prm["percent"], area_fallback=True)
+                elif prm.get("variant"):
                     try:
                         ret = self.engine.scroll(target, prm["direction"], prm["percent"], variant=prm["variant"])
                     except TypeError:
@@ -565,11 +748,23 @@ class ExecRunner:
         L.check_package_allowed(pkg)                                # protected packages stay protected
         return op
 
+    def _inventory_rec(self):
+        """The read-only permission inventory (the only guarded operation on the retry whitelist): one retry on the same locked device after a transport failure; a second failure is reported."""
+        rec = self.guarded_exec("permissions", {"platform": None})
+        if rec["outcome"] != "ok" and self._retry_eligible("guarded_permissions_inventory", (rec.get("error") or {}).get("message", "") if isinstance(rec.get("error"), dict) else str(rec.get("error"))):
+            self._retry_event("guarded_permissions_inventory", EngineError("read-only inventory failed"), result="retried_once", verified={"device": (self.identity or {}).get("serial")})
+            rec = self.guarded_exec("permissions", {"platform": None})
+        return rec
+
     def _permission_row(self, name):
         """The three separate permission dimensions from one read-only inventory: grant state, flags, app-op mode. A dimension the inventory does not report is None (not measured), never 'unchanged'."""
-        rec = self.guarded_exec("permissions", {"platform": None})
+        rec = self._inventory_rec()
         if rec["outcome"] != "ok":
             return None
+        return self._row_of(rec, name)
+
+    @staticmethod
+    def _row_of(rec, name):
         row = next((r for r in ((rec.get("data") or {}).get("permissions") or []) if r.get("name") == name), None)
         if row is None:
             return None
@@ -617,6 +812,26 @@ class ExecRunner:
                     info["reobserved_after_reconnect"] = {"error": f"{e.__class__.__name__}"}; self._state_known = False
         return st, info
 
+    def _pre_answer_recheck(self, summ, prm, state_before, inspected_at):
+        """-> None when the inspected prompt is still what the answer needs, else (code, text). Checked from the inspection record and a fresh read-only inventory, immediately before the answer."""
+        import me_permissions as MP
+        if not summ.get("prompt_present"):
+            return ("prompt_absent_at_inspection", "the inspection recorded no permission prompt")
+        if (summ.get("launched_from") or []) != [self.package]:
+            return ("requester_mismatch", f"the prompt was launched by {summ.get('launched_from') or 'an unknown package'}, not by {self.package}")
+        if summ.get("category") != MP.category_of(prm["permission"]):
+            return ("permission_mismatch", f"the prompt category {summ.get('category')!r} does not match {prm['permission']}")
+        want = [o for o in (summ.get("offered") or []) if o.get("choice") == prm["choice"]]
+        if len(want) != 1:
+            return ("choice_not_uniquely_offered", f"the inspected prompt offers {len(want)} button(s) for {prm['choice']!r}")
+        if time.time() - inspected_at > MP.INSPECTION_MAX_AGE_S - 5:
+            return ("stale_inspection", "the inspection is too old to answer from; it must be repeated")
+        if state_before is None:
+            return ("pre_answer_state_unreadable", "the permission state could not be read immediately before the answer")
+        if state_before != "denied":
+            return ("permission_state_changed_before_answer", f"the permission is {state_before!r}, not 'denied', although a prompt was inspected: something other than this runner changed it first")
+        return None
+
     def _guarded_step_inner(self, step):
         """-> (status, info). status: refused (guard refused before any change), failed (operation reported failure), ok. Never raises for an operation outcome."""
         act, prm = step["action"], step.get("params") or {}
@@ -629,10 +844,11 @@ class ExecRunner:
             return "refused", dict(info, reason=self._safe(e)[:200], code=getattr(e, "code", None))
         try:
             if act == "permission_inspect":
-                rec = self.guarded_exec("permissions", {"platform": None}); info["operation"] = "permissions"
+                rec = self._inventory_rec(); info["operation"] = "permissions"
                 if prm.get("permission"):
                     row = next((r for r in ((rec.get("data") or {}).get("permissions") or []) if r.get("name") == prm["permission"]), None)
                     info["permission_state"] = (row or {}).get("state", "not_reported")
+                    info["permission_row"] = self._row_of(rec, prm["permission"])              # grant state, flags, app-op mode and decision as three separate dimensions (None: not reported)
             elif act == "permission_set":
                 info["operation"] = op
                 rb = self._permission_row(prm["permission"]); before = (rb or {}).get("grant_state")
@@ -640,11 +856,13 @@ class ExecRunner:
                 rec = self.guarded_exec(op, {"permission": prm["permission"], "action": prm["action"], "platform": None})
                 ra = self._permission_row(prm["permission"]) if rec["outcome"] == "ok" else None; after = (ra or {}).get("grant_state")
                 want = "granted" if prm["action"] == "grant" else "denied"
+                info["command_run"] = (rec.get("data") or {}).get("changed")                  # False: the platform was already in the requested state and no command was run
+                if rec["outcome"] == "ok" and before is not None and after is not None and before != after: self._perm_changed.add(prm["permission"])
                 info.update({"permission_before": rb, "permission_after": ra, "permission_differences": permission_differences(rb, ra), "permission_state_before": before, "permission_state_after": after, "matches_requested": (after == want) if after is not None else None,
                              "meaning": "a changed permission state is not proof that the app's feature works; flags set by the change cannot be cleared by this tool"})
             elif act == "permission_prompt":
                 info["operation"] = op
-                ins = self.guarded_exec("permission-prompt-inspect", {})
+                ins_t = time.time(); ins = self.guarded_exec("permission-prompt-inspect", {})
                 if ins["outcome"] != "ok":
                     return "failed", dict(info, reason="the prompt could not be inspected", inspect_outcome=ins["outcome"], error=ins.get("error"))
                 code = self.ack_provider(ins.get("summary")) if self.ack_provider else None
@@ -652,8 +870,17 @@ class ExecRunner:
                     return "refused", dict(info, reason="acknowledgement_not_received: the inspection image was not confirmed, so no answer was given", code="acknowledgement_not_received")
                 rb = self._permission_row(prm["permission"]); before = (rb or {}).get("grant_state")
                 self._perm_start.setdefault(prm["permission"], rb)
-                rec = self.guarded_exec(op, {"permission": prm["permission"], "choice": prm["choice"], "seen": code, "inspection": (ins.get("summary") or {}).get("inspection")})
+                # RECHECK IMMEDIATELY BEFORE ANSWERING (the inspection, its acknowledgement and the state must still describe the screen). Any change = the answer is NOT attempted; the guarded
+                # operation repeats the screen checks (fingerprint twice, requester, category, unique button) and refuses before any tap; nothing is sent to a different or missing screen.
+                why = self._pre_answer_recheck(ins.get("summary") or {}, prm, before, ins_t)
+                if why:
+                    cls = {"permission_state_changed_before_answer": "an external change resolved or altered the request before the answer; the cause of that change is not established here"}.get(why[0], "")
+                    return "refused", dict(info, reason=f"{why[0]}: {why[1]}", code=why[0], answer_delivery="not_attempted", classification="blocked_by_changed_state", observed_pre_answer_state=before, note=cls,
+                                           permission_before=rb, attribution_of_change="unknown" if why[0] == "permission_state_changed_before_answer" else None,
+                                           meaning="no answer was sent; a grant or other change seen before the answer is never counted as an ME prompt-answer success")
+                rec = self.guarded_exec(op, {"permission": prm["permission"], "choice": prm["choice"], "seen": code, "inspection": os.path.join(self.run.path, ins["artifact"]) if ins.get("artifact") else None})      # the inspection record exactly as stored by the writer (one contract: me_permissions.inspection_record_path)
                 ra = self._permission_row(prm["permission"]) if rec["outcome"] == "ok" else None; after = (ra or {}).get("grant_state")
+                if rec["outcome"] == "ok" and before is not None and after is not None and before != after: self._perm_changed.add(prm["permission"])
                 info.update({"permission_before": rb, "permission_after": ra, "permission_differences": permission_differences(rb, ra), "permission_state_before": before, "permission_state_after": after, "choice": prm["choice"],
                              "meaning": "the state after the answer is recorded; it is not proof that the app's feature works"})
             else:                                                    # network_scenario
@@ -671,7 +898,10 @@ class ExecRunner:
             return "failed", dict(info, reason=self._safe(f"{e.__class__.__name__}: {e}")[:200])
         info.update({"outcome": rec["outcome"], "checks_failed": rec.get("checks_failed") or [], "error": rec.get("error"), "artifact": rec.get("artifact")})
         if rec["outcome"] == "refused":
-            return "refused", dict(info, reason=(rec.get("error") or {}).get("message", "the operation refused before any change"), code=(rec.get("error") or {}).get("code"))
+            code_ = (rec.get("error") or {}).get("code")
+            if act == "permission_prompt" and code_ in ("stale_prompt", "no_permission_prompt", "permission_already_granted", "requesting_package_mismatch", "prompt_permission_mismatch", "choice_not_offered", "ambiguous_prompt", "stale_inspection"):
+                info.update(answer_delivery="not_attempted", classification="blocked_by_changed_state")
+            return "refused", dict(info, reason=(rec.get("error") or {}).get("message", "the operation refused before any change"), code=code_)
         if rec["outcome"] not in ("ok",):
             return "failed", info
         return "ok", info
@@ -693,13 +923,14 @@ class ExecRunner:
             except _AfterObservationFailed as e:
                 st["scroll"]["outcome"] = "unknown"; return "after_failed", obs, snap, e
             res["steps_attempted"] += 1 if a == 0 else 0
+            self._last_gesture_end = rec.get("t_end")                      # when the last gesture of this step ended (the timing of an observation after a scroll step is measured from here)
             if err is not None:
                 st["scroll"]["attempts"].append({"n": a + 1, "delivery": "unknown_delivery"}); st["scroll"]["outcome"] = "unknown"; return "unknown_delivery", obs, snap, err
             dig = self._viewport(nsnap); moved = dig != last; repeated = dig in seen
             more = (ret or {}).get("can_scroll_more")
             cc = rec.get("capture_check") or {}
             att = {"n": a + 1, "delivery": "delivered", "before_capture": obs.get("capture"), "after_capture": nobs.get("capture"), "viewport_changed": moved, "viewport_repeated": repeated, "can_scroll_more": more,
-                   "boundary_reported": more is False, "brackets": cc.get("brackets"), "params": {k: v for k, v in prm.items() if k != "until"}, "arguments_sent": (ret or {}).get("arguments_sent"), "variant": prm.get("variant")}
+                   "boundary_reported": more is False, "brackets": cc.get("brackets"), "params": {k: v for k, v in prm.items() if k != "until"}, "arguments_sent": (ret or {}).get("arguments_sent"), "variant": prm.get("variant"), "form": (ret or {}).get("form")}
             if rec_vis:
                 after_rows = sorted(visible_texts(nsnap))[:60]; att["visible_before"] = before_rows; att["visible_after"] = after_rows
                 att["rows_entered"] = sorted(set(after_rows) - set(before_rows)); att["rows_left"] = sorted(set(before_rows) - set(after_rows))
@@ -739,11 +970,97 @@ class ExecRunner:
             return f"declared preconditions {unresolved} are not runtime-verified and may depend on the uncertain state"
         return None
 
+    def _attempt_ui_free(self, spec, res):
+        """An operation-only case (operation_contract): guarded permission operations and permission-state assertions only. No screen is observed, no UI-automation session is used and no gesture exists in the spec.
+        Before a grant the permission state is read again: anything other than the verified starting state means NO grant is sent (attribution of the change stays unknown)."""
+        self._state_known, self._after_obs, self._scroll_effective, self._perm_changed = False, {}, False, set()
+        res["final_state"] = {"verified": False, "family": None, "capture": None, "note": "operation-only case: no screen was observed or claimed"}
+        if self.guarded_exec is None:
+            return self._finish(res, "blocked", "infrastructure", "guarded_operations_unavailable", ["guarded operations are not available in this run"])
+        last_state = None
+        for p in spec["preconditions"]:
+            if p["type"] in ("package_installed", "build_identity"):
+                res["preconditions"]["verified"].append(p["id"]); continue
+            if not p["machine"]:
+                continue
+            if p["type"] != "permission_state":
+                return self._finish(res, "blocked", "unclassified", "start_state_not_verifiable", [f"precondition {p['id']} ({p['type']}) needs a screen or storage observation, which an operation-only case does not have"])
+            row = self._permission_row(p["permission"])
+            if row is None:
+                res["preconditions"]["failed"].append(p["id"]); res["notes"].append(f"runtime precondition {p['id']} could not be verified (the permission state was not read)")
+                return self._finish(res, "blocked", "infrastructure", "start_state_not_verifiable", [f"runtime precondition {p['id']} needs a read of the permission state before the case"])
+            ok = row.get("grant_state") == p["grant_state"] and (not p.get("decision") or row.get("decision") == p["decision"])
+            res["preconditions"].setdefault("observed", {})[p["id"]] = {"grant_state": row.get("grant_state"), "decision": row.get("decision"), "flags": row.get("flags"), "appop_mode": row.get("appop_mode")}
+            (res["preconditions"]["verified"] if ok else res["preconditions"]["failed"]).append(p["id"])
+            last_state = row.get("grant_state") if ok else last_state
+            if ok and p.get("verifies_declared"):
+                for d in p["verifies_declared"]:
+                    if d in res["preconditions"]["classes"]:
+                        res["preconditions"]["classes"][d] = "runtime_verified"
+                        if d in res["preconditions"]["declared_unverified"]:
+                            res["preconditions"]["declared_unverified"].remove(d)
+        if res["preconditions"]["failed"]:
+            return self._finish(res, "blocked", "unclassified", "start_state_not_reached", [f"precondition {x} not met" for x in res["preconditions"]["failed"]])
+        dep = self._dependent_check(spec, res)
+        if dep:
+            return self._finish(res, "blocked", None, "dependent_prerequisites_not_verified", [dep, f"earlier state uncertainty: {self.uncertain}"])
+        for i, step in enumerate(spec["steps"]):
+            st, prm = res["steps"][i], step.get("params") or {}
+            if step["action"] == "permission_set" and prm.get("action") == "grant" and last_state is not None:
+                row = self._permission_row(prm["permission"])
+                if row is None or row.get("grant_state") != last_state:
+                    st["status"] = "blocked"
+                    res["notes"].append(f"the permission state read before the grant was {None if row is None else row.get('grant_state')!r}, not the verified {last_state!r}: no grant was sent")
+                    return self._finish(res, "blocked", None, "permission_state_changed_before_grant" if row is not None else "start_state_not_verifiable",
+                                        [f"the state of {prm['permission']} changed or could not be read between the verified start and the grant; the cause is not established (attribution unknown); no grant was sent and dependent operations were stopped"])
+            self._state_known = False
+            status, info = self._guarded_step(step)
+            res["steps_attempted"] += 1
+            st["delegated"] = info
+            if status in ("refused", "unavailable"):
+                st["status"] = "blocked"
+                return self._finish(res, "blocked", None, f"guarded_operation_{status}", [info.get("reason", "")])
+            st.update({"status": "completed" if status == "ok" else "failed", "delivery": "delivered" if info.get("operation") not in (None, "permissions") else "not_attempted"})
+            if info.get("operation") not in (None, "permissions"):
+                st["delivery"] = "delivered" if status == "ok" else "unknown_delivery"
+            res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+            if status == "failed":
+                return self._finish(res, "inconclusive", "unclassified", "guarded_operation_failed", [str(info.get("reason") or info.get("checks_failed") or info.get("outcome"))[:200]])
+            res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
+            seen = info.get("permission_state_after") if step["action"] == "permission_set" else info.get("permission_state")
+            self._state_known = seen not in (None, "not_reported")                # the permission state was read by the operation itself; an unread state makes the inverse unsafe
+            last_state = seen if self._state_known else last_state
+        res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+        if spec["mode"] == "observation_only":
+            return self._finish(res, "inconclusive", None, "observation_only: no expectation, so no pass or fail", None)
+        res["assertions"] = []
+        for a in spec["assertions"]:
+            ref = a.get("evaluate_after_step"); idx = [k for k, x in enumerate(spec["steps"]) if x["n"] == ref]
+            r = {"id": a["id"], "kind": a["kind"], "source": a["source"], "authority": a["authority"], "scope": a["scope"], "expected": a["expected"], "limits": a["limits"], "after_capture_delay_s": None, "observed": None, "observed_after_step": ref, "note": ""}
+            if a["kind"] != "permission_state" or len(idx) != 1 or not (res["steps"][idx[0]].get("delegated")):
+                r.update(result="not_evaluable", why="the assertion is not a permission_state assertion, or the step it names is absent, ambiguous or was not run: no other step is substituted")
+            else:
+                d = res["steps"][idx[0]]["delegated"]
+                obs = d.get("permission_state_after") if spec["steps"][idx[0]]["action"] == "permission_set" else d.get("permission_state")
+                if obs in (None, "not_reported"):
+                    r.update(result="not_evaluable", why="the operation did not report the grant state of the named permission")
+                else:
+                    r.update(observed={"grant_state": obs}, result="held" if obs == a["expected"]["grant_state"] else "not_held")
+            res["assertions"].append(r)
+        rs = [a["result"] for a in res["assertions"]]
+        if "not_evaluable" in rs:
+            return self._finish(res, "inconclusive", "unclassified", "assertion_not_evaluable", [a.get("why", "") for a in res["assertions"] if a["result"] == "not_evaluable"])
+        if "not_held" in rs:
+            return self._finish(res, "fail", "unclassified", "assertion_not_held", [f"assertion {a['id']} did not hold: observed {a['observed']}, expected {a['expected']['grant_state']}" for a in res["assertions"] if a["result"] == "not_held"] + ["the operation contract was not met; the cause is not established"])
+        return self._finish(res, "pass", None, None, None)
+
     def _attempt(self, spec, res):
+        if spec.get("ui_free"):
+            return self._attempt_ui_free(spec, res)
         m, steps = self.m, spec["steps"]
         self._state_known = False
         self._after_obs = {}
-        self._scroll_effective = False
+        self._scroll_effective = False; self._perm_changed = set()
         main = [s for s in steps]
         try:
             obs, snap = self._look("precondition observation")
@@ -812,6 +1129,7 @@ class ExecRunner:
                 res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
                 try:
                     nobs, nsnap = self._look(f"after step {step['n']}"); self._last_snap = nsnap; self._state_known = True; last_obs = (nobs, nsnap); obs, snap = nobs, nsnap
+                    self._after_obs[step['n']] = (nobs, nsnap, None)                 # a guarded step's observation (no gesture end, so no delay is measured)
                 except EngineError as e:
                     return self._finish(res, "inconclusive", "infrastructure", "observation_failed_after_delivery", ["the guarded operation completed; the screen could not be observed", self._safe(e)[:160]])
                 if act == "network_scenario":
@@ -866,6 +1184,9 @@ class ExecRunner:
                     res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
                 obs, snap = obs2, snap2
                 self._state_known = True; last_obs = (obs2, snap2)
+                if getattr(self, "_last_gesture_end", None) is not None and st["scroll"]["attempts"]:
+                    last_rec = {"t_end": self._last_gesture_end}            # FOUND LIVE: a scroll step did not update the last-action time nor the per-step observation, so assertions after it were judged 69 s late and were not evaluable
+                    self._after_obs[step["n"]] = (obs2, snap2, self._last_gesture_end)
                 res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
                 if outc == "not_found":
                     ta = ((step.get("params") or {}).get("until") or {}).get("target_authority", "inferred")
@@ -928,16 +1249,23 @@ class ExecRunner:
                 r = evaluate([a], obs_, None, self.rules["max_observation_delay_s"])[0] if ot is not None else {"id": a["id"], "kind": a["kind"], "source": a["source"], "authority": a["authority"], "scope": a["scope"], "expected": a["expected"], "limits": a["limits"], "after_capture_delay_s": None, "observed": None, "result": "not_evaluable", "why": "the operation record carries no offline snapshot texts", "note": ""}
                 res["assertions"].append(r)
             else:
-                pt = self._after_obs.get(a.get("evaluate_after_step")) if any(x.get("phase") == "after" for x in spec["steps"]) else None
-                if pt:                                               # extra steps follow the plan steps: the case's own assertions describe the state after the LAST PLAN step, not after the extras
-                    pn, ps, pend = pt
-                    pep = self.recorder.records[pn["capture"]].get("ts_epoch") if pn.get("capture") in self.recorder.records else None
-                    pdelay = round(pep - pend, 2) if isinstance(pep, (int, float)) else None
-                    r = evaluate([a], {"texts": visible_texts(ps), "family": m._family(ps)[0]}, pdelay, self.rules["max_observation_delay_s"])[0]
-                    r["observed_after_step"] = a.get("evaluate_after_step")
-                    res["assertions"].append(r)
-                else:
-                    res["assertions"] += evaluate([a], {"texts": visible_texts(nsnap), "family": nfam}, delay, self.rules["max_observation_delay_s"])
+                # ONE RULE: an assertion is evaluated against the observation recorded for the step it NAMES (`evaluate_after_step`), never against a later capture and never against a default.
+                # A missing, unknown or ambiguous step reference, or a named step with no recorded observation, is not_evaluable (the assertion is neither weakened nor re-pointed).
+                ref = a.get("evaluate_after_step"); nums = [x["n"] for x in spec["steps"]]
+                nev = lambda why: {"id": a["id"], "kind": a["kind"], "source": a["source"], "authority": a["authority"], "scope": a["scope"], "expected": a["expected"], "limits": a["limits"], "after_capture_delay_s": None, "observed": None, "result": "not_evaluable", "why": why, "note": "", "observed_after_step": ref}
+                if isinstance(ref, bool) or not isinstance(ref, int):
+                    res["assertions"].append(nev("the assertion names no step (evaluate_after_step is missing or not a step number): it is not evaluated against a default or a later capture")); continue
+                if nums.count(ref) != 1:
+                    res["assertions"].append(nev(f"the assertion names step {ref}, which is {'absent from' if ref not in nums else 'ambiguous in'} this spec: it is not evaluated against another step")); continue
+                pt = self._after_obs.get(ref)
+                if not pt:
+                    res["assertions"].append(nev(f"no observation was recorded for the named step {ref}: a later capture is not substituted")); continue
+                pn, ps, pend = pt
+                pep = self.recorder.records[pn["capture"]].get("ts_epoch") if pn.get("capture") in self.recorder.records else None
+                pdelay = round(pep - pend, 2) if (isinstance(pep, (int, float)) and isinstance(pend, (int, float))) else None
+                r = evaluate([a], {"texts": visible_texts(ps), "family": m._family(ps)[0]}, pdelay, self.rules["max_observation_delay_s"])[0]
+                r["observed_after_step"] = ref; r["observed_capture"] = pn.get("capture")
+                res["assertions"].append(r)
         rs = [a["result"] for a in res["assertions"]]
         if "not_evaluable" in rs:
             return self._finish(res, "inconclusive", "unclassified", "assertion_not_evaluable", [a.get("why", "") for a in res["assertions"] if a["result"] == "not_evaluable"])
@@ -953,6 +1281,12 @@ class ExecRunner:
                 ev = ev + [f"declared preconditions {unresolved} were not verified at run time" + (f" (owner-attested: {att}; an attestation grants permission, it does not prove the state)" if att else "") + ", so the failure may come from the starting data or state and is not attributed to the application"]
             return self._finish(res, "fail", "unclassified", "assertion_not_held", ev + ["the cause is not established: a regression baseline or deduction differing from the observation can come from the app, the data, the environment or the baseline itself"])
         return self._finish(res, "pass", None, None, None)
+
+    def _revokes_unneeded(self, steps, res):
+        """True when every cleanup step is a permission revoke and this run delivered (or may have delivered) no permission change: nothing was granted by the run, so nothing needs to be revoked."""
+        if not steps or any(not (x["action"] == "permission_set" and (x.get("params") or {}).get("action") == "revoke") for x in steps):
+            return False
+        return not any(x["action"] in ("permission_prompt", "permission_set") and x["delivery"] in ("delivered", "unknown_delivery") for x in res["steps"])
 
     def _cleanup_step(self, st):
         """One approved cleanup step through the same binding and guards as the case steps. -> (ok, record)."""
@@ -985,6 +1319,10 @@ class ExecRunner:
                 rep["state_uncertain"] = may != "no_action_delivered"
         elif not (auth.get("permitted_effects") or {}).get("cleanup"):
             rep["outcome"] = "not_authorized"; rep["state_uncertain"] = True
+        elif self._revokes_unneeded(cl["steps"], res):
+            rep["performed"] = [{"n": st["n"], "action": st["action"], "status": "skipped_not_needed", "delivery": "not_attempted", "reason": "this run delivered no permission change, so there is nothing to revoke; a revoke would only be a no-op and is not presented as a restoration"} for st in cl["steps"]]
+            rep["outcome"] = "skipped_not_needed_nothing_granted_by_this_run"; rep["state_uncertain"] = False
+            rep["note"] += "; permission cleanup was not needed: no grant was made by this run (a permission state found granted by something else is reported, never changed here)"
         elif not self._state_known:
             rep["outcome"] = "skipped_unknown_state"; rep["state_uncertain"] = True
             rep["note"] += "; the application state after the last action is unknown, so an inverse action is not safe"
@@ -1068,8 +1406,9 @@ class ExecRunner:
                 if pr[perm]["grant_state_restored"] is not True:
                     self.uncertain = f"{spec['id']}: the grant state of {perm} was not verified as restored"
             res["permission_restoration"] = pr
-            res["cleanup"].setdefault("restoration_levels", {}).update({"permission_grant_state": "restored" if all(v["grant_state_restored"] is True for v in pr.values()) else "not_restored_or_not_measured",
+            res["cleanup"].setdefault("restoration_levels", {}).update({"permission_grant_state": ("restored" if all(v["grant_state_restored"] is True and k in self._perm_changed for k, v in pr.items()) else "unchanged_by_this_run_nothing_to_restore" if all(v["grant_state_restored"] is True and k not in self._perm_changed for k, v in pr.items()) else "restored" if all(v["grant_state_restored"] is True for v in pr.values()) else "not_restored_or_not_measured"),
                                                                        "permission_flags": "equal" if all(v["flags_restored"] is True for v in pr.values()) else "different_or_not_measured", "permission_appop": "equal" if all(v["appop_restored"] is True for v in pr.values()) else "different_or_not_measured"})
+        apply_permission_cleanup(res)
         if res["cleanup"]["blocks_dependents"]:
             self.uncertain = (self.uncertain + "; " if self.uncertain and spec["id"] in self.uncertain else "") + f"{spec['id']}: {res['cleanup']['outcome']}"
         return res
@@ -1124,7 +1463,11 @@ def render_report(results, summary, header):
         L += [f"## {r['spec_id']}: {r['outcome']}" + (f" (cause: {r['cause']})" if r["cause"] else ""), f"- case {r['case_id']} revision {r['case_sha256'][:12]}; mode {r['mode']}" + (f"; {r['block_reason']}" if r["block_reason"] else ""),
               f"- steps attempted {r['steps_attempted']}, completed {r['steps_completed']}, last completed {r['last_completed_step']}; persistent changes may remain: {r['persistent_changes_may_remain']}",
               f"- assertions: " + (", ".join(f"{a['id'].split('-X')[-1]}={a['result']} [{a['authority']}]" for a in r["assertions"]) or "none"),
-              f"- cleanup: {(r['cleanup'] or {}).get('outcome')}; scope: {(r['cleanup'] or {}).get('restoration_scope', 'not established')}", f"- final state verified: {r['final_state']['verified']}", ""]
+              f"- cleanup: {(r['cleanup'] or {}).get('outcome')}; scope: {(r['cleanup'] or {}).get('restoration_scope', 'not established')}"]
+        pdm = ((r["cleanup"] or {}).get("permission_dimensions") or {})
+        if pdm:
+            L.append("- permission dimensions (measured at case start and end): " + ", ".join(f"{k} {v['state']}" for k, v in pdm["dimensions"].items()) + "; not established: " + "; ".join(pdm["not_established"]))
+        L += [f"- final state verified: {r['final_state']['verified']}", ""]
     nc = summary["negative_controls"]
     if nc["count"]:
         L += ["## Negative controls (kept apart from the suite)"] + [f"- {x['spec_id']}: outcome {x['outcome']} (expected {x['expected']}), base {x['base_outcome']}, sensitivity {x['sensitivity']}" for x in nc["results"]] + [""]
@@ -1158,6 +1501,15 @@ def finish_run(runner, run, auth, spec_header):
     summary["identity"] = {k: runner.identity.get(k) for k in ("serial", "package", "apk_sha256", "version_name", "version_code")}
     summary["authorization"] = {"authorized_by": auth.get("authorized_by"), "run_label": auth.get("run_label"), "spec_hashes": sorted({r["spec_sha256"] for r in results}), "data_binding_names": sorted((auth.get("data_bindings") or {}))}
     summary["interrupted"] = runner.interrupted
+    summary["observation_retries"] = list(getattr(runner, "retry_events", []))
+    gest = actions = 0
+    for r in results:
+        for st in r.get("steps") or []:
+            if st.get("delivery") == "delivered":
+                actions += 1
+                if st.get("action") in GESTURES:
+                    gest += max(1, len((st.get("scroll") or {}).get("attempts") or [])) if st.get("action") == "scroll" else 1
+    summary["delivery_counts"] = {"actions_delivered": actions, "gestures_delivered": gest, "note": "delivered actions and gestures are counted apart from run attempts and from preparation checks"}
     summary["chain"] = runner.chain
     summary["uncertain_state_at_end"] = runner.uncertain
     run.write_json("exec/summary.json", summary)
@@ -1196,3 +1548,58 @@ def compare_runs(run_dirs):
                                       "sensitivity": "demonstrated" if ((allbase.get(x["negative_control"]["of"]) or {}).get("outcome") == "pass" and x["outcome"] == x["negative_control"]["expected_result"]) else "not_demonstrated"} for d, x in ncs]
     out["meaning"] = "repeat runs under equivalent verified preconditions; independent of any cause category; negative-control twins are paired with their base results and never counted as suite results"
     return out
+
+
+def _sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for b in iter(lambda: fh.read(65536), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def rederive_run(run_path, out_dir):
+    """Corrected DERIVED reports for an existing, sealed qa run, written to a NEW directory. The original files are only read (their hashes are recorded before and after); nothing of the original is rewritten, and no screenshot or UI evidence is created.
+    Applies the same pure functions as the live runner: the per-dimension permission cleanup report and the execution provenance (from the record: captures, actions, step kinds)."""
+    if os.path.exists(out_dir):
+        raise ValueError("the output directory must be new")
+    src = {n: os.path.join(run_path, n) for n in ("manifest.json", "exec/results.jsonl", "exec/summary.json", "report.md", "integrity.json")}
+    missing = [n for n, p in src.items() if not os.path.isfile(p)]
+    if missing:
+        raise ValueError(f"not a sealed qa run directory (missing {missing})")
+    before = {n: _sha(p) for n, p in src.items()}
+    man = json.load(open(src["manifest.json"]))
+    results = [json.loads(l) for l in open(src["exec/results.jsonl"]) if l.strip()]
+    old_cleanup = [{"spec_id": r["spec_id"], "outcome": (r.get("cleanup") or {}).get("outcome"), "state_uncertain": (r.get("cleanup") or {}).get("state_uncertain"), "restoration_levels": (r.get("cleanup") or {}).get("restoration_levels")} for r in results]
+    new = []
+    for r in results:
+        r2 = json.loads(json.dumps(r)); apply_permission_cleanup(r2); new.append(r2)
+    cap_dir, act = os.path.join(run_path, "captures"), os.path.join(run_path, "actions", "actions.jsonl")
+    ncap = len([n for n in os.listdir(cap_dir)]) if os.path.isdir(cap_dir) else 0
+    nact = sum(1 for l in open(act) if l.strip()) if os.path.isfile(act) else 0
+    op_steps = all(st.get("action") in ("permission_inspect", "permission_set") for r in results for st in (r.get("steps") or []))
+    no_ui = ncap == 0 and nact == 0 and op_steps and all("operation-only" in ((r.get("final_state") or {}).get("note") or "") for r in results)
+    prov = execution_provenance(man.get("engine"), [{"ui_free": True} if no_ui else {}] * max(1, len(results)), [] if no_ui else [man.get("engine")], new)
+    prov.update({"derived_from_record": True, "mode_basis": ({"captures": ncap, "actions_records": nact, "all_steps_are_permission_operations": op_steps, "final_state_notes": "operation-only"} if no_ui else "UI evidence is present or the record does not show an operation-only run: the original claim is kept"),
+                 "original_manifest_engine_field": man.get("engine"), "note": "the original manifest was written by a version that recorded the configured engine name only; this block is derived from the preserved record"})
+    summary = summarize(new)
+    os.makedirs(out_dir)
+    def w(name, text):
+        with open(os.path.join(out_dir, name), "w") as fh:
+            fh.write(text)
+    w("results.corrected.jsonl", "".join(json.dumps(r, sort_keys=True) + "\n" for r in new))
+    w("summary.corrected.json", json.dumps(summary, indent=1, sort_keys=True) + "\n")
+    w("provenance.corrected.json", json.dumps(prov, indent=1, sort_keys=True) + "\n")
+    w("report.corrected.md", render_report(new, summary, f"Run {man.get('run_id')} (corrected derived report; the sealed original is unchanged)"))
+    after = {n: _sha(p) for n, p in src.items()}
+    chg = [{"spec_id": o["spec_id"], "was": {k: o[k] for k in ("outcome", "state_uncertain")}, "now": {"outcome": n["cleanup"].get("outcome"), "state_uncertain": n["cleanup"].get("state_uncertain")}} for o, n in zip(old_cleanup, new)]
+    note = ["# Correction note", "", f"Source run: `{os.path.basename(run_path.rstrip('/'))}` (sealed; not modified: every source hash below is identical before and after).", "",
+            "Inaccurate fields in the original, preserved as they are:",
+            f"- manifest `engine` = `{man.get('engine')}`: it records the configured engine name; the record shows " + ("no UI session (captures: %d, action records: %d, only permission operations)" % (ncap, nact) if no_ui else "UI evidence") + ".",
+            "- cleanup outcome and level fields: " + json.dumps(chg, sort_keys=True), "",
+            "Derived replacements are in `results.corrected.jsonl`, `report.corrected.md`, `summary.corrected.json` and `provenance.corrected.json`. They contain no screenshot or UI evidence. Permission equality is not restoration of the application or the system.", "",
+            "Source hashes (sha256), before and after this derivation:"]
+    note += [f"- {n}: {before[n]} / {after[n]} ({'unchanged' if before[n] == after[n] else 'CHANGED'})" for n in before]
+    w("CORRECTION-NOTE.md", "\n".join(note) + "\n")
+    PV.restrict(out_dir)
+    return {"out": out_dir, "source_unchanged": before == after, "provenance": prov, "cleanup_changes": chg}

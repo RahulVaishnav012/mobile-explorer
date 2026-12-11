@@ -1,0 +1,206 @@
+{
+ "schema": "me.lifecycle/1",
+ "operation": "platform",
+ "package": "me.fixture.scrolllab",
+ "serial": "emulator-5556",
+ "dry_run": false,
+ "intended": {
+  "no_cross_check": false,
+  "db_schema": true
+ },
+ "pre_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~vXK_7d6OFzdjJx5VNTDCCw==/me.fixture.scrolllab-HLIuHDxJEhgWji7PI-Eb8g==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10206,
+  "first_install": "2026-12-02 17:28:46",
+  "last_update": "2026-12-02 17:28:46",
+  "signatures": "signatures:[5a93eb85]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "result": {
+  "summary": {
+   "package": "me.fixture.scrolllab",
+   "version": "1.0 (1)",
+   "sdk": {
+    "min": 24,
+    "target": 29
+   },
+   "components": {
+    "activity": 1
+   },
+   "exported": [
+    "me.fixture.scrolllab.MainActivity"
+   ],
+   "launcher": [
+    "me.fixture.scrolllab.MainActivity"
+   ],
+   "limitations": []
+  },
+  "apk_set_dir": "/home/kali/.me-runs/me-20261210T044640-1e2f27a7/lifecycle/apk"
+ },
+ "post_state": {
+  "installed": true,
+  "apk_paths": [
+   "/data/app/~~vXK_7d6OFzdjJx5VNTDCCw==/me.fixture.scrolllab-HLIuHDxJEhgWji7PI-Eb8g==/base.apk"
+  ],
+  "version_code": 1,
+  "version_name": "1.0",
+  "uid": 10206,
+  "first_install": "2026-12-02 17:28:46",
+  "last_update": "2026-12-02 17:28:46",
+  "signatures": "signatures:[5a93eb85]",
+  "system": false,
+  "stopped": true,
+  "granted_permissions": [],
+  "foreground": "com.google.android.apps.nexuslauncher/.NexusLauncherActivity",
+  "pids": [],
+  "data_dir_present": true,
+  "root_available": true,
+  "sdk": 34,
+  "current_user": 0,
+  "keystore_entries_for_uid": null,
+  "keystore_status": "unknown",
+  "root_state": "ok",
+  "root_form": "su -c",
+  "root_detail": "uid=0 verified through `su -c id`"
+ },
+ "steps": [
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.58
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.37
+  },
+  {
+   "step": "platform_collect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 3.05
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.57
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.19
+  },
+  {
+   "step": "apk_pull",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.48
+  },
+  {
+   "step": "apk_device_sha",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 0.66
+  },
+  {
+   "step": "apk_inspect",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.51
+  },
+  {
+   "step": "manifest",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.59
+  },
+  {
+   "step": "root_probe",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 2.4
+  },
+  {
+   "step": "state",
+   "mutating": false,
+   "status": "ok",
+   "exit_code": 0,
+   "seconds": 1.22
+  }
+ ],
+ "checks": [
+  {
+   "check": "platform_collect_complete(end marker present)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "copy_integrity(device sha256 == host sha256)",
+   "expected": {
+    "base.apk": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b"
+   },
+   "observed": {
+    "base.apk": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b"
+   },
+   "ok": true
+  },
+  {
+   "check": "apk_set_valid(zip integrity, one base, one signer, signatures verify)",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "apk_package_matches_requested",
+   "expected": "me.fixture.scrolllab",
+   "observed": "me.fixture.scrolllab",
+   "ok": true
+  },
+  {
+   "check": "apk_version_matches_installed",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "split_count_matches_pm_path",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  }
+ ],
+ "outcome": "ok"
+}

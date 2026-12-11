@@ -1,0 +1,76 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "h-attempt",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (eleventh step, item 4): ONE fresh H attempt on wdiodemoapp with the accepted baseline (CAMERA denied, USER_SET, denied_by_user, app-op ignore): approved navigation, one camera-switch trigger tap, fresh inspection and screenshot, the agent views the image, guarded allow-while-using only if uniquely offered and unchanged, through the supported approval, one revoke after a verified grant, final checks; one Back only if a prompt remains pending; no Only this time, no data reset or flag clearing, no further prompt trigger",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "com.wdiodemoapp",
+ "build": {
+  "apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "Q1-f7579282d45dcf9c",
+   "spec_sha256": "f7d96cc526522b9f20348b8e36fe65a687f12dbc4351ae8c43069fc44a8d5771"
+  },
+  {
+   "case_id": "Q1-e3546457c7ea80b4",
+   "spec_sha256": "8cd8a57ddb0c53303a9815d8f9987824a87809875b37e9e7c2d8db9ba6829d11"
+  },
+  {
+   "case_id": "Q1-de0b7369568d6952",
+   "spec_sha256": "23b721873e3aca5e2e70ba844548ae722efce5dc12dfb77a036c63a1e0d783c8"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": true,
+  "permission_operations": true,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": [
+  "permission-prompt:emulator-5556:com.wdiodemoapp:android.permission.CAMERA:allow-while-using",
+  "permission-set:com.wdiodemoapp:android.permission.CAMERA:revoke"
+ ],
+ "permission_policy": {
+  "schema": "me.permission-policy/1",
+  "package": "com.wdiodemoapp",
+  "serial": "emulator-5556",
+  "build_apk_sha256": "fe1d605ce099c73d93f33e5cbcb0df0bea437ce57aaaaf156b3b0fa1ca54931d",
+  "run_label": "h-attempt",
+  "expires_at_epoch": 1796918297.186661,
+  "agent_acknowledgement": true,
+  "rules": [
+   {
+    "permission": "android.permission.CAMERA",
+    "choices": [
+     "allow-while-using"
+    ],
+    "set_actions": [
+     "revoke"
+    ],
+    "budget": {
+     "prompts": 1,
+     "sets": 1
+    }
+   }
+  ],
+  "cleanup_scope": [
+   "permission_set revoke android.permission.CAMERA"
+  ]
+ }
+}

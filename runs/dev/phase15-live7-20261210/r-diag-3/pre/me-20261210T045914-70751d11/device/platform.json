@@ -1,0 +1,130 @@
+{
+ "schema": "me.platform/1",
+ "package": "me.fixture.scrolllab",
+ "serial": "emulator-5556",
+ "collected_at": "2026-12-10T04:59:29-0500",
+ "sources": {
+  "runtime_context": "device:getprop",
+  "installed_package": "device:dumpsys package",
+  "install_location": "device:pm path + dumpsys package codePath",
+  "declared": "manifest:da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b",
+  "foreground": "device:dumpsys activity activities",
+  "process": "device:pidof"
+ },
+ "limitations": [],
+ "scope_notes": [
+  "Empty limitations means no source failed or disagreed; it is not a claim that the platform inventory is complete.",
+  "Components are the ones declared in the manifest of the installed base APK; receivers, services and providers registered at runtime, and components of split or dynamic-feature APKs, are not enumerated.",
+  "`exported` follows the manifest and the target-SDK defaults; the effective access also depends on permissions and the platform release, and was not tested.",
+  "Declared is not observed and observed is not reachable: reachability of a component was not tested, and an exported component is not a finding without separate evidence."
+ ],
+ "runtime_context": {
+  "android_release": "14",
+  "sdk_level": 34,
+  "model": "sdk_gphone64_x86_64",
+  "manufacturer": "Google",
+  "abi": "x86_64",
+  "build_fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+  "device_kind": "emulator",
+  "device_kind_basis": [
+   "ro.kernel.qemu=1",
+   "ro.hardware=ranchu",
+   "ro.build.characteristics=emulator",
+   "serial=emulator-5556"
+  ]
+ },
+ "package_info": {
+  "name": "me.fixture.scrolllab",
+  "version_name": "1.0",
+  "version_code": 1,
+  "min_sdk": 24,
+  "target_sdk": 29,
+  "compile_sdk": 29,
+  "uid": 10206,
+  "installer": "null",
+  "first_install_time": "2026-12-02 17:28:46",
+  "last_update_time": "2026-12-02 17:28:46",
+  "system_package": false,
+  "flags": [
+   "HAS_CODE",
+   "ALLOW_CLEAR_USER_DATA"
+  ],
+  "install_location": {
+   "apk_paths": [
+    "/data/app/~~vXK_7d6OFzdjJx5VNTDCCw==/me.fixture.scrolllab-HLIuHDxJEhgWji7PI-Eb8g==/base.apk"
+   ],
+   "code_path": "/data/app/~~vXK_7d6OFzdjJx5VNTDCCw==/me.fixture.scrolllab-HLIuHDxJEhgWji7PI-Eb8g==",
+   "data_dir": "/data/user/0/me.fixture.scrolllab",
+   "primary_cpu_abi": "null"
+  }
+ },
+ "apk": {
+  "sha256": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b",
+  "name": "base.apk",
+  "signer_sha256": [
+   "15a87945bf37581b40490cfdb8ece772b7e6e95b4aa3dc4d8200c4ca46bf7940"
+  ]
+ },
+ "permissions": {
+  "declared_by_manifest": [],
+  "requested_on_device": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "runtime_granted": {
+   "android.permission.POST_NOTIFICATIONS": false
+  },
+  "declared_permissions": []
+ },
+ "application_flags": {
+  "label": "ScrollLab fixture",
+  "allowBackup": false
+ },
+ "components": [
+  {
+   "kind": "activity",
+   "name": "me.fixture.scrolllab.MainActivity",
+   "exported": true,
+   "exported_basis": "explicit",
+   "enabled": true,
+   "permission": null,
+   "intent_filters": [
+    {
+     "actions": [
+      "android.intent.action.MAIN"
+     ],
+     "categories": [
+      "android.intent.category.LAUNCHER"
+     ],
+     "data": []
+    }
+   ],
+   "entry_point": "launcher"
+  }
+ ],
+ "resolver_components": {
+  "activity": [
+   "me.fixture.scrolllab.MainActivity"
+  ],
+  "receiver": [],
+  "service": []
+ },
+ "runtime": {
+  "foreground": {
+   "package": "com.google.android.apps.nexuslauncher",
+   "activity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+   "is_target_app": false
+  },
+  "foreground_activities": [],
+  "pids": [],
+  "process_running": false,
+  "stopped": "true",
+  "user0": {
+   "installed": "true",
+   "hidden": "false",
+   "suspended": "false",
+   "stopped": "true",
+   "notLaunched": "false",
+   "enabled": "0"
+  }
+ }
+}

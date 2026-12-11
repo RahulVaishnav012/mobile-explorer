@@ -1,0 +1,29 @@
+{
+ "inspection": {
+  "prompt_present": true,
+  "message": "Allow wdiodemoapp to take pictures and record video?",
+  "category": "camera",
+  "page_total": null,
+  "launched_from": [
+   "com.wdiodemoapp"
+  ],
+  "offered": [
+   {
+    "choice": "allow-while-using",
+    "text": "While using the app"
+   },
+   {
+    "choice": "deny-dont-ask",
+    "text": "Don\u2019t allow"
+   },
+   {
+    "choice": null,
+    "text": "Only this time"
+   }
+  ],
+  "problems": [],
+  "view": "views/P0001.jpg",
+  "next": "open the view with the image-reading tool, check the prompt and pass its banner code to permission-prompt --seen"
+ },
+ "needs": "open the view image of this inspection and write exec/ack-1.json as {\"seen\": \"<code in the banner>\"}"
+}

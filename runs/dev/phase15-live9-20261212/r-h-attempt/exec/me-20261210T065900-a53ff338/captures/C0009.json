@@ -1,0 +1,84 @@
+{
+ "schema": "me.capture/1",
+ "id": "C0009",
+ "ts": "2026-12-10T07:01:30-0500",
+ "source": "device",
+ "device": {
+  "model": "sdk_gphone64_x86_64",
+  "android_release": "14",
+  "sdk": "34",
+  "abi": "x86_64",
+  "engine": "appium"
+ },
+ "package": "com.wdiodemoapp",
+ "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+ "display": [
+  1080,
+  2201
+ ],
+ "rotation": "0",
+ "window": {
+  "kind": "other_package",
+  "marking": "observed",
+  "package": "com.google.android.permissioncontroller",
+  "confidence": "observed",
+  "basis": "no node of the target package in the page source",
+  "signals": []
+ },
+ "keyboard": {
+  "state": "hidden",
+  "marking": "observed",
+  "basis": "engine query confirmed by an independent system check",
+  "sources": {
+   "engine_query": false,
+   "independent_check": false
+  }
+ },
+ "other_packages": [
+  "com.google.android.permissioncontroller"
+ ],
+ "scroll": {
+  "containers": [],
+  "gesture_index": null,
+  "gesture": null,
+  "position": {
+   "status": "unknown",
+   "gesture_index": null,
+   "exact_offset": "unknown"
+  }
+ },
+ "element_count": 0,
+ "elements": [],
+ "fingerprints": {
+  "scheme": "me.fp/3",
+  "l1": "452be0a294887ac1",
+  "l2": "653dec4a3087644c",
+  "l3": "2c40fe7e92fc295e",
+  "content_outside": "4f53cda18c2baa0c",
+  "viewport": "4f53cda18c2baa0c",
+  "order": "4f53cda18c2baa0c",
+  "parts": {
+   "package": "com.wdiodemoapp",
+   "activity": "com.android.permissioncontroller.permission.ui.GrantPermissionsActivity",
+   "window": "other_package",
+   "keyboard": "hidden",
+   "structure": "a683096011db3975",
+   "containers": 0,
+   "viewport_items": 0
+  }
+ },
+ "evidence": {
+  "screenshot": {
+   "path": "captures/C0009.png",
+   "sha256": "ead7acea57adeac5486dddde46f88b13adb5d682edf01c1d9fe46253052eb268",
+   "bytes": 102920
+  },
+  "hierarchy": {
+   "path": "captures/C0009.xml",
+   "sha256": "7ee32154ee109f2a1b5a5d42f90258c031ee4a35eb9e1e83c5eef91141fd2f37",
+   "bytes": 9950
+  }
+ },
+ "note": "after the engine session was resumed",
+ "ts_epoch": 1796904090.943
+}

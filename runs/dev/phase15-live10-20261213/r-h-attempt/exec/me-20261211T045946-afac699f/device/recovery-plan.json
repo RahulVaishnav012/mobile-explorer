@@ -1,0 +1,28 @@
+{
+ "schema": "me.recovery-plan/1",
+ "operation": "permission-set",
+ "package": "com.wdiodemoapp",
+ "created_at": "2026-12-11T05:03:59-0500",
+ "dry_run": false,
+ "original": {
+  "android.permission.CAMERA": {
+   "state": "granted",
+   "flags": [
+    "USER_SENSITIVE_WHEN_DENIED",
+    "USER_SENSITIVE_WHEN_GRANTED",
+    "USER_SET"
+   ],
+   "appop_mode": "foreground"
+  }
+ },
+ "planned_commands": [
+  "pm revoke com.wdiodemoapp android.permission.CAMERA"
+ ],
+ "recovery_commands": [
+  "adb -s emulator-5556 shell pm grant com.wdiodemoapp android.permission.CAMERA"
+ ],
+ "not_restorable_by_tool": [
+  "permission flags (for example the user-set and user-fixed bits): `pm grant` and `pm revoke` may set them and no shell command here clears them",
+  "app-op modes and access times: not changed by this tool; compared and reported only"
+ ]
+}

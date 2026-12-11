@@ -1,0 +1,68 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "OP-CAMERA-CONTRACT-001",
+   "case_sha256": "d2f920835c759855e93eb5ead4adcc7184b5f3663d42493beedaea549bbe76a5",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the thirteenth Phase 15 step, item 2: narrowly specified operation-only case approved as an operation-contract test)",
+   "approved_at": "2026-12-11",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "permission_inspect",
+     "purpose": "inspect the CAMERA grant state, flags and app-op before any change",
+     "params": {
+      "permission": "android.permission.CAMERA"
+     }
+    },
+    {
+     "position": "after",
+     "action": "permission_set",
+     "purpose": "grant CAMERA once through the guarded permission-set operation",
+     "params": {
+      "permission": "android.permission.CAMERA",
+      "action": "grant"
+     }
+    },
+    {
+     "position": "cleanup",
+     "action": "permission_set",
+     "purpose": "revoke CAMERA again (approved cleanup)",
+     "params": {
+      "permission": "android.permission.CAMERA",
+      "action": "revoke"
+     }
+    }
+   ],
+   "cleanup_approved_by": "owner (instruction message of the thirteenth Phase 15 step, item 2)",
+   "extra_assertions": [
+    {
+     "after_extra_step": 1,
+     "kind": "permission_state",
+     "permission": "android.permission.CAMERA",
+     "grant_state": "denied",
+     "authority": "specification",
+     "source": "owner thirteenth step item 1: CAMERA starts denied"
+    },
+    {
+     "after_extra_step": 2,
+     "kind": "permission_state",
+     "permission": "android.permission.CAMERA",
+     "grant_state": "granted",
+     "authority": "specification",
+     "source": "owner thirteenth step item 1: verify granted state after the grant"
+    }
+   ],
+   "runtime_preconditions": [
+    {
+     "id": "RP-camera-denied",
+     "type": "permission_state",
+     "permission": "android.permission.CAMERA",
+     "grant_state": "denied",
+     "text": "CAMERA starts denied (owner thirteenth step item 1)"
+    }
+   ]
+  }
+ ]
+}

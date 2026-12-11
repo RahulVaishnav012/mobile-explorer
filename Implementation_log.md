@@ -3154,3 +3154,35 @@ No device available. Code: scroll variants in `ui_appium.py`/`me_testgen.py`/`me
 
 ## IMP-150 / EV-156 (2026-12-03): seventh step
 Read-only state checks, Wi-Fi visible-response run (pass), G1 diagnostic run (blocked before delivery) in `runs/dev/phase15-live6-20261209/`. Code: swipe surface dedupe of a scrollable that is both an interactive row and a container entry (`me_testrun.py`, E40). Tests: phase 15 40 of 40.
+
+## IMP-151 / EV-157 (2026-12-10): eighth step
+Offline only (emulator not running). Code: attribute-aware surface deduplication with reported merges (`me_testrun.py`); test E41 on the saved ScrollLab hierarchy; `mk_auth3.py` accepts a permission policy. Records: `runs/dev/phase15-live7-20261210/`. Tests: phase 15 41 of 41.
+
+## IMP-152 / EV-158 (2026-12-10): ninth step
+Runs: diag-2 and diag-3, h-fresh (`runs/dev/phase15-live7-20261210/`). Code: element-origin default for the Appium scroll with a flagged area fallback and the form recorded (`ui_appium.py`, `me_testrun.py`); tests E42 (regression of the diagnosed defect) and E39 updated; 42 of 42 pass.
+
+
+## IMP-153 / EV-159 (2026-12-10) Tenth step
+Code: read-only retry (`_look`, `_verify_after_reconnect`, `reconnect_session`), element-origin scroll default, post-scroll assertion timing, runner passes the run directory as `--inspection`. Tests: E43, E44, E45; Phase 15 offline suite 45 of 45. Live: sv-run failed at engine open (allowance consumed); lv-run moved and found Row 020 but ended inconclusive (assertion timing defect); nia-interests pass; h-attempt blocked at the guarded answer, with an unexplained touch/grant before my acknowledgement, then authorized revoke. Evidence under `runs/dev/phase15-live8-20261211/`.
+
+
+## IMP-154 / EV-160 (2026-12-10) Eleventh step
+Code: single named-step assertion rule, guarded steps record observations, `_pre_answer_recheck`, `store_guarded_artifact` (me.py wrapper uses it), Q14 test corrected. Tests: E46, E47, E48; qa-exec 48 of 48; full registered set run once (22 of 23, `state` fixed and re-run 15 of 15). Live: ScrollView pass (5 gestures), ListView pass (5 gestures), H blocked at the answer (`inspection_missing`), one Back dismissal, no state change. Evidence under `runs/dev/phase15-live9-20261212/`.
+
+## IMP-155 / EV-161 (2026-12-11) Twelfth step
+Code: `inspection_record_path` (one reader), `store_guarded_artifact` (one writer) and `make_guarded` (shared by me.py and the tests), acknowledgement older than its request is never reused, cleanup `skipped_not_needed` and per-run permission-change tracking. Tests: E48 integration, E49 cleanup honesty; qa-exec 48 of 48, permissions 28, skill 30, agent 35. Live: H pass (answer delivered by ME); G 1 pass, 1 inconclusive (connection reset), 1 blocked. Evidence under `runs/dev/phase15-live10-20261213/`.
+
+## IMP-156 / EV-162 (2026-12-11) Thirteenth step
+Code: `operation_contract` kind (`me_testgen.py`: kind, `permission_state` extra assertion, `ui_free` marker only on this kind; `me_testrun.py`: `_attempt_ui_free`, pre-grant state recheck, `permission_row` in the inspect record; `me.py`: UI engine only when a spec needs it; rules file: one kind). Tests: E50; qa-exec 49 of 49, skill 30, permissions 28; no full historical rerun. Live: OP-CAMERA-CONTRACT-001 pass (one grant, one revoke, 0 captures, 0 gestures, 0 retries); independent final state equal to the baseline. Hashes recorded before device contact. Evidence under `runs/dev/phase15-live11-20261211/`.
+
+## IMP-157 / EV-163 (2026-12-11) Fourteenth step
+Code: `permission_cleanup_report`, `apply_permission_cleanup`, `execution_provenance`, `rederive_run` (`me_testrun.py`); `qa rederive`, `execution` block and `engine: none` for operation-only runs (`me.py`); decision dimension in `permission_differences`. Tests: E51; E38 and the legacy restoration-level expectations updated; qa-exec 50 of 50 (3 runs), skill 30, permissions 28, agent 35. Evidence: `runs/dev/phase15-live11-20261211/derived-corrected-op-run/`. No device contact.
+
+## IMP-158 / EV-164 (2026-12-11) Fifteenth step
+No code change. Read-only derivation of the navigation-run table and start-condition equality (`runs/dev/phase15-final-review-20261211/`), Wi-Fi evidence reconciliation (`i-wifi`, `i-wifi2`), corrected acceptance table and summaries, section 24 of `setup/PHASE15_SCOPE.md`. No device contact, no test run needed.
+
+## IMP-159 / EV-165 (2026-12-11) Sixteenth step
+No code change. One authorized live NIA navigation-suite attempt under `runs/dev/phase15-live12-20261211/` (run `me-20261211T065904-036854ea`, 3 pass, stop verified), `qa compare` against nia-run2, updated table `navigation-runs-updated.md`, section 25 of `setup/PHASE15_SCOPE.md`. No other tests run.
+
+## IMP-160 / EV-166 (2026-12-11) Phase 15 closure
+Documentation only: section 26 of `setup/PHASE15_SCOPE.md`, gesture-wording corrections in five lines, tracker and changelog updates, `setup/PHASE16_PROPOSAL.md` written (no code). No device contact, no test rerun.

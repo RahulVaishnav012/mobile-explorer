@@ -1,0 +1,30 @@
+{
+ "runs_consumed": 3,
+ "gestures_delivered": 1,
+ "history": [
+  {
+   "run": "diag-1",
+   "outcome": "blocked before launch: runner_unavailable on the read-only apk-info pre-check (infrastructure); no launch, no gesture",
+   "gestures_delivered": 0,
+   "counts_as_run": true
+  },
+  {
+   "run": "diag-2",
+   "outcome": "G1 control run: tap delivered, then blocked before the swipe: appium unreachable (connection refused) during the observation before step 2 (infrastructure/link); swipe NOT delivered",
+   "gestures_delivered": 0,
+   "counts_as_run": true
+  },
+  {
+   "run": "h-fresh",
+   "outcome": "H attempt (separate allowance): Swipe tap passed, then Appium link reset (connection reset by peer) before the Menu case: no trigger tap, no prompt, CAMERA untouched; infrastructure; H allowance consumed",
+   "gestures_delivered": 0,
+   "counts_as_run": false
+  },
+  {
+   "run": "diag-3",
+   "outcome": "G2: ONE scrollGesture down 0.5 with the list element as origin: delivered; rows 001-002 left, 006-008 entered, viewport changed, canScrollMore true; assertions held",
+   "gestures_delivered": 1,
+   "counts_as_run": true
+  }
+ ]
+}

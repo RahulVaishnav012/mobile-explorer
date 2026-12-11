@@ -1,0 +1,38 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "diag-2",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (eighth step, item 3): diagnostic RUN 2 of 3 (run 1 was blocked before launch by an infrastructure failure and counts as consumed), hypothesis: the ScrollLab list moves under an ordinary gesture; ONE swipe up 0.5 inside the known list from in-memory fixture navigation; at most one gesture; stop on unknown delivery; no replacement beyond three runs",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.scrolllab",
+ "build": {
+  "apk_sha256": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "SL-scrollview-demo",
+   "spec_sha256": "95798644febd4dcbe1b4f59534540a2d7a0e576552a683e4d14f5be39e4ef508"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": true,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": true,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

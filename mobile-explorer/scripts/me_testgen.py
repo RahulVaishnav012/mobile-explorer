@@ -11,7 +11,7 @@ import me_redact as R
 
 SPEC_SCHEMA, APPROVAL_SCHEMA, HEADER_SCHEMA, CLEANUP_SCHEMA = "me.qa-exec/1", "me.qa-exec-approvals/1", "me.qa-exec-set/1", "me.qa-exec-cleanup/1"
 DEFAULT_RULES = {
-    "supported_kinds": ["navigation_transition", "state_changing_operation", "workflow_replay", "specification_only_proposal"],
+    "supported_kinds": ["navigation_transition", "state_changing_operation", "workflow_replay", "specification_only_proposal", "operation_contract"],
     "supported_actions": ["tap", "back", "input", "scroll", "swipe", "long_press", "permission_inspect", "permission_set", "permission_prompt", "network_scenario"],
     "gesture_bounds": {"directions": ["up", "down", "left", "right"], "scroll_percent": [0.1, 0.9], "swipe_percent": [0.1, 0.9], "long_press_ms": [300, 5000], "scroll_until_max_attempts": 15},
     "permission_choices": ["allow", "allow-while-using", "allow-always", "deny", "deny-dont-ask"], "network_scenarios": ["network"],
@@ -114,6 +114,8 @@ def extract_steps(case, reasons, rules):
             steps.append(_step(1, "scroll", _ctrl(c), "action", "scroll the recorded container", "recorded_key", case))
         else:
             reasons.append(f"the control type {c.get('type')!r} or its identity is not supported: no step was invented")
+    elif kind == "operation_contract":
+        pass                                                           # an operation-only case: every step comes from the approval record's extra_steps (guarded operations); the plan holds no screen step and none is invented
     elif kind == "workflow_replay":
         for n, st in enumerate(case.get("step_plan") or [], 1):
             c = st.get("control") or {}
@@ -393,6 +395,15 @@ def _apply_extensions(spec, rec, case, root, rules):
         j = xa.get("after_extra_step")
         if spec["mode"] != "verdict":
             why.append("extra_assertions need a verdict approval"); break
+        if xa.get("kind") == "permission_state":
+            cj = created.get(j)
+            if case["kind"] != "operation_contract" or cj is None or cj["phase"] == "cleanup" or cj["action"] not in ("permission_inspect", "permission_set") or (cj.get("params") or {}).get("permission") != xa.get("permission") \
+                    or not _PERM_RE.match(str(xa.get("permission") or "")) or xa.get("grant_state") not in ("granted", "denied") or xa.get("authority") != "specification" or not str(xa.get("source") or "").strip():
+                why.append(f"extra assertion {k}: a permission_state assertion belongs to an operation_contract case and needs after_extra_step naming a non-cleanup permission_inspect or permission_set step for the same permission, grant_state granted|denied, authority specification and a source statement"); continue
+            spec["assertions"].append({"id": f"{case['id']}-E{k}", "kind": "permission_state", "expected": {"permission": xa["permission"], "grant_state": xa["grant_state"]}, "scope": f"the grant state measured by owner-approved extra step {j} ({cj['action']})", "source": "specification_supplied", "authority": "specification",
+                                       "evaluate_after_step": nmap[j], "provenance": {"owner_approved_extra_assertion": True, "source": str(xa["source"])[:300]},
+                                       "limits": ["an expectation supplied with the approval record; a changed grant state is not proof that the application's feature works; flags and the app-op mode are separate measurements"]})
+            continue
         if j not in created or created[j]["phase"] == "cleanup" or xa.get("kind") not in ("texts_present", "texts_absent") or not (isinstance(xa.get("texts"), list) and xa["texts"] and all(isinstance(t, str) and t.strip() for t in xa["texts"])) \
                 or xa.get("authority") != "specification" or not str(xa.get("source") or "").strip():
             why.append(f"extra assertion {k}: needs after_extra_step naming a non-cleanup extra step, kind texts_present|texts_absent, a non-empty text list, authority specification and a source statement"); continue
@@ -409,6 +420,12 @@ def _apply_extensions(spec, rec, case, root, rules):
                 a["evaluate_after_step"] = last_plan                 # the case's own assertions belong to the state after its last plan step, whatever extra steps follow
     if len(allsteps) > rules["max_steps"]:
         return [f"{len(allsteps)} steps exceed the supported {rules['max_steps']}"]
+    if spec.get("ui_free"):
+        bad_ = sorted({x["action"] for x in allsteps + cleanup if x["action"] not in ("permission_inspect", "permission_set")})
+        if bad_ or not any(x["action"] == "permission_set" for x in allsteps):
+            return [f"an operation_contract case supports only permission_inspect and permission_set steps and needs at least one permission_set (unsupported here: {bad_ or 'none'}); no screen step is allowed in an operation-only case"]
+        if spec["mode"] == "verdict" and not any(a["kind"] == "permission_state" for a in spec["assertions"]):
+            return ["an operation_contract verdict case needs at least one permission_state assertion"]
     if cleanup:
         if not str(rec.get("cleanup_approved_by") or "").strip():
             return ["extra cleanup steps need cleanup_approved_by"]
@@ -456,9 +473,12 @@ def build_spec(case, rec, root, ev, rules, plan_sha):
         return None, [f"the case kind {case['kind']!r} is not supported by the executable specification (supported: {', '.join(rules['supported_kinds'])})"]
     steps = extract_steps(case, reasons, rules)
     asserts, notes = extract_assertions(case, root, ev, rules, len(steps))
-    if rec["mode"] == "verdict" and not asserts:
+    opc = case["kind"] == "operation_contract"
+    if opc and not (rec.get("extra_steps") and rec.get("extra_assertions")) and rec["mode"] == "verdict":
+        reasons.append("an operation_contract verdict case takes its steps and its expectations from the approval record (extra_steps and extra_assertions); none is invented")
+    if rec["mode"] == "verdict" and not asserts and not opc:
         reasons.append("a verdict approval needs an executable expectation; this case has none (an unknown expectation allows an observation-only approval, which gives no pass or fail)")
-    if not steps and not reasons:
+    if not steps and not reasons and not (opc and rec.get("extra_steps")):
         reasons.append("no executable step")
     if reasons:
         return None, reasons
@@ -478,6 +498,8 @@ def build_spec(case, rec, root, ev, rules, plan_sha):
                                                                                          "data_references": sorted({s["data_ref"] for s in steps if s.get("data_ref")})},
             "execution_blockers": case.get("execution_blockers") or [], "dependencies": [d.get("text") for d in case.get("dependencies") or []],
             "qualifications": list(case.get("qualifications") or []) + notes, "evidence_refs": [r.get("e") for r in case.get("evidence") or []], "negative_control": None}
+    if opc:
+        spec["ui_free"] = True              # present ONLY on an operation-only spec (other specs keep their hashes): no screen is observed and no UI-automation session is needed
     spec["spec_sha256"] = spec_sha256(spec)
     return spec, []
 
@@ -772,6 +794,11 @@ def check(spec_dir, plan_dir=None, root=None):
                 problems.append(f"{i}: input step {st['n']} has no data reference name")
             if "value" in st or "secret" in st or "value" in c:
                 problems.append(f"{i}: step {st['n']} carries a value field: values never belong in a spec")
+        if s.get("ui_free"):
+            if s["plan"].get("case_kind") != "operation_contract" or any(x["action"] not in ("permission_inspect", "permission_set") for x in s["steps"] + (s["cleanup"].get("steps") or [])):
+                problems.append(f"{i}: an operation-only (ui_free) spec may hold only an operation_contract case with permission_inspect and permission_set steps")
+        elif s["plan"].get("case_kind") == "operation_contract":
+            problems.append(f"{i}: an operation_contract spec must be marked ui_free")
         cl = s["cleanup"]
         if cl.get("executable") != bool(cl.get("steps")):
             problems.append(f"{i}: cleanup.executable disagrees with its steps")

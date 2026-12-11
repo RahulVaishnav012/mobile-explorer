@@ -1,0 +1,38 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "prev-g2",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (eighth step, item 3): diagnostic RUN 3 of 3 (runs 1 and 2 were consumed by infrastructure blocks before any gesture): hypothesis H2: the area-only scrollGesture form is not honoured; ONE scrollGesture down 0.5 with the list element as the gesture origin; at most one gesture; stop on unknown delivery; no further runs",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.scrolllab",
+ "build": {
+  "apk_sha256": "da29a7c1671090500a14f9b4da866c07a81a1b27bd454e4ad1fc1751ad09f82b"
+ },
+ "expires_at_epoch": null,
+ "cases": [
+  {
+   "case_id": "SL-scrollview-demo",
+   "spec_sha256": "ea773e9ad2e2e041438ab38befe6e5cddc771feb235bc21eecf8962059fa786e"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": false
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}
