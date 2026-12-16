@@ -2,6 +2,42 @@
 
 Newest first. Only record validation that was actually performed.
 
+## 2026-12-16 (3) — Phase 16: lifecycle delivery protection, grant identity, history linkage; readiness not_ready (IN_PROGRESS)
+- **Change:** mutating lifecycle steps are ledgered and never replayed after unknown delivery (owner token as the only exception); one grant cannot be spent twice through an amended file; earlier unresolved actions relate to every case, exploration and agent session of the package and device (runs tree scanned); L1 reviewed decision recorded (bound to one run and key).
+- **Validation:** offline: all 26 suites, 495 of 495. Live (read-only only): two readiness rounds: round 1 not healthy, round 2 healthy, result not_ready. No mutating device action.
+- **Limitations:** the earlier four stop attempts predate the ledger; the readiness result is a measurement, not a cause; no live proof of the new lifecycle protection yet.
+- **Related:** DEC-170, IMP-166.
+
+## 2026-12-16 (2) — Phase 16 post-L1: stop-attempt audit, late-effect deadline, L3b local gate check (IN_PROGRESS)
+- **Change:** late-effect observation calls are bounded by the remaining window where the engine supports it, overruns are reported, no reconnect-retry inside the window; validation descriptions corrected; link-readiness proposal.
+- **Validation:** offline recovery16 36 of 36, all suites 488 of 488; live (local files only): L3b once, blocked with prior_unresolved_action, no device contact. No device action under this round.
+- **Limitations:** the socket timeout bounds each blocking operation, not a trickling response; the server-side request is not cancelled. L1 uncertainty unresolved. Lifecycle-stop replay discipline is a proposal only.
+- **Related:** DEC-169, IMP-165.
+
+## 2026-12-16 — Phase 16 first live stage: L1 executed (inconclusive, infrastructure); L2, L3, L3b, T1 not executed
+- **Change:** late-effect observation no longer counts an observation that completed after the window as an in-window result.
+- **Validation:** live: L1 once (tap delivered, long-press unknown delivery after a connection reset, Back not attempted); offline: recovery16 35 of 35 after the fix.
+- **Limitations:** the unknown long-press of L1 blocks later HoldLab runs of the same case via the cross-run gate until the owner decides; the host link was degraded throughout.
+- **Related:** DEC-168, IMP-164.
+
+## 2026-12-15 (3) — Phase 16 second correction round (IN_PROGRESS; no live validation)
+- **Change:** gate-only runs start no session or lock; prior-action decisions must verify a condition relevant to the earlier effect; ranking ignores unidentifiable controls; live package rewritten (exact hashes, order, budgets, per-channel final state, coverage map, scope decisions); ScrollLab statement corrected (stale reading).
+- **Validation:** recovery16 35, cleanup16 9, full offline run 487 of 487 passed after the last code edit.
+- **Limitations:** nothing demonstrated on a device.
+- **Related:** DEC-167, IMP-163.
+
+## 2026-12-15 (2) — Phase 16 offline reconciliation round (IN_PROGRESS; no live validation)
+- **Change:** identifier-kind ranking; cross-run unresolved-action scan and gate; request-level Appium non-dispatch proof; separate fault authorization and `qa fault-signal`; identity-verified cleanup of interrupted runs (`me_cleanup.py`); live package rewritten with concrete items.
+- **Validation:** `recovery16` 33, new `cleanup16` 9 (the real lock, reap and forward scripts run locally under a temporary HOME with a fake adb); full offline regression run, two skill failures caused by my edits fixed and re-run.
+- **Limitations:** nothing demonstrated on a device; remote cleanup after a killed run relies on the Phase 0 takeover; Maestro and Mobile MCP prove nothing about non-dispatch.
+- **Related:** DEC-166, IMP-162.
+
+## 2026-12-15 — Phase 16 offline completion (IN_PROGRESS; no live validation)
+- **Change:** delivery ledger, persistent and locked budgets, late-effect observation, verified re-entry (`back`, `activate_app`, `launch`), stale detection, reliability and retrospective reports, recovery decisions on the graph, v1 and agent-led paths, Appium proof of a refused connection, test-only fault window; reference `recovery.md`, generic policy and authorization example.
+- **Validation:** new suite `recovery16` 29 of 29 (incl. hard termination of a local worker, 8-process concurrency, torn records, mutants); regression 13 suites, 290 of 290. Retrospective reports over existing AuthLab, NIA and wdiodemoapp runs (these did not execute the Phase 16 recovery code).
+- **Limitations:** nothing demonstrated on a device; Maestro and Mobile MCP cannot prove non-dispatch; ledger is per run; identifier-kind ranking not implemented; engine/session cleanup not re-validated. Live package proposed, not authorized.
+- **Related:** DEC-164, DEC-165, IMP-161.
+
 ## 2026-12-10 (2) — Phase 15 ninth step: scroll cause found (area-only scrollGesture form); H attempt blocked by the host link
 - **Change:** the Appium scroll defaults to the element-origin form of `mobile: scrollGesture` (flagged area fallback, form recorded).
 - **Validation:** one diagnostic gesture delivered and moved the ScrollLab list (rows 001-002 left, 006-008 entered); five earlier area-form attempts moved nothing; 42 offline checks pass; the fix is not yet verified by a QA run.

@@ -8,7 +8,19 @@ import xml.etree.ElementTree as ET
 
 
 class EngineError(Exception):
-    """The engine session or an engine command failed."""
+    """The engine session or an engine command failed.
+    `dispatched` (Phase 16): True when the adapter can PROVE the command reached the device, False when it can PROVE it did not, None (default) when it cannot tell.
+    Only an adapter that can prove non-dispatch sets False (see NotDispatched); every other failure of a device action is an unknown delivery."""
+    dispatched = None
+
+
+class NotDispatched(EngineError):
+    """The command was refused or failed BEFORE anything was sent to the device (proven by the adapter): the action is `not_dispatched_proven`, never an unknown delivery."""
+    dispatched = False
+
+
+class ObservationDeadline(EngineError):
+    """A read-only observation had no time left in its window (raised before a call is made) or a call timed out at the remaining deadline. Never a delivery statement."""
 
 
 class UIEngine:
@@ -52,6 +64,10 @@ class UIEngine:
     def reconnect_session(self):
         """Re-establish this engine's own device session after a transport failure (default: not supported, so no retry is possible)."""
         return False
+
+    def app_state(self, package):
+        """Read-only process state of `package` when the engine can tell: 'not_installed', 'not_running', 'background', 'foreground'; None = unknown (default). Never a device action."""
+        return None
 
     def release_session(self):
         """Release the engine's own device session around a guarded operation that needs the screen dump. Default: nothing to release (simulated engines)."""

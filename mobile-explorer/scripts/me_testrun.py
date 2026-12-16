@@ -8,7 +8,9 @@ Values of private data are resolved from the environment inside the engine call 
 import hashlib, collections, json, os, time
 import me_testgen as G
 import me_privacy as PV
-from me_engine import EngineError
+from me_engine import NotDispatched,  EngineError
+import me_recovery as RC
+import me_selectors as SEL
 
 AUTH_SCHEMA = "me.qa-run-authorization/1"
 OUTCOMES = ("pass", "fail", "blocked", "inconclusive")
@@ -61,25 +63,38 @@ def check_permission_policy(policy, auth, identity, package, kind, permission, c
     return why
 
 
+def grant_identity(a):
+    """What an allowance is: the run label with the exact package, device, build and (case, spec hash) pairs. Wording of the quoted instruction, expiry, effects and recovery decisions are NOT part of it,
+    so an amended or re-dated copy of a grant that was spent is the same grant and is refused (Phase 16: the original and an amended file cannot both spend one allowance)."""
+    ident = {"label": a.get("run_label"), "package": a.get("package"), "serial": (a.get("device") or {}).get("serial"), "build": a.get("build"),
+             "cases": sorted((c.get("case_id"), c.get("spec_sha256")) for c in a.get("cases") or [])}
+    return hashlib.sha256(json.dumps(ident, sort_keys=True).encode()).hexdigest()
+
+
 def consume_authorization(auth_path, ledger_path, run_id, now=None):
     """A run authorization is SINGLE-USE and must quote the owner instruction it rests on. Writing an authorization file is not owner authorization: a live run refuses a file without `owner_instruction`, and a file whose sha256 the ledger already holds (so no second run, replacement or retry can reuse it silently). The entry is written BEFORE any device contact. -> the ledger record."""
     raw = open(auth_path, "rb").read()
     a = json.loads(raw)
     if not str(a.get("owner_instruction") or "").strip():
         raise ValueError("the authorization names no owner_instruction: a run authorization file is not itself owner authorization; quote the instruction it rests on")
-    h = hashlib.sha256(raw).hexdigest()
+    h, gid = hashlib.sha256(raw).hexdigest(), grant_identity(a)
     if os.path.exists(ledger_path):
         for l in open(ledger_path):
-            if l.strip() and json.loads(l).get("authorization_sha256") == h:
-                raise ValueError(f"authorization_already_used: this authorization file was already consumed by run {json.loads(l).get('run_id')}; a repeat, replacement or retry needs a NEW owner-instructed authorization")
-    rec = {"authorization_sha256": h, "run_label": a.get("run_label"), "run_id": run_id, "owner_instruction": a["owner_instruction"][:400], "at": now or time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+            if not l.strip():
+                continue
+            row = json.loads(l)
+            if row.get("authorization_sha256") == h:
+                raise ValueError(f"authorization_already_used: this authorization file was already consumed by run {row.get('run_id')}; a repeat, replacement or retry needs a NEW owner-instructed authorization")
+            if row.get("grant_id") == gid:
+                raise ValueError(f"authorization_already_used: the grant (run label {a.get('run_label')!r}, package, device, build and cases) was already spent (run {row.get('run_id')}) under another file; an amended, re-dated or re-worded copy is the same grant: a repeat, replacement or retry needs a NEW owner-instructed authorization with its own run label")
+    rec = {"authorization_sha256": h, "grant_id": gid, "run_label": a.get("run_label"), "run_id": run_id, "owner_instruction": a["owner_instruction"][:400], "at": now or time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     with open(ledger_path, "a") as fh:
         fh.write(json.dumps(rec, sort_keys=True) + "\n")
     os.chmod(ledger_path, 0o600)
     return rec
 
 
-def authorize(spec, auth, selected_serial, identity, environ, now=None):
+def authorize(spec, auth, selected_serial, identity, environ, now=None, policy=None):
     """-> list of reasons the spec may NOT run under this authorization (empty: authorized). Nothing here reads a secret: only the presence of a named variable is checked.
     An authorization grants PERMISSION; it never proves an application state."""
     why = []
@@ -130,6 +145,7 @@ def authorize(spec, auth, selected_serial, identity, environ, now=None):
             why.append(f"data reference {ref!r} has no usable environment binding (name only is checked; the value is never read here)")
     if spec.get("execution_blockers") and spec["plan"]["case_id"] not in (auth.get("acknowledged_dependencies") or []):
         why.append("the plan records execution blockers or dependencies that the authorization does not acknowledge")
+    why += RC.validate_recovery_authorization(auth, policy or RC.DEFAULT_POLICY)          # a malformed or over-broad recovery block refuses the case (no re-entry step beyond back, activate_app, launch)
     return why
 
 
@@ -469,7 +485,7 @@ def file_ack_provider(run, timeout_s=300, poll_s=2.0, sleep=time.sleep, clock=ti
 
 
 class ExecRunner:
-    def __init__(self, engine, run, package, specs, auth, identity, environ, rules=None, settle_s=1.0, storage_probe=None, clock=time.time, sleep=time.sleep, guarded_exec=None, ack_provider=None):
+    def __init__(self, engine, run, package, specs, auth, identity, environ, rules=None, settle_s=1.0, storage_probe=None, clock=time.time, sleep=time.sleep, guarded_exec=None, ack_provider=None, policy=None, ownership_check=None, fault=None, prior_unresolved=None):
         import me_agent, me_capture
         self.engine, self.run, self.package, self.specs, self.auth, self.identity, self.environ = engine, run, package, specs, auth, identity, environ
         self.rules = rules or G.DEFAULT_RULES
@@ -480,6 +496,13 @@ class ExecRunner:
         self._perm_start = {}; self._perm_changed = set()
         self.retry_events = []; self._known_package = None
         self.sensitive_inputs, self.chain = False, []
+        self.policy, self._sleep, self.ownership_check = policy or RC.DEFAULT_POLICY, sleep, ownership_check
+        self.ledger, self.budgets = RC.DeliveryLedger(run.path, self.policy, clock), RC.Budgets(run.path, clock)       # durable: a new process on the same run directory reads the same files
+        self.decisions, self.timing = RC.DecisionLog(run.path, clock), RC.TimingLog(run.path, self.policy, clock)
+        self._ord, self._case_id, self._reverified, self._extra_attempts = collections.Counter(), None, False, 0
+        self._seen_keys, self._next_spec = {}, None
+        self.fault, self.prior_unresolved = fault, list(prior_unresolved or [])           # fault: a VALIDATED me.fault-authorization/1 (None in every ordinary run); prior_unresolved: scan of earlier runs
+        self.ledger.scrub = self._safe                                                  # ledger reasons never carry a resolved private value
         for d in ("actions", "exec"):
             os.makedirs(run.p(d), exist_ok=True)
 
@@ -492,7 +515,12 @@ class ExecRunner:
         return text
 
     # -- binding --
-    def _bind(self, step, rows):
+    def _note_rows(self, rows, obs, family):
+        seen = self._seen_keys.setdefault(family, {})
+        for r in rows:
+            seen.setdefault(r["key"], obs.get("capture") or "observed")
+
+    def _bind(self, step, rows, family=None):
         c, act = step["control"], step["action"]
         if act == "back":
             return None, {"status": "bound", "basis": "system_back"}
@@ -504,8 +532,12 @@ class ExecRunner:
                 return None, {"status": "ambiguous", "basis": basis, "reason": f"{len(same)} controls carry the recorded key", "cause_hint": "unclassified"}
             if not same:
                 alt = [r for r in rows if c.get("label") and lab(r) == c["label"] and (not c.get("class") or r["class"] == c["class"])]
-                return None, {"status": "not_found", "basis": basis, "reason": "no control carries the recorded key", "same_label_candidates": len(alt),
-                              "note": "a control with the same label is NOT accepted in place of the recorded one (a different control, for example a tab, may share a label)", "cause_hint": "unclassified"}
+                st_, det = SEL.stale_status(c, rows, self._seen_keys.get(family, {}) if family else {})
+                b = {"status": st_, "basis": basis, "reason": "no control carries the recorded key" + (" (it was observed earlier in this run on this screen family: stale)" if st_ == "stale" else ""), "same_label_candidates": len(alt),
+                     "note": "a control with the same label is NOT accepted in place of the recorded one (a different control, for example a tab, may share a label)", "cause_hint": "unclassified"}
+                if st_ == "stale":
+                    b["stale"] = det
+                return None, b
             row = same[0]
         else:
             if act == "input":
@@ -579,10 +611,18 @@ class ExecRunner:
     LINK_ERRORS = ("unreachable", "connection refused", "connection reset", "reset by peer", "timed out", "broken pipe", "remote end closed")
 
     def _retry_eligible(self, op, err):
+        """Retrying a read-only OBSERVATION is not resending an action. Eligible: an operation the policy lists, a transport-like error, and budget left (this run's list AND the persistent counter)."""
         evs = getattr(self, "retry_events", None)
         if evs is None:
             evs = self.retry_events = []
-        return op in self.RETRY_WHITELIST and len(evs) < self.RETRY_PER_RUN and any(x in str(err).lower() for x in self.LINK_ERRORS)
+        o = self.policy["observation_retry"]
+        return op in o["operations"] and len(evs) < o["per_run"] and self.budgets.used("observation_run") < o["per_run"] and RC._has(err, self.policy["transport_error_markers"])
+
+    def _consume_retry(self, op):
+        """The budget is consumed when the retry STARTS (a failed reconnect also counts); persistent, so a reconnect, a new process or a resumed run cannot reset it."""
+        o = self.policy["observation_retry"]
+        rid = f"{op}#{time.time_ns()}"
+        return self.budgets.try_consume("observation_request", rid, o["per_request"], op) and self.budgets.try_consume("observation_run", "", o["per_run"], op)
 
     def _retry_event(self, op, err, **kw):
         ev = dict({"operation": op, "error_class": err.__class__.__name__, "n": len(self.retry_events) + 1}, **kw)
@@ -600,11 +640,23 @@ class ExecRunner:
             raise EngineError(f"reconnect_state_mismatch: the foreground package is {pkg_now!r}, the run last saw {known!r}")
         return {"device": have or want, "run": getattr(self.run, "run_id", None) or "same process and run directory", "package_before": known, "package_after": pkg_now}
 
-    def _look(self, note):
+    def _look(self, note, capture=True):
+        t0 = self.clock()
         try:
-            res = self.m._look(capture=True, note=note)
+            res = self._look_inner(note, capture)
         except EngineError as e:
-            if not self._retry_eligible("engine_observe", e) or not hasattr(self.engine, "reconnect_session"):
+            self.timing.record("engine_observe", False, self.clock() - t0, e.__class__.__name__)
+            raise
+        self.timing.record("engine_observe", True, self.clock() - t0)
+        return res
+
+    def _look_inner(self, note, capture=True):
+        try:
+            res = self.m._look(capture=capture, note=note)
+        except EngineError as e:
+            if getattr(self, "_late_deadline", False) or not self._retry_eligible("engine_observe", e) or not hasattr(self.engine, "reconnect_session"):
+                raise
+            if not self._consume_retry("engine_observe"):
                 raise
             try:
                 ok = self.engine.reconnect_session()
@@ -617,12 +669,18 @@ class ExecRunner:
             except EngineError as ev:
                 self._retry_event("engine_observe", e, result="verification_failed", detail=str(ev)[:160]); raise ev
             self._retry_event("engine_observe", e, result="retried_once", verified=ver)
-            res = self.m._look(capture=True, note=note + " (the one retry of this read-only observation, after reconnection and verification)")     # a second failure propagates: nothing more is retried
+            res = self.m._look(capture=capture, note=note + " (the one retry of this read-only observation, after reconnection and verification)")     # a second failure propagates: nothing more is retried
         try:
             self._known_package = (res[1]["fingerprints"].get("parts") or {}).get("package") or self._known_package
         except Exception:
             pass
         return res
+
+    def _next_key(self, step):
+        cid = self._case_id or "-"
+        tag = f"{step.get('phase', 'plan')[:1]}{step['n']}"
+        self._ord[(cid, tag)] += 1
+        return f"{cid}|{tag}|{self._ord[(cid, tag)]}"
 
     def _gesture(self, step, target, value):
         m = self.m
@@ -637,7 +695,11 @@ class ExecRunner:
         m._fresh_pre = {"t_epoch": round(self.clock(), 3), "fingerprints": {k: self._last_snap["fingerprints"].get(k) for k in ("l1", "l2", "l3")}, "fingerprint_scheme": self._last_snap["fingerprints"].get("scheme"), "family_equals_digest": True}
         rec["t_start"] = round(self.clock(), 3)
         ret = None
-        try:
+        key = self._next_key(step)
+        rec["ledger_key"] = key
+
+        def call():
+            nonlocal ret
             if act == "tap":
                 self.engine.tap(target)
             elif act == "back":
@@ -658,13 +720,60 @@ class ExecRunner:
                         raise EngineError(f"capability_unavailable: this engine has no scroll variant {prm['variant']!r}")
                 else:
                     ret = self.engine.scroll(target, prm["direction"], prm["percent"])
+        inner = call
+        def call():
+            self._fault_pause(step, "after_intent")                      # test-only pause point (off unless the run authorization names it): the intent is on disk, the engine call has not started
+            return inner()
+        try:
+            self._fault_pause(step, "before_intent")
+            self.ledger.dispatch(key, act, call, reverified=self._reverified, extra_attempts=self._extra_attempts)      # intent is written BEFORE the engine call; an interruption leaves an unknown delivery
             rec["t_end"] = round(self.clock(), 3)
+            self.timing.record(f"dispatch:{act}", True, rec["t_end"] - rec["t_start"])
             return rec, None, ret
         except EngineError as e:
             rec["t_end"] = round(self.clock(), 3)
-            if str(e).startswith("refusing to type"):
+            self.timing.record(f"dispatch:{act}", False, rec["t_end"] - rec["t_start"], e.__class__.__name__)
+            rec["ledger_status"] = self.ledger.status(key)
+            if isinstance(e, RC.ReplayRefused):
+                rec["refused_before_delivery"] = rec["replay_refused"] = True      # the send point refused: nothing reached the device
+            elif getattr(e, "fault_timeout", False):
+                rec["refused_before_delivery"] = rec["not_dispatched_proven"] = True        # the pause ended before the engine call
+            elif str(e).startswith("refusing to type"):
                 rec["refused_before_delivery"] = True                   # the typing boundary refused the value BEFORE any input reached the device
+            elif rec["ledger_status"] == "not_dispatched_proven":
+                rec["refused_before_delivery"] = rec["not_dispatched_proven"] = True
             return rec, e, ret
+
+    def _fault_pause(self, step, point):
+        """Phase 16 test-only pause point. Active ONLY with a validated fault authorization (separate file, fixture-bound, single activation, bounded wait). It sends nothing and changes
+        nothing: it records recovery/paused.jsonl (runner pid, case, step, stage), then waits until recovery/continue exists or the bounded wait ends.
+        - timeout: the action is NOT sent (NotDispatched raised before the engine call: provably not dispatched) and the case ends blocked;
+        - interruption (cancel, SIGINT, SIGTERM): recorded, the exception propagates; after the intent that is an unknown delivery, before it nothing happened;
+        - the pause fires once per run (persistent budget), whatever happens."""
+        fa = self.fault
+        if not fa or fa["case_id"] != self._case_id or fa["step"] != step["n"] or fa["stage"] != point:
+            return
+        if not self.budgets.try_consume("fault_activation", fa["fault_id"], 1, point):
+            return
+        base = os.path.join(self.run.path, "recovery"); os.makedirs(base, mode=0o700, exist_ok=True)
+        pj, wait_file = os.path.join(base, "paused.jsonl"), os.path.join(base, "continue")
+        RC.durable_append(pj, {"event": "paused", "fault_id": fa["fault_id"], "pid": os.getpid(), "case_id": self._case_id, "step": step["n"], "stage": point, "max_wait_s": fa["max_wait_s"], "t": round(self.clock(), 3)})
+        self.decisions.record("fault_window", {"class": "authorized_test_fault"}, ["continue", "wait"], "wait", f"fault authorization {fa['fault_id']}", f"paused at {point} of step {step['n']}", case_id=self._case_id)
+        t0 = time.time()
+        try:
+            while not os.path.exists(wait_file):
+                if time.time() - t0 >= fa["max_wait_s"]:
+                    RC.durable_append(pj, {"event": "timed_out", "waited_s": round(time.time() - t0, 2), "t": round(self.clock(), 3)})
+                    e = NotDispatched(f"the fault window timed out after {fa['max_wait_s']} s before the engine call: the action was not sent")
+                    e.fault_timeout = True
+                    raise e
+                time.sleep(0.2)
+        except NotDispatched:
+            raise
+        except BaseException as e:
+            RC.durable_append(pj, {"event": "interrupted", "error": e.__class__.__name__, "waited_s": round(time.time() - t0, 2), "t": round(self.clock(), 3)})
+            raise
+        RC.durable_append(pj, {"event": "resumed", "waited_s": round(time.time() - t0, 2), "t": round(self.clock(), 3)})
 
     def _gesture_and_observe(self, step, target, value, obs):
         """One delivered gesture with its before capture (the screen just observed) and an after capture; raises _AfterObservationFailed when delivery happened but the screen cannot be observed."""
@@ -703,7 +812,8 @@ class ExecRunner:
                                   "meaning": "runtime_verified = checked by this run; owner_attested = the authorization states it (permission, not proof); inferred = a deduction; unknown = declared and unverified"},
                 "steps": [{"n": s["n"], "action": s["action"], "phase": s.get("phase", "plan"), "status": "not_attempted", "delivery": "not_attempted"} for s in spec["steps"]], "steps_attempted": 0, "steps_completed": 0, "last_completed_step": None,
                 "assertions": [], "persistent_changes_may_remain": "no_action_delivered", "cleanup": None, "final_state": {"verified": False, "family": None, "capture": None, "note": "no observation after the last step"}, "retry": None,
-                "repeatability": "not_assessed: a single run says nothing about flakiness", "observation_only": spec["mode"] == "observation_only", "qualifications": list(spec["qualifications"]), "notes": [], "after_uncertain_state": self.uncertain}
+                "repeatability": "not_assessed: a single run says nothing about flakiness", "observation_only": spec["mode"] == "observation_only", "qualifications": list(spec["qualifications"]), "notes": [], "after_uncertain_state": self.uncertain,
+                "recovery": {"classifications": [], "decisions": [], "late_effect": None, "reentry": None}}
 
     def _finish(self, res, outcome, cause=None, reason=None, evidence=None):
         res["outcome"], res["cause"], res["block_reason"] = outcome, cause, reason
@@ -751,7 +861,7 @@ class ExecRunner:
     def _inventory_rec(self):
         """The read-only permission inventory (the only guarded operation on the retry whitelist): one retry on the same locked device after a transport failure; a second failure is reported."""
         rec = self.guarded_exec("permissions", {"platform": None})
-        if rec["outcome"] != "ok" and self._retry_eligible("guarded_permissions_inventory", (rec.get("error") or {}).get("message", "") if isinstance(rec.get("error"), dict) else str(rec.get("error"))):
+        if rec["outcome"] != "ok" and self._retry_eligible("guarded_permissions_inventory", (rec.get("error") or {}).get("message", "") if isinstance(rec.get("error"), dict) else str(rec.get("error"))) and self._consume_retry("guarded_permissions_inventory"):
             self._retry_event("guarded_permissions_inventory", EngineError("read-only inventory failed"), result="retried_once", verified={"device": (self.identity or {}).get("serial")})
             rec = self.guarded_exec("permissions", {"platform": None})
         return rec
@@ -853,7 +963,7 @@ class ExecRunner:
                 info["operation"] = op
                 rb = self._permission_row(prm["permission"]); before = (rb or {}).get("grant_state")
                 self._perm_start.setdefault(prm["permission"], rb)
-                rec = self.guarded_exec(op, {"permission": prm["permission"], "action": prm["action"], "platform": None})
+                rec = self._guarded_dispatch(step, op, {"permission": prm["permission"], "action": prm["action"], "platform": None})
                 ra = self._permission_row(prm["permission"]) if rec["outcome"] == "ok" else None; after = (ra or {}).get("grant_state")
                 want = "granted" if prm["action"] == "grant" else "denied"
                 info["command_run"] = (rec.get("data") or {}).get("changed")                  # False: the platform was already in the requested state and no command was run
@@ -878,14 +988,14 @@ class ExecRunner:
                     return "refused", dict(info, reason=f"{why[0]}: {why[1]}", code=why[0], answer_delivery="not_attempted", classification="blocked_by_changed_state", observed_pre_answer_state=before, note=cls,
                                            permission_before=rb, attribution_of_change="unknown" if why[0] == "permission_state_changed_before_answer" else None,
                                            meaning="no answer was sent; a grant or other change seen before the answer is never counted as an ME prompt-answer success")
-                rec = self.guarded_exec(op, {"permission": prm["permission"], "choice": prm["choice"], "seen": code, "inspection": os.path.join(self.run.path, ins["artifact"]) if ins.get("artifact") else None})      # the inspection record exactly as stored by the writer (one contract: me_permissions.inspection_record_path)
+                rec = self._guarded_dispatch(step, op, {"permission": prm["permission"], "choice": prm["choice"], "seen": code, "inspection": os.path.join(self.run.path, ins["artifact"]) if ins.get("artifact") else None})      # the inspection record exactly as stored by the writer (one contract: me_permissions.inspection_record_path)
                 ra = self._permission_row(prm["permission"]) if rec["outcome"] == "ok" else None; after = (ra or {}).get("grant_state")
                 if rec["outcome"] == "ok" and before is not None and after is not None and before != after: self._perm_changed.add(prm["permission"])
                 info.update({"permission_before": rb, "permission_after": ra, "permission_differences": permission_differences(rb, ra), "permission_state_before": before, "permission_state_after": after, "choice": prm["choice"],
                              "meaning": "the state after the answer is recorded; it is not proof that the app's feature works"})
             else:                                                    # network_scenario
                 info["operation"] = op
-                rec = self.guarded_exec(op, {"scenario": prm["scenario"]})
+                rec = self._guarded_dispatch(step, op, {"scenario": prm["scenario"]})
                 rs = (rec.get("data") or {}).get("restoration") or (rec.get("summary") or {}).get("restoration") or {}
                 info.update({"restoration_complete": bool(rs.get("complete")), "restoration": {k: rs.get(k) for k in ("original", "now", "complete", "error")},
                              "meaning": "connectivity settings are not proof of effective internet reachability; Wi-Fi only, mobile data and airplane mode are never changed"})
@@ -894,6 +1004,8 @@ class ExecRunner:
                 info["offline_snapshot_texts"] = sorted((off or {}).get("snapshot", {}).get("visible_texts") or []) if off else None
                 info["offline_screenshot"] = ((off or {}).get("snapshot") or {}).get("screenshot_file") if off else None
                 info["offline_capture"] = {"hierarchy_usable": bool(((off or {}).get("snapshot") or {}).get("screen_dump_available")), "screenshot_usable": bool(info["offline_screenshot"]), "note": "configuration restoration, a usable capture and the app's behaviour are three separate facts; no visible change is an observation, not proof that the app works offline"}
+        except RC.ReplayRefused as e:
+            return "refused", dict(info, reason=str(e)[:200], code="replay_refused", answer_delivery="not_attempted")
         except Exception as e:
             return "failed", dict(info, reason=self._safe(f"{e.__class__.__name__}: {e}")[:200])
         info.update({"outcome": rec["outcome"], "checks_failed": rec.get("checks_failed") or [], "error": rec.get("error"), "artifact": rec.get("artifact")})
@@ -1125,6 +1237,8 @@ class ExecRunner:
                     self.uncertain = f"{spec['id']}: connectivity restoration not verified"
                     res["notes"].append("connectivity restoration was not verified: dependent cases are blocked until the state is verified")
                 if status == "failed":
+                    if st.get("delivery") == "unknown_delivery":
+                        self._after_unknown_guarded(res, step, st)
                     return self._finish(res, "inconclusive", "unclassified", "guarded_operation_failed", [str(info.get("reason") or info.get("checks_failed") or info.get("outcome"))[:200]])
                 res["steps_completed"] += 1; res["last_completed_step"] = step["n"]
                 try:
@@ -1151,10 +1265,12 @@ class ExecRunner:
             if act in GESTURES:
                 target, bind = self._bind_surface(step, rows, snap)
             else:
-                target, bind = self._bind(step, rows)
+                target, bind = self._bind(step, rows, family=m._family(snap)[0])
+            self._note_rows(rows, obs, m._family(snap)[0])
             st["binding"] = bind
             if target is None and act != "back":
                 st["status"] = "blocked"
+                self._classify_binding_failure(res, step, bind, snap)
                 return self._finish(res, "blocked", bind.get("cause_hint", "unclassified"), f"control_binding_{bind['status']}", [bind.get("reason", "")])
             value = None
             if act == "input":
@@ -1177,6 +1293,7 @@ class ExecRunner:
                 if outc == "unknown_delivery":
                     st.update({"status": "unknown_delivery", "delivery": "unknown_delivery", "error_class": "link" if "unreachable" in str(extra) else "engine"})
                     res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                    self._after_unknown(res, step, st, snap2, extra)
                     return self._finish(res, "inconclusive", "infrastructure" if "unreachable" in str(extra) else "unclassified", "unknown_delivery", ["the scroll may or may not have been delivered; it is not repeated", self._safe(extra)[:160]])
                 delivered = bool(st["scroll"]["attempts"])
                 st.update({"status": "completed" if outc in ("found", "done") else "completed_target_not_reached", "delivery": "delivered" if delivered else "not_attempted"})
@@ -1205,12 +1322,21 @@ class ExecRunner:
                 res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
                 return self._finish(res, "inconclusive", "infrastructure", "observation_failed_after_delivery", ["the action was delivered; the screen after it could not be observed", self._safe(e.err)[:160]])
             if err is not None and rec.get("refused_before_delivery"):
-                st.update({"status": "blocked", "delivery": "not_attempted", "error_class": "typing_boundary"})
+                kind_ = "replay" if rec.get("replay_refused") else ("typing" if str(err).startswith("refusing to type") else "not_dispatched")
+                st.update({"status": "blocked", "delivery": "not_attempted", "error_class": {"typing": "typing_boundary", "replay": "replay_refused", "not_dispatched": "not_dispatched_proven"}[kind_]})
                 res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
-                return self._finish(res, "blocked", "unclassified", "typing_value_refused", ["the typing boundary refused the referenced value before any input was delivered (the value is never shown); later steps were not attempted"])
+                if kind_ == "typing":
+                    return self._finish(res, "blocked", "unclassified", "typing_value_refused", ["the typing boundary refused the referenced value before any input was delivered (the value is never shown); later steps were not attempted"])
+                cls_ = RC.classify_dispatch_error(err, self.policy)
+                res["recovery"]["classifications"].append(dict(cls_, step=step["n"]))
+                self._decide(res, "dispatch_error", cls_, ["attempt_again", "block_case"], "block_case", "the action was proven not dispatched" if kind_ == "not_dispatched" else "the send point refused a replay", step=step["n"], ledger_key=rec.get("ledger_key"))
+                if kind_ == "replay":
+                    return self._finish(res, "blocked", None, "replay_refused", [self._safe(err)[:160], "the ledger forbids another dispatch of this action"])
+                return self._finish(res, "blocked", "infrastructure" if RC._has(err, self.policy["transport_error_markers"]) else "unclassified", "action_not_dispatched", ["the action was proven not dispatched (nothing reached the device): " + self._safe(err)[:140]])
             if err is not None:
                 st.update({"status": "unknown_delivery", "delivery": "unknown_delivery", "error_class": "link" if "unreachable" in str(err) else "engine"})
                 res["persistent_changes_may_remain"] = self._persist_flag(spec, res)
+                self._after_unknown(res, step, st, snap, err)
                 return self._finish(res, "inconclusive", "infrastructure" if "unreachable" in str(err) else "unclassified", "unknown_delivery",
                                     ["the action may or may not have been delivered; it is not repeated", self._safe(err)[:160]])
             cc = rec.get("capture_check") or {}
@@ -1369,12 +1495,245 @@ class ExecRunner:
         rep["blocks_dependents"] = bool(rep.get("state_uncertain"))              # an uncertain state is recorded; whether a later case runs depends on ITS verified starting conditions (see _dependent_check)
         return rep
 
+    # -- Phase 16: recovery (classification, late effect, verified re-entry, decisions) --
+    def _recovery_valid(self):
+        """Identity, ownership and authorization, re-checked before every late-effect poll and every re-entry step. -> (ok, reason)."""
+        bad = identity_problems(self.auth, self.identity)
+        if bad:
+            return False, "identity: " + "; ".join(bad)[:160]
+        exp = self.auth.get("expires_at_epoch")
+        if exp is not None and self.clock() > float(exp):
+            return False, "the authorization has expired"
+        want, have = (self.identity or {}).get("serial"), getattr(self.engine, "serial", None)
+        if want is not None and have is not None and want != have:
+            return False, f"the engine is bound to another device ({have!r} instead of {want!r})"
+        if self.ownership_check is not None and not self.ownership_check():
+            return False, "device ownership is lost (the run no longer holds the device lock)"
+        if self.interrupted:
+            return False, "the run was interrupted"
+        return True, None
+
+    def _decide(self, res, trigger, cls, options, chosen, result, authority="recovery policy", **refs):
+        rec = self.decisions.record(trigger, cls, options, chosen, authority, result, case_id=res["case_id"], **refs)
+        res["recovery"]["decisions"].append(rec["seq"])
+        return rec
+
+    def _classify_binding_failure(self, res, step, bind, snap):
+        cls = RC.classify_binding(bind)
+        if cls:
+            res["recovery"]["classifications"].append(dict(cls, step=step["n"]))
+        try:
+            scr = RC.classify_screen((snap["fingerprints"].get("parts") or {}).get("package"), (snap.get("window") or {}).get("kind"), sorted(visible_texts(snap))[:200], self.package, self.policy, self.engine)
+        except Exception:
+            scr = None
+        if scr:
+            res["recovery"]["classifications"].append(dict(scr, step=step["n"]))
+        self._decide(res, f"binding_{bind.get('status')}", [c for c in (cls, scr) if c] or [{"class": "locator"}], ["heal_or_substitute", "block_case"], "block_case", "the case is blocked; no control is substituted; a better binding needs a new case revision and its approval", step=step["n"])
+
+    def _late_probe_ui(self, step, before_snap):
+        act = step["action"]
+        fam0, texts0, vp0 = self.m._family(before_snap)[0], visible_texts(before_snap), self._viewport(before_snap)
+        tol = set(self.policy["screen_classes"]["tolerated_foreground_packages"])
+
+        def probe():
+            if act == "input":
+                return "unobservable", {"reason": "typed values are never read back: there is no observable effect predicate for input"}
+            obs, snap = self._look("late-effect observation (read-only)", capture=False)
+            pkg_now = (snap["fingerprints"].get("parts") or {}).get("package")
+            if pkg_now and pkg_now != self.package and pkg_now not in tol:
+                return "ambiguous", {"foreground": pkg_now}
+            fam, texts = self.m._family(snap)[0], visible_texts(snap)
+            if fam != fam0 or texts != texts0 or (act == "scroll" and self._viewport(snap) != vp0):
+                return "effect", {"family_changed": fam != fam0, "texts_added": len(texts - texts0), "texts_removed": len(texts0 - texts), "family_now": fam}
+            return "no_effect", {}
+        return probe
+
+    def _late_effect(self, res, step, st, probe):
+        blk = RC.recovery_block(self.auth).get("late_effect") or {}
+        bind = getattr(self.engine, "set_call_deadline", None)
+        self._late_deadline = True                                    # while set, the one reconnect-and-retry of a failed read is never used: it would run outside the window
+        try:
+            out = RC.observe_late_effect(probe, self._recovery_valid, self.policy, clock=self.clock, sleep=self._sleep, window_s=blk.get("window_s"), interval_s=blk.get("interval_s"), bind_deadline=bind)
+        finally:
+            self._late_deadline = False
+        st["late_effect"] = out
+        res["recovery"]["late_effect"] = {"step": step["n"], "result": out["result"], "polls": len(out["polls"]), "elapsed_s": out["elapsed_s"], "reason": out["reason"],
+                                          "calls_bounded_by_deadline": out["calls_bounded_by_deadline"], "overrun_s": out["overrun_s"]}
+        if out["overrun_s"] or not out["calls_bounded_by_deadline"]:
+            res["notes"].append(f"late-effect window: {'an observation call overran the window by ' + str(out['overrun_s']) + ' s and was not counted as an in-window observation' if out['overrun_s'] else 'no overrun measured'}; "
+                                f"{'engine calls were timed out at the remaining window' if out['calls_bounded_by_deadline'] else 'this engine cannot bound its calls by the window: a slow call can only be classified after it returns'}")
+        self._decide(res, "unknown_delivery", {"class": "late_effect_observation"}, ["no_observation", "read_only_late_effect_observation"], "read_only_late_effect_observation", out["result"], step=step["n"], polls=len(out["polls"]))
+        res["notes"].append(f"late-effect observation after the unknown delivery of step {step['n']}: {out['result']} (read-only; the action is not repeated; neither delivery nor absence of persistent changes is established)")
+        return out
+
+    def _after_unknown(self, res, step, st, before_snap, err):
+        cls = RC.classify_dispatch_error(err, self.policy)
+        cls["scope"] = RC.scope_of(str(err), self.policy, self.engine, step["action"])
+        res["recovery"]["classifications"].append(dict(cls, step=step["n"]))
+        self._decide(res, "dispatch_error", cls, ["resend", "record_and_observe"], "record_and_observe (never resend)", "unknown_delivery kept", step=step["n"])
+        if self.interrupted:
+            return
+        self._late_effect(res, step, st, self._late_probe_ui(step, before_snap))
+
+    def _after_unknown_guarded(self, res, step, st):
+        act, prm = step["action"], step.get("params") or {}
+        cls = {"class": "unknown_delivery", "delivery": "unknown_delivery", "error_kind": "engine", "scope": "unknown"}
+        res["recovery"]["classifications"].append(dict(cls, step=step["n"]))
+        self._decide(res, "guarded_operation_failed", cls, ["resend", "record_and_observe"], "record_and_observe (never resend)", "unknown_delivery kept", step=step["n"])
+        if act == "permission_set" and self.guarded_exec is not None:
+            perm, target = prm["permission"], ("granted" if prm["action"] == "grant" else "denied")
+            before = (self._perm_start.get(perm) or {}).get("grant_state")
+
+            def probe():
+                row = self._permission_row(perm)
+                if row is None:
+                    raise EngineError("the permission state could not be read")
+                now = row.get("grant_state")
+                if before is None:
+                    return "ambiguous", {"reason": "the state before the operation was not measured"}
+                if now == before:
+                    return "no_effect", {}
+                return ("effect", {"grant_state_now": now}) if now == target else ("ambiguous", {"grant_state_now": now})
+        else:
+            probe = lambda: ("unobservable", {"reason": f"no observable effect predicate for {act}"})
+        self._late_effect(res, step, st, probe)
+
+    REENTRY_TRIGGERS = ("unknown_delivery", "observation_failed_after_delivery", "observation_failed_before_step", "control_binding_", "start_state_not_reached", "scroll_stalled", "scroll_outcome_unknown")
+
+    def _next_start_family(self):
+        for p in (self._next_spec or {}).get("preconditions") or []:
+            if p.get("type") == "screen_family":
+                return p.get("family")
+        return None
+
+    VERIFYING_PRECONDITIONS = ("screen_family", "screen_texts", "storage_keys_absent", "storage_file_has_no_keys")
+
+    def _prior_unresolved_gate(self, spec, res):
+        """Earlier runs left an action of this case (or of a case it depends on) with unknown delivery or an unresolved intent. The case never runs on the assumption that nothing
+        happened: it needs, per earlier action, an explicit decision in the run authorization, and a `preconditions_reestablished` decision counts only when the case verifies a condition
+        relevant to the earlier possible effect (`RC.prior_gate`); `reviewed_accept` needs a named reviewer and a reason and keeps the uncertainty in the result.
+        Returns True when the case was blocked (res is finished)."""
+        cid = spec["plan"]["case_id"]
+        g = RC.prior_gate(self.prior_unresolved, cid, spec, {x["plan"]["case_id"]: x for x in self.specs}, RC.recovery_block(self.auth))
+        if not g["related"]:
+            return False
+        if g["missing"] or g["insufficient"]:
+            why = [f"run {u['run_id']} left the action {u['key']} as {u['status']} (run {u['run_state']}); the application state after it is not established and nothing is replayed or assumed" for u in g["missing"]]
+            for u, cls, need in g["insufficient"]:
+                why.append(f"run {u['run_id']}, action {u['key']} ({u['status']}): the decision preconditions_reestablished is not enough for an earlier effect of class {cls}; it needs {need}, or a reviewed_accept decision that keeps the uncertainty")
+            self._finish(res, "blocked", None, "prior_unresolved_action", why)
+            self._decide(res, "prior_unresolved", {"class": "earlier_unknown_delivery"}, ["run_case", "block_case"], "block_case", "blocked: no explicit, relevant decision for the earlier unresolved action", runs=sorted({u["run_id"] for u in g["missing"]} | {x[0]["run_id"] for x in g["insufficient"]}))
+            res["persistent_changes_may_remain"] = "unknown_delivery"
+            res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False, "restoration_scope": "not_established"}      # this run sent nothing: unrelated cases are not affected
+            return True
+        for u, d, cls, verified in g["accepted"]:
+            how = (f"; the case verifies {', '.join(verified)} (relevant to a {cls} effect); effects outside that predicate stay uncertain") if verified else "; no condition was verified for it"
+            res["qualifications"].append(f"an earlier action of this case is unresolved (run {u['run_id']}, {u['key']}, {u['status']}, effect class {cls}); decision {d['decision']}"
+                                         + (f" by {d['reviewed_by']}" if d.get("reviewed_by") else "") + how + ": the earlier effect is neither established nor excluded")
+            self._decide(res, "prior_unresolved", {"class": "earlier_unknown_delivery"}, ["run_case", "block_case"], "run_case", f"run under decision {d['decision']}", authority="run authorization recovery.prior_unresolved", runs=[u["run_id"]])
+            if cls in ("persistent", "unknown"):
+                res["persistent_changes_may_remain"] = "unknown_delivery"
+        return False
+
+    def _maybe_reentry(self, spec, res):
+        """Detection and recording are the default. A re-entry route runs only when the run authorization lists it for this case; Back, application activation (activate_app) and launch are never assumed harmless."""
+        if res.get("interrupted") or res["outcome"] not in ("blocked", "inconclusive") or self.engine.__class__.__name__ == "UIEngine":
+            return
+        reason = str(res.get("block_reason") or "")
+        if not any(reason.startswith(t) for t in self.REENTRY_TRIGGERS):
+            return
+        cid = spec["plan"]["case_id"]
+        routes = RC.routes_for(self.auth, cid)
+        if not routes:
+            self._decide(res, reason, {"class": "position_uncertain"}, ["record_only", "authorized_reentry_route"], "record_only", "no re-entry route is authorized for this case: nothing was sent", authority="run authorization (no recovery.reentry route)")
+            return
+        route = routes[0]
+        pkg = self.package
+        perform = {"back": lambda: self.engine.back(), "activate_app": lambda: self.engine.activate(pkg)}
+        if self.guarded_exec is not None and f"launch:{pkg}" in set(self.auth.get("operation_tokens") or []):
+            def launch():
+                rec_ = self.guarded_exec("launch", {})
+                if rec_["outcome"] != "ok":
+                    raise EngineError(f"launch did not complete ({rec_['outcome']})")
+            perform["launch"] = launch
+
+        def observe():
+            obs, snap = self._look("re-entry observation")
+            return self.m._family(snap)[0], (snap["fingerprints"].get("parts") or {}).get("package")
+        ctx = {"case_id": cid, "package": pkg, "policy": self.policy, "ledger": self.ledger, "budgets": self.budgets, "decisions": self.decisions, "valid": self._recovery_valid, "observe": observe,
+               "perform": perform, "expected_family": route.get("expected_family") or self._next_start_family(), "trigger": reason}
+        try:
+            out = RC.run_reentry(route, ctx)
+        except BaseException as e:                                          # an interrupted re-entry step: keep the route record, mark the run interrupted, never repeat the step
+            res["recovery"]["reentry"] = getattr(e, "reentry", None) or {"route_id": route["route_id"], "outcome": "reentry_interrupted", "steps": []}
+            res["interrupted"] = True
+            res["notes"].append(f"re-entry route {route['route_id']} was interrupted ({e.__class__.__name__}); the step is recorded as unknown delivery and is not repeated")
+            self._state_known = False
+            if isinstance(e, KeyboardInterrupt) or e.__class__.__name__ == "Cancelled":
+                self.interrupted = True
+                return
+            raise
+        res["recovery"]["reentry"] = out
+        res["notes"].append(f"re-entry route {route['route_id']}: {out['outcome']} (a screen was reached or not; account, storage, server and session state are not established; the uncertainty of the case is unchanged)")
+        self._state_known = False
+
+    def recovery_summary(self):
+        les, cls, reent, rk = collections.Counter(), collections.Counter(), [], collections.Counter()
+        for r in self.results:
+            rc = r.get("recovery") or {}
+            if rc.get("late_effect"):
+                les[rc["late_effect"]["result"]] += 1
+            for c in rc.get("classifications") or []:
+                cls[c.get("class")] += 1
+            if rc.get("reentry"):
+                reent.append({"case_id": r["case_id"], "route_id": rc["reentry"]["route_id"], "outcome": rc["reentry"]["outcome"], "steps": [s["action"] + ":" + s.get("delivery", "?") for s in rc["reentry"]["steps"]]})
+                for st_ in rc["reentry"]["steps"]:
+                    if st_.get("delivery") == "delivered":
+                        rk[st_["action"]] += 1
+        tim = [x for x in RC.read_jsonl(self.timing.path) if "op" in x]
+        return {"policy_schema": self.policy["schema"], "ledger": {"by_status_and_kind": self.ledger.counts(), "unresolved_found_on_open_reclassified_unknown": list(self.ledger.resumed), "replays_refused": list(self.ledger.refusals)},
+                "budgets": self.budgets.snapshot(), "decisions_recorded": self.decisions.n, "classifications": dict(sorted(cls.items(), key=lambda x: str(x[0]))), "late_effects": dict(les), "reentry": reent, "reentry_actions_by_kind": dict(rk),
+                "transport_timing": {"calls": len(tim), "failed": sum(1 for x in tim if not x["ok"]), "max_s": max([x["duration_s"] for x in tim] or [0]), "stall_suspected": sum(1 for x in tim if x.get("stall_suspected")),
+                                     "note": "structural timing only; a long call is recorded as suspected, no cause is established"}}
+
+    def _guarded_dispatch(self, step, op, gargs):
+        """A state-changing guarded operation, with its dispatch intent recorded BEFORE the call and its delivery state after (ok = delivered, refused = proven not dispatched, anything else = unknown)."""
+        key = self._next_key(step)
+        att = self.ledger.begin(key, step["action"], reverified=self._reverified, extra_attempts=self._extra_attempts)
+        t0 = self.clock()
+        try:
+            rec = self.guarded_exec(op, gargs)
+        except BaseException as e:
+            att.from_exception(e)
+            self.timing.record(f"guarded:{op}", False, self.clock() - t0, e.__class__.__name__)
+            raise
+        self.timing.record(f"guarded:{op}", rec["outcome"] == "ok", self.clock() - t0, None if rec["outcome"] == "ok" else str(rec["outcome"]))
+        if rec["outcome"] == "ok":
+            att.delivered()
+        elif rec["outcome"] == "refused":
+            att.not_dispatched("the operation refused before any change")
+        else:
+            att.unknown(f"the operation ended with outcome {rec['outcome']}")
+        return rec
+
     def run_case(self, spec):
         res = self._result(spec)
-        why = authorize(spec, self.auth, self.identity.get("serial"), self.identity, self.environ)
+        why = authorize(spec, self.auth, self.identity.get("serial"), self.identity, self.environ, policy=self.policy)
         if why:
             self._finish(res, "blocked", None, "not_authorized_or_prerequisite_missing", why)
             res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False}
+            return res
+        self._case_id = spec["plan"]["case_id"]; self._ord = collections.Counter(); self._reverified, self._extra_attempts = False, 0
+        blocked = self._prior_unresolved_gate(spec, res)
+        if blocked:
+            return res
+        prior = self.ledger.case_effects(self._case_id)
+        if prior:                                                           # a resumed run (or a repeated case): delivered, unknown or unresolved actions are never started over
+            self._finish(res, "blocked", None, "replay_refused_prior_delivery_state", [f"the delivery ledger of this run shows {len(prior)} delivered, unknown or unresolved action(s) of this case; nothing is replayed and the case is not started again"])
+            self._decide(res, "case_restart", {"class": "prior_delivery_state"}, ["restart_case", "refuse"], "refuse", "refused: prior delivery state", keys=prior[:6])
+            res["persistent_changes_may_remain"] = "unknown_delivery"
+            res["cleanup"] = {"outcome": "not_performed_prior_delivery_state", "blocks_dependents": True, "restoration_scope": "not_established"}
+            self.uncertain = f"{spec['id']}: prior delivery state in the ledger; the application state is not established"
             return res
         need_base = bool(self.storage_probe) and bool((spec["cleanup"].get("verify") or {}).get("storage") or any(p["type"] in ("storage_keys_absent", "storage_file_has_no_keys") for p in spec["preconditions"]))
         self._baseline = self._probe("before-case") if need_base else None          # the stored-state baseline BEFORE the first action
@@ -1382,12 +1741,14 @@ class ExecRunner:
         try:
             self._attempt(spec, res)
             retry = (self.auth.get("retry") or {})
-            if (res["outcome"] == "blocked" and res["cause"] == "infrastructure" and res["persistent_changes_may_remain"] == "no_action_delivered" and int(retry.get("infrastructure_retry") or 0) >= 1
+            if (res["outcome"] == "blocked" and res["cause"] == "infrastructure" and res["persistent_changes_may_remain"] == "no_action_delivered" and int(retry.get("infrastructure_retry") or 0) >= 1 and not self.ledger.case_effects(spec["plan"]["case_id"])
                     and any(x.get("case_id") == spec["plan"]["case_id"] and str(x.get("evidence") or "").strip() for x in retry.get("safe_reentry") or [])):
                 first = {"reason": res["block_reason"], "evidence": [e for e in res["cause_evidence"]][:1]}
                 ev = [x for x in retry["safe_reentry"] if x.get("case_id") == spec["plan"]["case_id"]][0]["evidence"]
                 res = self._result(spec)
                 res["retry"] = {"attempt": 2, "of": 2, "first_failure": first, "authorization_evidence_for_safe_reentry": ev, "meaning": "one bounded infrastructure retry where the authorization states evidence that re-entry is safe; the starting state is verified again before any action; no delivered or unknown-delivery action is replayed"}
+                self._reverified, self._extra_attempts = True, max(1, int(RC.recovery_block(self.auth).get("action_attempts_after_not_dispatched", 0)))      # the start state is re-verified by the attempt; only an action proven not dispatched may be attempted again
+                self._ord = collections.Counter()
                 self._attempt(spec, res)
         except (KeyboardInterrupt, Exception) as e:                          # cancellation or an unexpected error: preserve what happened, never replay
             if not isinstance(e, KeyboardInterrupt) and e.__class__.__name__ != "Cancelled":
@@ -1409,6 +1770,7 @@ class ExecRunner:
             res["cleanup"].setdefault("restoration_levels", {}).update({"permission_grant_state": ("restored" if all(v["grant_state_restored"] is True and k in self._perm_changed for k, v in pr.items()) else "unchanged_by_this_run_nothing_to_restore" if all(v["grant_state_restored"] is True and k not in self._perm_changed for k, v in pr.items()) else "restored" if all(v["grant_state_restored"] is True for v in pr.values()) else "not_restored_or_not_measured"),
                                                                        "permission_flags": "equal" if all(v["flags_restored"] is True for v in pr.values()) else "different_or_not_measured", "permission_appop": "equal" if all(v["appop_restored"] is True for v in pr.values()) else "different_or_not_measured"})
         apply_permission_cleanup(res)
+        self._maybe_reentry(spec, res)
         if res["cleanup"]["blocks_dependents"]:
             self.uncertain = (self.uncertain + "; " if self.uncertain and spec["id"] in self.uncertain else "") + f"{spec['id']}: {res['cleanup']['outcome']}"
         return res
@@ -1421,7 +1783,7 @@ class ExecRunner:
         return data if isinstance(data, dict) and ("keys" in data or "error" in data) else {"error": "the probe returned no summary", "completeness": "unavailable", "keys": [], "entries": [], "counts": {}}
 
     def run_all(self):
-        bad = identity_problems(self.auth, self.identity)
+        bad = [] if self.identity.get("no_device_contact") else identity_problems(self.auth, self.identity)       # a gate-only run (every case blocked by an earlier unresolved action) verified nothing and touches nothing
         self.chain = chain_report(self.specs)
         for idx, spec in enumerate(self.specs):
             if bad:
@@ -1432,6 +1794,7 @@ class ExecRunner:
                 res = self._result(spec); self._finish(res, "blocked", None, "execution_order_contradicted", [f"the previous case is expected to end on screen family {self.chain[idx - 1]['end_family_expected']} but this case requires {self.chain[idx - 1]['start_family_required']}; no step is inserted or altered"])
                 res["cleanup"] = {"outcome": "not_needed_no_action_delivered", "blocks_dependents": False}
             else:
+                self._next_spec = self.specs[idx + 1] if idx + 1 < len(self.specs) else None
                 res = self.run_case(spec)
             self.results.append(res)
             self.run.append_jsonl("exec/results.jsonl", res)
@@ -1467,6 +1830,9 @@ def render_report(results, summary, header):
         pdm = ((r["cleanup"] or {}).get("permission_dimensions") or {})
         if pdm:
             L.append("- permission dimensions (measured at case start and end): " + ", ".join(f"{k} {v['state']}" for k, v in pdm["dimensions"].items()) + "; not established: " + "; ".join(pdm["not_established"]))
+        rcv = r.get("recovery") or {}
+        if rcv.get("late_effect") or rcv.get("reentry"):
+            L.append("- recovery: " + "; ".join(x for x in (("late effect " + rcv["late_effect"]["result"]) if rcv.get("late_effect") else "", ("re-entry " + rcv["reentry"]["outcome"]) if rcv.get("reentry") else "") if x) + " (the delivery state of the action stays as recorded; nothing was replayed)")
         L += [f"- final state verified: {r['final_state']['verified']}", ""]
     nc = summary["negative_controls"]
     if nc["count"]:
@@ -1510,6 +1876,8 @@ def finish_run(runner, run, auth, spec_header):
                 if st.get("action") in GESTURES:
                     gest += max(1, len((st.get("scroll") or {}).get("attempts") or [])) if st.get("action") == "scroll" else 1
     summary["delivery_counts"] = {"actions_delivered": actions, "gestures_delivered": gest, "note": "delivered actions and gestures are counted apart from run attempts and from preparation checks"}
+    summary["delivery_counts"]["actions_by_kind"] = RC.actions_by_kind(results)
+    summary["recovery"] = runner.recovery_summary() if hasattr(runner, "recovery_summary") else None
     summary["chain"] = runner.chain
     summary["uncertain_state_at_end"] = runner.uncertain
     run.write_json("exec/summary.json", summary)

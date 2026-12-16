@@ -1,0 +1,701 @@
+{
+ "schema": "me.selector-reliability/1",
+ "created_at": "2026-12-15T05:07:50-0500",
+ "sources": [
+  {
+   "run_dir": "runs/dev/phase15-live2-20261204/r-c-corrected/exec/me-20261202T052728-839a2be3",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "attempts": 4
+  },
+  {
+   "run_dir": "runs/dev/phase15-live2-20261204/r-authlab-c/exec/me-20261202T042030-c4a3b0c1",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "attempts": 2
+  },
+  {
+   "run_dir": "runs/dev/phase15-live-20261203/r-authlab-run1/exec/me-20261202T021822-66400545",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "attempts": 1
+  },
+  {
+   "run_dir": "runs/dev/phase15-live-20261203/r-nc-authlab/exec/me-20261202T022658-13a2ff9a",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "attempts": 0
+  },
+  {
+   "run_dir": "runs/dev/phase15-live-20261203/r-authlab-run2/exec/me-20261202T021925-1fd59e86",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "attempts": 1
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T070152-767c770a",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 3
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 3
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T021003-1047d147",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 5
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 8
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050006-2290a7e8",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 3
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050628-1dc60cc0",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 3
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T020758-27012aa3",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 2
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051454-0bd79c2d",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 0
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 9
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045352-58fc1215",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 0
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045431-bb660931",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 2
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 4
+  },
+  {
+   "run_dir": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "attempts": 6
+  }
+ ],
+ "labels": "hashed (sha256 prefix); labels can be sensitive",
+ "apps": {
+  "me.fixture.authlab": {
+   "attempts": 56,
+   "identifier_ranking": {
+    "min_attempts": 5,
+    "order_best_first": [],
+    "not_ranked_insufficient_attempts": [
+     "content_desc",
+     "label",
+     "text",
+     "unknown"
+    ],
+    "by_kind": {
+     "content_desc": {
+      "controls_seen": 2,
+      "rows": 12,
+      "binding_attempts": 0,
+      "locator_failures": 0,
+      "observed_locator_failure_rate": null,
+      "enough_attempts_to_rank": false
+     },
+     "label": {
+      "controls_seen": 1,
+      "rows": 2,
+      "binding_attempts": 2,
+      "locator_failures": 0,
+      "observed_locator_failure_rate": 0.0,
+      "enough_attempts_to_rank": false
+     },
+     "text": {
+      "controls_seen": 7,
+      "rows": 36,
+      "binding_attempts": 0,
+      "locator_failures": 0,
+      "observed_locator_failure_rate": null,
+      "enough_attempts_to_rank": false
+     },
+     "unknown": {
+      "controls_seen": 4,
+      "rows": 6,
+      "binding_attempts": 6,
+      "locator_failures": 0,
+      "observed_locator_failure_rate": 0.0,
+      "enough_attempts_to_rank": true
+     }
+    },
+    "meaning": "ordered by the OBSERVED locator failure rate in these runs only; a kind with fewer than min_attempts binding attempts is not ranked; this is not a claim that any kind is stable in general"
+   },
+   "runs": 15,
+   "categories": {
+    "action_failed": 1,
+    "bound_delivered": 7,
+    "bound_unknown_delivery": 1,
+    "performed_observed": 47
+   },
+   "binding_attempts": 8,
+   "locator_failures": 0,
+   "layers": {
+    "locator": 0,
+    "transport_or_delivery_uncertainty": 1,
+    "observation_unavailable": 0,
+    "not_dispatched": 0,
+    "capability_unavailable": 0
+   },
+   "by_binding_basis": {
+    "exploration_live_key": {
+     "binding_attempts": 0,
+     "locator_failures": 0,
+     "categories": {
+      "action_failed": 1,
+      "performed_observed": 47
+     }
+    },
+    "recorded_key": {
+     "binding_attempts": 8,
+     "locator_failures": 0,
+     "categories": {
+      "bound_delivered": 7,
+      "bound_unknown_delivery": 1
+     }
+    }
+   },
+   "controls": [
+    {
+     "case_id": "Q1-e44d627e091599fe",
+     "step": 1,
+     "element_key": "1fc7744e8d463619",
+     "class": "android.widget.Button",
+     "label": "sha256:5e2b8e9650",
+     "attempts": 2,
+     "runs": 2,
+     "categories": {
+      "bound_delivered": 2
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": 0.0,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": "Q3-a5bdb816a148696e",
+     "step": 1,
+     "element_key": "1fc7744e8d463619",
+     "class": null,
+     "label": null,
+     "attempts": 2,
+     "runs": 2,
+     "categories": {
+      "bound_delivered": 2
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": 0.0,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": "Q3-a5bdb816a148696e",
+     "step": 2,
+     "element_key": "c5c960c12a5a5354",
+     "class": null,
+     "label": null,
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "bound_delivered": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": 0.0,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": "Q3-a5bdb816a148696e",
+     "step": 2,
+     "element_key": null,
+     "class": null,
+     "label": null,
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "bound_unknown_delivery": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": 0.0,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": "Q3-a5bdb816a148696e",
+     "step": 3,
+     "element_key": "1cce88a798aadf18",
+     "class": null,
+     "label": null,
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "bound_delivered": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": 0.0,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": "Q3-a5bdb816a148696e",
+     "step": 4,
+     "element_key": "a3ef998b1a5d3a88",
+     "class": null,
+     "label": null,
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "bound_delivered": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": 0.0,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0001",
+     "element_key": "18e10371e09f4b6a",
+     "class": "android.widget.Button",
+     "label": "sha256:74a883a037",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0001",
+     "element_key": "1fc7744e8d463619",
+     "class": "android.widget.Button",
+     "label": "sha256:5e2b8e9650",
+     "attempts": 3,
+     "runs": 3,
+     "categories": {
+      "performed_observed": 3
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0001",
+     "element_key": "2081fcab1527878d",
+     "class": "android.widget.Button",
+     "label": "sha256:bb42f8cd52",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0001",
+     "element_key": "c5c960c12a5a5354",
+     "class": "android.widget.EditText",
+     "label": "sha256:969ccbd3cf",
+     "attempts": 6,
+     "runs": 6,
+     "categories": {
+      "performed_observed": 6
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0002",
+     "element_key": "a3ef998b1a5d3a88",
+     "class": "android.widget.Button",
+     "label": "sha256:f880df2c93",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0002",
+     "element_key": "c5c960c12a5a5354",
+     "class": "android.widget.EditText",
+     "label": "sha256:969ccbd3cf",
+     "attempts": 4,
+     "runs": 4,
+     "categories": {
+      "action_failed": 1,
+      "performed_observed": 3
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0003",
+     "element_key": "1cce88a798aadf18",
+     "class": "android.widget.EditText",
+     "label": "sha256:1df15fd319",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0003",
+     "element_key": "a3ef998b1a5d3a88",
+     "class": "android.widget.Button",
+     "label": "sha256:9d6322c1f4",
+     "attempts": 6,
+     "runs": 6,
+     "categories": {
+      "performed_observed": 6
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0003",
+     "element_key": "e7a0261d9b1542a9",
+     "class": "android.widget.Button",
+     "label": "sha256:76900f1bfd",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0004",
+     "element_key": "1fc7744e8d463619",
+     "class": "android.widget.Button",
+     "label": "sha256:d0527e4b3d",
+     "attempts": 3,
+     "runs": 3,
+     "categories": {
+      "performed_observed": 3
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0004",
+     "element_key": "75993294c521db64",
+     "class": "android.widget.Button",
+     "label": "sha256:be1b53baca",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0004",
+     "element_key": "a3ef998b1a5d3a88",
+     "class": "android.widget.Button",
+     "label": "sha256:bb7234ec12",
+     "attempts": 3,
+     "runs": 3,
+     "categories": {
+      "performed_observed": 3
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0004",
+     "element_key": "c5c960c12a5a5354",
+     "class": "android.widget.EditText",
+     "label": "sha256:969ccbd3cf",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0005",
+     "element_key": "18e10371e09f4b6a",
+     "class": "android.widget.Button",
+     "label": "sha256:74a883a037",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0005",
+     "element_key": "a3ef998b1a5d3a88",
+     "class": "android.widget.Button",
+     "label": "sha256:f439e95643",
+     "attempts": 2,
+     "runs": 2,
+     "categories": {
+      "performed_observed": 2
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0005",
+     "element_key": "back",
+     "class": "",
+     "label": "sha256:639807a2e0",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0006",
+     "element_key": "18e10371e09f4b6a",
+     "class": "android.widget.Button",
+     "label": "sha256:74a883a037",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0006",
+     "element_key": "a3ef998b1a5d3a88",
+     "class": "android.widget.Button",
+     "label": "sha256:9d6322c1f4",
+     "attempts": 2,
+     "runs": 2,
+     "categories": {
+      "performed_observed": 2
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0006",
+     "element_key": "e7a0261d9b1542a9",
+     "class": "android.widget.Button",
+     "label": "sha256:76900f1bfd",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0007",
+     "element_key": "18e10371e09f4b6a",
+     "class": "android.widget.Button",
+     "label": "sha256:1c468d9cc4",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0007",
+     "element_key": "1fc7744e8d463619",
+     "class": "android.widget.Button",
+     "label": "sha256:fa1e17d8f8",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0007",
+     "element_key": "a3ef998b1a5d3a88",
+     "class": "android.widget.Button",
+     "label": "sha256:be1b53baca",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0008",
+     "element_key": "18e10371e09f4b6a",
+     "class": "android.widget.Button",
+     "label": "sha256:74a883a037",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0008",
+     "element_key": "2081fcab1527878d",
+     "class": "android.widget.Button",
+     "label": "sha256:76900f1bfd",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0009",
+     "element_key": "1fc7744e8d463619",
+     "class": "android.widget.Button",
+     "label": "sha256:d0527e4b3d",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0009",
+     "element_key": "2081fcab1527878d",
+     "class": "android.widget.Button",
+     "label": "sha256:5d839bf8b8",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    },
+    {
+     "case_id": null,
+     "step": "A0010",
+     "element_key": "75993294c521db64",
+     "class": "android.widget.Button",
+     "label": "sha256:be1b53baca",
+     "attempts": 1,
+     "runs": 1,
+     "categories": {
+      "performed_observed": 1
+     },
+     "locator_failures": 0,
+     "observed_locator_failure_rate": null,
+     "sample_size_note": "rate over the binding attempts of this control in these runs only"
+    }
+   ],
+   "claim_limit": "counts describe only the runs listed in `sources`; they say nothing about other runs, builds, devices or applications; an observed rate over few attempts is not a reliability claim"
+  }
+ },
+ "amendment_proposals": [],
+ "scope": "counts describe only the runs listed in `sources`; they say nothing about other runs, builds, devices or applications; an observed rate over few attempts is not a reliability claim",
+ "derived_from": "existing run files, read-only; no persistent database; applications are reported separately and never pooled"
+}

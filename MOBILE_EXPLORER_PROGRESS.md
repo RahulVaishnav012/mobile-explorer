@@ -13,9 +13,9 @@
 | Status | Phases 0-15 COMPLETE (Phase 15 closed 2026-12-11 by the owner within the demonstrated scope with thirteen retained qualifications, DEC-163; `setup/PHASE15_SCOPE.md` section 26) (Phase 14 closed 2026-12-01 by the owner within the demonstrated scope with twelve retained qualifications, DEC-142; `setup/PHASE14_SCOPE.md` section 20) (Phase 13 closed 2026-11-27 by the owner within the demonstrated offline scope with nine retained qualifications, DEC-128; `setup/PHASE13_SCOPE.md` section 8) (Phase 12 closed 2026-11-27 by the owner within the demonstrated scope with eight retained qualifications, DEC-125; `setup/PHASE12_SCOPE.md` section 8) (Sections L, M, N, O, P, Q, R, S, T, U, V; Phase 11 in `setup/PHASE11_SCOPE.md` section 11). Phase 10 closed 2026-11-24 by the owner within the demonstrated scope with seven retained qualifications (DEC-114; Section V). Phase 11 closed 2026-11-26 by the owner within the demonstrated scope with seven retained qualifications (DEC-121). Phase 9 closed 2026-11-23 (DEC-109). Test target: Now in Android demo build (`setup/TEST_TARGET.md`) |
 | Canonical project root | `/home/kali/Desktop/Mobile Exploration` (working directory of the initializing session; see Note 1) |
 | Canonical tracker path | `/home/kali/Desktop/Mobile Exploration/MOBILE_EXPLORER_PROGRESS.md` |
-| Current phase | None in progress. Phase 15 `COMPLETE` (2026-12-11, DEC-163). Phase 16 (Retry + Recovery + Locator Intelligence): proposal `setup/PHASE16_PROPOSAL.md` awaiting owner decisions; no code. |
-| Last updated | 2026-12-11 (DEC-163: Phase 15 closed COMPLETE; Phase 16 proposal presented) |
-| Overall completion | Phases COMPLETE: 16 of 20 (Phases 0 to 15). No numeric percentage is reported (no defined, verified formula) |
+| Current phase | Phase 16 (Retry + Recovery + Locator Intelligence) `IN_PROGRESS` (started on the owner's Phase 16 decisions; DEC-164, DEC-165). Offline implementation and validation done (`recovery16` 29 checks); NO live validation run; live package proposed, not authorized (`setup/PHASE16_LIVE_VALIDATION_PACKAGE.md`). Not complete; Phase 17 not started. Phase 15 `COMPLETE` (DEC-163). |
+| Last updated | 2026-12-16 (DEC-170: lifecycle delivery protection, grant identity, L1 reviewed decision, readiness not_ready; Phase 16 IN_PROGRESS, no live stage authorized) |
+| Overall completion | Phases COMPLETE: 16 of 20 (Phases 0 to 15); Phase 16 IN_PROGRESS. No numeric percentage is reported (no defined, verified formula) |
 | Current blockers | None open |
 | Immediate next action | Owner review of the Phase 15 offline implementation and live validation proposal (`setup/PHASE15_SCOPE.md` section 5); no device execution without approvals and per-run authorization. Backlog B1-B7 (`setup/PHASE12_SCOPE.md` section 8.2, `setup/PHASE13_SCOPE.md` section 8.2) is proposed, not implemented and not scheduled. |
 
@@ -90,7 +90,7 @@ Status wording for tasks: `Not yet attempted`, `Implemented; not yet validated`,
 | 13 | Attack Surface Intelligence | NOT_STARTED | 6, 7, 8, 9, 10, 11 (12 recommended) | — | — |
 | 14 | QA Test Planning | COMPLETE (2026-12-01, DEC-142) | 3, 8 | setup/PHASE14_SCOPE.md | `qa/` plans (derived, offline) |
 | 15 | QA Test Generation + Execution | COMPLETE (2026-12-11, DEC-163) | 14, reliable execution, 0 (engine) | setup/PHASE15_SCOPE.md (section 26) | `qa/` specs, run results (live runs under `runs/dev/phase15-*`) |
-| 16 | Retry + Recovery + Locator Intelligence | NOT_STARTED | 4, 15 (and earlier) | — | — |
+| 16 | Retry + Recovery + Locator Intelligence | IN_PROGRESS (2026-12-15, DEC-164/165) | 4, 15 (and earlier) | setup/PHASE16_SCOPE.md | `recovery/` (delivery, budget, decisions, timing) in runs; `tests/phase16`; `runs/dev/phase16-evidence-20261215/` |
 | 17 | Advanced Runtime Intelligence | NOT_STARTED | 3–10 | — | — |
 | 18 | Coverage + Advanced Reporting | NOT_STARTED | multiple (4, 5, 9, 14, 15, …) | — | — |
 | 19 | Multi-App Validation + Hardening | NOT_STARTED | integrated system | — | — |
@@ -369,7 +369,7 @@ Conventions: every phase's "Actual implementation status" and "Actual validation
 8–9. Not yet attempted / Not yet validated. 10–12. None. 13. After Phase 14.
 
 ### PHASE 16 — Retry + Recovery + Locator Intelligence
-**Status: `NOT_STARTED`**
+**Status: `IN_PROGRESS`** (offline implementation done; no live validation; scope and requirement-to-evidence table in `setup/PHASE16_SCOPE.md`)
 1. **Objective:** Resilience in exploration and testing.
 2. **Scope:** Bounded retries; stale/ambiguous selector detection; selector reliability tracking; prefer stable IDs; crash/stall/disconnect detection; unexpected dialogs; recovery to known states; distinguish failed from delayed-success actions; prevent duplicate/unsafe retries; record recovery decisions.
 3. **Dependencies:** Improves Phases 4 and 15 (and earlier).
@@ -1092,3 +1092,6 @@ One authorized additional NIA navigation-suite attempt: 3 pass, stop verified; p
 
 ### Phase 15 closure (2026-12-11)
 Closed COMPLETE by the owner (DEC-163) within the demonstrated scope; qualifications in `setup/PHASE15_SCOPE.md` section 26. Phase 16 proposal written (`setup/PHASE16_PROPOSAL.md`), not started.
+
+### Phase 16 offline implementation (to 2026-12-15)
+IN_PROGRESS (DEC-164, DEC-165). Delivery ledger, persistent budgets, late-effect observation, verified re-entry (steps back, activate_app, launch), stale detection, reliability and retrospective reports, exploration integration on the graph explorer and the v1 path, agent-led wrapper; suite `recovery16` 29 checks incl. hard termination of a local worker and mutants; engine comparison and a proposed live package (not authorized, not run); no device contact. Gaps listed in `setup/PHASE16_SCOPE.md` section 4.

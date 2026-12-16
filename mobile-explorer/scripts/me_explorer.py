@@ -35,6 +35,12 @@ class Explorer:
         self._inflight = None                                    # the action started but not yet written: {"rec", "stage"}
 
     # ---- helpers ---------------------------------------------------------------------------------------------------
+    def _rdecide(self, trigger, classification, options, chosen, authority, result, **refs):
+        """Phase 16: record a recovery decision when a recovery context is attached (v1 and graph explorer alike); no-op otherwise."""
+        rcv = getattr(self, "recovery_ctx", None)
+        if rcv is not None:
+            rcv.decisions.record(trigger, classification, options, chosen, authority, result, **refs)
+
     def _say(self, msg):
         self.run.log(msg)
         self._log(msg)
@@ -199,6 +205,14 @@ class Explorer:
 
     # ---- navigation / recovery ---------------------------------------------------------------------------------------
     def _restore(self, state):
+        """Return (observation, info). Records the recovery decision (Phase 16); the behaviour is the one of `_restore_core`."""
+        got, info = self._restore_core(state)
+        self._rdecide("position_lost", {"class": "restore_to_known_state"}, ["back", "activate_app", "replay_recorded_path", "stop"], info.get("method"),
+                      "exploration restore (verified by screen fingerprint; no process kill, data clearing or reset)", "restored_verified" if info.get("ok") else "restore_failed",
+                      state=state.get("id"), back_presses=info.get("back_presses"), scope="screen_only")
+        return got, info
+
+    def _restore_core(self, state):
         """Return (observation, info) once the UI is verified to be at `state`; (None, info) if it cannot be restored."""
         info = {"method": "none", "back_presses": 0, "ok": False}
         activated = False
@@ -351,6 +365,8 @@ class Explorer:
             after_cid = nobs.get("capture")
         except EngineError as e:
             self._save_screenshot(f"errors/{aid}-failure.png")
+            self._rdecide("action_failed", {"class": "delivery_unknown_or_observation_failed", "error": e.__class__.__name__}, ["resend", "record_and_continue", "stop"], "record_and_continue",
+                          "delivery ledger: an action that was sent is never resent", "not_resent", action=aid)
             return finish("failed", True, error=str(e)[:300])
         step = {"key": cand["key"], "to_fp": nfp}
         if nobs["package"] != self.package:

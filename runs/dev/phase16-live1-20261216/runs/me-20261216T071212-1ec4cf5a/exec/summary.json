@@ -1,0 +1,84 @@
+{
+ "suite": {
+  "cases": 1,
+  "by_outcome": {
+   "blocked": 1
+  },
+  "by_cause_of_non_pass": {
+   "none": 1
+  },
+  "observation_only": 0
+ },
+ "negative_controls": {
+  "count": 0,
+  "results": [],
+  "note": "deliberate failures of faulty twins; they are not application failures and are not part of the suite pass rate"
+ },
+ "privacy": {
+  "derived_files_with_private_values": {},
+  "scan": "heuristic over derived files; raw captures, hierarchy and screenshots are sensitive source evidence and are not scanned or shared"
+ },
+ "identity": {
+  "serial": "emulator-5556",
+  "package": "me.fixture.holdlab",
+  "apk_sha256": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f",
+  "version_name": null,
+  "version_code": null
+ },
+ "authorization": {
+  "authorized_by": "owner",
+  "run_label": "L3b",
+  "spec_hashes": [
+   "6357e9812fd34aa79cddddf2df80c8144a3a96330e8eb878304edcd40d108959"
+  ],
+  "data_binding_names": []
+ },
+ "interrupted": false,
+ "observation_retries": [],
+ "delivery_counts": {
+  "actions_delivered": 0,
+  "gestures_delivered": 0,
+  "note": "delivered actions and gestures are counted apart from run attempts and from preparation checks",
+  "actions_by_kind": {
+   "delivered": {},
+   "unknown_delivery": {},
+   "not_attempted": {
+    "back": 1,
+    "long_press": 1,
+    "tap": 1
+   },
+   "note": "delivered counts include taps, input, Back, scrolls (each delivered attempt), swipes, long-presses and guarded operations; `gestures_delivered` counts only scroll, swipe and long-press"
+  }
+ },
+ "recovery": {
+  "policy_schema": "me.recovery-policy/1",
+  "ledger": {
+   "by_status_and_kind": {
+    "delivered": {},
+    "not_dispatched_proven": {},
+    "unknown_delivery": {}
+   },
+   "unresolved_found_on_open_reclassified_unknown": [],
+   "replays_refused": []
+  },
+  "budgets": {
+   "used": {},
+   "refused": {},
+   "note": "counters only increase; reconnects, new processes and resumed runs read the same file"
+  },
+  "decisions_recorded": 1,
+  "classifications": {},
+  "late_effects": {},
+  "reentry": [],
+  "reentry_actions_by_kind": {},
+  "transport_timing": {
+   "calls": 0,
+   "failed": 0,
+   "max_s": 0,
+   "stall_suspected": 0,
+   "note": "structural timing only; a long call is recorded as suspected, no cause is established"
+  }
+ },
+ "chain": [],
+ "uncertain_state_at_end": null
+}

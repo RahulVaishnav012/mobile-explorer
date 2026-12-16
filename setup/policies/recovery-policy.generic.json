@@ -1,0 +1,92 @@
+{
+ "schema": "me.recovery-policy/1",
+ "_note": "Phase 16 recovery policy (application- and device-independent). Every value is a limit or a marker list; none names a target. Re-entry can only ever use back, activate and launch, and only when a run authorization lists the steps. Late-effect observation never justifies replaying an action. Edit a copy and pass it with --recovery-policy (qa run) or ME_RECOVERY_POLICY (exploration). fault_injection.allowed_packages is EMPTY by default: fault injection is unavailable until the owner lists fixture packages here; real applications are never listed.",
+ "observation_retry": {
+  "operations": [
+   "engine_observe",
+   "guarded_permissions_inventory"
+  ],
+  "per_request": 1,
+  "per_run": 2
+ },
+ "agent_read_retry": {
+  "per_call": 3,
+  "backoff_s": 2.0,
+  "per_run": null
+ },
+ "transport_error_markers": [
+  "unreachable",
+  "connection refused",
+  "connection reset",
+  "reset by peer",
+  "timed out",
+  "broken pipe",
+  "remote end closed"
+ ],
+ "proven_not_dispatched_markers": [
+  "refusing to type",
+  "capability_unavailable",
+  "does not support"
+ ],
+ "device_specific_markers": [
+  "capability_unavailable",
+  "does not support",
+  "no scroll variant"
+ ],
+ "late_effect": {
+  "window_s": 20.0,
+  "interval_s": 2.0,
+  "max_window_s": 60.0,
+  "min_interval_s": 0.5
+ },
+ "reentry": {
+  "allowed_actions": [
+   "back",
+   "activate_app",
+   "launch"
+  ],
+  "max_steps_per_route": 4,
+  "max_routes_per_case": 1,
+  "max_routes_per_run": 3
+ },
+ "action_attempts": {
+  "max_extra_attempts_after_not_dispatched": 1
+ },
+ "screen_classes": {
+  "window_kinds": [
+   "dialog",
+   "bottom_sheet",
+   "partial_window"
+  ],
+  "not_responding_markers": [
+   "isn't responding",
+   "not responding",
+   "has stopped",
+   "keeps stopping"
+  ],
+  "tolerated_foreground_packages": [
+   "com.android.permissioncontroller",
+   "com.google.android.permissioncontroller"
+  ]
+ },
+ "stall": {
+  "call_s": 60.0
+ },
+ "fault_injection": {
+  "allowed_packages": [],
+  "max_wait_s": 300.0,
+  "allowed_signals": [
+   "TERM",
+   "STOP",
+   "CONT",
+   "KILL"
+  ],
+  "allowed_roles": [
+   "tunnel",
+   "runner"
+  ]
+ },
+ "selector_ranking": {
+  "min_attempts": 5
+ }
+}

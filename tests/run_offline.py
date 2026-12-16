@@ -2,7 +2,7 @@
 """Run the offline test suites with one command. No device, no host, no network.
 
     python3 -B tests/run_offline.py              # the Phase 4 suites (default)
-    python3 -B tests/run_offline.py --all        # every offline suite, Phase 1 to Phase 9
+    python3 -B tests/run_offline.py --all        # every offline suite, Phase 1 to Phase 16
     python3 -B tests/run_offline.py --only agent # one suite by name (see --list)
     python3 -B tests/run_offline.py --out DIR    # evidence directory (must not exist); default: a fresh directory under the system temp dir
 
@@ -45,6 +45,9 @@ SUITES = [
     ("surface", 13, "tests/phase13/test_surface_offline.py", None, None, "attack surface layer: classes kept apart, preconditions, conditional impact, name indicators only, coverage gaps, unsealed evidence visible, determinism, trace"),
     ("qa", 14, "tests/phase14/test_qa_offline.py", None, None, "QA planning layer: expectation sources kept apart, statuses and approvals, reconciliation without merging distinct outcomes, privacy, separate priority/confidence/risk, check rejects invalid plans, determinism, trace, query"),
     ("qa-exec", 15, "tests/phase15/test_exec_offline.py", None, None, "Phase 15: approved cases to declarative specifications, authorization, interpreter, outcomes and causes, cleanup, negative controls, repeatability (simulated engine only)"),
+    ("recovery16", 16, "tests/phase16/test_recovery_offline.py", None, None, "Phase 16: delivery ledger, hard-termination recovery, persistent and concurrent budgets, late effects, verified re-entry, exploration integration (graph and v1), reliability reports, mutants (simulated engine and local worker processes only)"),
+    ("cleanup16", 16, "tests/phase16/test_cleanup_offline.py", None, None, "Phase 16: identity-verified cleanup of interrupted-run resources, audited fault signals, and the real device-lock, reap and forward scripts run locally under a temporary HOME with a fake adb (no device, no host, no network)"),
+    ("lifecycle16", 16, "tests/phase16/test_lifecycle_offline.py", None, None, "Phase 16: delivery protection of mutating lifecycle steps (durable intent, delivered / proven not dispatched / unknown, no automatic replay, restart, single-use owner replay token, read-only verification of the desired state)"),
 ]
 
 

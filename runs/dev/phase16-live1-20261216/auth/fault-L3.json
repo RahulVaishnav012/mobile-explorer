@@ -1,0 +1,26 @@
+{
+ "schema": "me.fault-authorization/1",
+ "fault_id": "F-L3-20261216",
+ "authorized_by": "owner",
+ "expires_at_epoch": 1797430812,
+ "kind": "pause",
+ "case_id": "Q1-ea54e4b9752b70ab",
+ "step": 1,
+ "stage": "after_intent",
+ "max_wait_s": 120,
+ "budget": {
+  "max_activations": 1
+ },
+ "binding": {
+  "package": "me.fixture.holdlab",
+  "serial": "emulator-5556",
+  "apk_sha256": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+ },
+ "permitted_signals": [
+  {
+   "role": "runner",
+   "signal": "KILL"
+  }
+ ],
+ "note": "Owner instruction 2026-12-16 first Phase 16 live stage: L3: KILL only against the identity-verified fixture runner at the post-intent window"
+}

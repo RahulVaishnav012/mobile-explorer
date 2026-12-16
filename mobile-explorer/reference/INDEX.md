@@ -26,6 +26,7 @@ Loading manifest for this skill: which files to read for which task. `SKILL.md` 
 | Attack surface inventory and labelled concern hypotheses over a model (exported components, deep links, auth boundaries, permissions, API, storage, coverage gaps); nothing classed as a vulnerability | [attack-surface.md](attack-surface.md) | 40 |
 | Tool-neutral QA plans from existing evidence (expectation sources kept apart, statuses, priority/confidence/risk separate, nothing executed) | [qa-planning.md](qa-planning.md) | 35 |
 | Executable specifications of approved QA cases, per-run authorization, interpreter, outcomes and causes, cleanup, negative controls, repeatability | [qa-execution.md](qa-execution.md) | 95 |
+| A failed or uncertain action, lost connection, changed screen, retries, late effects, authorized re-entry, locator reliability and recovery reports | [recovery.md](recovery.md) | 35 |
 | Understand output files or recovery rules | [evidence-and-recovery.md](evidence-and-recovery.md) | 45 |
 
 ## One-line summaries
@@ -34,6 +35,7 @@ Loading manifest for this skill: which files to read for which task. `SKILL.md` 
 - [attack-surface.md](attack-surface.md): the offline attack-surface layer (Phase 13): four classes, rules S1-S7, preconditions, coverage gaps, build/check/trace/query, limits.
 - [qa-planning.md](qa-planning.md): the offline QA planning layer (Phase 14): expectation sources, statuses and approvals, rules Q1-Q6, build/check/trace/query, limits.
 - [qa-execution.md](qa-execution.md): Phase 15: approved cases to declarative specifications (`qa generate`), authorization, `qa run`, outcomes and causes, cleanup, negative controls, `qa compare`.
+- [recovery.md](recovery.md): Phase 16: delivery ledger (intent before dispatch, no resend of delivered or unknown actions), budgets, late-effect observation, verified re-entry steps, locator reliability, `qa recovery-report`, `qa reliability`.
 - [relationship-model.md](relationship-model.md): the offline relationship model (Phase 12): identity keys, entity and relationship types, evidence states, inference rules, build/check/trace/query, privacy limits.
 - [storage.md](storage.md): read-only storage snapshots (run-as or root), structure only, keyed digests, diffs, persistence records, references, evidence completeness, sensitivity rules.
 - [exploration.md](exploration.md): how to run, monitor, restrict and report an exploration.

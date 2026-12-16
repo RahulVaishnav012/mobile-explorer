@@ -1,0 +1,18 @@
+{
+ "schema": "me.owner-decision/1",
+ "recorded": "2026-12-16",
+ "bound_to": {
+  "run_id": "me-20261216T045512-677f5890",
+  "key": "Q1-ea54e4b9752b70ab|a2|1"
+ },
+ "applies_to_other_actions": false,
+ "fixture_source_check": "performed 2026-12-16 before recording: see decisions/source-hashes.txt and decisions/L1-source-check.txt",
+ "recovery_block_entry": {
+  "run_id": "me-20261216T045512-677f5890",
+  "key": "Q1-ea54e4b9752b70ab|a2|1",
+  "decision": "reviewed_accept",
+  "reviewed_by": "project owner, through the instruction of 2026-12-16 (after the first Phase 16 live stage)",
+  "reason": "The long-press may or may not have executed; its delivery remains unknown. Based on HoldLab's documented source (runs/dev/phase15-holdlab-20261203/source, hashes in decisions/source-hashes.txt; no permissions, no storage, no network, in-memory model only), the relevant effects are screen-only and in-memory, and the app was subsequently verified stopped (stop run me-20261216T051637-058b255d: pids [] after force-stop). This decision permits later validation despite that uncertainty. It does not establish non-delivery, causation, restoration of unmeasured state or a passed L1 result."
+ },
+ "usage": "copy the entry into the `recovery.prior_unresolved` list of a later run authorization; it binds to this run and key only"
+}

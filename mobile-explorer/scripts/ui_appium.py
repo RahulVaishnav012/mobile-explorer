@@ -6,7 +6,7 @@ and cleanup. It only adds UI operations. Every failure is reported as `EngineErr
 """
 import functools, http.client, re
 from engine_appium import AppiumAdapter
-from me_engine import UIEngine, EngineError, parse_hierarchy
+from me_engine import UIEngine, EngineError, NotDispatched, ObservationDeadline, parse_hierarchy
 from me_runner import RunnerError
 
 
@@ -30,19 +30,79 @@ class AppiumUI(AppiumAdapter, UIEngine):
         self.package = None
         self._activity_supported = True
 
+    # ---- Phase 16: what is PROVEN about an action request ------------------------------------------------------------------------------
+    # Every HTTP attempt of the current device action is logged as (effecting, outcome). `refused` = the TCP connect to the local Appium port was refused ([Errno 111]): not one byte
+    # of that request left this process. Every other failure is `unknown` (a reset while sending, a partial write, a timeout while waiting, a truncated or missing response: the
+    # request may or may not have been executed), and any answer is `answered` (the server saw the request). An action is PROVEN not dispatched only when no effecting request of
+    # it was ever answered or unknown, and the request that failed was refused. A client-side retry inside one action (a second request after a failed one) is therefore
+    # visible: a retry after an unknown request is never claimed as "not dispatched", and a fallback request is only sent when the first one was proven unsent or definitively
+    # rejected as unsupported.
+    _NEVER_SENT = ("[errno 111]", "connection refused")
+    _NON_EFFECTING_SUFFIXES = ("/element", "/elements", "/source", "/rect", "/screenshot", "/window/rect")
+
+    def _log(self):
+        return self.__dict__.setdefault("_reqlog", [])
+
+    @classmethod
+    def _is_effecting(cls, method, path):
+        return not (method == "GET" or path.endswith(cls._NON_EFFECTING_SUFFIXES))
+
+    # ---- Phase 16: a deadline for read-only observations (the late-effect window) ----------------------------------------------------------
+    # While a deadline function is bound, every request and every device shell command of the observation gets min(its own timeout, remaining time) and nothing is started
+    # with no time left. The socket timeout bounds each blocking socket operation (connect, one read), not the total wall time of a response that trickles in; and a request
+    # already sent is NOT cancelled on the Appium side. The caller therefore still measures the end of every call and reports an overrun (see me_recovery.observe_late_effect).
+    deadline_bounded = True
+
+    def set_call_deadline(self, remaining_fn):
+        self._deadline_fn = remaining_fn
+
+    def _capped(self, timeout, what):
+        fn = getattr(self, "_deadline_fn", None)
+        if fn is None:
+            return timeout
+        rem = fn()
+        if rem <= 0.25:
+            raise ObservationDeadline(f"the observation window has no time left: {what} was not started")
+        return min(timeout, rem)
+
     def _req(self, method, path, body=None, timeout=120):
         """The promoted adapter's request, with truncated or malformed HTTP reads (`IncompleteRead`, `BadStatusLine`: a link that dropped mid-response)
         classified as the same link error the adapter already reports for connection failures. The promoted adapter itself stays unchanged."""
+        eff, log = self._is_effecting(method, path), self._log()
+        timeout = self._capped(timeout, f"{method} {path.rsplit('/', 1)[-1]}")
         try:
-            return AppiumAdapter._req(self, method, path, body, timeout)
+            out = AppiumAdapter._req(self, method, path, body, timeout)
         except http.client.HTTPException as e:
+            log.append((eff, "unknown", None)); del log[:-60]
             raise RunnerError(f"appium unreachable: {type(e).__name__}: {e}"[:300])
+        except RunnerError as e:
+            m = str(e)
+            code = int(m.split("HTTP ", 1)[1].split(":", 1)[0]) if m.startswith("appium HTTP ") and m.split("HTTP ", 1)[1].split(":", 1)[0].isdigit() else None
+            if code is not None:
+                log.append((eff, "answered", code))
+            elif m.startswith("appium unreachable") and any(x in m.lower() for x in self._NEVER_SENT):
+                log.append((eff, "refused", None))
+            else:
+                log.append((eff, "unknown", None))
+            del log[:-60]
+            raise
+        log.append((eff, "answered", 200)); del log[:-60]
+        return out
+
+    def _failure(self, msg):
+        """EngineError for a failed request of the current action: NotDispatched only when it is PROVEN that no effecting request of this action reached the server."""
+        log = self._log()
+        refused_now = bool(log) and log[-1][1] == "refused"
+        earlier_effecting_sent = any(eff and out != "refused" for eff, out, _ in log[:-1])
+        if refused_now and not earlier_effecting_sent:
+            return NotDispatched(msg + " (the connection to the local Appium port was refused and no earlier request of this action was sent: the action was never sent)")
+        return EngineError(msg)
 
     def _call(self, fn, *a, **kw):
         try:
             return fn(*a, **kw)
         except RunnerError as e:
-            raise EngineError(str(e)[:300])
+            raise self._failure(str(e)[:300])
 
     def _script(self, name, args):
         return self._call(self._req, "POST", f"/session/{self.sid}/execute/sync", {"script": name, "args": [args]}, 60)
@@ -71,12 +131,26 @@ class AppiumUI(AppiumAdapter, UIEngine):
     def activate(self, package):
         self._script("mobile: activateApp", {"appId": package})
 
+    APP_STATES = {0: "not_installed", 1: "not_running", 2: "background", 3: "background", 4: "foreground"}
+
+    def app_state(self, package):
+        """Read-only (`mobile: queryAppState`): the process state of the package; None when the engine cannot tell. Implemented and offline-tested only; not live-demonstrated."""
+        try:
+            v = self._script("mobile: queryAppState", {"appId": package})
+        except ObservationDeadline:
+            raise
+        except EngineError:
+            return None
+        return self.APP_STATES.get(v) if isinstance(v, int) else None
+
     def _current_activity(self):
         if not self._activity_supported:
             return None
         try:
             v = self._script("mobile: getCurrentActivity", {})
             return v if isinstance(v, str) and v else None
+        except ObservationDeadline:
+            raise
         except EngineError:
             self._activity_supported = False                      # not available on this engine/device: fingerprint without it
             return None
@@ -97,14 +171,18 @@ class AppiumUI(AppiumAdapter, UIEngine):
         try:
             v = self._script("mobile: isKeyboardShown", {})
             out["keyboard"] = bool(v) if isinstance(v, bool) else None
+        except ObservationDeadline:
+            raise
         except EngineError:
             pass
         if not deep:
             return out
         try:
-            r = self.scope.device_shell(self.serial, "dumpsys input_method", 20)
+            r = self.scope.device_shell(self.serial, "dumpsys input_method", self._capped(20, "dumpsys input_method"))
             m = re.search(r"mInputShown=(true|false)", r.get("stdout", "")) if r.get("status") == "ok" else None
             out["keyboard_check"] = (m.group(1) == "true") if m else None
+        except ObservationDeadline:
+            raise
         except Exception:
             pass
         return out
@@ -207,6 +285,9 @@ class AppiumUI(AppiumAdapter, UIEngine):
             self._call(self._req, "DELETE", f"/session/{self.sid}/actions", None, 30)
             return {"typed": len(text), "method": "w3c key actions"}
         except EngineError:
+            eff = [x for x in self._log() if x[0]]
+            if not (eff and eff[-1][1] == "answered" and eff[-1][2] in (404, 405, 501)):
+                raise                                                     # a transport failure of the key-action request is an unknown delivery: typing is NEVER repeated through the fallback
             self._script("mobile: type", {"text": text})
             return {"typed": len(text), "method": "mobile: type"}
 
@@ -255,3 +336,19 @@ class AppiumUI(AppiumAdapter, UIEngine):
             self.delete_session()
         except RunnerError:
             pass                                                  # the scope cleanup reaps the server/tunnel/forwards anyway
+
+
+def _guard_action(fn):
+    """Each device action starts a fresh request log; any RunnerError escaping a direct request becomes the classified EngineError (never a bare RunnerError)."""
+    @functools.wraps(fn)
+    def wrapper(self, *a, **kw):
+        self._log().clear()
+        try:
+            return fn(self, *a, **kw)
+        except RunnerError as e:
+            raise self._failure(str(e)[:300])
+    return wrapper
+
+
+for _n in ("tap", "back", "scroll", "swipe", "long_press", "input_text", "activate"):
+    setattr(AppiumUI, _n, _guard_action(getattr(AppiumUI, _n)))

@@ -9,7 +9,7 @@ engine call goes through `AuditedEngine`, which refuses calls made outside a cli
 The mechanisms (identity, safety policy, dialog assessment, evidence, memory) are those of the runtime-led explorer (`me_dfs.GraphExplorer`, used as a library;
 its `explore()` is disabled here). The runtime-led mode is unchanged.
 """
-import contextlib, hashlib, json, os, secrets, socket, struct, time
+import collections, contextlib, hashlib, json, os, secrets, socket, struct, time
 from me_engine import EngineError, UIEngine
 from me_dfs import GraphExplorer, DIALOG_KINDS, ROW_TOL, PERMISSION_PACKAGES
 from me_run import iso
@@ -61,9 +61,10 @@ class AuditedEngine:
     """Wraps the UI engine. Device-affecting calls (tap, back, scroll, input_text, activate) are allowed only while a request is being served and each one
     is logged with that request's id; a call outside a request is refused and recorded as a violation. Read-only calls pass through."""
 
-    def __init__(self, engine, log, sleep=time.sleep):
+    def __init__(self, engine, log, sleep=time.sleep, recovery=None):
         self._e, self._log, self.rid, self.violations, self.calls = engine, log, None, [], 0
         self._sleep, self.recoveries = sleep, 0
+        self._rcv, self._ord = recovery, collections.Counter()          # Phase 16: shared delivery ledger, persistent read budget and decision records (None: the Phase 4 behaviour)
 
     @staticmethod
     def _link_error(e):
@@ -71,12 +72,24 @@ class AuditedEngine:
 
     def _read(self, name, *args, **kw):
         """Read-only call with a bounded recovery: when the link dropped, re-open the tunnel (engines that can) and try again. Never used for actions."""
-        for attempt in range(LINK_RETRIES + 1):
+        per_call = self._rcv.policy["agent_read_retry"]["per_call"] if self._rcv else LINK_RETRIES
+        t0 = time.time()
+        for attempt in range(per_call + 1):
             try:
-                return getattr(self._e, name)(*args, **kw)
+                out = getattr(self._e, name)(*args, **kw)
+                if self._rcv:
+                    self._rcv.timing.record(name, True, time.time() - t0)
+                return out
             except EngineError as e:
-                if attempt >= LINK_RETRIES or not self._link_error(e) or not hasattr(self._e, "reconnect_tunnel"):
+                if attempt >= per_call or not self._link_error(e) or not hasattr(self._e, "reconnect_tunnel"):
+                    if self._rcv:
+                        self._rcv.timing.record(name, False, time.time() - t0, e.__class__.__name__)
                     raise
+                if self._rcv and not self._rcv.budgets.try_consume("agent_read_run", "", self._rcv.policy["agent_read_retry"]["per_run"], name):
+                    self._rcv.decisions.record("link_error_on_read", {"class": "observation_unavailable"}, ["retry", "stop"], "stop", "recovery policy (agent_read_retry.per_run)", "the run-wide read-retry budget is exhausted", call=name)
+                    raise
+                if self._rcv:
+                    self._rcv.decisions.record("link_error_on_read", {"class": "observation_unavailable"}, ["stop", "reopen_tunnel_and_retry_read_only"], "reopen_tunnel_and_retry_read_only", "recovery policy", f"attempt {attempt + 1}", call=name)
                 self.recoveries += 1
                 self._log({"t": iso(), "rid": self.rid, "kind": "link_recovery", "call": name, "attempt": attempt + 1, "error": str(e)[:120]})
                 self._sleep(2.0)
@@ -123,8 +136,14 @@ class AuditedEngine:
             self._log(entry)
             raise EngineError("refused: a device action is only performed while serving a client request")
         self.calls += 1
+        if self._rcv is None:
+            self._log(entry)
+            return getattr(self._e, name)(*args, **kw)
+        self._ord[self.rid] += 1
+        key = f"a|{self._rcv.token}|{self.rid}|{self._ord[self.rid]}"            # one key per device call of one request: a request served twice is refused at the send point
+        entry["ledger_key"] = key
         self._log(entry)
-        return getattr(self._e, name)(*args, **kw)
+        return self._rcv.ledger.dispatch(key, name, lambda: getattr(self._e, name)(*args, **kw))
 
     def tap(self, element):
         return self._dev("tap", (element,), {})
@@ -192,7 +211,7 @@ def _short(s, n=60):
 class AgentSession:
     def __init__(self, engine, run, package, recorder_factory, activity=None, deny_pattern=None, input_policy=None, dialog_exceptions=None, settle_s=1.0,
                  allow_text_only=False, allow_engines=(), engine_name="engine", engine_factory=None, scope=None, idle_s=1200.0, clock=time.monotonic,
-                 sleep=time.sleep, log=None, policy_info=None, resume_from=None, control_exceptions=None, device_serial=None, auth_flow=None, environ=None, snapshot_fn=None):
+                 sleep=time.sleep, log=None, policy_info=None, resume_from=None, control_exceptions=None, device_serial=None, auth_flow=None, environ=None, snapshot_fn=None, recovery_policy=None):
         self.run, self.package, self.activity, self.scope = run, package, activity, scope
         self.snapshot_fn, self.snapshots = snapshot_fn, []       # a read-only storage collector bound to this session's device, package and run (None: the session cannot take one)
         # Scoped control exceptions (policy `control_actions`): each lifts ONLY the toggle exclusion for one named control, on one screen, of one package, on one device,
@@ -206,7 +225,9 @@ class AgentSession:
         self._last_secret = None
         os.makedirs(run.p("agent"), exist_ok=True)
         os.makedirs(run.p("views"), exist_ok=True)
-        self.engine = AuditedEngine(engine, lambda e: run.append_jsonl("agent/device-calls.jsonl", e), sleep=sleep)
+        import me_recovery
+        self.rcv = me_recovery.ExplorationRecovery(run.path, recovery_policy)
+        self.engine = AuditedEngine(engine, lambda e: run.append_jsonl("agent/device-calls.jsonl", e), sleep=sleep, recovery=self.rcv)
         self.engine_name, self.engine_factory, self.allow_engines = engine_name, engine_factory, tuple(allow_engines)
         self._recorder_factory = recorder_factory
         self._log = log or (lambda m: None)
@@ -215,6 +236,7 @@ class AgentSession:
         self.recorder = recorder_factory(self.engine)
         self.m = AgentMechanics(self.engine, run, package, None, False, deny_pattern, settle_s, log=self._log, recorder=self.recorder, scroll=False,
                                 input_policy=input_policy, back_actions=True, dialog_exceptions=dialog_exceptions, sleep=sleep, clock=clock)
+        self.m.recovery_ctx = self.rcv
         self.clock, self.idle_s, self.last_activity, self.t_start = clock, (None if not idle_s else float(idle_s)), clock(), clock()
         self.rid = 0
         self.version, self.digest = 0, None

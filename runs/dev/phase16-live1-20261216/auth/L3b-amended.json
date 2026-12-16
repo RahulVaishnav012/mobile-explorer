@@ -1,0 +1,38 @@
+{
+ "schema": "me.qa-run-authorization/1",
+ "run_label": "L3b",
+ "authorized_by": "owner",
+ "owner_instruction": "Owner instruction (2026-12-16, first Phase 16 live validation stage), L3b: One attempt under a separate single-use authorization, with no prior_unresolved override. It must operate from local files only. No device contact, engine session, lock takeover or cleanup. Verify the related case blocks with prior_unresolved_action.\n\nAMENDMENT (owner instruction of 2026-12-16, after L1): \"Run L3b using its existing unused allowance, against L1's unresolved action: run me-20261216T045512-677f5890, key Q1-ea54e4b9752b70ab|a2|1. Authorized only as a local-file cross-run gate check: no prior_unresolved override; no device contact, engine session, lock acquisition, tunnel or cleanup; expect prior_unresolved_action and zero dispatched actions.\" The amendment names the source record only; it adds no effect, no case, no device operation, and no allowance.",
+ "device": {
+  "serial": "emulator-5556",
+  "avd_name": "ME_Android14_API34"
+ },
+ "package": "me.fixture.holdlab",
+ "build": {
+  "apk_sha256": "2c51521606dd27b623ab48ea75f6a6273f8c423c4ed7d4170ce52cbe5b05b57f"
+ },
+ "expires_at_epoch": 1797430096,
+ "cases": [
+  {
+   "case_id": "Q1-ea54e4b9752b70ab",
+   "spec_sha256": "6357e9812fd34aa79cddddf2df80c8144a3a96330e8eb878304edcd40d108959"
+  }
+ ],
+ "permitted_effects": {
+  "persistent_state_change": false,
+  "cleanup": false,
+  "permission_operations": false,
+  "network_changes": false,
+  "swipe_gestures": false,
+  "long_press_gestures": true
+ },
+ "data_bindings": {},
+ "acknowledged_dependencies": [],
+ "retry": {
+  "infrastructure_retry": 0,
+  "safe_reentry": []
+ },
+ "strict_dependents": false,
+ "attested_preconditions": [],
+ "operation_tokens": []
+}

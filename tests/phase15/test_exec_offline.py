@@ -1387,6 +1387,15 @@ def t_authorization_accounting():
     p3 = os.path.join(d, "a3.json"); json.dump(dict(base, owner_instruction="owner message of the step: run once", run_label="another"), open(p3, "w"))
     T.consume_authorization(p3, led, "r4")                                                  # a different file (a new owner-instructed authorization) is accepted
     assert len([l for l in open(led) if l.strip()]) == 2
+    # Phase 16: an amended, re-dated or re-worded copy of a spent grant is the same grant (same label, package, device, build, cases): refused under another file hash
+    p4 = os.path.join(d, "a4.json"); json.dump(dict(base, owner_instruction="owner message of the step: run once (amended wording)", expires_at_epoch=9999999999), open(p4, "w"))
+    try:
+        T.consume_authorization(p4, led, "r5"); raise AssertionError("an amended copy of a spent grant spent the same allowance twice")
+    except ValueError as e:
+        assert "authorization_already_used" in str(e) and "same grant" in str(e) and "r2" in str(e)
+    p5 = os.path.join(d, "a5.json"); json.dump(dict(base, owner_instruction="x", cases=[{"case_id": "C-other", "spec_sha256": "0" * 64}], run_label="another2"), open(p5, "w"))
+    T.consume_authorization(p5, led, "r6")                                                  # a different label and case is a different grant
+    assert len([l for l in open(led) if l.strip()]) == 3
     return {}
 
 

@@ -1,0 +1,79 @@
+{
+ "schema": "me.qa-exec-approvals/1",
+ "records": [
+  {
+   "case_id": "Q1-ea54e4b9752b70ab",
+   "case_sha256": "5c6dde4eb2771af8c48fac37c129a78f085086ec7566291a80e4ca352ca17dd1",
+   "mode": "verdict",
+   "approved_by": "owner (instruction message of the Phase 15 third live step: base case Q1-ea54e4b9752b70ab rev 5c6dde4e...17dd1 and its documented extras: long-press Hold me 800 ms, system Back, source-backed assertions)",
+   "approved_at": "2026-12-05",
+   "extra_steps": [
+    {
+     "position": "after",
+     "action": "long_press",
+     "purpose": "long-press Hold me (about 800 ms, above the platform long-press timeout)",
+     "params": {
+      "duration_ms": 800
+     },
+     "control": {
+      "class": "android.widget.Button",
+      "label": "Hold me"
+     },
+     "observed_in": {
+      "path": "runs/dev/phase15-live2-20261204/hold-rec/s/me-20261202T042931-e8c75c42/captures/C0002.json",
+      "sha256": "c35a7e178a0de184356eb68a4e5b92fa52c0402b929aeb8d7c83571bd349ee03"
+     }
+    },
+    {
+     "position": "after",
+     "action": "back",
+     "purpose": "dismiss the panel with the system Back"
+    }
+   ],
+   "extra_assertions": [
+    {
+     "after_extra_step": 1,
+     "kind": "texts_present",
+     "texts": [
+      "Long press detected",
+      "Option A",
+      "Option B"
+     ],
+     "authority": "specification",
+     "source": "HOLDLAB.md and HoldModel.longPressHold(): status 'Long press detected' and the two options"
+    },
+    {
+     "after_extra_step": 1,
+     "kind": "texts_absent",
+     "texts": [
+      "Chosen: A",
+      "Chosen: B"
+     ],
+     "authority": "specification",
+     "source": "HoldModel: opening the panel chooses nothing"
+    },
+    {
+     "after_extra_step": 2,
+     "kind": "texts_present",
+     "texts": [
+      "Menu dismissed"
+     ],
+     "authority": "specification",
+     "source": "HoldModel.dismiss(): Back closes the panel with 'Menu dismissed'"
+    },
+    {
+     "after_extra_step": 2,
+     "kind": "texts_absent",
+     "texts": [
+      "Option A",
+      "Option B",
+      "Chosen: A",
+      "Chosen: B"
+     ],
+     "authority": "specification",
+     "source": "HoldModel.dismiss(): the panel is closed and nothing is chosen"
+    }
+   ]
+  }
+ ]
+}

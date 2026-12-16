@@ -86,7 +86,7 @@ Commands, modes and semantics: [reference/lifecycle.md](reference/lifecycle.md).
 - [reference/state-discovery.md](reference/state-discovery.md): captures, states, transitions, fingerprint levels, observe and compare commands.; [reference/graph-exploration.md](reference/graph-exploration.md): family strategy, scrolling and coverage, identity, variants, `compare-graphs`.
 - [reference/lifecycle.md](reference/lifecycle.md): lifecycle commands, authorization, backup and restore guarantees, recovery limits.
 - [reference/interfaces.md](reference/interfaces.md): CLI, exit codes, engine and runner contracts; [reference/configuration.md](reference/configuration.md): environment and JSON configuration, output root.
-- [reference/evidence-and-recovery.md](reference/evidence-and-recovery.md): evidence schemas, DFS rules, recovery.
+- [reference/evidence-and-recovery.md](reference/evidence-and-recovery.md): evidence schemas, DFS rules, recovery; [reference/recovery.md](reference/recovery.md): delivery ledger, retries, re-entry, locator reliability.
 
 ## Anti-Patterns
 
@@ -96,5 +96,5 @@ Commands, modes and semantics: [reference/lifecycle.md](reference/lifecycle.md).
 - Keep scripts and references independent of any test app: package names, labels, test data, credentials and target-specific exceptions belong in policy files, annotations or environment references; a missing general capability is added generically, never as an app-specific branch.
 - Do not treat a file inventory match as proof that the app works after a restore, or an unknown keystore count as proof that no keys exist.
 - NEVER clear data, uninstall or reinstall without a verified backup, a verified APK set and the exact authorization and acknowledgment.
-- Do not reuse one authorization for a different operation, package or device, and do not retry a failed mutating command blindly.
+- Do not reuse one authorization for a different operation, package or device, and do not retry a failed mutating command blindly or resend any action whose delivery is unknown.
 - Do not run lifecycle commands against system, helper or unrelated apps, and do not claim automatic redaction of screenshots or hierarchy text.

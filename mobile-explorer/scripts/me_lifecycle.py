@@ -29,6 +29,92 @@ class LifecycleError(Exception):
         self.code, self.exit_code, self.extra = code, exit_code, extra or {}
 
 
+# ---- Phase 16: delivery protection of mutating lifecycle steps ----------------------------------------------------------------------------
+REPLAY_TOKEN_RE = re.compile(r"^replay-after-unknown:([a-z-]+):([A-Za-z0-9._]+):(me-\d{8}T\d{6}-[0-9a-f]{8})$")
+SSH_CONNECT_PHASE = re.compile(r"ssh: connect to host .* (Connection timed out|Connection refused|No route to host)|Could not resolve hostname|Network is unreachable", re.I)
+
+
+MAX_DISPATCHES_PER_STEP = 4
+
+
+class LifecycleGuard:
+    """Recovery discipline for the MUTATING steps of one lifecycle command (am force-stop, am start, install, pm clear ...).
+    - the dispatch intent is fsynced to `recovery/delivery.jsonl` BEFORE the host command is sent (key `lc|<op>|<step>|1`);
+    - the outcome is `delivered` (the remote command ran), `not_dispatched_proven` (the ssh process never started, or the connection failed in its connect phase) or `unknown_delivery`
+      (timeout, a disconnect after the connection was made, an interruption, a lost response); reopening the ledger turns an intent without an outcome into `unknown_delivery`;
+    - a persistent dispatch budget per step and run (MAX_DISPATCHES_PER_STEP, counted in `recovery/budget.jsonl`, read again by a restarted process of the same run) bounds loops; a step of this run
+      whose own earlier dispatch is unknown or unresolved is never sent again (operations that legitimately stop twice, e.g. backup then restore, use ordinals 1, 2 of delivered steps);
+    - an earlier UNKNOWN delivery of the same step on the same package and device (any run in the runs directory) refuses the new dispatch before anything is sent. Being idempotent
+      (a second `force-stop` is harmless) grants no permission. The only exception is the owner's own token `replay-after-unknown:<op>:<package>:<earlier run id>` (`--authorize-replay`), which
+      names one earlier run, applies to this operation and package only, supersedes only that run's unknown step, and is recorded in this run's intent; a second use finds nothing to supersede and is refused;
+    - a read-only verification is a separate thing: when the state already shows the desired state, `stop` sends nothing and reports that the state was observed, not which earlier attempt caused it."""
+
+    def __init__(self, run_path, runs_dir, op, package, serial, replay=(), policy=None, clock=time.time):
+        import me_recovery as RC
+        self.RC, self.op, self.package, self.serial, self.runs_dirs, self.run_path = RC, op, package, serial, runs_dir, run_path
+        self.run_id = os.path.basename(run_path.rstrip("/"))
+        self.ledger, self.budgets = RC.DeliveryLedger(run_path, policy, clock), RC.Budgets(run_path, clock)
+        self.tokens = []
+        for t in replay or ():
+            m = REPLAY_TOKEN_RE.match(t or "")
+            if not m:
+                raise LifecycleError("usage_error", "--authorize-replay must be exactly replay-after-unknown:<operation>:<package>:<earlier run id>", 64)
+            if (m.group(1), m.group(2)) != (op, package):
+                raise LifecycleError("usage_error", f"the replay authorization names {m.group(1)} {m.group(2)}, not this command ({op} {package})", 64)
+            self.tokens.append(m.group(3))
+        applicable = {u["run_id"] for u in self._unresolved()}
+        for rid in self.tokens:
+            if rid not in applicable:
+                raise LifecycleError("replay_authorization_not_applicable", f"run {rid} has no unresolved lifecycle step for {package} here (already superseded, never unknown, or another package/device): the authorization is refused, nothing was sent", 64)
+        self.replayed = []
+
+    def _unresolved(self, step=None):
+        out = [u for u in self.RC.scan_unresolved(self.runs_dirs, self.package, self.serial, exclude=(self.run_id,)) if u["key"].startswith("lc|")]
+        return [u for u in out if step is None or u["key"].split("|")[2] == step]
+
+    def unresolved(self, step):
+        return self._unresolved(step)
+
+    def before_dispatch(self, step):
+        prior = self._unresolved(step)
+        uncovered = [u for u in prior if u["run_id"] not in self.tokens]
+        if uncovered:
+            raise LifecycleError("prior_unresolved_lifecycle_action",
+                                 f"an earlier {step} of {self.package} has unknown delivery ({', '.join(sorted({u['run_id'] for u in uncovered}))}): it is never repeated automatically, even though it may be idempotent; nothing was sent. "
+                                 "Verify the state read-only; if the state is already the desired one nothing needs sending; otherwise the owner must authorize the repeat with --authorize-replay", 73,
+                                 {"unresolved": uncovered, "delivery": "not_attempted_refused_before_dispatch"})
+        pre = f"lc|{self.op}|{step}|"
+        own = {k: v for k, v in self.ledger.keys.items() if k.startswith(pre)}
+        bad = [k for k, v in own.items() if v["status"] != "delivered" and v["status"] != "not_dispatched_proven"]
+        if bad:
+            raise LifecycleError("prior_unresolved_lifecycle_action", f"this run's own earlier {step} has unknown or unresolved delivery ({bad[0]}): it is not sent again; nothing was sent", 73, {"delivery": "not_attempted_refused_before_dispatch"})
+        if not self.budgets.try_consume("lifecycle_dispatch", f"{self.op}|{step}", MAX_DISPATCHES_PER_STEP, note=self.package):
+            raise LifecycleError("attempt_budget_exhausted", f"{step} reached its dispatch budget of {MAX_DISPATCHES_PER_STEP} in this run; nothing was sent", 73, {"delivery": "not_attempted_refused_before_dispatch"})
+        replay = [{"run_id": u["run_id"], "key": u["key"]} for u in prior]
+        self.replayed += replay
+        self.last_key = f"{pre}{len(own) + 1}"
+        return self.ledger.begin(self.last_key, step, extra={"replay_of": replay} if replay else None)
+
+    @staticmethod
+    def settle(att, r):
+        """Map the host result of the step to a delivery state (read from the exec result only)."""
+        st = r.get("status")
+        if st in ("ok", "nonzero_exit"):
+            att.delivered(host_status=st, exit_code=r.get("exit_code"))
+        elif st == "spawn_error" or (st == "ssh_disconnect" and SSH_CONNECT_PHASE.search(r.get("stderr") or "")):
+            att.not_dispatched(f"host command never reached the host ({st})")
+        else:
+            att.unknown(f"host command ended with status {st}")
+        return st
+
+    def summary(self):
+        by = {"delivered": [], "not_dispatched_proven": [], "unknown_delivery": []}
+        for k, v in sorted(self.ledger.keys.items()):
+            by.setdefault(v["status"] or "unresolved", []).append(k)
+        return {"ledger": self.RC.LEDGER_FILE, "by_status": by, "replay_authorized_for": self.replayed,
+                "rule": "unknown delivery is never repeated automatically; idempotence is not a permission; read-only verification is separate from mutation"}
+
+
 # ---- pure helpers (unit-tested without a device) -----------------------------------------------------------------------
 def check_authorization(op, package, token, expected=None):
     """The only accepted token is exactly '<operation>:<package>' (or the exact `expected` string of a finer-grained operation) for the operation being run."""
@@ -630,15 +716,21 @@ class Ops:
             self.steps.append({"step": step, "mutating": True, "dry_run": True, "status": "skipped"})
             return {"status": "ok", "stdout": "", "stderr": "", "exit_code": 0, "dry_run": True}
         retries = (0 if mutating else self.READ_RETRIES) if retries is None else retries
+        guard = getattr(self, "guard", None)
+        att = guard.before_dispatch(step) if (mutating and guard) else None      # refuses BEFORE anything is sent; the intent is durable before the host command
         attempt = 0
         while True:
             t0 = self._clock()
             try:
                 r = self.scope.exec(f": ME_STEP={step}\n" + script, timeout)
-            except BaseException:                                         # SIGINT/SIGTERM (Cancelled) or anything else mid-step
+            except BaseException as e_:                                   # SIGINT/SIGTERM (Cancelled) or anything else mid-step
+                if att:
+                    att.unknown(f"interrupted during dispatch: {e_.__class__.__name__}")
                 self.steps.append({"step": step, "mutating": mutating, "status": "interrupted", "outcome": "unknown",
                                    "note": "interrupted while this step ran; whether it took effect is unknown - read the device state"})
                 raise
+            if att:
+                guard.settle(att, r)
             entry = {"step": step, "mutating": mutating, "status": r["status"], "exit_code": r["exit_code"], "seconds": round(self._clock() - t0, 2)}
             if attempt:
                 entry["retry"] = attempt
@@ -649,7 +741,11 @@ class Ops:
                 continue
             break
         if r["status"] in ("timeout", "ssh_disconnect", "cancelled", "spawn_error", "remote_timeout_ambiguous"):
-            raise LifecycleError("runner_unavailable", f"step {step}: host command ended with status {r['status']}", 69, {"stderr": r["stderr"][-200:]})
+            extra = {"stderr": r["stderr"][-200:]}
+            if att:
+                extra["delivery"] = (guard.ledger.keys.get(guard.last_key) or {}).get("status")
+                extra["meaning"] = "the step is not repeated automatically; read the state, and see --authorize-replay for the owner's exception"
+            raise LifecycleError("runner_unavailable", f"step {step}: host command ended with status {r['status']}", 69, extra)
         return r
 
     def _check(self, name, expected, observed, ok=None):
@@ -835,6 +931,14 @@ echo "@@end"
 
     def stop(self):
         before = self.state()
+        g = getattr(self, "guard", None)
+        if g and not self.dry_run and not before["pids"] and g.unresolved("force_stop"):
+            # a read-only observation, kept apart from mutation: an earlier force-stop of unknown delivery exists and the app is already not running. Nothing is sent. The observation does not say
+            # whether that earlier attempt, an earlier stop of the app, or something else caused it.
+            self._check("no_process", [], before["pids"])
+            self._check("not_foreground", True, not (before["foreground"] or "").startswith(self.package + "/"))
+            return {"pids_before": [], "state": before, "dispatch": "none: the desired state was already observed (read-only)", "earlier_unresolved": g.unresolved("force_stop"),
+                    "cause_established": False, "note": "the state is the desired one; which earlier attempt, if any, caused it is not established; the earlier record stays unknown_delivery"}
         self._exec("force_stop", self._fill(DEV + 'D "am force-stop @PKG@"\n'), 40, mutating=True)
         if self.dry_run:
             return {"pids_before": before["pids"], "dry_run": True}
@@ -1250,4 +1354,7 @@ def execute(op, ops, args):
         rec["interrupted"] = type(e).__name__
         e.lifecycle_record = rec
         raise
+    finally:
+        if getattr(ops, "guard", None):
+            rec["delivery"] = ops.guard.summary()
     return rec

@@ -666,6 +666,14 @@ class GraphExplorer(Explorer):
         return (res, rinfo) if res is not None else None
 
     def _restore(self, state):
+        """-> ((obs, snap) or None, info). Records the recovery decision (Phase 16) when a recovery context is attached; the behaviour is the one of `_restore_core`."""
+        got, info = self._restore_core(state)
+        self._rdecide("position_lost", {"class": "restore_to_known_state"}, ["back", "activate_app", "replay_recorded_path", "stop"], info.get("method"),
+                      "exploration restore (verified by screen family; no process kill, data clearing or reset)", "restored_verified" if info.get("ok") else "restore_failed",
+                      state=state.get("id"), back_presses=info.get("back_presses"), scope="screen_only")
+        return got, info
+
+    def _restore_core(self, state):
         """-> ((obs, snap) or None, info). The UI is verified to be in the state's family (not content-equal)."""
         info = {"method": "none", "back_presses": 0, "ok": False}
         activated, direct_tried = False, False
@@ -1164,6 +1172,8 @@ class GraphExplorer(Explorer):
                     typed["keyboard_hidden_by_back"] = nsnap["keyboard"]["state"] != "shown"
         except EngineError as e:
             self._save_screenshot(f"errors/{aid}-failure.png")
+            self._rdecide("action_failed", {"class": "delivery_unknown", "error": e.__class__.__name__}, ["resend", "record_and_continue", "stop"], "record_and_continue",
+                          "delivery ledger: an action that may have been sent is never resent", "not_resent", action=aid)
             return finish("failed", True, status="unknown_delivery", error=str(e)[:300], reason="the action may or may not have been delivered; not repeated")
         fam, dec, det = self._resolve(nsnap)
         step = {"type": "input" if entry["type"] == "input" else "tap", "key": entry["key"], "ref": entry["ref"], "to_family": fam, "from_state": state["id"]}

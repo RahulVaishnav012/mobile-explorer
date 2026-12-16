@@ -1,0 +1,24 @@
+# Phase 16: Appium, Maestro and Mobile MCP compared for recovery (2026-12-15)
+
+Purpose: what each engine can support for the Phase 16 recovery rules (delivery proof, observation retries, application state, re-entry steps, gestures). Four columns are kept apart: **documented** (recorded in this project's own ADRs, evidence rows and adapter docstrings; vendor documentation was NOT re-read for this table), **implemented** (present in the ME adapter code; derived by `tests/phase16` R15 from the classes), **offline-tested** (a test passes against fakes or the simulator), **live evidence** (a recorded run on a device; none was made for Phase 16). No device-dependent probe was run.
+
+| Capability needed by Phase 16 | Appium + UiAutomator2 | Maestro | Mobile MCP |
+|---|---|---|---|
+| tap, Back, scroll, text input, application activation (`activate_app` step) | documented (ADR-ME-014, EV-026..029); implemented; offline-tested (suites dfs, agent, qa-exec, recovery16); live: Phases 3-15 | documented (EV-027); implemented via the MCP-style adapter; offline-tested against the fake MCP server (suite engines); live: Phase 4 follow-up (EV-068: fixture 3/6, wdiodemoapp incomplete, engine errors "UiAutomation not connected") | documented (EV-028, 34 tools); implemented; offline-tested (suite engines); live: Phase 4 follow-up (EV-068: 6/30 and 3/6 states) |
+| swipe, long-press (QA gestures) | implemented; offline-tested; live: Phase 15 (swipe on wdiodemoapp, long-press on the HoldLab fixture) | not implemented (adapter reports capability unavailable) | not implemented (same) |
+| application state query (`app_state`, read-only) | implemented in Phase 16 (`mobile: queryAppState`); offline-tested only (matrix + unit); NOT live-demonstrated | not implemented (not established; never guessed) | not implemented (same) |
+| session reconnect for read-only retries (`reconnect_session`) | implemented; offline-tested; live: link-drop handling observed in Phases 4-15 (cause of resets never established) | not implemented (reads fail closed) | not implemented |
+| proof that a failed action was NOT dispatched (`NotDispatched`) | implemented in Phase 16 at request level: only an EFFECTING request whose TCP connect to the local Appium port is refused, with no earlier effecting request of the same action answered or unknown; resets, partial writes, timeouts and any HTTP answer stay unknown; no client retry; offline-tested on real local sockets (R15a, R15b); NOT live-demonstrated | no proof possible with the current adapter: every failure is an unknown delivery | no proof possible with the current adapter: every failure is an unknown delivery |
+| exclusive device session, run lock ownership | documented ADR-ME-015; implemented in the shared runner; live | same runner | same runner |
+| recovery guarantees that do not depend on the engine (ledger, budgets, no resend, late effect, re-entry rules, bindings) | engine-neutral code (`me_recovery`, `me_testrun`); offline-tested on the simulator; not engine-specific | same code | same code |
+
+Consequences for the plan: the first (and only proposed) live validation uses Appium, the engine the guarantees were built and exercised against. Maestro and Mobile MCP remain usable for exploration as before; for them every action failure is treated as an unknown delivery (the conservative result), there is no application-state read and no read-only reconnect, so recovery decisions that need those are reported as not established rather than guessed. A later phase could add proof of non-dispatch for those adapters only if the adapter can show it (for example a failure before the request leaves the host); nothing is claimed now.
+
+## Device-dependent probes prepared for later authorization (not run)
+1. Appium `queryAppState` against the running target, a stopped target and a package that is not installed (read-only): expected 4, 1 and 0 or an error; records what the real server returns for `app_state`.
+2. Appium refused connect: with a separate fault authorization, stop only the run-owned local tunnel through `qa fault-signal` (identity verified), send one tap and confirm the adapter raises `NotDispatched` and that the control was not changed (final-state check by observation); see `setup/PHASE16_LIVE_VALIDATION_PACKAGE.md`.
+3. Maestro and Mobile MCP: inspect (read-only) whether their tool lists expose an app-state or foreground query that could back `app_state`; no action is sent.
+4. Latency and stall timing of the same read-only observation on all three engines, to compare transport timing (the Phase 15 intermittent stop and connection resets stay unexplained and are not assumed fixed).
+
+## Limits
+One host, one emulator image, one app family per earlier comparison; Phase 0 comparison caveats remain (OBS-019: harness asymmetry, no permission dialogs, no agent-integration test). No claim that any engine is more reliable under faults: no fault was injected per engine.

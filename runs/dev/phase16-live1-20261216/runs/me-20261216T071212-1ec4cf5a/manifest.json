@@ -1,0 +1,102 @@
+{
+ "schema": "me.run/1",
+ "run_id": "me-20261216T071212-1ec4cf5a",
+ "skill_version": "0.1.0",
+ "started_at": "2026-12-16T07:12:12-0500",
+ "finished_at": "2026-12-16T07:12:12-0500",
+ "status": "completed",
+ "termination_reason": "completed",
+ "errors": [],
+ "engine": "none",
+ "execution": {
+  "schema": "me.execution-provenance/1",
+  "configured_engine": "appium",
+  "execution_mode": "ui",
+  "engines_opened": [],
+  "ui_session_opened": false,
+  "operations_used": [],
+  "screen_evidence": "none: no UI session was opened",
+  "meaning": "configured_engine is the name given on the command line; engines_opened lists only sessions that were actually opened"
+ },
+ "command": "qa run",
+ "mode": "qa_execution",
+ "authorized": true,
+ "target": {
+  "package": "me.fixture.holdlab"
+ },
+ "config": {
+  "ssh_alias": "mobile-explorer-host",
+  "sdk_root": "/home/kali/Android/Sdk",
+  "engines_dir": "$HOME/me-engines",
+  "java_home": null,
+  "device_serial": "emulator-5556",
+  "runs_dir": "/home/kali/Desktop/Mobile Exploration/runs/dev/phase16-live1-20261216/runs",
+  "appium_remote_port": 4733,
+  "appium_local_port": 14733,
+  "appium_system_port": 8211,
+  "appium_daemon_max_seconds": 86400
+ },
+ "device": null,
+ "counts": {
+  "specs": 1
+ },
+ "qa_execution": {
+  "spec_set": "77640a6c18c84a6344147b52798b20cfa35cf55b7fd73aac7e577c7b0316f870",
+  "authorized_by": "owner",
+  "run_label": "L3b",
+  "note": "every step comes from an approved spec under an explicit authorization; the interpreter chooses nothing"
+ },
+ "recovery_policy": {
+  "schema": "me.recovery-policy/1",
+  "source": "built-in defaults",
+  "sha256": null,
+  "observation_retry": {
+   "operations": [
+    "engine_observe",
+    "guarded_permissions_inventory"
+   ],
+   "per_request": 1,
+   "per_run": 2
+  },
+  "late_effect": {
+   "window_s": 20.0,
+   "interval_s": 2.0,
+   "max_window_s": 60.0,
+   "min_interval_s": 0.5
+  },
+  "reentry": {
+   "allowed_actions": [
+    "back",
+    "activate_app",
+    "launch"
+   ],
+   "max_steps_per_route": 4,
+   "max_routes_per_case": 1,
+   "max_routes_per_run": 3
+  }
+ },
+ "prior_unresolved": {
+  "count": 1,
+  "runs": [
+   "me-20261216T045512-677f5890"
+  ],
+  "items": [
+   {
+    "run_id": "me-20261216T045512-677f5890",
+    "run_state": "finished",
+    "run_package": "me.fixture.holdlab",
+    "run_serial": "emulator-5556",
+    "key": "Q1-ea54e4b9752b70ab|a2|1",
+    "case_id": "Q1-ea54e4b9752b70ab",
+    "kind": "long_press",
+    "status": "unknown_delivery"
+   }
+  ],
+  "note": "actions of earlier runs with unknown delivery or an unresolved intent; related cases are blocked unless this run's authorization decides each one"
+ },
+ "device_contact": {
+  "made": false,
+  "reason": "every selected case is blocked by an unresolved action of an earlier run: no scope, lock, tunnel, engine, device call or remote cleanup was started"
+ },
+ "integrity": "integrity.json"
+}

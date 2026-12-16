@@ -2,7 +2,7 @@
 """Mobile Explorer command line. One JSON object on stdout, logs on stderr. See reference/interfaces.md for exit codes."""
 import sys
 sys.dont_write_bytecode = True                                    # never create __pycache__ inside the skill directory
-import argparse, json, math, os, re, shutil, signal, time
+import argparse, hashlib, json, math, os, re, shutil, signal, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import me_config
@@ -419,14 +419,20 @@ def make_appium_engine(scope, serial, cfg):
 def make_explorer(args, engine, run, budget, recorder):
     """`family` (Phase 4, default) or `v1` (the Phase 1 core, kept for regression)."""
     from me_explorer import Explorer
+    import me_recovery
+    rcv = me_recovery.ExplorationRecovery(run.path)
+    engine = me_recovery.RecordingEngine(engine, rcv)                                  # delivery ledger and timing for every device action of the exploration
     if args.strategy == "v1":
-        return Explorer(engine, run, args.package, budget, args.allow_risky, args.deny_pattern, args.settle_seconds, log=log, recorder=recorder)
+        ex1 = Explorer(engine, run, args.package, budget, args.allow_risky, args.deny_pattern, args.settle_seconds, log=log, recorder=recorder)
+        ex1.recovery_ctx = rcv                                                       # v1 records the same recovery decisions as the graph explorer
+        return ex1
     from me_dfs import GraphExplorer
     ex = GraphExplorer(engine, run, args.package, budget, args.allow_risky, args.deny_pattern, args.settle_seconds, log=log, recorder=recorder,
                        scroll=not args.no_auto_scroll, scroll_k=args.scroll_stall_k, variant_sample=args.variant_sample,
                        variant_digest_limit=args.variant_digest_limit, gesture_limit=args.scroll_gesture_limit,
                        input_policy=getattr(args, "input_policy_obj", None), max_retries=args.max_retries, back_actions=not args.no_back_actions,
                        dialog_exceptions=getattr(args, "dialog_exceptions", None))
+    ex.recovery_ctx = rcv
     if getattr(args, "resume", None):
         ex.resume_from(args.resume)
     return ex
@@ -536,6 +542,33 @@ def _netcap_end(cap, run):
         run.add_error("network_capture_end", f"{type(e).__name__}: {e}")
 
 
+def _prior_unresolved_refusal(args, cfg, package):
+    """Exploration and agent sessions are not exempt from earlier unresolved actions of the same package and device (a QA action with unknown delivery, an exploration action, ...). Refused from local files,
+    before any scope, lock, tunnel or device call, unless every such action has a `reviewed_accept` decision (reviewer and reason) in --prior-unresolved-decisions."""
+    import me_recovery as RC
+    if args.engine == "simulated" or not package:
+        return
+    serial = args.serial or cfg.get("device_serial")
+    prior = [u for u in RC.scan_unresolved(unresolved_roots(cfg["runs_dir"]), package, serial) if not u["key"].startswith("lc|")]
+    if not prior:
+        return
+    decs = []
+    f = getattr(args, "prior_unresolved_decisions", None)
+    if f:
+        try:
+            decs = json.load(open(f))
+        except (OSError, ValueError):
+            raise CliError("usage_error", "--prior-unresolved-decisions is not readable JSON", EXIT_USAGE)
+        bad = RC.validate_recovery_authorization({"recovery": {"schema": RC.AUTH_SCHEMA, "prior_unresolved": decs}}, RC.load_policy(None))
+        if bad or any(d.get("decision") != "reviewed_accept" for d in decs):
+            raise CliError("usage_error", "invalid decisions: each must be reviewed_accept with reviewed_by and reason (exploration has no case precondition that could resolve an earlier effect)", EXIT_USAGE, problems=bad)
+    undecided = [u for u in prior if RC.prior_decision({"prior_unresolved": decs}, u) is None]
+    if undecided:
+        raise CliError("prior_unresolved_action", f"{len(undecided)} earlier action(s) of {package} have unknown delivery or an unresolved intent (for example run {undecided[0]['run_id']}, key {undecided[0]['key']}): "
+                       "no device was contacted; a new case, revision, runs directory or mode does not hide them; decide each with a reviewed_accept in --prior-unresolved-decisions", EXIT_USAGE,
+                       problems=[f"{u['run_id']} {u['key']} {u['status']}" for u in undecided[:20]])
+
+
 def cmd_explore(args):
     import me_runner
     from me_explorer import Explorer
@@ -546,6 +579,7 @@ def cmd_explore(args):
     if getattr(args, "network_policy", None) and args.engine == "simulated":
         raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--network-policy needs a device engine: the simulated engine has no network"])
     cfg = load_cfg(args, require_remote=args.engine != "simulated")
+    _prior_unresolved_refusal(args, cfg, args.package)
     lease = _lease_for(args) if args.engine != "simulated" else None
     scope = (scope_for(cfg) if lease is None else scope_for(cfg, lease)) if args.engine != "simulated" else None
     run_id = scope.run_id if scope else me_runner.new_run_id()
@@ -1150,7 +1184,7 @@ def cmd_qa(args):
             counts = QA.build(args.model, args.root or os.getcwd(), args.out, args.rules, args.surface, args.expectations, args.approvals, args.label, time.strftime("%Y-%m-%dT%H:%M:%S%z"), args.cleanup_note, args.links, args.spec_only, args.control_effects)
             return emit({"ok": True, "command": "qa build", "out": args.out, "counts": counts, "read_only": True,
                          "meaning": "plans, not results: no case was executed, none is passed, failed or covered; expectations are kept by source; plans can be sensitive and are not claimed safe to share"}, EXIT_OK)
-        if sc in ("generate", "spec-check", "case-hash", "amend", "compare", "rederive", "run"):
+        if sc in ("generate", "spec-check", "case-hash", "amend", "compare", "rederive", "reliability", "recovery-report", "unresolved", "cleanup-plan", "cleanup-run", "fault-signal", "run"):
             return _qa_exec(args, sc)
         if not args.qa:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--qa DIR is required"])
@@ -1209,6 +1243,61 @@ def _qa_exec(args, sc):
         except ValueError as e:
             raise CliError("usage_error", str(e), EXIT_USAGE)
         return emit(dict(r, ok=True, command="qa rederive", read_only=True, meaning="corrected derived reports in a new directory; the sealed original run is only read and is unchanged"), EXIT_OK)
+    if sc == "reliability":
+        import me_selectors as SEL
+        if not args.run_dir or not args.out or os.path.exists(args.out):
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["one or more --run-dir DIR (qa execution or exploration runs, or a folder holding them) and a NEW --out DIR are required"])
+        import me_recovery as RC_
+        try:
+            mina = RC_.load_policy(args.recovery_policy)["selector_ranking"]["min_attempts"]
+        except (ValueError, OSError) as e:
+            raise CliError("usage_error", f"recovery policy refused: {e}", EXIT_USAGE)
+        rep_ = SEL.derive(args.run_dir, args.out, specs_dirs=[args.specs] if args.specs else (), include_labels=bool(args.include_labels), min_attempts=mina)
+        return emit({"ok": True, "command": "qa reliability", "out": args.out, "apps": {a: {k: v[k] for k in ("attempts", "runs", "binding_attempts", "locator_failures", "layers")} for a, v in rep_["apps"].items()}, "identifier_ranking": {a: v["identifier_ranking"]["order_best_first"] for a, v in rep_["apps"].items()}, "amendment_proposals": len(rep_["amendment_proposals"]),
+                     "read_only": True, "meaning": "a derived report over the given runs only: counts and sample sizes, locator failures kept apart from transport failures, unavailable observations and uncertain delivery; no case was changed and no database exists"}, EXIT_OK)
+    if sc == "unresolved":
+        import me_recovery as RC
+        rd = getattr(args, "runs_dir", None) or os.environ.get("ME_RUNS_DIR")
+        if not rd or not os.path.isdir(rd):
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--runs-dir DIR (the directory that holds the runs) is required"])
+        rows = RC.scan_unresolved(unresolved_roots(rd), args.for_package, args.for_serial)
+        return emit({"ok": True, "command": "qa unresolved", "read_only": True, "runs_dir": rd, "unresolved": rows,
+                     "meaning": "actions of earlier runs whose delivery is unknown or whose intent has no outcome; nothing was reclassified, written or replayed; a new run that includes a related case is blocked until its authorization decides each one (recovery.prior_unresolved)"}, EXIT_OK)
+    if sc in ("cleanup-plan", "cleanup-run"):
+        import me_cleanup as CL
+        if not args.run_dir or len(args.run_dir) != 1:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["exactly one --run-dir DIR is required"])
+        r = CL.plan(args.run_dir[0]) if sc == "cleanup-plan" else CL.cleanup(args.run_dir[0], execute=bool(args.execute))
+        return emit(dict(r, ok=True, command=f"qa {sc}", read_only=(sc == "cleanup-plan" or not args.execute)), EXIT_OK)
+    if sc == "fault-signal":
+        import me_cleanup as CL, me_recovery as RC
+        if not (args.run_dir and len(args.run_dir) == 1 and args.fault_authorization and args.role and args.signal):
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--run-dir DIR, --fault-authorization FILE, --role and --signal are required"])
+        try:
+            fa = json.load(open(args.fault_authorization))
+        except (OSError, ValueError) as e:
+            raise CliError("usage_error", f"unreadable fault authorization: {e}", EXIT_USAGE)
+        if fa.get("schema") != RC.FAULT_SCHEMA or not isinstance(fa.get("fault_id"), str):
+            raise CliError("usage_error", "not a fault authorization", EXIT_USAGE)
+        try:
+            recorded = json.load(open(os.path.join(args.run_dir[0], "manifest.json"))).get("fault_injection") or {}
+        except (OSError, ValueError):
+            recorded = {}
+        if recorded.get("fault_id") != fa["fault_id"] or recorded.get("sha256") != hashlib.sha256(open(args.fault_authorization, "rb").read()).hexdigest():
+            raise CliError("authorization_refused", "this run was not started under this fault authorization (the manifest records its id and hash)", EXIT_USAGE)
+        r = CL.signal_resource(args.run_dir[0], args.role, args.signal, fa.get("permitted_signals"))
+        return emit(dict(r, ok=bool(r.get("sent")), command="qa fault-signal"), EXIT_OK if r.get("sent") else EXIT_FAILURE)
+    if sc == "recovery-report" and getattr(args, "retrospective", False):
+        import me_selectors as SEL
+        if not args.run_dir or not args.out or os.path.exists(args.out):
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["--retrospective needs one or more --run-dir DIR and a NEW --out DIR"])
+        rep_ = SEL.retrospective_recovery(args.run_dir, args.out)
+        return emit({"ok": True, "command": "qa recovery-report --retrospective", "out": args.out, "analysis": "retrospective", "read_only": True, "note": rep_["note"], "apps": {a: {k: v[k] for k in ("qa_runs", "explore_runs", "cases", "runs_with_phase16_ledger")} for a, v in rep_["apps"].items()}}, EXIT_OK)
+    if sc == "recovery-report":
+        import me_recovery as RC
+        if not args.run_dir or len(args.run_dir) != 1:
+            raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["exactly one --run-dir DIR (a qa run) is required"])
+        return emit(dict(RC.recovery_report(args.run_dir[0]), ok=True, command="qa recovery-report", read_only=True), EXIT_OK)
     if sc == "compare":
         if not args.run_dir or len(args.run_dir) < 2:
             raise CliError("usage_error", "invalid arguments", EXIT_USAGE, problems=["two or more --run-dir DIR are required"])
@@ -1231,6 +1320,21 @@ def _qa_run(args, G, T):
     if not specs:
         raise CliError("usage_error", f"no specification matches --select {sel}", EXIT_USAGE)
     auth = T.load_auth(args.authorization)
+    import me_recovery as RC
+    try:
+        rpol = RC.load_policy(args.recovery_policy)
+    except (ValueError, OSError) as e:
+        raise CliError("usage_error", f"recovery policy refused: {e}", EXIT_USAGE)
+    fault = None
+    if args.fault_authorization:
+        try:
+            fault = json.load(open(args.fault_authorization))
+        except (OSError, ValueError) as e:
+            raise CliError("usage_error", f"unreadable fault authorization: {e}", EXIT_USAGE)
+        ident0 = {"serial": (auth.get("device") or {}).get("serial"), "package": auth["package"], "apk_sha256": (auth.get("build") or {}).get("apk_sha256")}
+        fprob = RC.fault_problems(fault, rpol, auth, ident0)                           # refused BEFORE the run directory exists and before any device contact; re-checked against the verified identity below
+        if fprob:
+            raise CliError("authorization_refused", "fault authorization refused", EXIT_USAGE, problems=fprob)
     if args.engine != "simulated":
         if not args.authorization_ledger:
             raise CliError("usage_error", "a live run needs --authorization-ledger FILE (single-use accounting of run authorizations)", EXIT_USAGE)
@@ -1245,15 +1349,45 @@ def _qa_run(args, G, T):
     simulated = args.engine == "simulated"
     cfg = load_cfg(args, require_remote=not simulated)
     pkg = auth["package"]
-    scope = None if simulated else scope_for(cfg)
+    gate_only = False
+    if not simulated:                                                                 # an unresolved action of an earlier run that blocks EVERY selected case is decided from local files alone: no scope, lock, tunnel, engine, device call or remote cleanup
+        prior0 = RC.scan_unresolved(unresolved_roots(cfg["runs_dir"]), pkg, (auth.get("device") or {}).get("serial"))
+        bymap0, blk0 = {x["plan"]["case_id"]: x for x in specs}, RC.recovery_block(auth)
+        gate_only = bool(prior0) and all((lambda g: bool(g["missing"] or g["insufficient"]))(RC.prior_gate(prior0, x["plan"]["case_id"], x, bymap0, blk0)) for x in specs)
+    scope = None if (simulated or gate_only) else scope_for(cfg)
     run_id = scope.run_id if scope else me_runner.new_run_id()
     run = RunDir(cfg["runs_dir"], run_id, subdirs=("device", "logs", "errors", "actions", "exec"))
-    needs_ui = any(not s_.get("ui_free") for s_ in specs)
+    needs_ui = any(not s_.get("ui_free") for s_ in specs) and not gate_only
     opened, runner_ref = [], []                                                     # engines actually opened (provenance), and the runner for the final record
     run.update_manifest(engine=args.engine if needs_ui else "none", execution=T.execution_provenance(args.engine, specs, []), command="qa run", mode="qa_execution", authorized=True, target={"package": pkg}, config=cfg.redacted(), device=None, counts={},
                         qa_execution={"spec_set": hdr["plan"]["test_cases_sha256"], "authorized_by": auth.get("authorized_by"), "run_label": auth.get("run_label"),
                                       "note": "every step comes from an approved spec under an explicit authorization; the interpreter chooses nothing"})
+    run.update_manifest(recovery_policy={"schema": rpol["schema"], "source": args.recovery_policy or "built-in defaults", "sha256": hashlib.sha256(open(args.recovery_policy, "rb").read()).hexdigest() if args.recovery_policy else None,
+                                         "observation_retry": rpol["observation_retry"], "late_effect": rpol["late_effect"], "reentry": rpol["reentry"]})
     log(f"run {run_id} -> {run.path} (qa run, {len(specs)} specs)")
+    prior = RC.scan_unresolved(unresolved_roots(cfg["runs_dir"]), pkg, (auth.get("device") or {}).get("serial"), exclude=(run_id,))                   # local file reads only, before any device contact
+    run.update_manifest(prior_unresolved={"count": len(prior), "runs": sorted({u["run_id"] for u in prior}), "items": prior[:200],
+                                          "note": "actions of earlier runs with unknown delivery or an unresolved intent; related cases are blocked unless this run's authorization decides each one"})
+    for u in prior:
+        log(f"earlier run {u['run_id']} ({u['run_state']}): action {u['key']} is {u['status']}")
+    if fault:
+        run.update_manifest(fault_injection={"fault_id": fault["fault_id"], "sha256": hashlib.sha256(open(args.fault_authorization, "rb").read()).hexdigest(), "case_id": fault["case_id"], "step": fault["step"], "stage": fault["stage"],
+                                             "note": "test facility; a pause at an exact point, activated once"})
+    import me_cleanup as CL
+    CL.record_process(run.path, "runner", os.getpid(), run_id)
+    if gate_only:
+        run.update_manifest(device_contact={"made": False, "reason": "every selected case is blocked by an unresolved action of an earlier run: no scope, lock, tunnel, engine, device call or remote cleanup was started"})
+    if scope is not None:
+        _orig_tunnel = scope.local_tunnel                       # the promoted runner stays unchanged: the local ssh tunnel is recorded (pid, start time, command line, user) by this wrapper
+        def _recorded_tunnel(*a, _o=_orig_tunnel, _rd=run.path, _id=run_id, **k):
+            before = {t.pid for t in scope.tunnels}
+            out = _o(*a, **k)
+            for t in scope.tunnels:
+                if t.pid not in before:
+                    try: CL.record_process(_rd, "tunnel", t.pid, _id, marker=False)
+                    except Exception: pass
+            return out
+        scope.local_tunnel = _recorded_tunnel
     status, exit_code, summary = "failed", EXIT_FAILURE, None
     try:
         if simulated:
@@ -1263,7 +1397,13 @@ def _qa_run(args, G, T):
                 engine.open(pkg, ".Home"); opened.append("simulated")
             ident = {"serial": args.serial or (auth.get("device") or {}).get("serial"), "package": pkg, "installed": True, "apk_sha256": (auth.get("build") or {}).get("apk_sha256"),
                      "version_name": (auth.get("build") or {}).get("version_name"), "version_code": (auth.get("build") or {}).get("version_code"), "simulated": True}
-            runner = T.ExecRunner(engine, run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds)
+            runner = T.ExecRunner(engine, run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, policy=rpol, fault=fault, prior_unresolved=prior)
+            runner_ref.append(runner)
+            runner.run_all()
+        elif gate_only:
+            from me_engine import UIEngine
+            ident = {"serial": (auth.get("device") or {}).get("serial"), "package": pkg, "installed": None, "apk_sha256": (auth.get("build") or {}).get("apk_sha256"), "version_name": None, "version_code": None, "verified": False, "no_device_contact": True, "note": "no device contact: nothing was verified"}
+            runner = T.ExecRunner(UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=0, policy=rpol, prior_unresolved=prior)
             runner_ref.append(runner)
             runner.run_all()
         else:
@@ -1295,6 +1435,10 @@ def _qa_run(args, G, T):
 
                 guarded = T.make_guarded(L.execute, lambda _s=serial: L.Ops(scope, _s, pkg, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, locked=True), run)   # the EXISTING guarded operations run through lifecycle.execute under the session's lock; their own tokens were already validated by the runner
                 bad = T.identity_problems(auth, ident)
+                if fault:
+                    fprob2 = RC.fault_problems(fault, rpol, auth, ident)
+                    if fprob2:
+                        raise CliError("authorization_refused", "the fault authorization does not match the verified device and build", EXIT_USAGE, problems=fprob2)
                 args.package, args.activity = pkg, None
                 from me_engine import UIEngine
                 engine = None
@@ -1303,7 +1447,7 @@ def _qa_run(args, G, T):
                         activity = _activity_for(scope, cfg, serial, args)
                         engine = make_engine(scope, serial, cfg, args.engine)
                         engine.open(pkg, activity); opened.append(args.engine)
-                    runner = T.ExecRunner(engine or UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, storage_probe=probe, guarded_exec=guarded, ack_provider=T.file_ack_provider(run, timeout_s=args.ack_timeout, agent_ack_allowed=bool((auth.get("permission_policy") or {}).get("agent_acknowledgement"))))
+                    runner = T.ExecRunner(engine or UIEngine(), run, pkg, specs, auth, ident, os.environ, rules, settle_s=args.settle_seconds, storage_probe=probe, guarded_exec=guarded, policy=rpol, fault=fault, prior_unresolved=prior, ownership_check=(lambda _sc=scope: not _sc.lock_lost), ack_provider=T.file_ack_provider(run, timeout_s=args.ack_timeout, agent_ack_allowed=bool((auth.get("permission_policy") or {}).get("agent_acknowledgement"))))
                     runner_ref.append(runner)
                     runner.run_all()
                 finally:
@@ -1568,6 +1712,18 @@ LIFECYCLE_OPS = ("apk-info", "status", "platform", "network-watch", "permissions
 LIFECYCLE_RO = ("apk-info", "status", "platform", "network-watch", "permissions", "device-state", "permission-prompt-inspect", "storage-snapshot", "static-analyze")
 
 
+def unresolved_roots(runs_dir):
+    """Where earlier unresolved actions are looked for: this runs directory AND the whole runs tree it lives in (the nearest ancestor directory named `runs`) AND ME_EXTRA_RUN_ROOTS (colon-separated).
+    A different runs directory must not hide an earlier possible effect."""
+    roots, p = [runs_dir], os.path.dirname(os.path.abspath(runs_dir))
+    while p and p != os.path.dirname(p):
+        if os.path.basename(p) == "runs":
+            roots.append(p); break
+        p = os.path.dirname(p)
+    roots += [x for x in os.environ.get("ME_EXTRA_RUN_ROOTS", "").split(":") if x]
+    return roots
+
+
 def cmd_lifecycle(args):
     """Phase 2 lifecycle command. Separate from exploration: `explore` never calls this. Authorization and argument checks
     happen before any run directory, device session or device command exists."""
@@ -1628,9 +1784,12 @@ def cmd_lifecycle(args):
     try:
         serial = choose_device(list_devices(scope, cfg), args.serial or cfg.get("device_serial"))["serial"]
 
+        guard = None if (read_only or args.dry_run) else L.LifecycleGuard(run.path, unresolved_roots(cfg["runs_dir"]), op, args.package, serial, replay=getattr(args, "authorize_replay", None))      # before the lock: a refusal sends nothing
+
         def go():
             ops = L.Ops(scope, serial, args.package, cfg["sdk_root"], cfg.get("java_home"), run_id=run_id, dry_run=bool(args.dry_run), locked=not read_only,
                         acknowledged_recovery_limits=getattr(args, "acknowledge_recovery_limits", None))
+            ops.guard = guard
             ops.activity = getattr(args, "activity", None)            # optional explicit activity (see _resolve_component); None = resolve the launcher activity
             ops.sink = run                                        # lets a Phase 7 operation persist its recovery plan and the raw device output in this run
             if verify_only:
@@ -1877,6 +2036,7 @@ def _agent_start(args):
     args.control_exceptions, args.auth_flow = [], []
     ipol, dx, info, allow, idle_s = _agent_policy(args)
     cfg = load_cfg(args, require_remote=args.engine != "simulated")
+    _prior_unresolved_refusal(args, cfg, args.package)
     cx, serial_ = _control_scope(args, cfg)
     _auth_scope(args, cfg)
     run_id = me_runner.new_run_id()
@@ -2361,6 +2521,7 @@ def build_parser():
     e.add_argument("--package", help="the application to explore (required: ME has no default target; only the simulated engine falls back to its own simulated app)")
     e.add_argument("--activity"); e.add_argument("--serial")
     e.add_argument("--authorized", action="store_true", help="confirm the app and these actions are authorized (required for a real device)")
+    e.add_argument("--prior-unresolved-decisions", help="JSON list of reviewed_accept decisions ({run_id, key, decision, reviewed_by, reason}) for earlier unresolved actions of this package and device; without one, such actions refuse the session before any device contact")
     e.add_argument("--allow-risky", action="store_true"); e.add_argument("--deny-pattern")
     e.add_argument("--network-policy", help="JSON network capture policy (mode off|passive|proxy, proxy profile, body limits, authorizations): capture is started and stopped with this run; see reference/network.md")
     e.add_argument("--max-depth", type=int, default=None, help="optional operator/test depth cap; unset by default")
@@ -2471,6 +2632,7 @@ def build_parser():
         x.add_argument("--package", default=None if not serve else "com.sim.app")
         x.add_argument("--activity"); x.add_argument("--serial")
         x.add_argument("--authorized", action="store_true", help="confirm the app and these actions are authorized (required for a real device)")
+        x.add_argument("--prior-unresolved-decisions", help="JSON list of reviewed_accept decisions for earlier unresolved actions of this package and device (see explore)")
         x.add_argument("--deny-pattern"); x.add_argument("--policy-file"); x.add_argument("--input-policy")
         x.add_argument("--network-policy", help="JSON network capture policy: capture is started and stopped with this session (it never chooses an action); see reference/network.md")
         x.add_argument("--settle-seconds", type=float, default=1.0)
@@ -2516,7 +2678,14 @@ def build_parser():
     for k_ in ("control-from", "control-to", "action-from", "action-to", "reverse-to"):
         st_.add_argument("--" + k_, help="attribute: snapshot JSON (control window: control-from -> control-to with no action; action window: action-from -> action-to; reverse window: action-to -> reverse-to)")
     qa_ = sub.add_parser("qa", help="offline tool-neutral QA plans over a relationship model (Phase 14): build into a new directory, check, trace to evidence, query; nothing is executed")
-    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "amend", "compare", "rederive", "run"))
+    qa_.add_argument("qa_command", choices=("build", "check", "trace", "query", "review", "generate", "spec-check", "case-hash", "amend", "compare", "rederive", "reliability", "recovery-report", "unresolved", "cleanup-plan", "cleanup-run", "fault-signal", "run"))
+    qa_.add_argument("--recovery-policy", help="run: an external recovery policy (me.recovery-policy/1: observation retry limits, late-effect window, re-entry limits); default: the built-in values")
+    qa_.add_argument("--retrospective", action="store_true", help="recovery-report: analyse EXISTING runs from their recorded results (Phase 16 code did not execute in them); needs --out NEWDIR")
+    qa_.add_argument("--fault-authorization", help="run, fault-signal: a me.fault-authorization/1 file (test facility: only for fixture packages the external recovery policy lists; fixture-bound, single activation)")
+    qa_.add_argument("--for-package", help="unresolved: only runs of this package"); qa_.add_argument("--for-serial", help="unresolved: only runs on this device")
+    qa_.add_argument("--execute", action="store_true", help="cleanup-run: really signal the VERIFIED local resources (without it nothing is signalled)")
+    qa_.add_argument("--role", choices=("tunnel", "runner"), help="fault-signal: the recorded local resource"); qa_.add_argument("--signal", choices=("TERM", "STOP", "CONT", "KILL"), help="fault-signal: one signal")
+    qa_.add_argument("--include-labels", action="store_true", help="reliability: print control labels instead of hashed tags (labels can be sensitive)")
     qa_.add_argument("--specs", help="spec-check, run: a me.qa-exec-set/1 directory made by `qa generate`")
     qa_.add_argument("--authorization", help="run: a per-run authorization (me.qa-run-authorization/1) bound to the device, package, build, case ids and spec hashes")
     qa_.add_argument("--negative-control", action="append", choices=("wrong_expected_text", "wrong_family", "missing_trigger"), help="generate: also compile deliberately faulty twins of the verdict specs (kept apart in results)")
@@ -2589,6 +2758,7 @@ def build_parser():
         lp.add_argument("--serial")
         lp.add_argument("--dry-run", action="store_true", help="run read-only checks and record the planned steps without changing anything")
         if name not in LIFECYCLE_RO:
+            lp.add_argument("--authorize-replay", action="append", help="the owner's exception: replay-after-unknown:<operation>:<package>:<earlier run id>. Needed to repeat a mutating step whose earlier delivery is unknown; names one earlier run; never automatic; not needed when the desired state is already observed")
             lp.add_argument("--authorize", help=f"explicit authorization '{name}:<package>' (must match this command and --package exactly; permission-prompt: permission-prompt:<serial>:<package>:<permission>:<choice>)")
         if name == "static-analyze":
             lp.add_argument("--label", help="a short name for this analysis (default: static)")

@@ -1,0 +1,165 @@
+{
+ "schema": "me.retrospective-recovery/1",
+ "created_at": "2026-12-15T03:24:19-0500",
+ "analysis": "retrospective",
+ "note": "RETROSPECTIVE: these runs were made before the Phase 16 recovery code existed (unless a run lists recovery/delivery.jsonl). The counts come from their recorded results and actions; the Phase 16 ledger, budgets, late-effect observation and re-entry did NOT execute in them, so nothing here demonstrates those behaviours. They show what the old runs recorded about failures and uncertain delivery.",
+ "sources": [
+  {
+   "run_dir": "runs/dev/phase15-live2-20261204/r-c-corrected/exec/me-20261202T052728-839a2be3",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase15-live2-20261204/r-authlab-c/exec/me-20261202T042030-c4a3b0c1",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase15-live-20261203/r-authlab-run1/exec/me-20261202T021822-66400545",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase15-live-20261203/r-nc-authlab/exec/me-20261202T022658-13a2ff9a",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase15-live-20261203/r-authlab-run2/exec/me-20261202T021925-1fd59e86",
+   "kind": "qa_execution",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T070152-767c770a",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045737-273828a8",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T021003-1047d147",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050830-378c27be",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050006-2290a7e8",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050628-1dc60cc0",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261116T020758-27012aa3",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051454-0bd79c2d",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T050149-a8fa9d38",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045352-58fc1215",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T045431-bb660931",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase8-validation-20261113/live/runs/me-20261113T051222-72191f01",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  },
+  {
+   "run_dir": "runs/dev/phase14-qa-live-20261201/rec/me-20261201T002226-1e292a0d",
+   "kind": "exploration",
+   "app": "me.fixture.authlab",
+   "phase16_ledger_present": false
+  }
+ ],
+ "apps": {
+  "me.fixture.authlab": {
+   "qa_runs": 5,
+   "explore_runs": 13,
+   "cases": 4,
+   "outcomes": {
+    "inconclusive": 1,
+    "pass": 3
+   },
+   "causes": {
+    "null": 3,
+    "unclassified": 1
+   },
+   "block_reasons": {
+    "unknown_delivery": 1
+   },
+   "step_delivery": {
+    "delivered": 7,
+    "not_attempted": 2,
+    "unknown_delivery": 1
+   },
+   "steps_by_action": {
+    "input": 4,
+    "tap": 6
+   },
+   "cases_with_retry": 0,
+   "cases_interrupted": 0,
+   "persistent_changes_may_remain": {
+    "unknown_delivery": 1,
+    "unknown_no_signal": 3
+   },
+   "exploration_action_outcomes": {
+    "failed": 1,
+    "input_done": 1,
+    "input_unverified": 10,
+    "known_state": 15,
+    "new_state": 25,
+    "no_change": 6
+   },
+   "exploration_counters": {
+    "actions_attempted": 58,
+    "backtracks": 0,
+    "restores": 0,
+    "retries": 0
+   },
+   "runs_with_phase16_ledger": 0
+  }
+ },
+ "derived_from": "existing run files, read-only; applications are reported separately and never pooled; counts describe only the listed runs"
+}

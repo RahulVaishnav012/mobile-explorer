@@ -1,0 +1,12 @@
+L1 decision: fixture source check (2026-12-16, read-only, local files)
+
+Files read in full: MainActivity.java (48 lines), HoldModel.java (31 lines), AndroidManifest.xml, manifest-inspection.txt (aapt2 dump of the built APK).
+Findings:
+- Long-press handler on 'Hold me' (MainActivity.java): model.longPressHold(); render(). HoldModel.longPressHold sets status="Long press detected" and panelOpen=true. Nothing else.
+- Both fields are instance fields of an Activity-owned HoldModel (in memory). No SharedPreferences, file, database, Settings, Intent, broadcast, network, Toast, vibration or static mutable state (grep over both files returned no such API).
+- Manifest: 0 uses-permission entries, allowBackup=false, one exported launcher activity, no other component (manifest-inspection.txt).
+- APK build/base.apk sha256 equals apkset/base.apk and the hash the authorization and status/apk-info recorded for the installed build (2c515216...5b05b57f).
+- Scope of the claim: the effect of a long-press on this app is a screen/in-memory change that is lost when the process ends; the L1 app process was ended (verified, pids [] after attempt 4).
+
+Not established by this check: whether the long-press executed; why the connection reset; that the installed build was compiled from this source (only the APK hash equality is shown); the state of anything outside the app (device, host, emulator input queue).
+Conclusion: the source supports the stated reason; the decision was recorded.
